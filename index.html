@@ -226,7 +226,7 @@
             <div class="metric-title">Dual-Pair 25GbE RoCEv2</div>
             <p class="metric-brief">Synchronized common-window median HW TX (peak RX 49.705 Gbps; pair1 24.856 + pair2 24.810 Gbps).</p>
             <div class="metric-foot">
-              <span class="mono">mcboyle/boylenet-turing · ddbb8de40592 · DERIVED</span>
+              <span class="mono">Boylenet-Labs/turing · ddbb8de40592 · DERIVED</span>
               <span class="metric-caret">Trace →</span>
             </div>
           </button>
@@ -265,7 +265,7 @@
             <div class="metric-title">FA-Turing Prefill vs SDPA MATH</div>
             <p class="metric-brief">Qwen3-1.7B T4 3,545.1 vs 551.2 tok/s MATH (1.115× vs A_sdpa_eff; 1.002× vs upstream ssiu).</p>
             <div class="metric-foot">
-              <span class="mono">mcboyle/boylenet-turing · 8b8cdd818f97 · DERIVED</span>
+              <span class="mono">Boylenet-Labs/turing · 8b8cdd818f97 · DERIVED</span>
               <span class="metric-caret">Trace →</span>
             </div>
           </button>
@@ -368,15 +368,15 @@
                 </thead>
                 <tbody>
               <tr><td class="mono-cell">triad-3node-sync-embed-mean</td><td>Arrow Lake 3-Node Triad Scaling</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">709.51 sentences/s</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json" rel="noopener noreferrer">73b44661d57f</a></td></tr>
-              <tr><td class="mono-cell">p1b-roce-ib-clean_pair1_pair2</td><td>Dual-Pair 25GbE RoCEv2</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">49.666 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json" rel="noopener noreferrer">ddbb8de40592</a></td></tr>
+              <tr><td class="mono-cell">p1b-roce-ib-clean_pair1_pair2</td><td>Dual-Pair 25GbE RoCEv2</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">49.666 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json" rel="noopener noreferrer">ddbb8de40592</a></td></tr>
               <tr><td class="mono-cell">fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096</td><td>Triton KV Encode Acceleration</td><td><span class="tag">Synthetic Transport (derived)</span></td><td class="mono-cell">1,362.73×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json" rel="noopener noreferrer">db8bd5ed32d1</a></td></tr>
               <tr><td class="mono-cell">triad-solo-npu-3720-minilm</td><td>Arrow Lake NPU 3720 Efficiency</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">2.99× / 9.97×</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/arrow_lake_triad_benchmark.json" rel="noopener noreferrer">6de66529bcc7</a></td></tr>
-              <tr><td class="mono-cell">p0a-e2e-pf-t4-s8192-c_patched</td><td>FA-Turing Prefill vs SDPA MATH</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">6.43×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json" rel="noopener noreferrer">8b8cdd818f97</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-t4-s8192-c_patched</td><td>FA-Turing Prefill vs SDPA MATH</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">6.43×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json" rel="noopener noreferrer">8b8cdd818f97</a></td></tr>
               <tr><td class="mono-cell">onednn347-bdw2699v4-ic8192</td><td>Broadwell oneDNN#347 AVX2</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">4.384×–4.792×</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" rel="noopener noreferrer">b7ee73536400</a></td></tr>
-              <tr><td class="mono-cell">mp-phys-aa-3-usbc_blest</td><td>MPTCP Active-Active usbc_blest (active_active_node-b_to_node-a_usbc2.2G_plus_eth2.5G)</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">0.002 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json" rel="noopener noreferrer">852c52839d1f</a></td></tr>
-              <tr><td class="mono-cell">p1a-ft-2080ti-fork5_c1574b3_tc0</td><td>P1-A FreeToken Serve fork5_c1574b3_tc0</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json" rel="noopener noreferrer">43a01c7bf7b5</a></td></tr>
-              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s16384-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=16384 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
-              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s8192-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
+              <tr><td class="mono-cell">mp-phys-aa-3-usbc_blest</td><td>MPTCP Active-Active usbc_blest (active_active_node-b_to_node-a_usbc2.2G_plus_eth2.5G)</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">0.002 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json" rel="noopener noreferrer">852c52839d1f</a></td></tr>
+              <tr><td class="mono-cell">p1a-ft-2080ti-fork5_c1574b3_tc0</td><td>P1-A FreeToken Serve fork5_c1574b3_tc0</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json" rel="noopener noreferrer">43a01c7bf7b5</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s16384-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=16384 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s8192-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
               <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s2048</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=2048</td><td><span class="tag tag-amber">Inconclusive</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
               <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s4096</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=4096</td><td><span class="tag tag-amber">Inconclusive</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
                 </tbody>
@@ -502,7 +502,7 @@
           </div>
           <pre class="code-block"><code class="language-mermaid" id="mermaid-source">flowchart TD
     subgraph L1["L1: Hardware Acceleration"]
-        TURING["mcboyle/boylenet-turing&lt;br/&gt;sm_75 PTX · FA-Turing · ExLlamaV3 · Humming"]
+        TURING["Boylenet-Labs/turing&lt;br/&gt;sm_75 PTX · FA-Turing · ExLlamaV3 · Humming"]
         TRIAD["Boylenet-Labs/triad&lt;br/&gt;CPU + Arc Vulkan 1.4 + NPU 3720 + RAPL"]
     end
 
@@ -511,13 +511,13 @@
     end
 
     subgraph L3["L3: Interconnect &amp; Transport"]
-        USBC["mcboyle/boylenet-usbc-net&lt;br/&gt;xHCI DbC L3 net_device · v5 TSO · XDP"]
-        MPTCP["mcboyle/boylenet-multipath&lt;br/&gt;usbc_blest MPTCP · CO-RE eBPF · FRR OSPF/BFD"]
+        USBC["Boylenet-Labs/usbc-net&lt;br/&gt;xHCI DbC L3 net_device · v5 TSO · XDP"]
+        MPTCP["Boylenet-Labs/multipath&lt;br/&gt;usbc_blest MPTCP · CO-RE eBPF · FRR OSPF/BFD"]
     end
 
     subgraph L4["L4: Reproducibility &amp; Security"]
         BENCH["boylenet-bench&lt;br/&gt;Receipt Suite &amp; Integrity Gates (explorer.html)"]
-        SEC["mcboyle/boylenet-security-showcase&lt;br/&gt;DLP · Containment · SHA-Bound CI · OPSEC"]
+        SEC["Boylenet-Labs/security-showcase&lt;br/&gt;DLP · Containment · SHA-Bound CI · OPSEC"]
     end
 
     TURING --&gt; FABRIC
@@ -584,7 +584,7 @@
 
           <article class="repo-card" data-category="gpu net">
             <div class="repo-head">
-              <a class="repo-name" href="./projects/turing.html">mcboyle/boylenet-turing →</a>
+              <a class="repo-name" href="./projects/turing.html">Boylenet-Labs/turing →</a>
               <span class="tag tag-teal">Apache-2.0</span>
             </div>
             <p class="repo-desc">
@@ -599,7 +599,7 @@
 
           <article class="repo-card" data-category="net">
             <div class="repo-head">
-              <a class="repo-name" href="./projects/multipath.html">mcboyle/boylenet-multipath →</a>
+              <a class="repo-name" href="./projects/multipath.html">Boylenet-Labs/multipath →</a>
               <span class="tag">GPL-2.0-only</span>
             </div>
             <p class="repo-desc">
@@ -614,7 +614,7 @@
 
           <article class="repo-card" data-category="net">
             <div class="repo-head">
-              <a class="repo-name" href="./projects/usbc-net.html">mcboyle/boylenet-usbc-net →</a>
+              <a class="repo-name" href="./projects/usbc-net.html">Boylenet-Labs/usbc-net →</a>
               <span class="tag">GPL-2.0-only</span>
             </div>
             <p class="repo-desc">
@@ -629,7 +629,7 @@
 
           <article class="repo-card" data-category="sec">
             <div class="repo-head">
-              <a class="repo-name" href="./projects/security-showcase.html">mcboyle/boylenet-security-showcase →</a>
+              <a class="repo-name" href="./projects/security-showcase.html">Boylenet-Labs/security-showcase →</a>
               <span class="tag tag-accent">MIT</span>
             </div>
             <p class="repo-desc">
@@ -774,12 +774,20 @@
           <div>
             <span class="section-kicker">Synced From contributions_catalog.json · 2026-12-20T22:05:00Z</span>
             <h2 id="upstream-heading">Open-Source Upstream Contributions</h2>
-            <p class="section-lead"><strong>15</strong> live external items across <strong>13</strong> repositories: <strong>8</strong> open PRs, <strong>1</strong> open issue/reproducer, <strong>6</strong> technical comments, and <strong>0</strong> merged external PRs (9 internal org/portfolio merges tracked separately). <a href="./upstream.html">Open full filterable tracker →</a></p>
+            <p class="section-lead"><strong>18</strong> live external items across <strong>15</strong> repositories: <strong>9</strong> open PRs, <strong>1</strong> open issue/reproducer, <strong>8</strong> technical comments, and <strong>0</strong> merged external PRs (9 internal org/portfolio merges tracked separately). <a href="./upstream.html">Open full filterable tracker →</a></p>
           </div>
         </div>
         <div class="upstream-block">
-          <h3 class="upstream-subhead"><span>Recent External Pull Requests</span><span class="tag tag-accent">8 OPEN</span></h3>
+          <h3 class="upstream-subhead"><span>Recent External Pull Requests</span><span class="tag tag-accent">9 OPEN</span></h3>
           <div class="pr-grid">
+            <article class="pr-card">
+              <div class="pr-meta">
+                <a class="mono" href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer"><strong>vmware/govmomi#4235 ↗</strong></a>
+                <span class="tag tag-teal">OPEN</span>
+              </div>
+              <p class="pr-title">govc: support attaching existing RDM mapping VMDK in vm.rdm.attach</p>
+              <p class="pr-desc">Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.</p>
+            </article>
             <article class="pr-card">
               <div class="pr-meta">
                 <a class="mono" href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer"><strong>multipath-tcp/mptcpd#342 ↗</strong></a>
@@ -804,19 +812,23 @@
               <p class="pr-title">ze: detect interop command list ordering and fail closed to out-of-order</p>
               <p class="pr-desc">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).</p>
             </article>
-            <article class="pr-card">
-              <div class="pr-meta">
-                <a class="mono" href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer"><strong>ggml-org/llama.cpp#35331 ↗</strong></a>
-                <span class="tag tag-teal">OPEN</span>
-              </div>
-              <p class="pr-title">rpc : cut subgraph boundary recursion and use lockstep FIFO cache</p>
-              <p class="pr-desc">Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).</p>
-            </article>
           </div>
         </div>
         <div class="upstream-block">
-          <h3 class="upstream-subhead"><span>Recent Issues &amp; Technical Reviews</span><span class="tag">7 LIVE</span></h3>
+          <h3 class="upstream-subhead"><span>Recent Issues &amp; Technical Reviews</span><span class="tag">9 LIVE</span></h3>
           <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Upstream Thread</th><th scope="col">Type</th><th scope="col">Contribution</th><th scope="col">Link</th></tr></thead><tbody>
+                <tr>
+                  <td class="mono-cell">vllm-project/vllm#55380</td>
+                  <td><span class="tag">Technical Comment</span></td>
+                  <td>Independent dual-Turing (SM75) FP16 + FP8 KV-cache validation</td>
+                  <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">vllm-project/vllm#43577</td>
+                  <td><span class="tag">Technical Comment</span></td>
+                  <td>Status verification against current main (stale prevention)</td>
+                  <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                </tr>
                 <tr>
                   <td class="mono-cell">qdrant/qdrant#11838</td>
                   <td><span class="tag">Technical Comment</span></td>
@@ -828,18 +840,6 @@
                   <td><span class="tag">Open Issue (Reproducer)</span></td>
                   <td>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</td>
                   <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-                <tr>
-                  <td class="mono-cell">open-mpi/hwloc#779</td>
-                  <td><span class="tag">Technical Comment</span></td>
-                  <td>Arrow Lake-S Mesa Vulkan 1.4 matrix &amp; pNext/ABI findings</td>
-                  <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-                <tr>
-                  <td class="mono-cell">influxdata/telegraf#19954</td>
-                  <td><span class="tag">Technical Comment</span></td>
-                  <td>Redfish ThermalSubsystem / PowerSubsystem fallback evidence</td>
-                  <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
                 </tr>
 </tbody></table></div>
         </div>
@@ -854,7 +854,7 @@
             <span class="section-kicker">Publication Plates · Click To Zoom</span>
             <h2 id="gallery-heading">Embedded Visual Gallery</h2>
             <p class="section-lead">
-              OPSEC-scrubbed matplotlib charts rendered directly from JSON receipts in <a href="https://github.com/mcboyle/boylenet-turing" target="_blank" rel="noopener noreferrer"><code class="mono">mcboyle/boylenet-turing</code></a>. Select any chart for full-resolution lightbox inspection.
+              OPSEC-scrubbed matplotlib charts rendered directly from JSON receipts in <a href="https://github.com/Boylenet-Labs/turing" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs/turing</code></a>. Select any chart for full-resolution lightbox inspection.
             </p>
           </div>
           <div class="filter-row" id="gallery-filters" role="group" aria-label="Filter charts">
@@ -1035,6 +1035,7 @@
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./sim/index.html">Roofline Simulator</a></li>
             <li><a href="./search.html">Global Search</a></li>
             <li><a href="./publications.html">Publication Library</a></li>
             <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>

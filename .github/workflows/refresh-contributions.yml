@@ -1,0 +1,31 @@
+name: Refresh Contributions Catalog (Read-Only)
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Read-only contributions refresh dry-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/refresh_contributions.py \
+            --catalog data/contributions_catalog.json \
+            --dry-run

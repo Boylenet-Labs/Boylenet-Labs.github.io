@@ -15,11 +15,21 @@
       "type": "page",
       "type_label": "Page",
       "title": "System Architecture Blueprint (4K Interactive)",
-      "summary": "Pan/zoom 3840×2160 vector schematic with 15 clickable panels across Layers L1–L4 and 4K PNG/SVG downloads.",
+      "summary": "Pan/zoom 3840\u00d72160 vector schematic with 15 clickable panels across Layers L1\u2013L4, 4K downloads, and optional simulated preview concept.",
       "href": "./architecture.html",
       "badge": "4K SVG/PNG",
       "featured": true,
-      "keywords": "architecture blueprint 4k svg poster layers l1 l2 l3 l4"
+      "keywords": "architecture blueprint 4k svg poster layers l1 l2 l3 l4 simulated replay"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
+      "title": "Analytical Roofline & KV-vs-Recompute Simulator",
+      "summary": "Interactive Transformer compute, bandwidth, and wire-latency simulator with 2D phase diagram, dual-GPU roofline, and drop-in JSON receipt overlay.",
+      "href": "./sim/index.html",
+      "badge": "Tool",
+      "featured": true,
+      "keywords": "roofline simulator kv recompute t4 2080ti fabric physics phase diagram"
     },
     {
       "type": "page",
@@ -55,7 +65,7 @@
       "type": "page",
       "type_label": "Page",
       "title": "RAPL Efficiency Calculator",
-      "summary": "Grounded Arrow Lake CPU vs NPU vs Triad throughput-per-watt calculator (RAPL ≠ wall meter).",
+      "summary": "Grounded Arrow Lake CPU vs NPU vs Triad throughput-per-watt calculator (RAPL \u2260 wall meter).",
       "href": "./calculator.html",
       "badge": "Tool",
       "featured": true,
@@ -89,22 +99,22 @@
       "href": "./projects/triad.html",
       "badge": "Partial / Hardware-Dependent",
       "featured": true,
-      "keywords": "triad Apache-2.0 3× Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP) Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354) Intel NPU 3720 (compiler 524293)"
+      "keywords": "triad Apache-2.0 3\u00d7 Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP) Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354) Intel NPU 3720 (compiler 524293)"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/fabric",
-      "summary": "Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.",
+      "summary": "Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with \u2264256 MiB CRC32C-verified MAGKV02 chunks.",
       "href": "./projects/fabric.html",
       "badge": "Evidence-Verifiable",
       "featured": true,
-      "keywords": "fabric Apache-2.0 Dual Tesla T4 (10GbE TCP surrogate — Synthetic Transport) RTX 2080 Ti (sm_75, codec latency & PPL quality)"
+      "keywords": "fabric Apache-2.0 Dual Tesla T4 (10GbE TCP surrogate \u2014 Synthetic Transport) RTX 2080 Ti (sm_75, codec latency & PPL quality)"
     },
     {
       "type": "project",
       "type_label": "Project",
-      "title": "mcboyle/boylenet-turing",
+      "title": "Boylenet-Labs/turing",
       "summary": "Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.",
       "href": "./projects/turing.html",
       "badge": "Partial / Hardware-Dependent",
@@ -114,7 +124,7 @@
     {
       "type": "project",
       "type_label": "Project",
-      "title": "mcboyle/boylenet-usbc-net",
+      "title": "Boylenet-Labs/usbc-net",
       "summary": "In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.",
       "href": "./projects/usbc-net.html",
       "badge": "Partial / Hardware-Dependent",
@@ -124,8 +134,8 @@
     {
       "type": "project",
       "type_label": "Project",
-      "title": "mcboyle/boylenet-multipath",
-      "summary": "Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates.",
+      "title": "Boylenet-Labs/multipath",
+      "summary": "Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP\u2192MPTCP upgrader, and FRR OSPF+BFD routing templates.",
       "href": "./projects/multipath.html",
       "badge": "Partial / Hardware-Dependent",
       "featured": true,
@@ -134,7 +144,7 @@
     {
       "type": "project",
       "type_label": "Project",
-      "title": "mcboyle/boylenet-security-showcase",
+      "title": "Boylenet-Labs/security-showcase",
       "summary": "Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.",
       "href": "./projects/security-showcase.html",
       "badge": "Reproduction-Ready",
@@ -145,7 +155,7 @@
       "type": "hardware",
       "type_label": "Hardware",
       "title": "NVIDIA Tesla T4 (sm_75)",
-      "summary": "6.43× Qwen3-1.7B prefill speedup via patched FlashAttention-Turing (S=8192); honest 71/72 cuBLAS wins in ExLlamaV3 hgemm_f16acc sweep.",
+      "summary": "6.43\u00d7 Qwen3-1.7B prefill speedup via patched FlashAttention-Turing (S=8192); honest 71/72 cuBLAS wins in ExLlamaV3 hgemm_f16acc sweep.",
       "href": "./hardware.html",
       "badge": "Turing Datacenter GPU",
       "featured": false,
@@ -155,7 +165,7 @@
       "type": "hardware",
       "type_label": "Hardware",
       "title": "NVIDIA GeForce RTX 2080 Ti (sm_75)",
-      "summary": "ExLlamaV3 7/72 win band (M=1 and 96≤M≤128; 0/32 at M≥256), fa75 kernel throughput, and Triton KV codec perplexity rescue.",
+      "summary": "ExLlamaV3 7/72 win band (M=1 and 96\u2264M\u2264128; 0/32 at M\u2265256), fa75 kernel throughput, and Triton KV codec perplexity rescue.",
       "href": "./hardware.html",
       "badge": "Turing Consumer GPU",
       "featured": false,
@@ -164,8 +174,8 @@
     {
       "type": "hardware",
       "type_label": "Hardware",
-      "title": "3× Intel Core Ultra 5 235T (Arrow Lake-S)",
-      "summary": "709.51 sentences/s 3-node counterbalanced Triad scaling (2.960×, 98.68% of ideal) and openvino#41354 MatMulInteger overflow reproducer.",
+      "title": "3\u00d7 Intel Core Ultra 5 235T (Arrow Lake-S)",
+      "summary": "709.51 sentences/s 3-node counterbalanced Triad scaling (2.960\u00d7, 98.68% of ideal) and openvino#41354 MatMulInteger overflow reproducer.",
       "href": "./hardware.html",
       "badge": "Heterogeneous Edge Cluster",
       "featured": false,
@@ -175,7 +185,7 @@
       "type": "hardware",
       "type_label": "Hardware",
       "title": "Intel Xeon E5-2690 v4 / E5-2699 v4 / Platinum 8164",
-      "summary": "4.38× (E5-2699 v4) and 4.79× (E5-2690 v4) steady-state AVX2 inner-product acceleration plus zero AVX-512 regression on Skylake-SP.",
+      "summary": "4.38\u00d7 (E5-2699 v4) and 4.79\u00d7 (E5-2690 v4) steady-state AVX2 inner-product acceleration plus zero AVX-512 regression on Skylake-SP.",
       "href": "./hardware.html",
       "badge": "Dual-Socket Server CPUs",
       "featured": false,
@@ -185,7 +195,7 @@
       "type": "hardware",
       "type_label": "Hardware",
       "title": "USB-C 10G xhci_dbc Mesh & MPTCP Links",
-      "summary": "4.379 Gbps bidirectional raw xhci_dbc (65 µs min RTT README table), 4.322 Gbps MPTCP v2_agg (+0.19% vs 4.314 Gbps healthy stock), and 0.002 Gbps stall recovery.",
+      "summary": "4.379 Gbps bidirectional raw xhci_dbc (65 \u00b5s min RTT README table), 4.322 Gbps MPTCP v2_agg (+0.19% vs 4.314 Gbps healthy stock), and 0.002 Gbps stall recovery.",
       "href": "./hardware.html",
       "badge": "Commodity Kernel Interconnect",
       "featured": false,
@@ -199,12 +209,42 @@
       "href": "./hardware.html",
       "badge": "RDMA Interconnect (50 Gbps Nominal)",
       "featured": false,
-      "keywords": "interconnects Dual-pair ConnectX-4 Lx 25GbE hardware RDMA (ib_write_bw synchronized common window, skew ≤0.06 ms) + CRC32C staged KV transfer"
+      "keywords": "interconnects Dual-pair ConnectX-4 Lx 25GbE hardware RDMA (ib_write_bw synchronized common window, skew \u22640.06 ms) + CRC32C staged KV transfer"
     },
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "qdrant/qdrant#11838 — Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117",
+      "title": "vmware/govmomi#4235 \u2014 govc: support attaching existing RDM mapping VMDK in vm.rdm.attach",
+      "summary": "Fixes #3577 \u2014 adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.",
+      "href": "https://github.com/vmware/govmomi/pull/4235",
+      "badge": "Open PR (Wave 3)",
+      "featured": false,
+      "keywords": "vmware/govmomi pr"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "vllm-project/vllm#55380 \u2014 Independent dual-Turing (SM75) FP16 + FP8 KV-cache validation",
+      "summary": "Tested with flashinfer-python==0.7.7 across dual Turing (sm_75) GPUs.",
+      "href": "https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788",
+      "badge": "Technical Comment",
+      "featured": false,
+      "keywords": "vllm-project/vllm comment"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "vllm-project/vllm#43577 \u2014 Status verification against current main (stale prevention)",
+      "summary": "Verified PR status against current vLLM main (dd32042a) to keep fix active.",
+      "href": "https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055",
+      "badge": "Technical Comment",
+      "featured": false,
+      "keywords": "vllm-project/vllm comment"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "qdrant/qdrant#11838 \u2014 Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117",
       "summary": "Identified inter-workgroup buffer barrier gap at run_insert_vector.comp:117 alongside the PR's existing barrier race analysis.",
       "href": "https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457",
       "badge": "Technical Comment",
@@ -214,7 +254,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "multipath-tcp/mptcpd#342 — network_monitor: prefer IFA_LOCAL over IFA_ADDRESS",
+      "title": "multipath-tcp/mptcpd#342 \u2014 network_monitor: prefer IFA_LOCAL over IFA_ADDRESS",
       "summary": "Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.",
       "href": "https://github.com/multipath-tcp/mptcpd/pull/342",
       "badge": "Open PR (Wave 3)",
@@ -224,7 +264,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "multipath-tcp/mptcpd#343 — netmon: emit delete_address before link removal",
+      "title": "multipath-tcp/mptcpd#343 \u2014 netmon: emit delete_address before link removal",
       "summary": "Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.",
       "href": "https://github.com/multipath-tcp/mptcpd/pull/343",
       "badge": "Open PR (Wave 3)",
@@ -234,7 +274,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "openvinotoolkit/openvino#41354 — f16 compression narrows MatMulInteger (int32→f32) accumulators to f16",
+      "title": "openvinotoolkit/openvino#41354 \u2014 f16 compression narrows MatMulInteger (int32\u2192f32) accumulators to f16",
       "summary": "Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504).",
       "href": "https://github.com/openvinotoolkit/openvino/issues/41354",
       "badge": "Open Issue (Reproducer)",
@@ -244,7 +284,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "uxlfoundation/oneDNN#6900 — ze: detect interop command list ordering and fail closed to out-of-order",
+      "title": "uxlfoundation/oneDNN#6900 \u2014 ze: detect interop command list ordering and fail closed to out-of-order",
       "summary": "Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).",
       "href": "https://github.com/uxlfoundation/oneDNN/pull/6900",
       "badge": "Open PR (Wave 2)",
@@ -254,8 +294,8 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "ggml-org/llama.cpp#35331 — rpc : cut subgraph boundary recursion and use lockstep FIFO cache",
-      "summary": "Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).",
+      "title": "ggml-org/llama.cpp#35331 \u2014 rpc : cut subgraph boundary recursion and use lockstep FIFO cache",
+      "summary": "Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9\u00d7\u2013140.7\u00d7 serialized RPC tensor traffic reduction).",
       "href": "https://github.com/ggml-org/llama.cpp/pull/35331",
       "badge": "Open PR (Wave 2)",
       "featured": false,
@@ -264,7 +304,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "herumi/xbyak#282 — xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs",
+      "title": "herumi/xbyak#282 \u2014 xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs",
       "summary": "Fixes Xbyak::util::Cpu::setCacheHierarchy() coresSharingDataCache_ misreporting on Intel Arrow Lake-S (Core Ultra 5 235T, CPUID 0x000C0662).",
       "href": "https://github.com/herumi/xbyak/pull/282",
       "badge": "Open PR (Wave 2)",
@@ -274,7 +314,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "turboderp-org/exllamav3#824 — Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard",
+      "title": "turboderp-org/exllamav3#824 \u2014 Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard",
       "summary": "72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) & Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config<64,true>.",
       "href": "https://github.com/turboderp-org/exllamav3/pull/824",
       "badge": "Open PR (Wave 2)",
@@ -284,8 +324,8 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "FRRouting/frr#24995 — bfdd: stop periodic TX when RemoteMinRxInterval is zero",
-      "summary": "RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).",
+      "title": "FRRouting/frr#24995 \u2014 bfdd: stop periodic TX when RemoteMinRxInterval is zero",
+      "summary": "RFC 5880 \u00a76.8.1 TX suppression restored; 9/13 RED \u2192 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).",
       "href": "https://github.com/FRRouting/frr/pull/24995",
       "badge": "Open PR (Wave 1)",
       "featured": false,
@@ -294,7 +334,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "tracel-ai/cubecl#2570 — fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen",
+      "title": "tracel-ai/cubecl#2570 \u2014 fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen",
       "summary": "142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).",
       "href": "https://github.com/tracel-ai/cubecl/pull/2570",
       "badge": "Open PR (Wave 1)",
@@ -304,7 +344,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "open-mpi/hwloc#779 — Arrow Lake-S Mesa Vulkan 1.4 matrix & pNext/ABI findings",
+      "title": "open-mpi/hwloc#779 \u2014 Arrow Lake-S Mesa Vulkan 1.4 matrix & pNext/ABI findings",
       "summary": "8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; patches offered cleanly to maintainer first.",
       "href": "https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356",
       "badge": "Technical Comment",
@@ -314,7 +354,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "influxdata/telegraf#19954 — Redfish ThermalSubsystem / PowerSubsystem fallback evidence",
+      "title": "influxdata/telegraf#19954 \u2014 Redfish ThermalSubsystem / PowerSubsystem fallback evidence",
       "summary": "Sanitized Redfish fixtures, fallback analysis, and go test -race PASS.",
       "href": "https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561",
       "badge": "Technical Comment",
@@ -324,7 +364,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "openvinotoolkit/openvino#40411 — Linux Arrow Lake-S NPU 3720 compiler 524293 repro & odd(b) law",
+      "title": "openvinotoolkit/openvino#40411 \u2014 Linux Arrow Lake-S NPU 3720 compiler 524293 repro & odd(b) law",
       "summary": "Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence.",
       "href": "https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797",
       "badge": "Technical Comment",
@@ -334,7 +374,7 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "openvinotoolkit/oneDNN#347 — Skylake-SP 2.59× forced AVX2, ARL E/P-core 2.08×/2.38× & CPUID 0x4.0",
+      "title": "openvinotoolkit/oneDNN#347 \u2014 Skylake-SP 2.59\u00d7 forced AVX2, ARL E/P-core 2.08\u00d7/2.38\u00d7 & CPUID 0x4.0",
       "summary": "Zero AVX-512 regression verified on Skylake-SP; Xbyak CPUID 0x4.0 L1d discovery note.",
       "href": "https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024",
       "badge": "Technical Comment",
@@ -344,8 +384,8 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "restic/restic#4371 — Empirical 16–512 MiB pack-size sweep with warm-cache caveat",
-      "summary": "3.0× fewer packs, 1.99 GiB peak temp, +26% volume / +44% time prune cost disclosed.",
+      "title": "restic/restic#4371 \u2014 Empirical 16\u2013512 MiB pack-size sweep with warm-cache caveat",
+      "summary": "3.0\u00d7 fewer packs, 1.99 GiB peak temp, +26% volume / +44% time prune cost disclosed.",
       "href": "https://github.com/restic/restic/issues/4371#issuecomment-7892081303",
       "badge": "Technical Comment",
       "featured": false,

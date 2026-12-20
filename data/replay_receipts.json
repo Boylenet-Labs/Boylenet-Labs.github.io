@@ -1,0 +1,584 @@
+{
+  "schema": "boylenet.labs.replay_receipts.v1",
+  "zero_fabricated_telemetry": true,
+  "experiments": [
+    {
+      "id": "triad-6phase",
+      "title": "Arrow Lake Triad — 6-Phase Counterbalanced 3-Node Scaling",
+      "short_title": "Triad 6-Phase",
+      "disclaimer": "Real 32.0s NTP-aligned runs · Intel RAPL pkg/psys MSRs (NOT external AC wall meter) · PL1 active 12/12 node-runs",
+      "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+      "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Phase 1/6 · Trial 1 Single-Node (Node A)",
+          "short_label": "T1 1N-A",
+          "status_tag": "MEASURED · 32.0s NTP WINDOW",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Embed Throughput",
+              "v": "249.57 sent/s",
+              "raw": 249.57
+            },
+            {
+              "k": "LLM Throughput",
+              "v": "8.03 tok/s",
+              "raw": 8.03
+            },
+            {
+              "k": "RAPL pkg / psys",
+              "v": "62.24 W / 110.64 W",
+              "raw": 62.24
+            },
+            {
+              "k": "PL1 Throttle Active",
+              "v": "1/1 (A)",
+              "raw": 1
+            }
+          ],
+          "note": "Active: Node A · max NTP offset 0.0226 ms · RAPL psys=110.64 W (on-package MSR, NOT AC wall meter).",
+          "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+          "local_receipt_url": "./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json",
+          "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+        },
+        {
+          "step": 2,
+          "label": "Phase 2/6 · Trial 1 Three-Node Sync (A+B+C)",
+          "short_label": "T1 3N",
+          "status_tag": "MEASURED · 32.0s NTP WINDOW",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake",
+            "usbc-net",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Embed Throughput",
+              "v": "722.65 sent/s",
+              "raw": 722.65
+            },
+            {
+              "k": "LLM Throughput",
+              "v": "24.12 tok/s",
+              "raw": 24.12
+            },
+            {
+              "k": "RAPL pkg / psys",
+              "v": "180.07 W / 320.47 W",
+              "raw": 180.07
+            },
+            {
+              "k": "PL1 Throttle Active",
+              "v": "3/3 (A,B,C)",
+              "raw": 3
+            }
+          ],
+          "note": "Active: Node A, Node B, Node C · max NTP offset 0.0226 ms · RAPL psys=320.47 W (on-package MSR, NOT AC wall meter).",
+          "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+          "local_receipt_url": "./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json",
+          "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+        },
+        {
+          "step": 3,
+          "label": "Phase 3/6 · Trial 2 Three-Node Sync (A+B+C)",
+          "short_label": "T2 3N",
+          "status_tag": "MEASURED · 32.0s NTP WINDOW",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake",
+            "usbc-net",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Embed Throughput",
+              "v": "685.79 sent/s",
+              "raw": 685.79
+            },
+            {
+              "k": "LLM Throughput",
+              "v": "23.47 tok/s",
+              "raw": 23.47
+            },
+            {
+              "k": "RAPL pkg / psys",
+              "v": "166.46 W / 300.88 W",
+              "raw": 166.46
+            },
+            {
+              "k": "PL1 Throttle Active",
+              "v": "3/3 (A,B,C)",
+              "raw": 3
+            }
+          ],
+          "note": "Active: Node A, Node B, Node C · max NTP offset 0.0226 ms · RAPL psys=300.88 W (on-package MSR, NOT AC wall meter).",
+          "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+          "local_receipt_url": "./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json",
+          "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+        },
+        {
+          "step": 4,
+          "label": "Phase 4/6 · Trial 2 Single-Node (Node B)",
+          "short_label": "T2 1N-B",
+          "status_tag": "MEASURED · 32.0s NTP WINDOW",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Embed Throughput",
+              "v": "222.22 sent/s",
+              "raw": 222.22
+            },
+            {
+              "k": "LLM Throughput",
+              "v": "7.78 tok/s",
+              "raw": 7.78
+            },
+            {
+              "k": "RAPL pkg / psys",
+              "v": "54.43 W / 97.20 W",
+              "raw": 54.43
+            },
+            {
+              "k": "PL1 Throttle Active",
+              "v": "1/1 (B)",
+              "raw": 1
+            }
+          ],
+          "note": "Active: Node B · max NTP offset 0.0085 ms · RAPL psys=97.20 W (on-package MSR, NOT AC wall meter).",
+          "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+          "local_receipt_url": "./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json",
+          "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+        },
+        {
+          "step": 5,
+          "label": "Phase 5/6 · Trial 3 Single-Node (Node C)",
+          "short_label": "T3 1N-C",
+          "status_tag": "MEASURED · 32.0s NTP WINDOW",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Embed Throughput",
+              "v": "247.19 sent/s",
+              "raw": 247.19
+            },
+            {
+              "k": "LLM Throughput",
+              "v": "8.06 tok/s",
+              "raw": 8.06
+            },
+            {
+              "k": "RAPL pkg / psys",
+              "v": "62.26 W / 111.24 W",
+              "raw": 62.26
+            },
+            {
+              "k": "PL1 Throttle Active",
+              "v": "1/1 (C)",
+              "raw": 1
+            }
+          ],
+          "note": "Active: Node C · max NTP offset 0.0030 ms · RAPL psys=111.24 W (on-package MSR, NOT AC wall meter).",
+          "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+          "local_receipt_url": "./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json",
+          "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+        },
+        {
+          "step": 6,
+          "label": "Phase 6/6 · Trial 3 Three-Node Sync (A+B+C)",
+          "short_label": "T3 3N",
+          "status_tag": "MEASURED · 32.0s NTP WINDOW",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake",
+            "usbc-net",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Embed Throughput",
+              "v": "720.10 sent/s",
+              "raw": 720.1
+            },
+            {
+              "k": "LLM Throughput",
+              "v": "24.10 tok/s",
+              "raw": 24.1
+            },
+            {
+              "k": "RAPL pkg / psys",
+              "v": "179.02 W / 319.60 W",
+              "raw": 179.02
+            },
+            {
+              "k": "PL1 Throttle Active",
+              "v": "3/3 (A,B,C)",
+              "raw": 3
+            }
+          ],
+          "note": "Active: Node A, Node B, Node C · max NTP offset 0.0226 ms · RAPL psys=319.60 W (on-package MSR, NOT AC wall meter).",
+          "receipt_sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+          "local_receipt_url": "./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json",
+          "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+        }
+      ]
+    },
+    {
+      "id": "multipath-recovery",
+      "title": "Boylenet Multipath — 0.002 Gbps Stall to 4.322 Gbps Recovery",
+      "short_title": "Multipath Recovery",
+      "disclaimer": "Real physical USB-C + 1000Mb/s Ethernet MTU 9000 runs · Historical 0.002 Gbps stall separated from healthy 4.314 Gbps stock baseline",
+      "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+      "negative_control_sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
+      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Step 1/4 · Frozen v1 Negative Control (CLOSE-WAIT Stall)",
+          "short_label": "v1 Stall",
+          "status_tag": "NEGATIVE RESULT PRESERVED",
+          "status_kind": "negative",
+          "active_panels": [
+            "multipath",
+            "usbc-net"
+          ],
+          "metrics": [
+            {
+              "k": "Bulk Throughput",
+              "v": "0.002 Gbps",
+              "raw": 0.002
+            },
+            {
+              "k": "USB-C / Eth TX",
+              "v": "0.5 / 0.4 MiB",
+              "raw": 0.5
+            },
+            {
+              "k": "SO_RCVBUF",
+              "v": "default (unpinned)",
+              "raw": 0
+            },
+            {
+              "k": "Failure Mode",
+              "v": "Reverse stall / CLOSE-WAIT",
+              "raw": "stall"
+            }
+          ],
+          "note": "Historical broken v1 negative control — NEVER conflated with healthy stock MPTCP baseline.",
+          "receipt_sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
+          "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_active_active.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json",
+          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        },
+        {
+          "step": 2,
+          "label": "Step 2/4 · usbc_blest_v1 (SO_RCVBUF = 4 MiB Fix)",
+          "short_label": "v1 Fix",
+          "status_tag": "MEASURED · PHYSICAL HARDWARE",
+          "status_kind": "verified",
+          "active_panels": [
+            "multipath",
+            "usbc-net",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Bulk Throughput",
+              "v": "3.416 Gbps",
+              "raw": 3.416
+            },
+            {
+              "k": "USB-C / Eth TX",
+              "v": "2040.9 / 0.18 MiB",
+              "raw": 2040.94
+            },
+            {
+              "k": "SO_RCVBUF",
+              "v": "4 MiB",
+              "raw": 4194304
+            },
+            {
+              "k": "RPC p50",
+              "v": "0.253 ms",
+              "raw": 0.253
+            }
+          ],
+          "note": "Pinning SO_RCVBUF=4 MiB restores single-lane USB-C dominance; Ethernet backup carries 0.18 MiB.",
+          "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+          "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        },
+        {
+          "step": 3,
+          "label": "Step 3/4 · Healthy Stock MPTCP Default Baseline",
+          "short_label": "Stock",
+          "status_tag": "HEALTHY BASELINE · 1000Mb/s MTU 9000",
+          "status_kind": "verified",
+          "active_panels": [
+            "multipath",
+            "usbc-net",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Bulk Throughput",
+              "v": "4.314 Gbps",
+              "raw": 4.314
+            },
+            {
+              "k": "USB-C / Eth TX",
+              "v": "2047.2 / 533.7 MiB",
+              "raw": 2047.19
+            },
+            {
+              "k": "SO_RCVBUF",
+              "v": "4 MiB",
+              "raw": 4194304
+            },
+            {
+              "k": "RPC p50",
+              "v": "0.234 ms",
+              "raw": 0.234
+            }
+          ],
+          "note": "Fair same-direction, same-buffer healthy stock comparison (USB-C + 1000Mb/s Ethernet MTU 9000).",
+          "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+          "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        },
+        {
+          "step": 4,
+          "label": "Step 4/4 · usbc_blest_v2 (v2_agg Full Aggregation)",
+          "short_label": "v2_agg",
+          "status_tag": "MEASURED · +0.19% VS HEALTHY STOCK",
+          "status_kind": "verified",
+          "active_panels": [
+            "multipath",
+            "usbc-net",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Bulk Throughput",
+              "v": "4.322 Gbps",
+              "raw": 4.322
+            },
+            {
+              "k": "USB-C / Eth TX",
+              "v": "2048.9 / 537.0 MiB",
+              "raw": 2048.92
+            },
+            {
+              "k": "SO_RCVBUF",
+              "v": "4 MiB",
+              "raw": 4194304
+            },
+            {
+              "k": "RPC p50",
+              "v": "0.253 ms",
+              "raw": 0.253
+            }
+          ],
+          "note": "Aggregates both physical lanes cleanly (4.322 vs 4.314 Gbps healthy stock baseline).",
+          "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+          "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        }
+      ]
+    },
+    {
+      "id": "fabric-codec",
+      "title": "Boylenet Fabric — CPU Bottleneck vs Fused Triton sm_75 GPU Codec",
+      "short_title": "Fabric Codec (Synthetic)",
+      "disclaimer": "SYNTHETIC TRANSPORT DISCLOSED (10GbE TCP surrogate, 85e289d1) · Slot reserved for Fabric V2.1 1 Hz 30-min sustained telemetry (pending PR #3 merge)",
+      "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
+      "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26",
+      "pending_slot": "Fabric V2.1 — 1 Hz 30-minute sustained telemetry (pending PR #3 merge)",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Step 1/4 · CPU NumPy K4V4_L01 Encode Bottleneck (S=4096)",
+          "short_label": "CPU K4V4",
+          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
+          "status_kind": "synthetic",
+          "active_panels": [
+            "fabric",
+            "hw-turing"
+          ],
+          "metrics": [
+            {
+              "k": "Encode Time",
+              "v": "66,442.03 ms",
+              "raw": 66442.0345
+            },
+            {
+              "k": "E2E Throughput",
+              "v": "0.82 tok/s",
+              "raw": 0.8152
+            },
+            {
+              "k": "TTFT",
+              "v": "74,003.4 ms",
+              "raw": 74003.4499
+            },
+            {
+              "k": "Greedy Match",
+              "v": "33/64",
+              "raw": 33
+            }
+          ],
+          "note": "SYNTHETIC 10GbE TCP surrogate (85e289d1). CPU NumPy encode dominates TTFT at 66.4 s.",
+          "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
+          "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
+          "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26"
+        },
+        {
+          "step": 2,
+          "label": "Step 2/4 · Fused Triton sm_75 GPU K4V4_L01 (S=4096)",
+          "short_label": "GPU K4V4",
+          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
+          "status_kind": "synthetic",
+          "active_panels": [
+            "fabric",
+            "hw-turing",
+            "rocev2"
+          ],
+          "metrics": [
+            {
+              "k": "Encode Time",
+              "v": "48.76 ms (1,362.73×)",
+              "raw": 48.7564
+            },
+            {
+              "k": "E2E Throughput",
+              "v": "7.86 tok/s",
+              "raw": 7.8641
+            },
+            {
+              "k": "TTFT",
+              "v": "3,892.6 ms",
+              "raw": 3892.6445
+            },
+            {
+              "k": "Greedy Match",
+              "v": "33/64",
+              "raw": 33
+            }
+          ],
+          "note": "Fused Triton sm_75 codec cuts encode 1,362.73× (SYNTHETIC 10GbE TCP surrogate; RoCEv2 arms 4–7 pending).",
+          "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
+          "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
+          "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26"
+        },
+        {
+          "step": 3,
+          "label": "Step 3/4 · CPU NumPy K8V4 Encode Bottleneck (S=4096)",
+          "short_label": "CPU K8V4",
+          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
+          "status_kind": "synthetic",
+          "active_panels": [
+            "fabric",
+            "hw-turing"
+          ],
+          "metrics": [
+            {
+              "k": "Encode Time",
+              "v": "16,976.88 ms",
+              "raw": 16976.8761
+            },
+            {
+              "k": "E2E Throughput",
+              "v": "2.28 tok/s",
+              "raw": 2.2779
+            },
+            {
+              "k": "TTFT",
+              "v": "23,822.9 ms",
+              "raw": 23822.8854
+            },
+            {
+              "k": "Greedy Match",
+              "v": "64/64",
+              "raw": 64
+            }
+          ],
+          "note": "SYNTHETIC 10GbE TCP surrogate. K8V4 preserves 64/64 greedy match; CPU encode stalls at 17.0 s.",
+          "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
+          "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
+          "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26"
+        },
+        {
+          "step": 4,
+          "label": "Step 4/4 · Fused Triton sm_75 GPU K8V4 (S=4096)",
+          "short_label": "GPU K8V4",
+          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
+          "status_kind": "synthetic",
+          "active_panels": [
+            "fabric",
+            "hw-turing",
+            "rocev2"
+          ],
+          "metrics": [
+            {
+              "k": "Encode Time",
+              "v": "66.30 ms (256.07×)",
+              "raw": 66.2977
+            },
+            {
+              "k": "E2E Throughput",
+              "v": "7.91 tok/s",
+              "raw": 7.9062
+            },
+            {
+              "k": "TTFT",
+              "v": "3,901.4 ms",
+              "raw": 3901.4217
+            },
+            {
+              "k": "Greedy Match",
+              "v": "64/64",
+              "raw": 64
+            }
+          ],
+          "note": "66.30 ms GPU encode (256.07× faster), 64/64 greedy parity. Slot reserved for Fabric V2.1 1 Hz 30-min telemetry once PR #3 merges.",
+          "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
+          "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
+          "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
+          "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26"
+        }
+      ]
+    }
+  ]
+}

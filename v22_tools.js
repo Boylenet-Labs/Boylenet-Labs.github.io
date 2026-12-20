@@ -196,10 +196,10 @@
     var REPO_URLS = {
       triad: "https://github.com/Boylenet-Labs/triad",
       fabric: "https://github.com/Boylenet-Labs/fabric",
-      turing: "https://github.com/mcboyle/boylenet-turing",
-      multipath: "https://github.com/mcboyle/boylenet-multipath",
-      "usbc-net": "https://github.com/mcboyle/boylenet-usbc-net",
-      "security-showcase": "https://github.com/mcboyle/boylenet-security-showcase"
+      turing: "https://github.com/Boylenet-Labs/turing",
+      multipath: "https://github.com/Boylenet-Labs/multipath",
+      "usbc-net": "https://github.com/Boylenet-Labs/usbc-net",
+      "security-showcase": "https://github.com/Boylenet-Labs/security-showcase"
     };
 
     var updateRepro = function () {

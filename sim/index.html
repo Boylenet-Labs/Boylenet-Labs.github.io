@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self';">
+  <title>Boylenet Labs — Analytical KV-vs-Recompute &amp; Roofline Simulator</title>
+  <meta name="description" content="Closed-form Transformer compute, HBM/GDDR bandwidth, and wire-latency roofline explorer with drop-in measured JSON receipt overlay.">
+  <meta property="og:url" content="https://boylenet-labs.github.io/sim/">
+  <meta property="og:title" content="Boylenet Labs — Roofline &amp; KV-vs-Recompute Simulator">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="sim.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <a href="../index.html" class="brand-home-link" aria-label="Boylenet Labs home">
+          <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="34" height="34">
+        </a>
+        <div class="brand-text">
+          <h1>Boylenet Labs — Roofline &amp; KV-vs-Recompute Simulator</h1>
+          <p class="subtitle">Static analytical physics explorer &middot; Zero external CDN &middot; Binary MiB/GiB payloads</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-reset" class="btn" type="button">Reset Defaults</button>
+        <button id="theme-toggle" class="btn btn-accent" type="button" aria-label="Toggle light or dark theme">Light Mode</button>
+      </div>
+    </div>
+    <nav class="sim-sitenav" aria-label="Boylenet Labs navigation">
+      <a href="../index.html">Home</a>
+      <a href="../projects/index.html">Projects</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../hardware.html">Hardware</a>
+      <a href="../explorer/index.html">Benchmarks</a>
+      <a href="./index.html" aria-current="page">Roofline Sim</a>
+      <a href="../methodology.html">Methodology</a>
+      <a href="../publications.html">Library</a>
+      <a href="../upstream.html">Upstream</a>
+      <a href="../search.html">Search</a>
+      <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section id="overlay-panel" class="honest-banner" aria-label="Model honesty disclaimer and measured receipt overlay">
+      <div class="banner-copy">
+        <p class="banner-title">Analytical Roofline Model &mdash; Theoretical Bounds (Not Measured End-to-End Serving)</p>
+        <p class="banner-sub">
+          Closed-form Transformer compute, HBM/GDDR bandwidth, and wire-latency envelopes. Binary <code>MiB/GiB</code> (1024-based) for KV &amp; VRAM; SI <code>Gbps</code>, <code>GB/s</code>, <code>TFLOPS</code> for rates. Drop a real <code>boylenet-turing</code> RoCEv2 or future <code>Fabric V2.1</code> JSON receipt here to overlay measured points.
+        </p>
+        <p id="overlay-error" class="overlay-error hidden" role="alert"></p>
+      </div>
+      <div class="banner-actions">
+        <label class="inline-check" for="overlay-toggle">
+          <input id="overlay-toggle" type="checkbox" checked>
+          <span>Overlay Receipts</span>
+        </label>
+        <label class="btn btn-sm file-btn">
+          Load JSON
+          <input id="overlay-file" type="file" accept=".json,application/json">
+        </label>
+        <span id="overlay-status" class="pill pill-muted">No receipt loaded &mdash; analytical bounds only</span>
+      </div>
+    </section>
+
+    <section class="preset-strip" aria-label="Hardware presets">
+      <span class="preset-label">Presets</span>
+      <button class="preset-btn active" type="button" data-preset="dual_t4_10g_tcp" aria-pressed="true">Dual Tesla T4 (10GbE TCP)</button>
+      <button class="preset-btn" type="button" data-preset="dual_t4_25g_roce" aria-pressed="false">Dual Tesla T4 (25GbE RoCEv2)</button>
+      <button class="preset-btn" type="button" data-preset="2080ti_t4_25g" aria-pressed="false">RTX 2080 Ti + T4 (25GbE)</button>
+      <button class="preset-btn" type="button" data-preset="dual_h100_400g_ib" aria-pressed="false">Dual H100 (400G IB)</button>
+      <button class="preset-btn" type="button" data-preset="edge_3x_arrow_lake_usbc" aria-pressed="false">3&times; Arrow Lake-S Edge (USB-C 10G)</button>
+    </section>
+
+    <section class="kpi-grid" aria-label="Live analytical breakdown">
+      <div class="kpi-card kpi-mint">
+        <span class="kpi-label">Prefill Time</span>
+        <strong id="kpi-prefill" class="kpi-value">&mdash;</strong>
+        <span id="kpi-prefill-sub" class="kpi-sub">analytical bound</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">KV Wire Payload</span>
+        <strong id="kpi-kv" class="kpi-value">&mdash;</strong>
+        <span id="kpi-kv-sub" class="kpi-sub">binary MiB (1024&sup2;)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Wire Transfer Time</span>
+        <strong id="kpi-transfer" class="kpi-value">&mdash;</strong>
+        <span id="kpi-transfer-sub" class="kpi-sub">payload + RTT + codec</span>
+      </div>
+      <div id="kpi-ratio-card" class="kpi-card">
+        <span class="kpi-label">Recompute / Transfer</span>
+        <strong id="kpi-ratio" class="kpi-value">&mdash;</strong>
+        <span id="kpi-ratio-sub" class="kpi-sub">T_prefill / T_transfer</span>
+      </div>
+      <div class="kpi-card kpi-mint">
+        <span class="kpi-label">Exact Crossover S*</span>
+        <strong id="kpi-crossover" class="kpi-value">&mdash;</strong>
+        <span id="kpi-crossover-sub" class="kpi-sub">tokens</span>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <span class="kpi-label">Est. Dual-GPU Energy</span>
+        <strong id="kpi-energy" class="kpi-value">&mdash;</strong>
+        <span id="kpi-energy-sub" class="kpi-sub">analytical TDP env.</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="viz-col">
+        <section class="panel" aria-label="2D Interactive Phase Diagram">
+          <div class="panel-header">
+            <div>
+              <h2>2D Operating-Region Phase Diagram</h2>
+              <p class="panel-sub">Color-coded decision regions with closed-form crossover frontier <code>S*</code>. Hover to inspect; click to jump.</p>
+            </div>
+            <div class="header-controls">
+              <span id="active-region-pill" class="region-pill badge-local">Local Monolithic Wins</span>
+              <div class="seg-group" role="group" aria-label="Phase diagram axes">
+                <button id="mode-bw" class="seg-btn active" type="button" aria-pressed="true">S vs Bandwidth</button>
+                <button id="mode-gen" class="seg-btn" type="button" aria-pressed="false">S vs Generation G</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase-stage">
+            <canvas id="phase-canvas" class="phase-canvas" aria-hidden="true"></canvas>
+            <svg id="phase-svg" class="phase-svg" role="img" aria-label="Interactive 2D KV transfer versus recompute phase diagram"></svg>
+          </div>
+          <p id="phase-readout" class="plot-readout mono">Hover over the diagram to inspect operating bounds.</p>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch swatch-local"></span>Local Monolithic Wins</span>
+            <span class="legend-item"><span class="swatch swatch-disagg"></span>Disaggregated KV Transfer Wins</span>
+            <span class="legend-item"><span class="swatch swatch-marginal"></span>Bandwidth-Bound / Marginal &plusmn;3%</span>
+            <span class="legend-item"><span class="swatch swatch-spill"></span>VRAM Spill</span>
+            <span class="legend-item"><span class="swatch swatch-line"></span>Crossover Frontier S*</span>
+            <span class="legend-item"><span class="swatch swatch-tri"></span>Measured Receipt Overlay</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Dual-GPU Log-Log Roofline Plot">
+          <div class="panel-header">
+            <div>
+              <h2>Dual-GPU Roofline Plot (Log-Log)</h2>
+              <p class="panel-sub">Solid lines = 100% peak hardware ceiling; dashed = effective MFU/MBU envelope. Comparing Turing <code>T4</code> vs <code>RTX 2080 Ti</code>.</p>
+            </div>
+            <div class="header-controls">
+              <label class="inline-check" for="toggle-turing-refs">
+                <input id="toggle-turing-refs" type="checkbox" checked>
+                <span>Show T4 / 2080 Ti refs</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="roof-stage">
+            <svg id="roof-svg" class="roof-svg" role="img" aria-label="Log-log dual GPU roofline plot comparing prefill and decode arithmetic intensity"></svg>
+          </div>
+          <p id="roof-readout" class="plot-readout mono">Hover to inspect arithmetic intensity ceiling.</p>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch swatch-mint-line"></span>Prefill GPU Ceiling &amp; Point (&#9670;)</span>
+            <span class="legend-item"><span class="swatch swatch-purple-line"></span>Decode GPU Ceiling &amp; Point (&#9679;)</span>
+            <span class="legend-item"><span class="swatch swatch-tri"></span>Measured Receipt Point</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Detailed analytical breakdown and receipt overlay table">
+          <div class="panel-header">
+            <div>
+              <h2>Decode, VRAM &amp; Receipt Overlay Details</h2>
+              <p class="panel-sub">Transparent intermediate quantities, binary GiB memory gauges, and drop-in JSON receipt hook.</p>
+            </div>
+            <div class="header-controls">
+              <button id="overlay-template" class="btn btn-sm" type="button">Download Template JSON</button>
+              <button id="overlay-clear" class="btn btn-sm" type="button">Clear Overlay</button>
+            </div>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="bd-cell">
+              <span class="bd-k">Decode Time</span>
+              <span id="bd-decode-time" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Decode Throughput</span>
+              <span id="bd-decode-rate" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Prefill AI / TF</span>
+              <span id="bd-prefill-ai" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Decode AI / TF</span>
+              <span id="bd-decode-ai" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Mono E2E (P+D)</span>
+              <span id="bd-mono-e2e" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Disagg Prefix (Xfer+D)</span>
+              <span id="bd-disagg-prefix" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Disagg Cold (P+Xfer+D)</span>
+              <span id="bd-disagg-cold" class="bd-v mono">&mdash;</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">KV Density (FP16)</span>
+              <span id="bd-kv-per-tok" class="bd-v mono">&mdash;</span>
+            </div>
+          </div>
+
+          <div class="vram-section">
+            <div class="vram-box">
+              <span id="vram-label-prefill" class="vram-label mono">Prefill GPU VRAM</span>
+              <svg id="vram-bar-prefill" class="vram-svg" role="img" aria-label="Prefill GPU VRAM usage bar"></svg>
+            </div>
+            <div class="vram-box">
+              <span id="vram-label-decode" class="vram-label mono">Decode GPU VRAM</span>
+              <svg id="vram-bar-decode" class="vram-svg" role="img" aria-label="Decode GPU VRAM usage bar"></svg>
+            </div>
+          </div>
+          <p id="vram-components" class="vram-foot mono">&mdash;</p>
+
+          <details class="details-box">
+            <summary>Analytical Equations, Assumptions &amp; Limitations</summary>
+            <div class="details-body">
+              <ul class="eq-list">
+                <li><strong>KV payload (binary):</strong> <code>2 &middot; L &middot; H_kv &middot; d_head &middot; 2 B/tok &middot; S &middot; C / compression_ratio</code>, divided by <code>1024&sup2;</code> for <code>MiB</code>.</li>
+                <li><strong>Effective goodput:</strong> <code>line_rate_gbps &middot; goodput_eff / (1 + frame_overhead_pct / 100)</code>; wire time = <code>RTT + codec_overhead_ms + payload / eff_bw</code>.</li>
+                <li><strong>Prefill time (roofline):</strong> <code>max((2&middot;N_active&middot;S&middot;C + 2&middot;L&middot;H_q&middot;d_head&middot;S&sup2;&middot;C) / (TFLOPS&middot;10&sup1;&sup2;&middot;MFU), (W_bytes + KV_fp16) / (GB/s&middot;10&sup9;&middot;MBU))</code>.</li>
+                <li><strong>Exact crossover S*:</strong> Closed-form <code>sup { S &ge; 0 : T_recompute(S) &le; T_transfer(S) }</code> on Decode GPU. Mirrors <code>physics.py</code> identically (<code>&lt; 1e-12</code> parity).</li>
+                <li><strong>Analytical energy (NOT measured RAPL/NVML):</strong> TDP-envelope upper bound assuming <code>0.25 &times; TDP</code> standby during wire wait; excludes host CPU, PCIe, NIC, and PSU losses.</li>
+                <li><strong>Codec caveat:</strong> <code>AffineK8V4</code> (~2.67&times;) and <code>RotatedK4V4_L01Fp16</code> (~3.78&times;) are ideal/nominal bit ratios; real packetized wire ratios are smaller after per-group scales, zeros, and headers.</li>
+                <li><strong>Arrow Lake-S Edge preset:</strong> Single-node DDR5-5600 / analytical envelope approximation, not multi-node measured serving.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="details-box" open>
+            <summary>Measured Receipt Overlay Table (Optional Drop-In Hook)</summary>
+            <div class="details-body">
+              <p class="field-note">Accepts arrays or objects with <code>points</code> or <code>trials</code> (e.g., <code>boylenet-turing</code> RoCEv2, future <code>Fabric V2.1</code>, or <code>boylenet-bench</code> envelopes). Fields: <code>label</code>, <code>kind</code>, <code>context_tokens</code>, <code>bandwidth_gbps</code>, <code>transfer_ms</code>, <code>arithmetic_intensity</code>, <code>tflops</code>.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Label</th>
+                      <th>Kind</th>
+                      <th>Context S</th>
+                      <th>BW (Gbps)</th>
+                      <th>Wire (ms)</th>
+                      <th>TFLOPS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overlay-table-body">
+                    <tr>
+                      <td colspan="6" class="empty-cell">No receipt loaded yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <aside class="ctrl-col" aria-label="Simulator controls">
+        <section class="ctrl-card">
+          <h3>Workload <span class="sub-tag">Interactive</span></h3>
+          <div class="field">
+            <div class="field-head">
+              <label for="context-slider">Context Length S (tokens)</label>
+              <input id="context-input" class="num-mini" type="number" min="512" max="65536" step="128" value="4096" aria-label="Context length S numeric input">
+            </div>
+            <input id="context-slider" type="range" min="0" max="1000" step="1" value="429">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="gen-slider">Generation Length G (tokens)</label>
+              <input id="gen-input" class="num-mini" type="number" min="32" max="2048" step="16" value="256" aria-label="Generation length G numeric input">
+            </div>
+            <input id="gen-slider" type="range" min="0" max="1000" step="1" value="500">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="conc-slider">Concurrency C (sequences)</label>
+              <input id="conc-input" class="num-mini" type="number" min="1" max="32" step="1" value="1" aria-label="Concurrency C numeric input">
+            </div>
+            <input id="conc-slider" type="range" min="1" max="32" step="1" value="1">
+          </div>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>Model Architecture <span class="sub-tag">KV &amp; FLOPs</span></h3>
+          <div class="field-grid-2">
+            <label class="field" for="model-select">
+              <span>Model Preset</span>
+              <select id="model-select">
+                <option value="qwen3_1_7b">Qwen3-1.7B</option>
+                <option value="qwen2_5_7b">Qwen2.5-7B</option>
+                <option value="qwen3_30b_a3b">Qwen3-30B-A3B MoE</option>
+                <option value="llama3_1_70b">Llama-3.1-70B</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label class="field" for="weight-bytes">
+              <span>Weight Bytes/Param</span>
+              <select id="weight-bytes">
+                <option value="2">FP16 / BF16 (2.0 B)</option>
+                <option value="1">FP8 / INT8 (1.0 B)</option>
+                <option value="0.5625">Q4 Packed (~0.56 B)</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid-3">
+            <label class="field" for="num-layers">
+              <span>Layers L</span>
+              <input id="num-layers" type="number" min="1" max="512" step="1" value="28">
+            </label>
+            <label class="field" for="num-kv-heads">
+              <span>H_kv</span>
+              <input id="num-kv-heads" type="number" min="1" max="256" step="1" value="8">
+            </label>
+            <label class="field" for="head-dim">
+              <span>d_head</span>
+              <input id="head-dim" type="number" min="16" max="1024" step="16" value="128">
+            </label>
+          </div>
+          <div class="field-grid-3">
+            <label class="field" for="num-q-heads">
+              <span>H_q</span>
+              <input id="num-q-heads" type="number" min="1" max="512" step="1" value="16">
+            </label>
+            <label class="field" for="active-params-b">
+              <span>N_active (B)</span>
+              <input id="active-params-b" type="number" min="0.05" max="2000" step="0.1" value="1.72">
+            </label>
+            <label class="field" for="total-params-b">
+              <span>N_total (B)</span>
+              <input id="total-params-b" type="number" min="0.05" max="2000" step="0.1" value="1.72">
+            </label>
+          </div>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>KV Wire Codec <span class="sub-tag">Compression</span></h3>
+          <label class="field" for="codec-select">
+            <span>Codec</span>
+            <select id="codec-select">
+              <option value="fp16">FP16 (1.00&times;)</option>
+              <option value="affine_k8v4">AffineK8V4 (~2.67&times;)</option>
+              <option value="rotated_k4v4_l01fp16">RotatedK4V4_L01Fp16 (~3.78&times;)</option>
+            </select>
+          </label>
+          <div class="field">
+            <div class="field-head">
+              <label for="codec-overhead-slider">Codec Overhead (ms)</label>
+              <input id="codec-overhead" class="num-mini" type="number" min="0" max="5000" step="0.5" value="0" aria-label="Codec overhead ms numeric input">
+            </div>
+            <input id="codec-overhead-slider" type="range" min="0" max="250" step="0.5" value="0">
+          </div>
+          <p id="codec-note" class="field-note">Uncompressed FP16 baseline (16 bits/element).</p>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>Interconnect <span class="sub-tag">Goodput &amp; Framing</span></h3>
+          <label class="field" for="ic-select">
+            <span>Link Profile</span>
+            <select id="ic-select">
+              <option value="gbe_1">1 GbE TCP</option>
+              <option value="gbe_10_tcp">10 GbE TCP</option>
+              <option value="gbe_25_tcp">25 GbE TCP</option>
+              <option value="gbe_25_roce">25 GbE RoCEv2</option>
+              <option value="usbc_10g">USB-C 10G xhci_dbc</option>
+              <option value="ib_400g">400G IB</option>
+            </select>
+          </label>
+          <div class="field-grid-2">
+            <label class="field" for="line-rate">
+              <span>Line Rate (Gbps)</span>
+              <input id="line-rate" type="number" min="0.05" max="10000" step="0.5" value="10">
+            </label>
+            <label class="field" for="goodput-eff">
+              <span>Goodput Eff (0&ndash;1)</span>
+              <input id="goodput-eff" type="number" min="0.05" max="1" step="0.01" value="0.9">
+            </label>
+            <label class="field" for="frame-overhead">
+              <span>Frame Ovh (%)</span>
+              <input id="frame-overhead" type="number" min="0" max="100" step="0.5" value="4.5">
+            </label>
+            <label class="field" for="rtt-ms">
+              <span>RTT (ms)</span>
+              <input id="rtt-ms" type="number" min="0" max="1000" step="0.01" value="0.18">
+            </label>
+          </div>
+          <div id="eff-bw-chip" class="chip-info">Eff. Goodput: &mdash;</div>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>Prefill GPU &amp; Decode GPU <span class="sub-tag">SI Peaks / GiB VRAM</span></h3>
+          <p class="field-note"><strong>Prefill GPU</strong></p>
+          <div class="field-grid-2">
+            <label class="field" for="prefill-tflops">
+              <span>FP16 TFLOPS</span>
+              <input id="prefill-tflops" type="number" min="0.1" max="10000" step="0.5" value="65.1">
+            </label>
+            <label class="field" for="prefill-hbm">
+              <span>HBM/GDDR GB/s</span>
+              <input id="prefill-hbm" type="number" min="1" max="100000" step="1" value="320">
+            </label>
+            <label class="field" for="prefill-tdp">
+              <span>TDP (W)</span>
+              <input id="prefill-tdp" type="number" min="1" max="5000" step="1" value="70">
+            </label>
+            <label class="field" for="prefill-vram">
+              <span>VRAM (GiB)</span>
+              <input id="prefill-vram" type="number" min="1" max="2048" step="0.5" value="16">
+            </label>
+          </div>
+          <p class="field-note"><strong>Decode GPU</strong></p>
+          <div class="field-grid-2">
+            <label class="field" for="decode-tflops">
+              <span>FP16 TFLOPS</span>
+              <input id="decode-tflops" type="number" min="0.1" max="10000" step="0.5" value="65.1">
+            </label>
+            <label class="field" for="decode-hbm">
+              <span>HBM/GDDR GB/s</span>
+              <input id="decode-hbm" type="number" min="1" max="100000" step="1" value="320">
+            </label>
+            <label class="field" for="decode-tdp">
+              <span>TDP (W)</span>
+              <input id="decode-tdp" type="number" min="1" max="5000" step="1" value="70">
+            </label>
+            <label class="field" for="decode-vram">
+              <span>VRAM (GiB)</span>
+              <input id="decode-vram" type="number" min="1" max="2048" step="0.5" value="16">
+            </label>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="compute-eff">Compute Efficiency (MFU)</label>
+              <span id="compute-eff-val" class="mono">45%</span>
+            </div>
+            <input id="compute-eff" type="range" min="0.1" max="1" step="0.01" value="0.45">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="mem-eff">Memory Efficiency (MBU)</label>
+              <span id="mem-eff-val" class="mono">65%</span>
+            </div>
+            <input id="mem-eff" type="range" min="0.1" max="1" step="0.01" value="0.65">
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Boylenet Labs &middot; Analytical KV-vs-Recompute &amp; Roofline Simulator (theoretical bounds only)</span>
+    <span><a href="../architecture.html">4K Architecture Blueprint</a> &middot; <a href="../explorer/index.html">Benchmark Explorer</a> &middot; <a href="../methodology.html">Methodology</a></span>
+  </footer>
+
+  <script src="sim.js"></script>
+</body>
+</html>

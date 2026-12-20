@@ -386,6 +386,174 @@ svg [hidden] {
   font-size: 0.92rem;
 }
 
+/* Separate Optional Simulated Live Concept */
+.arch-sim-section {
+  border-top: 2px dashed var(--border-strong);
+}
+
+.arch-sim-boundary {
+  border: 1.5px dashed var(--amber);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 1.25rem;
+}
+
+.eyebrow-amber {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.arch-sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.arch-sim-header h2 {
+  margin: 0.2rem 0 0.35rem;
+}
+
+.arch-sim-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.arch-sim-banner,
+.arch-sim-inline-warn {
+  margin-bottom: 0.85rem;
+  padding: 0.72rem 0.95rem;
+  border: 1.5px solid var(--amber);
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-size: 0.86rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.arch-sim-banner.is-stale,
+.arch-sim-inline-warn.is-stale {
+  border-color: #f59e0b;
+}
+
+.arch-sim-banner.is-offline,
+.arch-sim-inline-warn.is-offline {
+  border-color: var(--ink-subtle);
+  background: var(--bg-elevated);
+}
+
+.arch-sim-state-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.arch-sim-state-btn.is-active {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+
+.arch-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.arch-sim-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.arch-sim-k {
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.arch-sim-v {
+  font-size: 1.15rem;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  word-break: break-word;
+}
+
+#sim-ts {
+  font-size: 0.95rem;
+}
+
+.arch-sim-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.arch-feasibility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+/* Simulated SVG overlay beacons */
+@keyframes archPulse {
+  0%, 100% { r: 14; opacity: 0.75; }
+  50% { r: 28; opacity: 0.15; }
+}
+
+.arch-sim-dot {
+  fill: #f59e0b;
+}
+
+.arch-sim-ring {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 4;
+  animation: archPulse 2s ease-in-out infinite;
+}
+
+.arch-sim-paused .arch-sim-ring {
+  animation: none;
+  opacity: 0.55;
+}
+
+.arch-sim-stale .arch-sim-dot,
+.arch-sim-stale .arch-sim-ring {
+  fill: #94a3b8;
+  stroke: #94a3b8;
+  animation: none;
+}
+
+.arch-sim-offline .arch-sim-dot {
+  fill: #ef4444;
+}
+
+.arch-sim-offline .arch-sim-ring {
+  stroke: #ef4444;
+  animation: none;
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-sim-ring {
+    animation: none;
+    opacity: 0.6;
+  }
+}
 
 @media (max-width: 1020px) {
   .arch-workspace.has-inspector {
@@ -394,17 +562,222 @@ svg [hidden] {
   .arch-inspector {
     max-height: none;
   }
+  .arch-sim-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .arch-feasibility-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
+  .arch-sim-grid {
+    grid-template-columns: 1fr;
+  }
   .arch-download-bar .btn {
     width: 100%;
     justify-content: center;
   }
   .arch-toolbar-hint {
     font-size: 0.72rem;
+  }
+}
+
+/* --- V2.3 3-Mode Digital Twin Bar & Real-Receipt Replay Dock --- */
+.arch-mode-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.05rem;
+  padding: 0.32rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.arch-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.48rem 0.9rem;
+  cursor: pointer;
+}
+
+.arch-mode-btn:hover {
+  color: var(--ink);
+  background: var(--bg-elevated);
+}
+
+.arch-mode-btn.is-active {
+  background: var(--mint);
+  color: var(--on-primary);
+  border-color: var(--mint);
+}
+
+.arch-mode-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.arch-replay-dock {
+  margin-bottom: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1.5px solid var(--mint);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.arch-replay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.arch-replay-head h2 {
+  margin: 0.35rem 0 0.2rem;
+  font-size: 1.15rem;
+}
+
+.arch-replay-disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.arch-replay-exps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.arch-replay-exp-btn {
+  font-size: 0.78rem;
+  padding: 0.38rem 0.7rem;
+}
+
+.arch-replay-exp-btn.is-active {
+  border-color: var(--mint);
+  background: var(--teal-soft);
+  color: var(--ink);
+}
+
+.arch-replay-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.arch-replay-scrub-wrap {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+}
+
+#replay-scrubber {
+  width: 100%;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+
+.arch-replay-step-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+.arch-replay-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.arch-replay-grid {
+  margin-bottom: 0.65rem;
+}
+
+.arch-replay-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+}
+
+.arch-replay-note {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.arch-replay-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.arch-replay-sha {
+  color: var(--ink-subtle);
+  font-size: 0.74rem;
+}
+
+.arch-replay-halo {
+  fill: rgba(116, 231, 199, 0.14);
+  stroke: #74e7c7;
+  stroke-width: 14;
+  pointer-events: none;
+}
+
+.arch-rh-purple {
+  fill: rgba(154, 167, 255, 0.14);
+  stroke: #9aa7ff;
+}
+
+.arch-rh-cyan {
+  fill: rgba(56, 189, 248, 0.14);
+  stroke: #38bdf8;
+}
+
+.arch-rh-amber {
+  fill: rgba(255, 138, 52, 0.14);
+  stroke: #ff8a34;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .arch-mode-bar {
+    display: flex;
+    width: 100%;
+  }
+  .arch-mode-btn {
+    flex: 1 1 100%;
+    text-align: center;
   }
 }

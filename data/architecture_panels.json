@@ -25,19 +25,24 @@
       "w": 854,
       "h": 334,
       "title": "boylenet-bench + Replay v0.1",
-      "status": "Local Staging · Opus 5.5 BOARD",
-      "status_kind": "staging",
-      "is_staging": true,
+      "status": "Published · Opus 5.5 BOARD",
+      "status_kind": "verified",
+      "is_staging": false,
       "sim_role": "telemetry",
       "summary": "Deterministic receipt primitives, paired non-parametric statistics (Wilcoxon exact tied, Holm-Bonferroni, unpaired Mann-Whitney U), strict RFC 8259 JSON validation, binary GiB checks, and four-state regression verdict engine with seeded bootstrap 95% confidence intervals.",
       "metrics": [
-        "75/75 pytest passing (staging verification)",
+        "75/75 pytest passing (verification suite)",
         "Strict RFC 8259 JSON (allow_nan=False) & duplicate-key rejection",
         "4-state verdict engine with PL1/thermal throttle gate",
         "RAPL pkg/psys explicitly separated from AC wall meters"
       ],
-      "caveats": "Status: Local staging (Opus 5.5 BOARD) — public repository pending release. Zero mandatory runtime dependencies.",
+      "caveats": "Note: the 4K poster image still reflects Rev 1.0 ('Staging') labels from before publication; Boylenet-Labs/bench is now published publicly under Apache-2.0. Zero mandatory runtime dependencies.",
       "links": [
+        {
+          "label": "Boylenet-Labs/bench ↗",
+          "href": "https://github.com/Boylenet-Labs/bench",
+          "kind": "external"
+        },
         {
           "label": "Research Integrity & Methodology",
           "href": "./methodology.html",
@@ -60,9 +65,9 @@
       "w": 854,
       "h": 334,
       "title": "Boylenet Atlas v0.1",
-      "status": "Local Staging · Opus 5.5 BOARD",
-      "status_kind": "staging",
-      "is_staging": true,
+      "status": "Published · Opus 5.5 BOARD",
+      "status_kind": "verified",
+      "is_staging": false,
       "sim_role": "none",
       "summary": "Canonical 5-tier SHA-256 hardware capability and virtualization-masking schema covering silicon (T1 hardware), firmware/microcode (T2), kernel/CUDA/OpenVINO (T3), NUMA/RoCEv2/USB-C topology (T4), and capability envelope (T5).",
       "metrics": [
@@ -70,8 +75,13 @@
         "Read-only probes with explicit COULD_NOT_LOOK gating",
         "Preview-only NFD / DRA ResourceSlice mapping"
       ],
-      "caveats": "Status: Local staging (Opus 5.5 BOARD) — public repository pending release. No live cluster mutation or automatic enforcement.",
+      "caveats": "Note: the 4K poster image still reflects Rev 1.0 ('Staging') labels from before publication; Boylenet-Labs/atlas is now published publicly. No live cluster mutation or automatic enforcement.",
       "links": [
+        {
+          "label": "Boylenet-Labs/atlas ↗",
+          "href": "https://github.com/Boylenet-Labs/atlas",
+          "kind": "external"
+        },
         {
           "label": "Hardware Testbed Overview",
           "href": "./hardware.html",
@@ -94,9 +104,9 @@
       "w": 854,
       "h": 334,
       "title": "Boylenet Grid v0.1",
-      "status": "Local Staging · Opus 5.5 BOARD",
-      "status_kind": "staging",
-      "is_staging": true,
+      "status": "Published · Opus 5.5 BOARD",
+      "status_kind": "verified",
+      "is_staging": false,
       "sim_role": "power",
       "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver and offline admission simulator featuring 3-color DFS cycle checks on cascaded UPS/branch edges and deterministic priority-ordered shedding.",
       "metrics": [
@@ -104,8 +114,13 @@
         "15A branch: 12A continuous ceiling (80% NEC)",
         "Explicit ALLOW (exit 0), DEFER (exit 75), and DENY (exit 1) admission gates"
       ],
-      "caveats": "Status: Local staging (Opus 5.5 BOARD) — public repository pending release. Strictly offline dry-run modeling only — zero live UPS or BMC writes.",
+      "caveats": "Note: the 4K poster image still reflects Rev 1.0 ('Staging') labels from before publication; Boylenet-Labs/grid is now published publicly. Strictly offline dry-run modeling only — zero live UPS or BMC writes.",
       "links": [
+        {
+          "label": "Boylenet-Labs/grid ↗",
+          "href": "https://github.com/Boylenet-Labs/grid",
+          "kind": "external"
+        },
         {
           "label": "RAPL Efficiency Calculator",
           "href": "./calculator.html",
@@ -147,7 +162,7 @@
         },
         {
           "label": "GitHub Repo ↗",
-          "href": "https://github.com/mcboyle/boylenet-security-showcase",
+          "href": "https://github.com/Boylenet-Labs/security-showcase",
           "kind": "external"
         },
         {
@@ -242,7 +257,7 @@
         },
         {
           "label": "GitHub Repo ↗",
-          "href": "https://github.com/mcboyle/boylenet-turing",
+          "href": "https://github.com/Boylenet-Labs/turing",
           "kind": "external"
         },
         {
@@ -359,7 +374,7 @@
         },
         {
           "label": "GitHub Repo ↗",
-          "href": "https://github.com/mcboyle/boylenet-usbc-net",
+          "href": "https://github.com/Boylenet-Labs/usbc-net",
           "kind": "external"
         }
       ]
@@ -398,7 +413,7 @@
         },
         {
           "label": "GitHub Repo ↗",
-          "href": "https://github.com/mcboyle/boylenet-multipath",
+          "href": "https://github.com/Boylenet-Labs/multipath",
           "kind": "external"
         },
         {
@@ -447,7 +462,7 @@
         },
         {
           "label": "Boylenet Turing Repo ↗",
-          "href": "https://github.com/mcboyle/boylenet-turing",
+          "href": "https://github.com/Boylenet-Labs/turing",
           "kind": "external"
         }
       ]

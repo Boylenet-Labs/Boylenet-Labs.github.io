@@ -55,7 +55,15 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Publication Library &amp; Immutable Sources</h1>
-      <p class="hero-copy">Verified public repositories, immutable receipt archives, and DOI-ready dataset metadata. Long-form technical papers and Zenodo DOIs are intentionally listed as pending rather than fabricated before minting.</p>
+      <p class="hero-copy">Three published Opus-reviewed engineering articles with full receipt, figure, and reproducer bundles inside <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">Boylenet-Labs/publications ↗</a>, plus verified public repositories and DOI-ready metadata (Zenodo minting pending — zero fabricated DOIs).</p>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="section-header"><div><span class="section-kicker">Published Engineering Articles · Boylenet-Labs/publications</span><h2>Articles &amp; Companion Evidence Bundles</h2></div></div>
+      <div class="charter-grid">
+        <article class="charter-card proj-accent-triad"><div class="charter-num">ARTICLE 01 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/01-arrow-lake-triad/ARTICLE.md" target="_blank" rel="noopener noreferrer">Arrow Lake Triad: 3-Node Scaling &amp; OpenVINO Overflow ↗</a></h3><p>Single-node CPU vs NPU 3720 vs Arc Vulkan 1.4, full-Triad power capping, 3-node NTP-aligned counterbalanced scaling (709.51 sent/s, 2.960×), Linux repro of openvino#40411, and 58-line MatMulInteger reproducer.</p></article>
+        <article class="charter-card proj-accent-multipath"><div class="charter-num">ARTICLE 02 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/02-usbc-multipath/ARTICLE.md" target="_blank" rel="noopener noreferrer">USB-C xhci_dbc &amp; Asymmetric MPTCP Recovery ↗</a></h3><p>Host-to-host USB-C L3 networking, v1 CLOSE-WAIT stall negative control (0.002 Gbps) separated cleanly from healthy stock baseline (4.314 Gbps), and SO_RCVBUF=4 MiB usbc_blest_v2 recovery (4.322 Gbps).</p></article>
+        <article class="charter-card proj-accent-turing"><div class="charter-num">ARTICLE 03 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/03-turing-sm75/ARTICLE.md" target="_blank" rel="noopener noreferrer">Turing (sm_75) Kernels, Attribution &amp; Negative Results ↗</a></h3><p>3-way FlashAttention-Turing attribution (6.43× vs MATH, 1.002× vs upstream ssiu), ExLlamaV3 7/72 crossover negative results, and SageAttention NO-GO evaluation on Tesla T4 and RTX 2080 Ti.</p></article>
+      </div>
     </div></section>
     <section class="section"><div class="container">
       <div class="section-header"><div><span class="section-kicker">Verified Public Artifacts Today</span><h2>Public Repositories &amp; Versioned Sources</h2></div></div>
@@ -74,25 +82,25 @@
           </article>
           <article class="charter-card proj-accent-turing">
             <div class="charter-num">PUBLIC REPOSITORY &amp; RECEIPTS · Apache-2.0</div>
-            <h3><a href="./projects/turing.html">mcboyle/boylenet-turing →</a></h3>
+            <h3><a href="./projects/turing.html">Boylenet-Labs/turing →</a></h3>
             <p>Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.</p>
             <p class="mono row-sub">Pinned ref: da38d6222c57<br>DOI status: Pending Zenodo mint</p>
           </article>
           <article class="charter-card proj-accent-usbc-net">
             <div class="charter-num">PUBLIC REPOSITORY &amp; RECEIPTS · GPL-2.0-only</div>
-            <h3><a href="./projects/usbc-net.html">mcboyle/boylenet-usbc-net →</a></h3>
+            <h3><a href="./projects/usbc-net.html">Boylenet-Labs/usbc-net →</a></h3>
             <p>In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.</p>
             <p class="mono row-sub">Pinned ref: b12ab0f7d6eb<br>DOI status: Pending Zenodo mint</p>
           </article>
           <article class="charter-card proj-accent-multipath">
             <div class="charter-num">PUBLIC REPOSITORY &amp; RECEIPTS · GPL-2.0-only</div>
-            <h3><a href="./projects/multipath.html">mcboyle/boylenet-multipath →</a></h3>
+            <h3><a href="./projects/multipath.html">Boylenet-Labs/multipath →</a></h3>
             <p>Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates.</p>
             <p class="mono row-sub">Pinned ref: 9191eb05ee91<br>DOI status: Pending Zenodo mint</p>
           </article>
           <article class="charter-card proj-accent-security-showcase">
             <div class="charter-num">PUBLIC REPOSITORY &amp; RECEIPTS · MIT</div>
-            <h3><a href="./projects/security-showcase.html">mcboyle/boylenet-security-showcase →</a></h3>
+            <h3><a href="./projects/security-showcase.html">Boylenet-Labs/security-showcase →</a></h3>
             <p>Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.</p>
             <p class="mono row-sub">Pinned ref: main<br>DOI status: Pending Zenodo mint</p>
           </article>
@@ -100,8 +108,8 @@
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
       <article class="charter-card"><div class="charter-num">DOI &amp; ARCHIVAL STATUS</div><h3>Pending Zenodo Mint</h3><p>Authoritative catalog <code>data/validated_catalog.json</code> (590 entries / 34 datasets) and <code>data/contributions_catalog.json</code> carry SHA-256 checksums and pinned GitHub commit SHAs today. No synthetic DOIs are published prior to Zenodo archival.</p></article>
-      <article class="charter-card"><div class="charter-num">LONG-FORM REPORTS</div><h3>Pending Public Release</h3><p>Structured summaries are live on <a href="./highlights.html">Highlights →</a> and individual <a href="./projects/index.html">Project Pages →</a>. Long-form articles will appear here only once publicly released.</p></article>
-      <article class="charter-card"><div class="charter-num">BENCHMARK REGRESSION HISTORY</div><h3>Integration Pending (Replay)</h3><p>Longitudinal regression tracking will integrate here once the Replay tooling is released publicly. Today, inspect point-in-time corrections and rejected thermal runs inside the <a href="./changelog.html">Changelog &amp; Corrections Log →</a>.</p></article>
+      <article class="charter-card"><div class="charter-num">HELD DRAFT · EXTERNAL REVIEW</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/02-llamacpp-rpc-serialization/OUTLINE.md" target="_blank" rel="noopener noreferrer">llama.cpp RPC Serialization Outline ↗</a></h3><p>Held pending external maintainer review of PR <code>ggml-org/llama.cpp#35331</code> (86.9–140.7× CPU loopback wire reduction).</p></article>
+      <article class="charter-card"><div class="charter-num">TOOLING &amp; INFRASTRUCTURE</div><h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">bench</a> · <a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">atlas</a> · <a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">grid</a></h3><p>Deterministic verification primitives (<code>bench</code>), 5-tier capability masking schema (<code>atlas</code>), and dry-run NEC 80% power solver (<code>grid</code>) — now published under <code>Boylenet-Labs</code>.</p></article>
     </div></div></section>
   </main>
   <footer class="site-footer">
@@ -119,6 +127,7 @@
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./sim/index.html">Roofline Simulator</a></li>
             <li><a href="./search.html">Global Search</a></li>
             <li><a href="./publications.html">Publication Library</a></li>
             <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
