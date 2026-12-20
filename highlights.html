@@ -36,11 +36,14 @@
         <a href="./index.html#research">Research</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html" aria-current="page">Highlights</a>
+        <a href="./architecture.html">Architecture</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
+        <a href="./publications.html">Library</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html">About</a>
+        <a href="./search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -62,10 +65,10 @@
       <article class="highlight-card">
         <div class="highlight-head"><h2>1. FlashAttention-Turing 3-Way Attribution</h2><span class="tag tag-teal">Turing (sm_75) · Attention</span></div>
         <div class="highlight-grid">
-          <div class="highlight-box"><strong>What problem</strong>Early Turing attention forks conflated upstream speedups with local correctness fixes, and PyTorch SDPA fell back to slow/OOM-prone math paths at long contexts.</div>
+          <div class="highlight-box"><strong>What problem</strong>Early Turing attention forks conflated upstream speedups with local correctness fixes, and PyTorch SDPA fell back to slow or OOM-prone math paths at long contexts.</div>
           <div class="highlight-box"><strong>What changed</strong>Randomized 3-way attribution comparing PyTorch SDPA, upstream ssiu, and Fork #1 patched (CUDAGraph mutation tracking, stream races, and guards).</div>
           <div class="highlight-box"><strong>What was measured</strong>On Tesla T4 at S=8192 (Qwen3-1.7B FP16), patched Fork #1 sustains 6.43× prefill speedup over SDPA MATH while matching upstream ssiu speed.</div>
-          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>76 original T4 trials hitting &gt;=80°C were rejected and rerun cool (66°C target); 22/23 T4 rows still note SwPowerCap. SDPA Math OOM-skips at S=8192/16384 on 11 GiB RTX 2080 Ti.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>76 original T4 trials hitting 80 °C or above were rejected and rerun cool (66 °C target); 22/23 T4 rows still note SwPowerCap. SDPA Math OOM-skips at S=8192/16384 on 11 GiB RTX 2080 Ti.</div>
         </div>
         <div class="hero-cta highlight-cta">
           <button class="btn btn-primary" type="button" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched">Inspect evidence →</button>
@@ -78,7 +81,7 @@
           <div class="highlight-box"><strong>What problem</strong>Consumer Intel Arrow Lake nodes combine CPU, Arc iGPU, and NPU 3720, yet vendor stacks crash or under-utilize accelerators under mixed embedding + LLM workloads.</div>
           <div class="highlight-box"><strong>What changed</strong>Coordinated OpenVINO FP32 MiniLM-L6-v2 (CPU b=6 + NPU static b=1 workaround for openvino#40411) alongside Vulkan0 Qwen2.5-Coder 0.5B Q8_0 across 3× Core Ultra 5 235T nodes.</div>
           <div class="highlight-box"><strong>What was measured</strong>709.51 sentences/s aggregate mean vs 239.66 single-node mean (2.960× scaling · 98.68% of 3× ideal; Trial 1 722.65, Trial 2 685.79, Trial 3 720.10).</div>
-          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Short 3× 32.0 s windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys power ONLY (not AC wall meter); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); no 95% CI reported.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Short 3× 32.0 s windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65 °C); Intel RAPL pkg/psys power ONLY (not AC wall meter); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); multi-host runner unbundled; no 95% CI reported.</div>
         </div>
         <div class="hero-cta highlight-cta">
           <button class="btn btn-primary" type="button" data-metric-id="triad-3node-sync-embed-mean">Inspect evidence →</button>
@@ -89,9 +92,9 @@
         <div class="highlight-head"><h2>3. Fabric CPU Codec Collapse → Triton sm_75 Turnaround</h2><span class="tag tag-teal">KV Codec · Disaggregated Serving</span></div>
         <div class="highlight-grid">
           <div class="highlight-box"><strong>What problem</strong>CPU NumPy encode (up to 66.4 s) and decode (up to 15.6 s) overwhelmed wire time (0.11–1.01 s), making disaggregated dual-T4 serving 1.3–18× slower than single-T4.</div>
-          <div class="highlight-box"><strong>What changed</strong>Moved KV quantization and FWHT packing onto fused Triton sm_75 kernels with IEEE-754 tl.div_rn and validated &lt;=256 MiB CRC32C MAGKV02 chunks.</div>
+          <div class="highlight-box"><strong>What changed</strong>Moved KV quantization and FWHT packing onto fused Triton sm_75 kernels with IEEE-754 tl.div_rn and validated ≤256 MiB CRC32C MAGKV02 chunks.</div>
           <div class="highlight-box"><strong>What was measured</strong>Cut S=4096 RotatedK4V4_L01Fp16 encode from 66,442.0 ms to 48.8 ms (1,363× faster); AffineK8V4 reaches 64/64 greedy match at S=2048/4096.</div>
-          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Dual-T4 TCP arms remain Synthetic Transport (not hardware RDMA). Unbatched dual-independent still leads aggregate throughput &amp; J/tok; RoCEv2 Arms 4–7 fail closed as Inconclusive.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Dual-T4 TCP arms remain Synthetic Transport (not hardware RDMA). Unbatched dual-independent still leads aggregate throughput and J/tok; RoCEv2 Arms 4–7 fail closed as Inconclusive.</div>
         </div>
         <div class="hero-cta highlight-cta">
           <button class="btn btn-primary" type="button" data-metric-id="fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096">Inspect evidence →</button>
@@ -116,8 +119,8 @@
         <div class="highlight-grid">
           <div class="highlight-box"><strong>What problem</strong>A proposed Turing (sm_75) half-accumulation GEMM path (Config&lt;64,true&gt; and Config&lt;128,true&gt;) claimed potential speedups across decode and prefill shapes.</div>
           <div class="highlight-box"><strong>What changed</strong>Executed a full 72-shape M=1..4096 crossover sweep on both Tesla T4 (40 SMs) and RTX 2080 Ti (68 SMs) vs cuBLAS FP32/FP16 acc and ext_hgemm.</div>
-          <div class="highlight-box"><strong>What was measured</strong>Tesla T4: Config&lt;64,true&gt; beats cuBLAS on only 1/72 shapes (M=4096, N=11008, K=4096) and loses on 71/72 shapes (cuBLAS/ext_hgemm wins 71/72; Config&lt;128&gt; wins 1/72). RTX 2080 Ti: Config&lt;64,true&gt; wins 7/72 (M=1 and 96&lt;=M&lt;=128) and 0/32 at M&gt;=256.</div>
-          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Default dispatch is rejected! Opt-in PR turboderp-org/exllamav3#824 gates EXL3_HGEMM_F16ACC=1 strictly to the narrow [96,128] single-wave band and rejects Config&lt;128&gt; on RTX 2080 Ti.</div>
+          <div class="highlight-box"><strong>What was measured</strong>Tesla T4: Config&lt;64,true&gt; beats cuBLAS on only 1/72 shapes (M=4096, N=11008, K=4096) and loses on 71/72 shapes (cuBLAS/ext_hgemm wins 71/72; Config&lt;128&gt; wins 1/72). RTX 2080 Ti: Config&lt;64,true&gt; wins 7/72 (M=1 and 96≤M≤128) and 0/32 at M≥256.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Default dispatch is rejected. Opt-in PR turboderp-org/exllamav3#824 gates EXL3_HGEMM_F16ACC=1 strictly to the narrow [96,128] single-wave band and rejects Config&lt;128&gt; on RTX 2080 Ti.</div>
         </div>
         <div class="hero-cta highlight-cta">
           <button class="btn btn-primary" type="button" data-metric-id="p0c-t4-m256-n4096-k4096">Inspect evidence →</button>
@@ -140,22 +143,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./search.html">Global Search</a></li>
+            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="./reproduce.html">Submit Reproduction</a></li>
             <li><a href="./highlights.html">Research Highlights</a></li>
-            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="./hardware.html">Hardware Inventory</a></li>
-            <li><a href="./upstream.html">Upstream Tracker</a></li>
-            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="./feed.xml">Atom Feed</a></li>
-            <li><a href="./about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -167,5 +171,6 @@
   </footer>
   <script src="./assets/evidence-drawer.js" defer></script>
   <script src="./pages.js" defer></script>
+  <script src="./v22_tools.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,410 @@
+/* Boylenet Labs — Interactive 4K Architecture Blueprint Styles (strict CSP, dark & light themes) */
+
+svg [hidden] {
+  display: none !important;
+}
+
+.arch-hero .hero-copy {
+  max-width: 780px;
+}
+
+.arch-download-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.arch-viewer-section {
+  padding-top: 1.5rem;
+}
+
+.arch-viewer-container {
+  width: min(100% - 1.5rem, 1380px);
+}
+
+.arch-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.arch-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.arch-tb-btn {
+  padding: 0.38rem 0.72rem;
+  font-size: 0.8rem;
+}
+
+.arch-zoom-readout {
+  min-width: 3.6rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.arch-toolbar-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Workspace: dark blueprint canvas preserved intentionally in BOTH dark and light site themes */
+.arch-workspace {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.arch-workspace.has-inspector {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.arch-workspace:fullscreen {
+  background: #02050d;
+  padding: 1rem;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.arch-canvas {
+  position: relative;
+  width: 100%;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: #040814;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: var(--shadow-lg);
+}
+
+.arch-canvas:active {
+  cursor: grabbing;
+}
+
+.arch-canvas:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.arch-stage-svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  user-select: none;
+}
+
+/* Interactive Hit Targets — live inside exact SVG viewBox 0..3840 x 0..2160 */
+.arch-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 6;
+  cursor: pointer;
+  transition: fill 0.14s ease, stroke 0.14s ease;
+}
+
+.arch-hit:hover {
+  fill: rgba(116, 231, 199, 0.08);
+  stroke: #74e7c7;
+}
+
+.arch-hit-purple:hover {
+  fill: rgba(154, 167, 255, 0.09);
+  stroke: #9aa7ff;
+}
+
+.arch-hit-cyan:hover {
+  fill: rgba(56, 189, 248, 0.09);
+  stroke: #38bdf8;
+}
+
+.arch-hit-amber:hover {
+  fill: rgba(255, 138, 52, 0.09);
+  stroke: #ff8a34;
+}
+
+.arch-hit:focus-visible {
+  outline: none;
+  stroke: #ffffff;
+  stroke-width: 12;
+  fill: rgba(116, 231, 199, 0.14);
+}
+
+.arch-hit.is-selected {
+  stroke: #74e7c7;
+  stroke-width: 10;
+  fill: rgba(116, 231, 199, 0.11);
+}
+
+.arch-hit-purple.is-selected {
+  stroke: #9aa7ff;
+  fill: rgba(154, 167, 255, 0.12);
+}
+
+.arch-hit-cyan.is-selected {
+  stroke: #38bdf8;
+  fill: rgba(56, 189, 248, 0.12);
+}
+
+.arch-hit-amber.is-selected {
+  stroke: #ff8a34;
+  fill: rgba(255, 138, 52, 0.12);
+}
+
+/* Detail Inspector */
+.arch-inspector {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 1.05rem 1.1rem;
+  box-shadow: var(--shadow-lg);
+  max-height: 760px;
+  overflow-y: auto;
+}
+
+.arch-insp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.arch-insp-layer {
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.arch-insp-head h2 {
+  margin: 0.15rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+#arch-insp-close {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.arch-insp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.arch-insp-summary {
+  margin: 0 0 0.8rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.arch-insp-subhead {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.arch-insp-list {
+  margin: 0 0 0.85rem;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.arch-insp-caveat {
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.72rem;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--amber-soft);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.arch-insp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.arch-insp-actions a {
+  font-size: 0.8rem;
+  padding: 0.42rem 0.72rem;
+}
+
+.arch-legend-strip {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Layer-Grouped Mobile-Friendly Directory */
+.arch-layer-group {
+  margin-bottom: 1.5rem;
+}
+
+.arch-layer-heading {
+  margin: 0 0 0.75rem;
+  padding-left: 0.65rem;
+  border-left: 4px solid var(--mint);
+  font-size: 1.02rem;
+}
+
+.arch-lh-purple { border-left-color: var(--proj-triad); }
+.arch-lh-cyan { border-left-color: var(--proj-fabric); }
+.arch-lh-amber { border-left-color: var(--proj-multipath); }
+
+.arch-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.arch-dir-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--mint);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+  font: inherit;
+}
+
+.arch-dir-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.arch-dir-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.arch-accent-purple { border-top-color: var(--proj-triad); }
+.arch-accent-cyan { border-top-color: var(--proj-fabric); }
+.arch-accent-amber { border-top-color: var(--proj-multipath); }
+
+.arch-dir-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--ink-subtle);
+}
+
+.arch-dir-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.arch-dir-desc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.arch-dir-cta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+/* Accessible Text Alternative */
+.arch-text-alt {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 0.85rem 1.05rem;
+}
+
+.arch-text-alt summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.arch-text-alt-body {
+  margin-top: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.arch-text-alt-body h4 {
+  margin: 0.9rem 0 0.35rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+
+@media (max-width: 1020px) {
+  .arch-workspace.has-inspector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .arch-inspector {
+    max-height: none;
+  }
+  .arch-feasibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .arch-download-bar .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .arch-toolbar-hint {
+    font-size: 0.72rem;
+  }
+}

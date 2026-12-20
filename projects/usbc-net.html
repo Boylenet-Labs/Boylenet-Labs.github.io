@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -51,7 +54,7 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>GPL-2.0-only · Project Overview</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>GPL-2.0-only · Partial / Hardware-Dependent · Accent: Blue</span></div>
       <h1>mcboyle/boylenet-usbc-net</h1>
       <p class="hero-copy">In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.</p>
       <div class="hero-cta">
@@ -61,28 +64,59 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
-      <h2>Key Results (Click To Inspect Evidence)</h2>
-      <div class="metric-grid">
-          <button class="metric-card" type="button" data-metric-id="mp-phys-v2-4-nobackup-v2_agg">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">MEASURED</span></div>
-            <div class="metric-value">4.322 Gbps</div>
-            <div class="metric-title">MPTCP v2 Fixed v2_agg (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
-            <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.253/0.5ms; negative control was 0.002 Gbps stall.</p>
-            <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
-          </button>
-          <button class="metric-card" type="button" data-metric-id="mp-phys-v2-6-nobackup-v2_usbc_pref">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">MEASURED</span></div>
-            <div class="metric-value">3.437 Gbps</div>
-            <div class="metric-title">MPTCP v2 Fixed v2_usbc_pref (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
-            <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.253/0.559ms; negative control was 0.002 Gbps stall.</p>
-            <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
-          </button>
+      <div class="proj-diagram-card proj-accent-usbc-net">
+        <svg class="proj-diagram-svg" viewBox="0 0 760 112" role="img" aria-labelledby="diag-t-usbc-net diag-d-usbc-net">
+<title id="diag-t-usbc-net">mcboyle/boylenet-usbc-net Architecture Diagram</title>
+<desc id="diag-d-usbc-net">Host-to-host Linux L3 networking directly over USB-C xHCI Debug Capability with superframes and XDP cut-through forwarding.</desc>
+<rect x="12" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-usbc-net)"/>
+<text x="94" y="49" text-anchor="middle" class="pd-title">Host xHCI</text>
+<text x="94" y="69" text-anchor="middle" class="pd-sub">DMA URBs + TSO</text>
+<line x1="176" y1="55" x2="202" y2="55" class="pd-arrow"/>
+<polygon points="196,50 202,55 196,60" fill="var(--proj-usbc-net)"/>
+<rect x="202" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-usbc-net)"/>
+<text x="284" y="49" text-anchor="middle" class="pd-title">USB-C 10G Link</text>
+<text x="284" y="69" text-anchor="middle" class="pd-sub">v5 CRC32C Frames</text>
+<line x1="366" y1="55" x2="392" y2="55" class="pd-arrow"/>
+<polygon points="386,50 392,55 386,60" fill="var(--proj-usbc-net)"/>
+<rect x="392" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-usbc-net)"/>
+<text x="474" y="49" text-anchor="middle" class="pd-title">Target xhci_dbc</text>
+<text x="474" y="69" text-anchor="middle" class="pd-sub">L3 net_device</text>
+<line x1="556" y1="55" x2="582" y2="55" class="pd-arrow"/>
+<polygon points="576,50 582,55 576,60" fill="var(--proj-usbc-net)"/>
+<rect x="582" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-usbc-net)"/>
+<text x="664" y="49" text-anchor="middle" class="pd-title">XDP DEVMAP</text>
+<text x="664" y="69" text-anchor="middle" class="pd-sub">Cut-Through Route</text>
+</svg>
       </div>
     </div></section>
+    <section class="section"><div class="container">
+      <h2>Dedicated Native USB-C xhci_dbc Comparison (Separate From MPTCP)</h2>
+      <p class="section-lead">These figures come directly from the pinned <code>mcboyle/boylenet-usbc-net</code> README/docs benchmarks table. They are kept strictly separate from the shared MPTCP group until exported as a standalone JSON receipt schema.</p>
+      <div class="proj-diagram-card">
+        <svg class="usbc-bar-svg" data-chart-type="bar" data-axis-min="0" data-axis-max="5" data-direction="higher-is-better" viewBox="0 0 760 166" role="img" aria-label="Zero-origin native USB-C xhci_dbc throughput: H to T 2.223 Gbps, T to H 3.424 Gbps, Bidirectional 4.379 Gbps">
+          <title>Native USB-C xhci_dbc Throughput (Zero-Origin)</title>
+          <desc>Host-to-target 2.223 Gbps, target-to-host 3.424 Gbps, bidirectional 4.379 Gbps from mcboyle/boylenet-usbc-net README.</desc>
+          <line x1="150" y1="22" x2="150" y2="128" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="150" y="146" text-anchor="middle" class="pd-sub">0</text>
+          <text x="340" y="146" text-anchor="middle" class="pd-sub">2.5 Gbps</text>
+          <text x="530" y="146" text-anchor="middle" class="pd-sub">5.0 Gbps (higher is better)</text>
+          <text x="138" y="46" text-anchor="end" class="pd-title">Host → Target</text>
+          <rect x="150" y="31" width="168.95" height="22" rx="4" fill="var(--proj-usbc-net)" data-bar-value="2.223" data-bar-role="baseline"/>
+          <text x="328" y="46" class="pd-sub">2.223 Gbps</text>
+          <text x="138" y="80" text-anchor="end" class="pd-title">Target → Host</text>
+          <rect x="150" y="65" width="260.22" height="22" rx="4" fill="var(--proj-usbc-net)" data-bar-value="3.424" data-bar-role="secondary"/>
+          <text x="418" y="80" class="pd-sub">3.424 Gbps</text>
+          <text x="138" y="114" text-anchor="end" class="pd-title">Bidirectional</text>
+          <rect x="150" y="99" width="332.80" height="22" rx="4" fill="var(--mint)" data-bar-value="4.379" data-bar-role="primary"/>
+          <text x="492" y="114" class="pd-sub">4.379 Gbps · 65 µs min RTT</text>
+        </svg>
+      </div>
+      <p class="strip-footnote"><strong>Receipt gap disclosed:</strong> 65 µs min RTT and 1.65% CPU overhead are documented in the upstream README table, not yet represented as a standalone JSON receipt inside <code>validated_catalog.json</code>.</p>
+    </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Replaces slow ttyDBC0/usbfs serial bridges with coherent DMA URBs, NAPI GRO, v5 CRC32C superframes + TSO, native XDP DEVMAP_HASH L3 cut-through forwarding, and target kernel patches resolving the 254-TRB wedge (Bugzilla #222348).</p></article>
-      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Intel 800-Series (Arrow Lake) PCH xHCI (DCCTRL.bMaxBurst=0 RO)</li><li>Dell DA310 USB-C hub (516 ns wHubDelay)</li></ul></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>Companion README &amp; docs/benchmarks.md report 2.223 Gbps H→T, 3.424 Gbps T→H, 4.379 Gbps bidirectional, and 65 µs min RTT (raw xHCI DbC README table, not yet exported as standalone JSON schema in validated_catalog.json); PCH bMaxBurst=0 hardwires stop-and-wait ceiling.</p></article>
+      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Replaces slow ttyDBC0/usbfs serial bridges with coherent DMA URBs, NAPI GRO, v5 CRC32C superframes + TSO, native XDP DEVMAP_HASH L3 cut-through forwarding, and target kernel patches resolving the 254-TRB wedge (Bugzilla #222348).</p></article>
+      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Intel 800-Series (Arrow Lake) PCH xHCI (DCCTRL.bMaxBurst=0 RO)</li><li>Dell DA310 USB-C hub (516 ns wHubDelay)</li></ul></article>
+      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent</h3><p>Requires two Linux nodes connected over xHCI Debug Capability USB-C cable; README table metrics await standalone JSON schema export.</p><p>Native xhci_dbc numbers (2.223 Gbps H→T, 3.424 Gbps T→H, 4.379 Gbps bidirectional, 65 µs min RTT, 1.65% CPU) come from the pinned repository README/docs table and are NOT yet exported as a standalone JSON receipt inside validated_catalog.json. Shown strictly separate from shared MPTCP benchmarks.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -111,22 +145,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -138,5 +173,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

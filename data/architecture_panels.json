@@ -1,0 +1,600 @@
+{
+  "schema": "boylenet.labs.architecture_panels.v1",
+  "viewbox": [
+    0,
+    0,
+    3840,
+    2160
+  ],
+  "assets": {
+    "png": "assets/boylenet-labs-architecture-4k.png",
+    "png_dimensions": [
+      3840,
+      2160
+    ],
+    "svg": "assets/boylenet-labs-architecture.svg"
+  },
+  "panels": [
+    {
+      "id": "bench-replay",
+      "layer": "L1",
+      "layer_name": "Verification, Telemetry & Reproducibility",
+      "layer_accent": "mint",
+      "x": 248,
+      "y": 348,
+      "w": 854,
+      "h": 334,
+      "title": "boylenet-bench + Replay v0.1",
+      "status": "Local Staging · Opus 5.5 BOARD",
+      "status_kind": "staging",
+      "is_staging": true,
+      "sim_role": "telemetry",
+      "summary": "Deterministic receipt primitives, paired non-parametric statistics (Wilcoxon exact tied, Holm-Bonferroni, unpaired Mann-Whitney U), strict RFC 8259 JSON validation, binary GiB checks, and four-state regression verdict engine with seeded bootstrap 95% confidence intervals.",
+      "metrics": [
+        "75/75 pytest passing (staging verification)",
+        "Strict RFC 8259 JSON (allow_nan=False) & duplicate-key rejection",
+        "4-state verdict engine with PL1/thermal throttle gate",
+        "RAPL pkg/psys explicitly separated from AC wall meters"
+      ],
+      "caveats": "Status: Local staging (Opus 5.5 BOARD) — public repository pending release. Zero mandatory runtime dependencies.",
+      "links": [
+        {
+          "label": "Research Integrity & Methodology",
+          "href": "./methodology.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Publication Library",
+          "href": "./publications.html",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "layer": "L1",
+      "layer_name": "Verification, Telemetry & Reproducibility",
+      "layer_accent": "mint",
+      "x": 1130,
+      "y": 348,
+      "w": 854,
+      "h": 334,
+      "title": "Boylenet Atlas v0.1",
+      "status": "Local Staging · Opus 5.5 BOARD",
+      "status_kind": "staging",
+      "is_staging": true,
+      "sim_role": "none",
+      "summary": "Canonical 5-tier SHA-256 hardware capability and virtualization-masking schema covering silicon (T1 hardware), firmware/microcode (T2), kernel/CUDA/OpenVINO (T3), NUMA/RoCEv2/USB-C topology (T4), and capability envelope (T5).",
+      "metrics": [
+        "Detects P/E asymmetry, CPUID 0x4 stride, EVC/ISA masks, and UMA/11vmpipe",
+        "Read-only probes with explicit COULD_NOT_LOOK gating",
+        "Preview-only NFD / DRA ResourceSlice mapping"
+      ],
+      "caveats": "Status: Local staging (Opus 5.5 BOARD) — public repository pending release. No live cluster mutation or automatic enforcement.",
+      "links": [
+        {
+          "label": "Hardware Testbed Overview",
+          "href": "./hardware.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Publication Library",
+          "href": "./publications.html",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "layer": "L1",
+      "layer_name": "Verification, Telemetry & Reproducibility",
+      "layer_accent": "mint",
+      "x": 2012,
+      "y": 348,
+      "w": 854,
+      "h": 334,
+      "title": "Boylenet Grid v0.1",
+      "status": "Local Staging · Opus 5.5 BOARD",
+      "status_kind": "staging",
+      "is_staging": true,
+      "sim_role": "power",
+      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver and offline admission simulator featuring 3-color DFS cycle checks on cascaded UPS/branch edges and deterministic priority-ordered shedding.",
+      "metrics": [
+        "20A branch: 16A continuous ceiling (80% NEC)",
+        "15A branch: 12A continuous ceiling (80% NEC)",
+        "Explicit ALLOW (exit 0), DEFER (exit 75), and DENY (exit 1) admission gates"
+      ],
+      "caveats": "Status: Local staging (Opus 5.5 BOARD) — public repository pending release. Strictly offline dry-run modeling only — zero live UPS or BMC writes.",
+      "links": [
+        {
+          "label": "RAPL Efficiency Calculator",
+          "href": "./calculator.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Publication Library",
+          "href": "./publications.html",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "security-showcase",
+      "layer": "L1",
+      "layer_name": "Verification, Telemetry & Reproducibility",
+      "layer_accent": "mint",
+      "x": 2894,
+      "y": 348,
+      "w": 854,
+      "h": 334,
+      "title": "Security Showcase",
+      "status": "Verified · 12-Class Gate",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "none",
+      "summary": "Public defensive engineering repository implementing encode-aware DLP scrubbing, AppArmor/bubblewrap containment audits, SHA-pinned CI provenance gates, and OPSEC positive/negative control regression suites.",
+      "metrics": [
+        "579 pytest checks passing (filterwarnings=error)",
+        "12/12 OPSEC positive-control rules verified on site build",
+        "SHA-pinned GitHub Actions & SHA-256-verified gitleaks v8.30.1"
+      ],
+      "caveats": "Synthetic leak fixtures are strictly confined to self-tests; zero real secrets or private host details exist in published receipts.",
+      "links": [
+        {
+          "label": "Project Page",
+          "href": "./projects/security-showcase.html",
+          "kind": "internal"
+        },
+        {
+          "label": "GitHub Repo ↗",
+          "href": "https://github.com/mcboyle/boylenet-security-showcase",
+          "kind": "external"
+        },
+        {
+          "label": "Methodology",
+          "href": "./methodology.html",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "triad",
+      "layer": "L2",
+      "layer_name": "Distributed Inference, Kernels & Edge Execution",
+      "layer_accent": "purple",
+      "x": 248,
+      "y": 758,
+      "w": 900,
+      "h": 428,
+      "title": "Boylenet Triad",
+      "status": "Verified · 3-Node Arrow Lake",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "compute",
+      "summary": "Heterogeneous CPU + Arc iGPU + NPU 3720 distributed edge inference cluster running synchronized 32 s NTP-aligned embedding and concurrent decode workloads across three consumer Arrow Lake-S nodes.",
+      "metrics": [
+        "709.51 sent/s 3-node mean (2.960× vs 239.66 sent/s single-node; 98.68% of ideal)",
+        "Individual trials: 722.65, 685.79, 720.10 sent/s (N=3)",
+        "12.95× incremental RAPL pkg efficiency (not AC wall meter)",
+        "58-line standalone OpenVINO MatMulInteger reproducer (openvino#41354)"
+      ],
+      "caveats": "Reproducibility tier: Partial / Hardware-Dependent (multi-node NTP orchestrator unbundled; PL1 power limiting active on 12/12 node-runs; mixed Ollama 0.40.18 vs 0.40.12).",
+      "links": [
+        {
+          "label": "Project Page",
+          "href": "./projects/triad.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?group=triad-3node-scaling",
+          "kind": "internal"
+        },
+        {
+          "label": "GitHub Repo ↗",
+          "href": "https://github.com/Boylenet-Labs/triad",
+          "kind": "external"
+        },
+        {
+          "label": "openvino#41354 ↗",
+          "href": "https://github.com/openvinotoolkit/openvino/issues/41354",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "turing",
+      "layer": "L2",
+      "layer_name": "Distributed Inference, Kernels & Edge Execution",
+      "layer_accent": "purple",
+      "x": 1176,
+      "y": 758,
+      "w": 1072,
+      "h": 428,
+      "title": "Boylenet Turing",
+      "status": "Verified · Negative Results Preserved",
+      "status_kind": "negative",
+      "is_staging": false,
+      "sim_role": "compute",
+      "summary": "Custom Turing (sm_75) CUDA/PTX Tensor Core kernels, 3-way FlashAttention-Turing speed attribution, ExLlamaV3 HGEMM crossover sweeps, W4A4 quantization experiments, and preserved negative results.",
+      "metrics": [
+        "FA-Turing T4 S=8192: 6.43× vs SDPA MATH (1.115× vs A_sdpa_eff; 1.002× vs upstream ssiu)",
+        "ExLlamaV3 sm_75 HGEMM: 7/72 honest wins (negative result preserved on 71/72 T4 shapes)",
+        "Humming W4A4 target: 155.9 TOPS",
+        "SageAttention sm_75: NO-GO evaluated & rejected (retained to avoid re-running refuted hypotheses)"
+      ],
+      "caveats": "Reproducibility tier: Partial / Hardware-Dependent (requires Turing sm_75 GPU). 76 thermally throttled T4 trials were explicitly rejected.",
+      "links": [
+        {
+          "label": "Project Page",
+          "href": "./projects/turing.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?group=fa-turing-t4-s8192",
+          "kind": "internal"
+        },
+        {
+          "label": "Research Highlights",
+          "href": "./highlights.html",
+          "kind": "internal"
+        },
+        {
+          "label": "GitHub Repo ↗",
+          "href": "https://github.com/mcboyle/boylenet-turing",
+          "kind": "external"
+        },
+        {
+          "label": "exllamav3#824 ↗",
+          "href": "https://github.com/turboderp-org/exllamav3/pull/824",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "fabric",
+      "layer": "L2",
+      "layer_name": "Distributed Inference, Kernels & Edge Execution",
+      "layer_accent": "purple",
+      "x": 2276,
+      "y": 758,
+      "w": 856,
+      "h": 428,
+      "title": "Boylenet Fabric",
+      "status": "Synthetic Transport Disclosed · V2.1 In Progress",
+      "status_kind": "synthetic",
+      "is_staging": false,
+      "sim_role": "network",
+      "summary": "Disaggregated LLM serving pipeline pairing fused single-pass Triton sm_75 KV-cache codecs (K4V4_L01 / K8V4) with <=256 MiB CRC32C-verified MAGKV02 chunks and fail-closed RDMA routing checks.",
+      "metrics": [
+        "K4V4_L01 codec: 1,363× encode speedup vs CPU NumPy (synthetic 10GbE TCP surrogate)",
+        "K8V4 codec: 256× encode speedup vs CPU NumPy (synthetic transport)",
+        "32/32 wire parity bit-verified"
+      ],
+      "caveats": "Synthetic 10GbE TCP surrogate disclosed (commit family 85e289d1). RoCEv2 arms 4–7 remain blocked pending physical RDMA wiring. V2.1 real-transport crossover is in progress.",
+      "links": [
+        {
+          "label": "Project Page",
+          "href": "./projects/fabric.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?group=fabric-gpu-codec-e2e",
+          "kind": "internal"
+        },
+        {
+          "label": "GitHub Repo ↗",
+          "href": "https://github.com/Boylenet-Labs/fabric",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "llama-cpp",
+      "layer": "L2",
+      "layer_name": "Distributed Inference, Kernels & Edge Execution",
+      "layer_accent": "purple",
+      "x": 3160,
+      "y": 758,
+      "w": 588,
+      "h": 428,
+      "title": "llama.cpp#35331",
+      "status": "Live Upstream PR · Awaiting Review",
+      "status_kind": "upstream",
+      "is_staging": false,
+      "sim_role": "none",
+      "summary": "Upstream pull request reducing RPC wire serialization overhead and fixing overlap behavior on distributed tensor transfers in ggml-org/llama.cpp.",
+      "metrics": [
+        "86.9–140.7× measured RPC wire payload reduction",
+        "Remaining payload: 1.15% to 0.71% of original uncompressed RPC frame",
+        "Status: Open external PR awaiting maintainer review"
+      ],
+      "caveats": "External upstream PRs are tracked separately from Boylenet organization merges. Zero external PRs are counted as merged until upstream maintainers merge them.",
+      "links": [
+        {
+          "label": "llama.cpp#35331 PR ↗",
+          "href": "https://github.com/ggml-org/llama.cpp/pull/35331",
+          "kind": "external"
+        },
+        {
+          "label": "Upstream Tracker",
+          "href": "./upstream.html",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "usbc-net",
+      "layer": "L3",
+      "layer_name": "Interconnects, Transport & Linux Kernel Drivers",
+      "layer_accent": "cyan",
+      "x": 248,
+      "y": 1262,
+      "w": 1148,
+      "h": 340,
+      "title": "USB-C Net (xhci_dbc L3 Driver)",
+      "status": "In Progress / Kernel Driver",
+      "status_kind": "driver",
+      "is_staging": false,
+      "sim_role": "network",
+      "summary": "Direct host-to-host Layer-3 Linux net_device networking over USB-C xHCI Debug Capability (xhci_dbc) using commodity cables, v5 CRC32C superframes, TSO, and XDP cut-through.",
+      "metrics": [
+        "925 Mbps baseline → 4.379 Gbps bidirectional throughput (README table)",
+        "65 µs minimum RTT · 28/28 OSPF / BFD checks",
+        "Tracks Linux Bugzilla #222348 root-cause analysis"
+      ],
+      "caveats": "Native USB-C metrics are kept separate from the shared MPTCP group. 65 µs min RTT and 1.65% CPU overhead come from the upstream README table and are not yet exported as a standalone JSON receipt inside validated_catalog.json.",
+      "links": [
+        {
+          "label": "Project Page",
+          "href": "./projects/usbc-net.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Interconnects Hardware",
+          "href": "./hardware/interconnects.html",
+          "kind": "internal"
+        },
+        {
+          "label": "GitHub Repo ↗",
+          "href": "https://github.com/mcboyle/boylenet-usbc-net",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "multipath",
+      "layer": "L3",
+      "layer_name": "Interconnects, Transport & Linux Kernel Drivers",
+      "layer_accent": "cyan",
+      "x": 1424,
+      "y": 1262,
+      "w": 1148,
+      "h": 340,
+      "title": "Boylenet Multipath (usbc_blest)",
+      "status": "Verified · Recovery Disclosed Separately",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "network",
+      "summary": "Custom MPTCP scheduler (usbc_blest) handling asymmetric USB-C + Ethernet links, preserving both healthy stock comparisons and the separate historical 0.002 Gbps reverse-direction stall recovery finding.",
+      "metrics": [
+        "4.322 Gbps usbc_blest vs 4.314 Gbps healthy stock MPTCP baseline (+0.19%)",
+        "0.002 Gbps reverse-direction stall preserved as separate regression control",
+        "Accompanied by live upstream PRs mptcpd#342 and mptcpd#343"
+      ],
+      "caveats": "Healthy stock baseline (4.314 Gbps) is never conflated with the broken 0.002 Gbps stall control. Ethernet link speed corrected to 1000Mb/s MTU 9000 in Changelog.",
+      "links": [
+        {
+          "label": "Project Page",
+          "href": "./projects/multipath.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?group=mptcp-physical-v2-nobackup",
+          "kind": "internal"
+        },
+        {
+          "label": "GitHub Repo ↗",
+          "href": "https://github.com/mcboyle/boylenet-multipath",
+          "kind": "external"
+        },
+        {
+          "label": "mptcpd#342 ↗",
+          "href": "https://github.com/multipath-tcp/mptcpd/pull/342",
+          "kind": "external"
+        },
+        {
+          "label": "mptcpd#343 ↗",
+          "href": "https://github.com/multipath-tcp/mptcpd/pull/343",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "rocev2",
+      "layer": "L3",
+      "layer_name": "Interconnects, Transport & Linux Kernel Drivers",
+      "layer_accent": "cyan",
+      "x": 2600,
+      "y": 1262,
+      "w": 1148,
+      "h": 340,
+      "title": "25GbE RoCEv2 (Dual-Pair RDMA)",
+      "status": "Synthetic KV Slabs Disclosed",
+      "status_kind": "synthetic",
+      "is_staging": false,
+      "sim_role": "network",
+      "summary": "Dual-pair ConnectX-4 Lx SFP28 (50 Gbps theoretical cap) RDMA transport benchmarks evaluating synthetic KV-slab transfer rate against a TCP socket baseline.",
+      "metrics": [
+        "49.705 Gbps peak RX (49.666 Gbps median synchronized HW TX; 99.33% of 50G)",
+        "1.50× RDMA / TCP wire efficiency ratio",
+        "Pair 1: 24.856 Gbps + Pair 2: 24.810 Gbps"
+      ],
+      "caveats": "Measures synthetic KV-slab transport payloads over dual-pair 25GbE hardware. End-to-end Fabric RoCEv2 disaggregated LLM arms remain pending physical RDMA wiring.",
+      "links": [
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?group=rocev2-line-rate",
+          "kind": "internal"
+        },
+        {
+          "label": "Interconnects Hardware",
+          "href": "./hardware/interconnects.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Boylenet Turing Repo ↗",
+          "href": "https://github.com/mcboyle/boylenet-turing",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "hw-turing",
+      "layer": "L4",
+      "layer_name": "Sanitized Physical Silicon & Power Foundation",
+      "layer_accent": "amber",
+      "x": 248,
+      "y": 1674,
+      "w": 854,
+      "h": 304,
+      "title": "Turing GPUs (sm_75)",
+      "status": "Verified · Discrete Accelerators",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "power",
+      "summary": "Sanitized discrete GPU compute tiers pairing a passive low-profile Tesla T4 (70 W) with an actively cooled RTX 2080 Ti (250 W) for FlashAttention-Turing, Triton codecs, and W4A4 kernel verification.",
+      "metrics": [
+        "Tesla T4: 70 W passive envelope · NVML board power telemetry",
+        "RTX 2080 Ti: 250 W active envelope · Triton sm_75 KV codec"
+      ],
+      "caveats": "Zero GPU UUIDs, serial numbers, PCI bus IDs, or hostnames exposed. NVML board power excludes PSU and chassis losses.",
+      "links": [
+        {
+          "label": "Turing Hardware Page",
+          "href": "./hardware/turing.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?hw=t4",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "hw-arrow-lake",
+      "layer": "L4",
+      "layer_name": "Sanitized Physical Silicon & Power Foundation",
+      "layer_accent": "amber",
+      "x": 1130,
+      "y": 1674,
+      "w": 854,
+      "h": 304,
+      "title": "3× Intel Core Ultra 5 235T",
+      "status": "Verified · Arrow Lake-S Cluster",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "power",
+      "summary": "Three heterogeneous consumer edge nodes combining 6P+8E CPU cores, Arc iGPU (Vulkan 1.4), and NPU 3720 (OpenVINO) interconnected in a direct 10G USB-C ring.",
+      "metrics": [
+        "Triad substrate: 709.51 sent/s (2.960× scaling across 3 nodes)",
+        "Solo NPU 3720 vs CPU RAPL psys: 3.59 vs 1.20 sent/s/W"
+      ],
+      "caveats": "Intel RAPL pkg/psys MSRs measure on-package/platform power — NOT AC wall-outlet power. PL1 power limiting engaged on 12/12 Triad node-runs (max 63–65 °C).",
+      "links": [
+        {
+          "label": "Arrow Lake Hardware Page",
+          "href": "./hardware/arrow-lake.html",
+          "kind": "internal"
+        },
+        {
+          "label": "RAPL Efficiency Calculator",
+          "href": "./calculator.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?hw=arrow",
+          "kind": "internal"
+        }
+      ]
+    },
+    {
+      "id": "hw-xeon",
+      "layer": "L4",
+      "layer_name": "Sanitized Physical Silicon & Power Foundation",
+      "layer_accent": "amber",
+      "x": 2012,
+      "y": 1674,
+      "w": 854,
+      "h": 304,
+      "title": "Dual-Socket Broadwell & Skylake-SP Xeons",
+      "status": "Verified · Upstream ISA Fixes",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "compute",
+      "summary": "Dual-socket NUMA compute servers hosting upstream AVX2 inner-product acceleration (oneDNN#347) and CPUID 0x4 cache-topology sharing fixes (herumi/xbyak#282).",
+      "metrics": [
+        "Broadwell E5-2690 v4 AVX2: 4.79× speedup (58.64 → 12.24 ms; A/A drift 0.789 disclosed)",
+        "Broadwell E5-2699 v4 AVX2: 4.38× speedup (39.54 → 9.02 ms)",
+        "herumi/xbyak#282: CPUID setCacheHierarchy L1d/L2 sharing fix"
+      ],
+      "caveats": "A/A baseline drift (0.789) is explicitly disclosed on the E5-2690 v4 sweep. Zero internal hostnames or asset identifiers published.",
+      "links": [
+        {
+          "label": "Xeon Hardware Page",
+          "href": "./hardware/xeon.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Filter in Explorer",
+          "href": "./explorer/index.html?group=onednn-ic8192-avx2",
+          "kind": "internal"
+        },
+        {
+          "label": "xbyak#282 PR ↗",
+          "href": "https://github.com/herumi/xbyak/pull/282",
+          "kind": "external"
+        }
+      ]
+    },
+    {
+      "id": "hw-fabric-power",
+      "layer": "L4",
+      "layer_name": "Sanitized Physical Silicon & Power Foundation",
+      "layer_accent": "amber",
+      "x": 2894,
+      "y": 1674,
+      "w": 854,
+      "h": 304,
+      "title": "Heterogeneous Fabric & Power",
+      "status": "Verified · Offline Electrical Model",
+      "status_kind": "verified",
+      "is_staging": false,
+      "sim_role": "power",
+      "summary": "Physical commodity interconnect and split electrical envelope combining the 10G USB-C xhci_dbc ring, dual-pair 25GbE ConnectX-4 Lx SFP28 links, and NEC 80% 15A/20A split power budgets.",
+      "metrics": [
+        "10G USB-C Ring: direct xhci_dbc L3 mesh on commodity cables",
+        "25GbE ConnectX-4 Lx: dual-pair SFP28 adapters (RoCEv2 RDMA)",
+        "15A / 20A NEC 80% continuous caps: 12A / 16A"
+      ],
+      "caveats": "Strictly offline electrical envelope model — zero live power, PDU, or network mutations and zero internal VLAN/subnet/IP details exposed.",
+      "links": [
+        {
+          "label": "Interconnects Hardware Page",
+          "href": "./hardware/interconnects.html",
+          "kind": "internal"
+        },
+        {
+          "label": "Full Hardware Inventory",
+          "href": "./hardware.html",
+          "kind": "internal"
+        }
+      ]
+    }
+  ]
+}

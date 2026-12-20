@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="./index.html" aria-current="page">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
 
@@ -212,6 +215,15 @@
 
       <!-- Mobile stacked result cards with 100%-visible zero-origin bars (zero sideways scroll!) -->
       <div class="mobile-bars-only" id="mobile-bars-list" aria-label="Stacked mobile benchmark comparison bars"></div>
+
+      <!-- Separate Individual Trials Dot Plot (NEVER interleaved into aggregate ranked bars!) -->
+      <div id="trial-dots-section" class="trial-dots-panel hidden" aria-label="Individual trials dot plot">
+        <div class="trial-dots-head">
+          <strong>Individual trials (dot plot — separate from aggregate bars)</strong>
+          <span class="panel-sub">Click or press Enter on any trial dot to inspect its raw 32 s window.</span>
+        </div>
+        <svg id="trial-dots-svg" class="trial-dots-svg" data-chart-type="dot-plot" role="img" aria-label="Individual trial dots aligned to aggregate axis"></svg>
+      </div>
     </section>
 
     <!-- Results Table (desktop) & stacked fallback -->

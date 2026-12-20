@@ -1,6 +1,6 @@
 {
   "catalog_file": "data/validated_catalog.json",
-  "catalog_sha256": "c3f33c9cde9b9a14aa12b4f5853068ada5ab56d731210441d69e5793c96f7fe2",
+  "catalog_sha256": "f9d4c05318b3093ac9de2619474ca0689bcf22c9e0ea9923ee6b5d1359e53063",
   "deterministic": true,
   "headline_entry_ids": [
     "triad-3node-sync-embed-mean",
@@ -977,6 +977,12 @@
       "onednn-broadwell": 72,
       "triad": 48,
       "turing": 350
+    },
+    "by_repro_tier": {
+      "Evidence-Verifiable": 123,
+      "Independently Reproduced": 0,
+      "Partial / Hardware-Dependent": 458,
+      "Reproduction-Ready": 9
     },
     "by_silicon": {
       "3x Arrow Lake (Core Ultra 5 235T)": 4,

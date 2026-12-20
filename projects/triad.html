@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -51,7 +54,7 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Project Overview</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Partial / Hardware-Dependent · Accent: Purple</span></div>
       <h1>Boylenet-Labs/triad</h1>
       <p class="hero-copy">Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.</p>
       <div class="hero-cta">
@@ -61,42 +64,68 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
+      <div class="proj-diagram-card proj-accent-triad">
+        <svg class="proj-diagram-svg" viewBox="0 0 760 112" role="img" aria-labelledby="diag-t-triad diag-d-triad">
+<title id="diag-t-triad">Boylenet-Labs/triad Architecture Diagram</title>
+<desc id="diag-d-triad">Concurrent CPU, Arc iGPU, and NPU 3720 execution feeding wrap-safe Intel RAPL power telemetry.</desc>
+<rect x="12" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-triad)"/>
+<text x="94" y="49" text-anchor="middle" class="pd-title">CPU (6P+8E)</text>
+<text x="94" y="69" text-anchor="middle" class="pd-sub">OpenVINO b=6</text>
+<line x1="176" y1="55" x2="202" y2="55" class="pd-arrow"/>
+<polygon points="196,50 202,55 196,60" fill="var(--proj-triad)"/>
+<rect x="202" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-triad)"/>
+<text x="284" y="49" text-anchor="middle" class="pd-title">Arc iGPU</text>
+<text x="284" y="69" text-anchor="middle" class="pd-sub">Vulkan 1.4 LLM</text>
+<line x1="366" y1="55" x2="392" y2="55" class="pd-arrow"/>
+<polygon points="386,50 392,55 386,60" fill="var(--proj-triad)"/>
+<rect x="392" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-triad)"/>
+<text x="474" y="49" text-anchor="middle" class="pd-title">NPU 3720</text>
+<text x="474" y="69" text-anchor="middle" class="pd-sub">OpenVINO b=1</text>
+<line x1="556" y1="55" x2="582" y2="55" class="pd-arrow"/>
+<polygon points="576,50 582,55 576,60" fill="var(--proj-triad)"/>
+<rect x="582" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-triad)"/>
+<text x="664" y="49" text-anchor="middle" class="pd-title">RAPL Telemetry</text>
+<text x="664" y="69" text-anchor="middle" class="pd-sub">pkg / psys MSR</text>
+</svg>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
       <h2>Key Results (Click To Inspect Evidence)</h2>
       <div class="metric-grid">
-          <button class="metric-card" type="button" data-metric-id="triad-3node-sync-embed-mean">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
-            <div class="metric-value">709.51 sent/s</div>
+          <button class="metric-card proj-accent-triad" type="button" data-metric-id="triad-3node-sync-embed-mean">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
+            <div class="metric-value">709.51 sentences/s</div>
             <div class="metric-title">Triad 3-Node Sync Embeddings Mean (N=3 Counterbalanced)</div>
-            <p class="metric-brief">Short 32s windows; PL1 power limiting active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys only (NOT wall meter); mixed Ollama </p>
+            <p class="metric-brief">Short 32s windows; PL1 power limiting active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys only (NOT wall meter); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C) with 25/25 tensors / 24/24 transformer layers Vulkan0 offloaded.</p>
             <div class="metric-foot"><span class="mono">73b44661d5…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="triad-solo-npu-3720-minilm">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
-            <div class="metric-value">158.38 sent/s</div>
+          <button class="metric-card proj-accent-triad" type="button" data-metric-id="triad-solo-npu-3720-minilm">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Evidence-Verifiable</span></div>
+            <div class="metric-value">158.38 sentences/s</div>
             <div class="metric-title">Triad Solo NPU 3720 MiniLM-L6-v2 (12.95x incr eff)</div>
             <p class="metric-brief">12.95x incremental sent/s/pkg-W efficiency over CPU (31.74 vs 2.45).</p>
             <div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="triad-pair-npu-plus-arc">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
-            <div class="metric-value">156.97 sent/s</div>
+          <button class="metric-card proj-accent-triad" type="button" data-metric-id="triad-pair-npu-plus-arc">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Evidence-Verifiable</span></div>
+            <div class="metric-value">156.97 sentences/s</div>
             <div class="metric-title">Triad Pair NPU 3720 + Arc Vulkan (Additivity)</div>
             <p class="metric-brief">Near-additive concurrency: NPU retention=99.11%, Arc retention=96.28%, measured incr pkg W=14.55W vs sum 14.51W.</p>
             <div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="triad-arc-nan-gpu_quant_default">
-            <div class="metric-top"><span class="tag tag-teal">Negative Result</span><span class="tag">DERIVED</span></div>
+          <button class="metric-card proj-accent-triad" type="button" data-metric-id="triad-arc-nan-gpu_quant_default">
+            <div class="metric-top"><span class="tag tag-teal">Negative Result</span><span class="tag">Reproduction-Ready</span></div>
             <div class="metric-value">98304.0 nan_count</div>
             <div class="metric-title">Arc f16 NaN Triage: gpu_quant_default</div>
-            <p class="metric-brief">98304/98304 NaN outputs! OpenVINO#41305-family f16 overflow: OpenVINO f16 compression narrows Convert(int32 -&gt; f32) MatMulInteger accumulator outputs </p>
+            <p class="metric-brief">98,304/98,304 NaN outputs: OpenVINO f16 compression narrows Convert(int32 → f32) MatMulInteger accumulators to f16 before scaling (overflow above 65,504; tracked in openvino#41354).</p>
             <div class="metric-foot"><span class="mono">dc5a6fcc00…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
       </div>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Coordinates OpenVINO FP32 MiniLM-L6-v2 embeddings on CPU (batch=6) and NPU 3720 (static batch=1 workaround for openvino#40411) concurrently with ephemeral Ollama Qwen2.5-Coder 0.5B Q8_0 decode (25/25 tensors / 24/24 transformer layers offloaded to Vulkan0).</p></article>
-      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>3× Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP)</li><li>Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354)</li><li>Intel NPU 3720 (compiler 524293)</li></ul></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>3× 32.0 s NTP-aligned windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys are NOT external AC wall meters; mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); Arc/CPU f16 MatMulInteger overflow documented with 58-line reproducer.</p></article>
+      <article class="charter-card proj-accent-triad"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Coordinates OpenVINO FP32 MiniLM-L6-v2 embeddings on CPU (batch=6) and NPU 3720 (static batch=1 workaround for openvino#40411) concurrently with ephemeral Ollama Qwen2.5-Coder 0.5B Q8_0 decode (25/25 tensors / 24/24 transformer layers offloaded to Vulkan0).</p></article>
+      <article class="charter-card proj-accent-triad"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>3× Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP)</li><li>Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354)</li><li>Intel NPU 3720 (compiler 524293)</li></ul></article>
+      <article class="charter-card proj-accent-triad"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent</h3><p>3-node NTP orchestrator is unbundled and requires 3× Arrow Lake-S nodes; MatMulInteger 58-line reproducer is Reproduction-Ready.</p><p>3× 32.0 s NTP-aligned windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65 °C); Intel RAPL pkg/psys are NOT external AC wall meters; mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); Arc/CPU f16 MatMulInteger overflow filed as openvino#41354.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -125,22 +154,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -152,5 +182,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

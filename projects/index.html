@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Projects Index</title>
-  <meta name="description" content="Directory of all six public Boylenet Labs repositories with live metrics, BibTeX citations, and Explorer links.">
+  <meta name="description" content="Directory of all six public Boylenet Labs repositories with diagrams, reproducibility tiers, BibTeX citations, and Explorer links.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/projects/">
   <meta property="og:title" content="Boylenet Labs — Projects Index">
-  <meta property="og:description" content="Directory of all six public Boylenet Labs repositories with live metrics, BibTeX citations, and Explorer links.">
+  <meta property="og:description" content="Directory of all six public Boylenet Labs repositories with diagrams, reproducibility tiers, BibTeX citations, and Explorer links.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Projects Index">
-  <meta name="twitter:description" content="Directory of all six public Boylenet Labs repositories with live metrics, BibTeX citations, and Explorer links.">
+  <meta name="twitter:description" content="Directory of all six public Boylenet Labs repositories with diagrams, reproducibility tiers, BibTeX citations, and Explorer links.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
 </head>
 <body data-base-prefix="../">
@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -55,40 +58,40 @@
       <p class="hero-copy">Six public open-source repositories spanning Turing GPU kernels, disaggregated KV-cache serving, Arrow Lake heterogeneous compute, USB-C kernel networking, multipath scheduling, and reproducibility/security gates.</p>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-          <article class="charter-card">
-            <div class="charter-num">Apache-2.0</div>
+          <article class="charter-card proj-accent-triad">
+            <div class="charter-num">Apache-2.0 · Partial / Hardware-Dependent</div>
             <h3><a href="./triad.html">Boylenet-Labs/triad →</a></h3>
             <p>Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.</p>
             <p><a class="btn-text-link" href="../explorer/index.html?group=triad-3node-scaling">Explorer view →</a></p>
           </article>
-          <article class="charter-card">
-            <div class="charter-num">Apache-2.0</div>
+          <article class="charter-card proj-accent-fabric">
+            <div class="charter-num">Apache-2.0 · Evidence-Verifiable</div>
             <h3><a href="./fabric.html">Boylenet-Labs/fabric →</a></h3>
-            <p>Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with &lt;=256 MiB CRC32C-verified MAGKV02 chunks.</p>
+            <p>Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.</p>
             <p><a class="btn-text-link" href="../explorer/index.html?group=fabric-gpu-codec-e2e">Explorer view →</a></p>
           </article>
-          <article class="charter-card">
-            <div class="charter-num">Apache-2.0</div>
+          <article class="charter-card proj-accent-turing">
+            <div class="charter-num">Apache-2.0 · Partial / Hardware-Dependent</div>
             <h3><a href="./turing.html">mcboyle/boylenet-turing →</a></h3>
             <p>Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.</p>
             <p><a class="btn-text-link" href="../explorer/index.html?group=fa-turing-t4-s8192">Explorer view →</a></p>
           </article>
-          <article class="charter-card">
-            <div class="charter-num">GPL-2.0-only</div>
+          <article class="charter-card proj-accent-usbc-net">
+            <div class="charter-num">GPL-2.0-only · Partial / Hardware-Dependent</div>
             <h3><a href="./usbc-net.html">mcboyle/boylenet-usbc-net →</a></h3>
             <p>In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.</p>
             <p><a class="btn-text-link" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Explorer view →</a></p>
           </article>
-          <article class="charter-card">
-            <div class="charter-num">GPL-2.0-only</div>
+          <article class="charter-card proj-accent-multipath">
+            <div class="charter-num">GPL-2.0-only · Partial / Hardware-Dependent</div>
             <h3><a href="./multipath.html">mcboyle/boylenet-multipath →</a></h3>
             <p>Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates.</p>
             <p><a class="btn-text-link" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Explorer view →</a></p>
           </article>
-          <article class="charter-card">
-            <div class="charter-num">MIT</div>
+          <article class="charter-card proj-accent-security-showcase">
+            <div class="charter-num">MIT · Reproduction-Ready</div>
             <h3><a href="./security-showcase.html">mcboyle/boylenet-security-showcase →</a></h3>
-            <p>Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, privacy/sanitization scanners, and Linux xhci_dbc Bugzilla #222348 RCA.</p>
+            <p>Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.</p>
             <p><a class="btn-text-link" href="../methodology.html">Explorer view →</a></p>
           </article>
     </div></div></section>
@@ -107,22 +110,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -134,5 +138,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

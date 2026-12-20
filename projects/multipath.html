@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -51,7 +54,7 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>GPL-2.0-only · Project Overview</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>GPL-2.0-only · Partial / Hardware-Dependent · Accent: Orange</span></div>
       <h1>mcboyle/boylenet-multipath</h1>
       <p class="hero-copy">Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates.</p>
       <div class="hero-cta">
@@ -61,31 +64,57 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
+      <div class="proj-diagram-card proj-accent-multipath">
+        <svg class="proj-diagram-svg" viewBox="0 0 760 112" role="img" aria-labelledby="diag-t-multipath diag-d-multipath">
+<title id="diag-t-multipath">mcboyle/boylenet-multipath Architecture Diagram</title>
+<desc id="diag-d-multipath">Asymmetric dual-path scheduler balancing USB-C and Ethernet legs with explicit backlog livelock recovery.</desc>
+<rect x="12" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-multipath)"/>
+<text x="94" y="49" text-anchor="middle" class="pd-title">USB-C Path</text>
+<text x="94" y="69" text-anchor="middle" class="pd-sub">3.4 / 2.2 Gbps</text>
+<line x1="176" y1="55" x2="202" y2="55" class="pd-arrow"/>
+<polygon points="196,50 202,55 196,60" fill="var(--proj-multipath)"/>
+<rect x="202" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-multipath)"/>
+<text x="284" y="49" text-anchor="middle" class="pd-title">Eth0 Path</text>
+<text x="284" y="69" text-anchor="middle" class="pd-sub">1000Mb/s MTU 9000</text>
+<line x1="366" y1="55" x2="392" y2="55" class="pd-arrow"/>
+<polygon points="386,50 392,55 386,60" fill="var(--proj-multipath)"/>
+<rect x="392" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-multipath)"/>
+<text x="474" y="49" text-anchor="middle" class="pd-title">usbc_blest v2</text>
+<text x="474" y="69" text-anchor="middle" class="pd-sub">4-Mode Scheduler</text>
+<line x1="556" y1="55" x2="582" y2="55" class="pd-arrow"/>
+<polygon points="576,50 582,55 576,60" fill="var(--proj-multipath)"/>
+<rect x="582" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-multipath)"/>
+<text x="664" y="49" text-anchor="middle" class="pd-title">Stall Guard</text>
+<text x="664" y="69" text-anchor="middle" class="pd-sub">Backlog Recovery</text>
+</svg>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
       <h2>Key Results (Click To Inspect Evidence)</h2>
       <div class="metric-grid">
-          <button class="metric-card" type="button" data-metric-id="mp-phys-v2-4-nobackup-v2_agg">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">MEASURED</span></div>
+          <button class="metric-card proj-accent-multipath" type="button" data-metric-id="mp-phys-v2-4-nobackup-v2_agg">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">4.322 Gbps</div>
             <div class="metric-title">MPTCP v2 Fixed v2_agg (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
             <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.253/0.5ms; negative control was 0.002 Gbps stall.</p>
             <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="mp-phys-v2-0-nobackup-default">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">MEASURED</span></div>
+          <button class="metric-card proj-accent-multipath" type="button" data-metric-id="mp-phys-v2-0-nobackup-default">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">4.314 Gbps</div>
             <div class="metric-title">MPTCP v2 Fixed default (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
             <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.234/0.59ms; negative control was 0.002 Gbps stall.</p>
             <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="mp-phys-v2-8-nobackup-v2_low_lat">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">MEASURED</span></div>
+          <button class="metric-card proj-accent-multipath" type="button" data-metric-id="mp-phys-v2-8-nobackup-v2_low_lat">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">4.312 Gbps</div>
             <div class="metric-title">MPTCP v2 Fixed v2_low_lat (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
             <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.254/0.549ms; negative control was 0.002 Gbps stall.</p>
             <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="mp-netns-asym-3-asym-usbc_blest">
-            <div class="metric-top"><span class="tag tag-teal">Synthetic Transport</span><span class="tag">MEASURED</span></div>
+          <button class="metric-card proj-accent-multipath" type="button" data-metric-id="mp-netns-asym-3-asym-usbc_blest">
+            <div class="metric-top"><span class="tag tag-teal">Synthetic Transport</span><span class="tag">Evidence-Verifiable</span></div>
             <div class="metric-value">3.2136 Gbps</div>
             <div class="metric-title">MPTCP Netns asym (usbc_blest)</div>
             <p class="metric-brief">Synthetic Linux network namespace emulation (tc/veth, not physical NIC); retransmits=55, rpc_p99=1.125ms.</p>
@@ -94,9 +123,9 @@
       </div>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Implements 4 runtime scheduling objective modes (agg, usbc_pref, low_lat, adaptive) with build-time BTF ABI verification, cgroup-v2 CO-RE eBPF transparent upgrade, and reproducible Linux netns emulation harnesses.</p></article>
-      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Physical 2-node USB-C 10G + 1000Mb/s MTU 9000 Ethernet active-active</li><li>Linux netns asymmetric emulation (Synthetic Transport)</li></ul></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>Against healthy stock MPTCP default (4.314 Gbps), v2_agg (4.322 Gbps) is +0.19% near-parity. Ubuntu 7.0.0-48 hits MPTCP backlog_list livelock without buffer/settle guard; pre-fix 0.002 Gbps stall is preserved separately as regression recovery; eth0 confirmed 1000Mb/s Duplex: Full MTU 9000 (not 2.5GbE); netns runs explicitly separated as Synthetic Transport.</p></article>
+      <article class="charter-card proj-accent-multipath"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Implements 4 runtime scheduling objective modes (agg, usbc_pref, low_lat, adaptive) with build-time BTF ABI verification, cgroup-v2 CO-RE eBPF transparent upgrade, and reproducible Linux netns emulation harnesses.</p></article>
+      <article class="charter-card proj-accent-multipath"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Physical 2-node USB-C 10G + 1000Mb/s MTU 9000 Ethernet active-active</li><li>Linux netns asymmetric emulation (Synthetic Transport)</li></ul></article>
+      <article class="charter-card proj-accent-multipath"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent</h3><p>netns suite is Evidence-Verifiable locally; physical active-active verification requires 2-node USB-C + 1000Mb/s MTU 9000 Ethernet.</p><p>Against healthy stock MPTCP default (4.314 Gbps), v2_agg (4.322 Gbps) is +0.19% near-parity. Ubuntu 7.0.0-48 hits MPTCP backlog_list livelock without buffer/settle guard; pre-fix 0.002 Gbps stall is preserved separately as regression recovery; eth0 confirmed 1000Mb/s Duplex: Full MTU 9000 (not 2.5GbE); netns runs explicitly separated as Synthetic Transport.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -125,22 +154,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -152,5 +182,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

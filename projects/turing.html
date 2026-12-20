@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -51,7 +54,7 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Project Overview</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Partial / Hardware-Dependent · Accent: Mint</span></div>
       <h1>mcboyle/boylenet-turing</h1>
       <p class="hero-copy">Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.</p>
       <div class="hero-cta">
@@ -61,31 +64,57 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
+      <div class="proj-diagram-card proj-accent-turing">
+        <svg class="proj-diagram-svg" viewBox="0 0 760 112" role="img" aria-labelledby="diag-t-turing diag-d-turing">
+<title id="diag-t-turing">mcboyle/boylenet-turing Architecture Diagram</title>
+<desc id="diag-d-turing">Three-way FlashAttention-Turing attribution pipeline alongside ExLlamaV3 crossover sweeps and 25GbE RoCEv2 transport tests.</desc>
+<rect x="12" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-turing)"/>
+<text x="94" y="49" text-anchor="middle" class="pd-title">Stock SDPA</text>
+<text x="94" y="69" text-anchor="middle" class="pd-sub">PyTorch 2.11 Base</text>
+<line x1="176" y1="55" x2="202" y2="55" class="pd-arrow"/>
+<polygon points="196,50 202,55 196,60" fill="var(--proj-turing)"/>
+<rect x="202" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-turing)"/>
+<text x="284" y="49" text-anchor="middle" class="pd-title">Upstream ssiu</text>
+<text x="284" y="69" text-anchor="middle" class="pd-sub">Speed Attribution</text>
+<line x1="366" y1="55" x2="392" y2="55" class="pd-arrow"/>
+<polygon points="386,50 392,55 386,60" fill="var(--proj-turing)"/>
+<rect x="392" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-turing)"/>
+<text x="474" y="49" text-anchor="middle" class="pd-title">Fork #1 Patched</text>
+<text x="474" y="69" text-anchor="middle" class="pd-sub">Safety &amp; Graph Fix</text>
+<line x1="556" y1="55" x2="582" y2="55" class="pd-arrow"/>
+<polygon points="576,50 582,55 576,60" fill="var(--proj-turing)"/>
+<rect x="582" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-turing)"/>
+<text x="664" y="49" text-anchor="middle" class="pd-title">RoCEv2 / P0-C</text>
+<text x="664" y="69" text-anchor="middle" class="pd-sub">2×25G &amp; 72 Shapes</text>
+</svg>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
       <h2>Key Results (Click To Inspect Evidence)</h2>
       <div class="metric-grid">
-          <button class="metric-card" type="button" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+          <button class="metric-card proj-accent-turing" type="button" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">3545.1 tok/s</div>
             <div class="metric-title">P0-A Qwen3-1.7B Prefill S=8192 (C_patched)</div>
-            <p class="metric-brief">Qwen3-1.7B E2E prefill S=8192 vs A_sdpa_eff baseline; FA calls/fwd=28, fallback=0, post temp=[75.0, 75.0]C, power=[34.57, 60.8]W, non_idle_throttles=[</p>
+            <p class="metric-brief">Qwen3-1.7B prefill S=8192 vs A_sdpa_eff baseline: 28 FlashAttention calls per forward pass (0 fallbacks), post temperature 75.0 °C, board power 34.57–60.8 W, NVML SwPowerCap reported.</p>
             <div class="metric-foot"><span class="mono">8b8cdd818f…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="p1b-roce-ib-clean_pair1_pair2">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+          <button class="metric-card proj-accent-turing" type="button" data-metric-id="p1b-roce-ib-clean_pair1_pair2">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">49.6662 Gbps</div>
             <div class="metric-title">P1-B RoCEv2 ib_write_bw Clean Dual-Pair (median HW Gbps)</div>
             <p class="metric-brief">Common-window HW counters over 2×25GbE (50 Gbps nominal); tx_max=49.7037 Gbps, rx_max=49.7048 Gbps, line_efficiency=99.33%.</p>
             <div class="metric-foot"><span class="mono">ddbb8de405…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="p0a-e2e-pf-2080ti-s8192-a_sdpa">
-            <div class="metric-top"><span class="tag tag-teal">Skipped (VRAM Guard)</span><span class="tag">MEASURED</span></div>
+          <button class="metric-card proj-accent-turing" type="button" data-metric-id="p0a-e2e-pf-2080ti-s8192-a_sdpa">
+            <div class="metric-top"><span class="tag tag-teal">Skipped (VRAM Guard)</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">Unavailable (tok/s)</div>
             <div class="metric-title">P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</div>
-            <p class="metric-brief">SKIPPED_VRAM_SPILL guard triggered: SDPA backend=MATH; est O(S^2) attn buffers 6144.0 MiB &gt; 85% free VRAM 6745.0 MiB</p>
+            <p class="metric-brief">VRAM safety guard triggered: SDPA backend=MATH; est O(S^2) attn buffers 6144.0 MiB &gt; 85% free VRAM 6745.0 MiB</p>
             <div class="metric-foot"><span class="mono">0a313756b4…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="p1b-roce-kv-crc32c-sustained">
-            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+          <button class="metric-card proj-accent-turing" type="button" data-metric-id="p1b-roce-kv-crc32c-sustained">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div>
             <div class="metric-value">14.3772 Gbps</div>
             <div class="metric-title">P1-B RoCEv2 KV Transfer + CRC32C Sustained (4 GiB)</div>
             <p class="metric-brief">End-to-end CPU-staged KV transfer with CRC32C verification across contended dual-pair window; lower than raw ib_write_bw due to staging/CRC.</p>
@@ -94,9 +123,9 @@
       </div>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Provides inline-PTX m16n8k8 sparse attention (working around Triton 3.x scalar-FMA lowering on sm_75), randomized 3-way attribution isolating upstream ssiu speedups from Fork #1 correctness fixes, 72-shape ExLlamaV3 GEMM sweeps, and synchronized dual-pair RoCEv2 common-window measurements.</p></article>
-      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Tesla T4 (sm_75, 16 GiB)</li><li>RTX 2080 Ti (sm_75, 11 GiB)</li><li>Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric</li></ul></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>SageAttention INT8 QK + FP16 PV caps at 1.29× kernel ceiling (NO-GO); 22/23 FA-Turing T4 rows saw SwPowerCap; SDPA Math triggers VRAM-guard skips at S=8192/16384 on RTX 2080 Ti.</p></article>
+      <article class="charter-card proj-accent-turing"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Provides inline-PTX m16n8k8 sparse attention (working around Triton 3.x scalar-FMA lowering on sm_75), randomized 3-way attribution isolating upstream ssiu speedups from Fork #1 correctness fixes, 72-shape ExLlamaV3 GEMM sweeps, and synchronized dual-pair RoCEv2 common-window measurements.</p></article>
+      <article class="charter-card proj-accent-turing"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Tesla T4 (sm_75, 16 GiB)</li><li>RTX 2080 Ti (sm_75, 11 GiB)</li><li>Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric</li></ul></article>
+      <article class="charter-card proj-accent-turing"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent</h3><p>Requires Turing (sm_75) GPU or dual-pair 25GbE ConnectX-4 Lx hardware to rerun live measurements.</p><p>SageAttention INT8 QK + FP16 PV caps at 1.29× kernel ceiling (NO-GO); 76 original T4 ≥80 °C trials rejected &amp; rerun cool, with residual SwPowerCap disclosed on 22/23 T4 rows; SDPA Math triggers VRAM-guard skips at S=8192/16384 on RTX 2080 Ti.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -125,22 +154,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -152,5 +182,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

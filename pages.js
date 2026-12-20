@@ -89,13 +89,17 @@
   var basePrefix = document.body.dataset.basePrefix || "./";
   document.querySelectorAll("[data-metric-id]").forEach(function (node) {
     node.addEventListener("click", function () {
-      if (window.BoylenetEvidenceDrawer) {
+      var metricNodes = document.querySelectorAll("[data-metric-id]");
+  var hasEvidenceParam = /[?&]evidence=/.test(window.location.search || "");
+  if (window.BoylenetEvidenceDrawer && (metricNodes.length > 0 || hasEvidenceParam)) {
         window.BoylenetEvidenceDrawer.open(node.dataset.metricId, node);
       }
     });
   });
 
-  if (window.BoylenetEvidenceDrawer) {
+  var metricNodes = document.querySelectorAll("[data-metric-id]");
+  var hasEvidenceParam = /[?&]evidence=/.test(window.location.search || "");
+  if (window.BoylenetEvidenceDrawer && (metricNodes.length > 0 || hasEvidenceParam)) {
     fetch(basePrefix + "data/validated_catalog.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (catalog) {
