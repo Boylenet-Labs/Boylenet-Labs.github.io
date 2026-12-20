@@ -1,4 +1,7 @@
-/* Boylenet Labs Interactive Benchmarks Explorer — Strict Comparable Groups + Shared Evidence Drawer */
+/* Boylenet Labs Interactive Benchmarks Explorer V2.1
+ * Zero-origin charts, mean-vs-trial separation, distinct outcome/type encoding,
+ * stacked mobile bars (320-430px), SVG/PNG export, shareable URLs.
+ */
 (() => {
   "use strict";
 
@@ -13,6 +16,26 @@
     INCONCLUSIVE: "Inconclusive",
   };
 
+  const READABLE_TITLES = {
+    "triad-1node-sync-embed-mean": "Single-node mean (Arrow Lake A/B/C)",
+    "triad-3node-sync-embed-mean": "Three-node mean (Arrow Lake cluster)",
+    "triad-3node-sync-embed-t1": "Three-node Trial 1 (A then 3-node)",
+    "triad-3node-sync-embed-t2": "Three-node Trial 2 (3-node then B)",
+    "triad-3node-sync-embed-t3": "Three-node Trial 3 (C then 3-node)",
+    "mp-phys-v2-0-nobackup-default": "Stock MPTCP default (fwd, no-backup)",
+    "mp-phys-v2-1-nobackup-default": "Stock MPTCP default (rev, no-backup)",
+    "mp-phys-v2-2-nobackup-usbc_blest_v1": "usbc_blest v1 (fwd, no-backup)",
+    "mp-phys-v2-3-nobackup-usbc_blest_v1": "usbc_blest v1 (rev, no-backup)",
+    "mp-phys-v2-4-nobackup-v2_agg": "usbc_blest v2_agg (fwd, no-backup)",
+    "mp-phys-v2-5-nobackup-v2_agg": "usbc_blest v2_agg (rev, no-backup)",
+    "mp-phys-v2-6-nobackup-v2_usbc_pref": "usbc_blest v2_usbc_pref (fwd, no-backup)",
+    "mp-phys-v2-7-nobackup-v2_usbc_pref": "usbc_blest v2_usbc_pref (rev, no-backup)",
+    "mp-phys-v2-8-nobackup-v2_low_lat": "usbc_blest v2_low_lat (fwd, no-backup)",
+    "mp-phys-v2-9-nobackup-v2_low_lat": "usbc_blest v2_low_lat (rev, no-backup)",
+    "mp-phys-v2-10-nobackup-v2_adaptive": "usbc_blest v2_adaptive (fwd, no-backup)",
+    "mp-phys-v2-11-nobackup-v2_adaptive": "usbc_blest v2_adaptive (rev, no-backup)",
+  };
+
   const state = {
     catalog: null,
     groupsById: new Map(),
@@ -22,6 +45,7 @@
     project: "",
     silicon: "",
     workload: "",
+    showTrials: false,
     statuses: {
       MEASURED: true,
       SYNTHETIC_TRANSPORT: true,
@@ -67,30 +91,117 @@
     return typeof v === "number" && Number.isFinite(v);
   }
 
+  function displayTitle(e) {
+    if (READABLE_TITLES[e.id]) return READABLE_TITLES[e.id];
+    if (e.readable_title) return e.readable_title;
+    return String(e.title || e.id)
+      .replace(/node-a_to_node-b_usbc3\.4G_eth1G/g, "fwd")
+      .replace(/node-b_to_node-a_usbc2\.2G_eth1G/g, "rev");
+  }
+
+  function displayUnit(u) {
+    return u === "sent/s" ? "sentences/s" : String(u || "");
+  }
+
   function fmtExact(v, unit) {
     if (!isFiniteNum(v)) return "—";
     if (unit === "sent/s") return v.toFixed(2);
+    if (unit === "Gbps") return v.toFixed(3);
     return Number.isInteger(v) ? String(v) : String(v);
   }
 
   function fmtDelta(e) {
     const v = e.speedup_or_delta;
+    if (e.id === "triad-1node-sync-embed-mean") return "1.00× (baseline)";
     if (!isFiniteNum(v)) return "—";
     const k = (e.meta && e.meta.comparison_kind) || "";
     if (k.includes("pct")) return `${v > 0 ? "+" : ""}${v.toFixed(2)}%`;
-    return `${v.toFixed(v >= 10 ? 2 : 3)}×`;
+    const ratio = `${v.toFixed(v >= 10 ? 2 : 3)}×`;
+    const eff = (e.meta && e.meta.embed_efficiency_pct_of_3x) || e.scaling_efficiency_pct;
+    if (isFiniteNum(eff)) return `${ratio} (${eff.toFixed(2)}% of 3×)`;
+    return ratio;
+  }
+
+  function isTrialEntry(e) {
+    return Boolean(e.is_trial) || /^triad-3node-sync-embed-t[123]$/.test(e.id);
+  }
+
+  function classifyVisual(e) {
+    const isSynthetic = e.status_tag === "SYNTHETIC_TRANSPORT";
+    const isBaseline =
+      e.id === "triad-1node-sync-embed-mean" ||
+      e.id === "mp-phys-v2-0-nobackup-default" ||
+      e.id === "mp-phys-v2-1-nobackup-default" ||
+      /-a_sdpa$|-baseline$/.test(e.id);
+
+    if (e.status_tag === "NEGATIVE_RESULT") {
+      return { role: "regression", label: "Negative", fillClass: "fill-orange", colorKey: "orange", isSynthetic, badgeCls: "st-NEGATIVE_RESULT" };
+    }
+    if (e.status_tag === "SKIPPED_VRAM_SPILL" || e.status_tag === "INCONCLUSIVE") {
+      return { role: "inconclusive", label: HUMAN_STATUS[e.status_tag], fillClass: "fill-gray", colorKey: "gray", isSynthetic, badgeCls: `st-${e.status_tag}` };
+    }
+    if (isBaseline) {
+      return { role: "baseline", label: "Baseline", fillClass: "fill-purple", colorKey: "purple", isSynthetic, badgeCls: "st-baseline" };
+    }
+    if (isSynthetic) {
+      return { role: "synthetic", label: "Synthetic", fillClass: "fill-synthetic", colorKey: "purple", isSynthetic: true, badgeCls: "st-SYNTHETIC_TRANSPORT" };
+    }
+    const improved = isFiniteNum(e.speedup_or_delta) && e.speedup_or_delta > 1.001;
+    return {
+      role: improved ? "improvement" : "measured",
+      label: improved ? "Improvement" : "Measured",
+      fillClass: "fill-mint",
+      colorKey: "mint",
+      isSynthetic: false,
+      badgeCls: "st-improvement",
+    };
+  }
+
+  function niceAxisMax(rawMax) {
+    const m = Math.max(rawMax, 0.0001);
+    const exp = Math.floor(Math.log10(m));
+    const base = Math.pow(10, exp);
+    const frac = m / base;
+    const nice = frac <= 1 ? 1 : frac <= 2 ? 2 : frac <= 4 ? 4 : frac <= 5 ? 5 : frac <= 8 ? 8 : 10;
+    return nice * base;
+  }
+
+  function niceTicks(axisMax) {
+    if (axisMax === 800) return [0, 200, 400, 600, 800];
+    return [0, axisMax * 0.25, axisMax * 0.5, axisMax * 0.75, axisMax];
+  }
+
+  function fmtTick(t, axisMax) {
+    if (t === 0) return "0";
+    if (axisMax >= 10) return Number.isInteger(Math.round(t * 100) / 100) ? String(Math.round(t)) : t.toFixed(1);
+    return t.toFixed(2);
   }
 
   function themeColors() {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     return {
+      bg: isLight ? "#ffffff" : "#0b1022",
       ink: isLight ? "#0c1224" : "#f1f5ff",
       muted: isLight ? "#33405c" : "#b3c0dc",
       mint: isLight ? "#046b58" : "#74e7c7",
       purple: isLight ? "#4934bd" : "#9aa7ff",
       orange: isLight ? "#b03a07" : "#ff8a34",
+      gray: isLight ? "#4b5875" : "#9aa5bc",
       grid: isLight ? "rgba(12,18,36,0.14)" : "rgba(179,192,220,0.2)",
     };
+  }
+
+  function hasActiveFilters() {
+    return (
+      state.activeGroup !== "triad-3node-scaling" ||
+      state.hwChip !== "" ||
+      state.search.trim() !== "" ||
+      state.project !== "" ||
+      state.silicon !== "" ||
+      state.workload !== "" ||
+      state.showTrials ||
+      !Object.values(state.statuses).every(Boolean)
+    );
   }
 
   function syncUrl() {
@@ -101,6 +212,8 @@
       else u.searchParams.delete("hw");
       if (state.search) u.searchParams.set("q", state.search);
       else u.searchParams.delete("q");
+      if (state.showTrials) u.searchParams.set("trials", "1");
+      else u.searchParams.delete("trials");
       u.searchParams.set("m", state.statuses.MEASURED ? "1" : "0");
       u.searchParams.set("syn", state.statuses.SYNTHETIC_TRANSPORT ? "1" : "0");
       u.searchParams.set("neg", state.statuses.NEGATIVE_RESULT ? "1" : "0");
@@ -116,10 +229,10 @@
     const p = new URLSearchParams(window.location.search);
     if (p.has("group")) state.activeGroup = p.get("group") || "all";
     if (p.has("hw")) state.hwChip = p.get("hw") || "";
+    if (p.get("trials") === "1") state.showTrials = true;
     const q = p.get("q") || p.get("search") || "";
     if (q) {
       state.search = q;
-      // If user lands via ?search=<id> without explicit group, show all rows matching!
       if (!p.has("group")) state.activeGroup = "all";
     }
     const boolParam = (key, stKey) => {
@@ -147,7 +260,7 @@
       const cnt = entries.filter((e) => e.comparison_group === g.id).length;
       gSel.appendChild(el("option", { value: g.id }, `${g.title} (${cnt})`));
     }
-    gSel.appendChild(el("option", { value: "all" }, `All ${entries.length} Results (Table Only)`));
+    gSel.appendChild(el("option", { value: "all" }, `All ${entries.length} Results (Table View)`));
     gSel.value = state.groupsById.has(state.activeGroup) || state.activeGroup === "all"
       ? state.activeGroup
       : "triad-3node-scaling";
@@ -164,6 +277,7 @@
     fillSelect("filter-workload", [...new Set(entries.map((e) => e.workload_class))].sort(), "All Workloads");
 
     document.getElementById("filter-search").value = state.search;
+    document.getElementById("chk-show-trials").checked = state.showTrials;
     syncChipUI();
     syncOutcomeUI();
   }
@@ -182,6 +296,10 @@
     document.getElementById("chk-negative").checked = state.statuses.NEGATIVE_RESULT;
     document.getElementById("chk-skipped").checked = state.statuses.SKIPPED_VRAM_SPILL;
     document.getElementById("chk-inconclusive").checked = state.statuses.INCONCLUSIVE;
+    document.getElementById("chk-show-trials").checked = state.showTrials;
+
+    const topReset = document.getElementById("btn-reset-top");
+    if (topReset) topReset.classList.toggle("hidden", !hasActiveFilters());
 
     for (const btn of document.querySelectorAll(".kpi-card[data-kpi-filter]")) {
       const f = btn.dataset.kpiFilter;
@@ -189,10 +307,6 @@
       btn.setAttribute("aria-pressed", state.statuses[f] ? "true" : "false");
     }
 
-    const negShown =
-      (state.statuses.NEGATIVE_RESULT ? 48 : 0) +
-      (state.statuses.SKIPPED_VRAM_SPILL ? 3 : 0) +
-      (state.statuses.INCONCLUSIVE ? 22 : 0);
     const allCounts = (state.catalog && state.catalog.summary && state.catalog.summary.by_status) || {};
     const liveNegShown =
       (state.statuses.NEGATIVE_RESULT ? (allCounts.NEGATIVE_RESULT || 0) : 0) +
@@ -204,8 +318,8 @@
       (allCounts.INCONCLUSIVE || 0);
     document.getElementById("active-filter-badge").textContent =
       liveNegShown === liveNegTot
-        ? `All ${liveNegTot || negShown} non-positive outcomes shown`
-        : `${liveNegShown} of ${liveNegTot} non-positive outcomes shown`;
+        ? `All ${liveNegTot} non-positive shown`
+        : `${liveNegShown} of ${liveNegTot} non-positive shown`;
   }
 
   function updateCatalogCounts() {
@@ -232,12 +346,14 @@
     return (state.catalog.entries || []).filter((e) => {
       if (!state.statuses[e.status_tag]) return false;
       if (state.activeGroup !== "all" && e.comparison_group !== state.activeGroup) return false;
+      // Hide constituent trials when in a summary comparison group unless toggled on!
+      if (!state.showTrials && state.activeGroup !== "all" && isTrialEntry(e)) return false;
       if (state.project && e.project !== state.project) return false;
       if (state.silicon && e.silicon !== state.silicon) return false;
       if (state.workload && e.workload_class !== state.workload) return false;
       if (hw && !`${e.silicon} ${e.title}`.toLowerCase().includes(hw)) return false;
       if (q) {
-        const hay = `${e.id} ${e.title} ${e.silicon} ${e.project} ${e.workload_class} ${e.codec_or_precision} ${e.caveats} ${e.receipt_source} ${e.human_status}`.toLowerCase();
+        const hay = `${e.id} ${displayTitle(e)} ${e.title} ${e.silicon} ${e.project} ${e.workload_class} ${e.codec_or_precision} ${e.caveats} ${e.receipt_source} ${e.human_status}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -260,28 +376,40 @@
   function renderChart(rows) {
     const svg = document.getElementById("bar-chart");
     const wrap = document.getElementById("chart-wrap");
+    const mobileList = document.getElementById("mobile-bars-list");
     const paused = document.getElementById("chart-paused");
+    const emptyBox = document.getElementById("chart-empty");
     const metaBanner = document.getElementById("group-meta-banner");
+    const trialsNote = document.getElementById("gm-trials-note");
     const titleEl = document.getElementById("chart-title");
     const capEl = document.getElementById("chart-caption");
+    const dirBadge = document.getElementById("chart-direction-badge");
     clearNode(svg);
+    clearNode(mobileList);
 
     const activeGroupObj = state.groupsById.get(state.activeGroup);
     const distinctGroups = [...new Set(rows.map((r) => r.comparison_group).filter(Boolean))];
     const distinctUnits = [...new Set(rows.map((r) => r.primary_unit))];
     const isHomogeneous = Boolean(activeGroupObj) && distinctUnits.length <= 1;
 
-    if (!isHomogeneous || rows.length === 0) {
+    if (rows.length === 0) {
       wrap.classList.add("hidden");
+      mobileList.classList.add("hidden");
       metaBanner.classList.add("hidden");
-      if (rows.length === 0) {
-        paused.classList.add("hidden");
-        titleEl.textContent = "Comparison Chart";
-        capEl.textContent = "No matching results for current filters.";
-        return;
-      }
+      paused.classList.add("hidden");
+      emptyBox.classList.remove("hidden");
+      titleEl.textContent = "Comparison Chart";
+      capEl.textContent = "No matching results for current filters.";
+      return;
+    }
+    emptyBox.classList.add("hidden");
+
+    if (!isHomogeneous) {
+      wrap.classList.add("hidden");
+      mobileList.classList.add("hidden");
+      metaBanner.classList.add("hidden");
       titleEl.textContent = "Comparison Chart (Paused)";
-      capEl.textContent = "Heterogeneous workloads or units selected — pick a comparable group below to plot safely.";
+      capEl.textContent = "Heterogeneous workloads or units selected — pick a compatible group below to plot safely.";
       paused.classList.remove("hidden");
       const btns = document.getElementById("paused-group-buttons");
       clearNode(btns);
@@ -306,122 +434,110 @@
 
     paused.classList.add("hidden");
     wrap.classList.remove("hidden");
+    mobileList.classList.remove("hidden");
     metaBanner.classList.remove("hidden");
+    const unitLbl = displayUnit(activeGroupObj.unit);
+    const higherBetter = activeGroupObj.higher_is_better !== false && rows[0].higher_is_better !== false;
+    dirBadge.textContent = higherBetter ? "Higher is better" : "Lower is better";
     titleEl.textContent = activeGroupObj.title;
-    capEl.textContent = `${rows.length} comparable results (${activeGroupObj.unit}). Click or press Enter on any bar to open full evidence.`;
+    capEl.textContent = `${rows.length} compatible results (${unitLbl}). Zero-origin scale — click or press Enter to inspect evidence.`;
     document.getElementById("gm-varies").textContent = activeGroupObj.varying_dimension;
     document.getElementById("gm-fixed").textContent = activeGroupObj.fixed_conditions;
+
+    const groupHasHiddenTrials = (state.catalog.entries || []).some(
+      (e) => e.comparison_group === activeGroupObj.id && isTrialEntry(e)
+    );
+    trialsNote.classList.toggle("hidden", !(groupHasHiddenTrials && !state.showTrials));
 
     const plottable = rows.filter((r) => isFiniteNum(r.primary_metric));
     if (!plottable.length) {
       wrap.classList.add("hidden");
+      mobileList.classList.add("hidden");
       return;
     }
 
-    const col = themeColors();
-    const labelW = 470;
-    const rightPad = 148;
-    const plotW = 400;
-    const width = labelW + plotW + rightPad;
-    const rowH = 40;
-    const top = 26;
-    const height = top + plottable.length * rowH + 34;
+    // Strictly ZERO-ORIGIN rounded axis!
+    const rawMax = Math.max(...plottable.map((r) => r.primary_metric));
+    const axisMax = niceAxisMax(rawMax * 1.04);
+    const ticks = niceTicks(axisMax);
 
-    const vals = plottable.map((r) => r.primary_metric);
-    plottable.forEach((r) => {
-      if (isFiniteNum(r.baseline_metric)) vals.push(r.baseline_metric);
-    });
-    const maxV = Math.max(...vals, 0.001) * 1.06;
-    const xOf = (v) => labelW + (Math.max(0, v) / maxV) * plotW;
+    // Desktop SVG
+    const col = themeColors();
+    const labelW = 300;
+    const rightPad = 290;
+    const plotW = 410;
+    const width = labelW + plotW + rightPad;
+    const rowH = 44;
+    const top = 26;
+    const height = top + plottable.length * rowH + 38;
+    const xOf = (v) => labelW + (Math.max(0, v) / axisMax) * plotW;
 
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.setAttribute("data-chart-type", "bar");
+    svg.setAttribute("data-axis-min", "0");
+    svg.setAttribute("data-axis-max", String(axisMax));
+    svg.setAttribute("data-direction", higherBetter ? "higher-is-better" : "lower-is-better");
 
-    // Grid ticks
-    [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
-      const tv = f * maxV;
+    ticks.forEach((tv) => {
       const tx = xOf(tv);
-      svg.appendChild(svgEl("line", { x1: tx, y1: top - 6, x2: tx, y2: height - 26, stroke: col.grid, "stroke-dasharray": "3 3" }));
-      svg.appendChild(svgEl("text", { x: tx, y: height - 10, "text-anchor": "middle", fill: col.muted, "font-size": 11, "font-family": "ui-monospace, monospace" }, tv >= 100 ? tv.toFixed(0) : tv.toFixed(2)));
+      svg.appendChild(svgEl("line", {
+        x1: tx, y1: top - 6, x2: tx, y2: height - 28,
+        stroke: tv === 0 ? col.ink : col.grid,
+        "stroke-width": tv === 0 ? 1.5 : 1,
+        "stroke-dasharray": tv === 0 ? "" : "3 3",
+      }));
+      svg.appendChild(svgEl("text", {
+        x: tx, y: height - 10, "text-anchor": "middle",
+        fill: col.muted, "font-size": 11, "font-family": "ui-monospace, monospace",
+      }, fmtTick(tv, axisMax)));
     });
 
     plottable.forEach((entry, idx) => {
       const y = top + idx * rowH;
-      const barColor =
-        entry.status_tag === "NEGATIVE_RESULT"
-          ? col.orange
-          : entry.status_tag === "SYNTHETIC_TRANSPORT" || entry.status_tag === "SKIPPED_VRAM_SPILL"
-            ? col.purple
-            : col.mint;
+      const cls = classifyVisual(entry);
+      const barCol = col[cls.colorKey] || col.mint;
+      const ttl = displayTitle(entry);
 
       const g = svgEl("g", {
         class: "chart-bar-group",
         tabindex: "0",
         role: "button",
         "data-metric-id": entry.id,
-        "aria-label": `Inspect ${entry.title}: ${fmtExact(entry.primary_metric)} ${entry.primary_unit}`,
+        "aria-label": `Inspect ${ttl}: ${fmtExact(entry.primary_metric, entry.primary_unit)} ${unitLbl}`,
       });
 
-      // Full readable label (never clipped!)
       const lblNode = svgEl("text", {
-        x: labelW - 14,
-        y: y + 18,
-        "text-anchor": "end",
-        fill: col.ink,
-        "font-size": 12,
-        "font-weight": 600,
-      });
-      if (entry.title.length > 56) {
-        const splitIdx = entry.title.lastIndexOf(" ", 52);
-        const cut = splitIdx > 20 ? splitIdx : 52;
-        lblNode.setAttribute("y", String(y + 12));
-        lblNode.appendChild(svgEl("tspan", { x: labelW - 14, dy: "0" }, entry.title.slice(0, cut)));
-        lblNode.appendChild(svgEl("tspan", { x: labelW - 14, dy: "14" }, entry.title.slice(cut).trim()));
-      } else {
-        lblNode.textContent = entry.title;
-      }
+        x: labelW - 14, y: y + 19, "text-anchor": "end",
+        fill: col.ink, "font-size": 12.5, "font-weight": 650,
+      }, ttl.length > 44 ? `${ttl.slice(0, 42)}…` : ttl);
       g.appendChild(lblNode);
 
-      const bw = Math.max(4, xOf(entry.primary_metric) - labelW);
-      g.appendChild(
-        svgEl("rect", {
-          x: labelW,
-          y: y + 4,
-          width: bw,
-          height: 20,
-          rx: 4,
-          fill: barColor,
-          class: "chart-bar-rect",
-        })
-      );
+      const bw = Math.max(2, (entry.primary_metric / axisMax) * plotW);
+      g.appendChild(svgEl("rect", {
+        x: labelW,
+        y: y + 5,
+        width: bw.toFixed(2),
+        height: 22,
+        rx: 4,
+        fill: cls.isSynthetic ? "transparent" : barCol,
+        stroke: barCol,
+        "stroke-width": cls.isSynthetic ? 2 : 0,
+        "stroke-dasharray": cls.isSynthetic ? "6 3" : "",
+        class: "chart-bar-rect",
+        "data-bar-value": String(entry.primary_metric),
+        "data-bar-role": cls.role,
+      }));
 
-      if (isFiniteNum(entry.baseline_metric)) {
-        const bx = xOf(entry.baseline_metric);
-        g.appendChild(
-          svgEl("line", {
-            x1: bx,
-            y1: y + 1,
-            x2: bx,
-            y2: y + 27,
-            stroke: col.ink,
-            "stroke-width": 2,
-          })
-        );
-      }
-
-      g.appendChild(
-        svgEl(
-          "text",
-          {
-            x: xOf(entry.primary_metric) + 10,
-            y: y + 18,
-            fill: col.ink,
-            "font-size": 12,
-            "font-weight": 700,
-            "font-family": "ui-monospace, monospace",
-          },
-          `${fmtExact(entry.primary_metric, entry.primary_unit)} ${entry.primary_unit}`
-        )
-      );
+      const valTxt = `${fmtExact(entry.primary_metric, entry.primary_unit)} ${unitLbl}`;
+      const deltaTxt = fmtDelta(entry);
+      g.appendChild(svgEl("text", {
+        x: labelW + plotW + 14,
+        y: y + 19,
+        fill: col.ink,
+        "font-size": 12,
+        "font-weight": 700,
+        "font-family": "ui-monospace, monospace",
+      }, deltaTxt !== "—" && deltaTxt !== "1.00× (baseline)" ? `${valTxt} · ${deltaTxt.replace(" of 3×", "")}` : valTxt));
 
       g.addEventListener("click", () => window.BoylenetEvidenceDrawer.open(entry.id, g));
       g.addEventListener("keydown", (ev) => {
@@ -431,6 +547,41 @@
         }
       });
       svg.appendChild(g);
+
+      // Mobile stacked card (100% visible zero-origin bar, zero horizontal scroll!)
+      const card = el("div", {
+        class: `m-bar-card${cls.isSynthetic ? " is-synthetic" : ""}`,
+        "data-metric-id": entry.id,
+      });
+      card.appendChild(el("p", { class: "m-bar-title" }, ttl));
+      const metricsRow = el("div", { class: "m-bar-metrics" });
+      metricsRow.appendChild(el("span", { class: "m-bar-val" }, `${fmtExact(entry.primary_metric, entry.primary_unit)} ${unitLbl}`));
+      if (deltaTxt !== "—") {
+        metricsRow.appendChild(el("span", { class: "m-bar-ratio" }, deltaTxt));
+      }
+      card.appendChild(metricsRow);
+
+      const metaRow = el("div", { class: "m-bar-meta" });
+      metaRow.appendChild(el("span", { class: `st-badge ${cls.badgeCls}` }, cls.label));
+      metaRow.appendChild(el("span", { class: "st-badge" }, cls.isSynthetic ? "Synthetic / netns" : "Real hardware"));
+      card.appendChild(metaRow);
+
+      const track = el("div", { class: "m-bar-track", "data-axis-min": "0", "data-axis-max": String(axisMax) });
+      const pct = Math.max(1, (entry.primary_metric / axisMax) * 100);
+      const fill = el("div", { class: `m-bar-fill ${cls.fillClass}`, "data-bar-value": String(entry.primary_metric) });
+      fill.style.width = `${pct.toFixed(2)}%`;
+      track.appendChild(fill);
+      card.appendChild(track);
+
+      const axisRow = el("div", { class: "m-bar-axis" });
+      axisRow.appendChild(el("span", null, "0"));
+      axisRow.appendChild(el("span", null, `${fmtTick(axisMax, axisMax)} ${unitLbl}`));
+      card.appendChild(axisRow);
+
+      const actBtn = el("button", { type: "button", class: "m-bar-action" }, "Inspect evidence →");
+      actBtn.addEventListener("click", () => window.BoylenetEvidenceDrawer.open(entry.id, actBtn));
+      card.appendChild(actBtn);
+      mobileList.appendChild(card);
     });
   }
 
@@ -446,11 +597,12 @@
 
     for (const entry of slice) {
       const tr = el("tr", { tabindex: "0", "data-metric-id": entry.id });
+      const cls = classifyVisual(entry);
 
       const cmpTd = el("td", { class: "col-cmp" });
       const chk = el("input", {
         type: "checkbox",
-        "aria-label": `Select ${entry.title} for side-by-side comparison`,
+        "aria-label": `Select ${displayTitle(entry)} for side-by-side comparison`,
       });
       chk.checked = state.compareIds.includes(entry.id);
       chk.addEventListener("click", (ev) => ev.stopPropagation());
@@ -471,16 +623,16 @@
       tr.appendChild(cmpTd);
 
       const titleTd = el("td", { class: "cell-title" });
-      titleTd.appendChild(el("strong", null, entry.title));
+      titleTd.appendChild(el("strong", null, displayTitle(entry)));
       titleTd.appendChild(el("span", { class: "cell-id" }, entry.id));
       tr.appendChild(titleTd);
       tr.appendChild(el("td", null, entry.project));
       tr.appendChild(el("td", null, entry.silicon));
       const stTd = el("td");
-      stTd.appendChild(el("span", { class: `st-badge st-${entry.status_tag}` }, HUMAN_STATUS[entry.status_tag] || entry.status_tag));
+      stTd.appendChild(el("span", { class: `st-badge ${cls.badgeCls}` }, HUMAN_STATUS[entry.status_tag] || entry.status_tag));
       tr.appendChild(stTd);
-      tr.appendChild(el("td", { class: "num" }, isFiniteNum(entry.primary_metric) ? `${fmtExact(entry.primary_metric)} ${entry.primary_unit}` : "—"));
-      tr.appendChild(el("td", { class: "num" }, isFiniteNum(entry.baseline_metric) ? `${fmtExact(entry.baseline_metric)} ${entry.primary_unit}` : "—"));
+      tr.appendChild(el("td", { class: "num" }, isFiniteNum(entry.primary_metric) ? `${fmtExact(entry.primary_metric, entry.primary_unit)} ${displayUnit(entry.primary_unit)}` : "—"));
+      tr.appendChild(el("td", { class: "num" }, isFiniteNum(entry.baseline_metric) ? `${fmtExact(entry.baseline_metric, entry.primary_unit)} ${displayUnit(entry.primary_unit)}` : "—"));
       tr.appendChild(el("td", { class: "num" }, fmtDelta(entry)));
       tr.appendChild(el("td", null, entry.power_basis || "N/A"));
 
@@ -528,12 +680,12 @@
       const e = byId.get(id);
       if (!e) continue;
       const col = el("div", { class: "cmp-col" });
-      col.appendChild(el("h3", null, e.title));
+      col.appendChild(el("h3", null, displayTitle(e)));
       const dl = el("dl");
       [
         ["ID", e.id],
         ["Outcome", HUMAN_STATUS[e.status_tag] || e.status_tag],
-        ["Primary", isFiniteNum(e.primary_metric) ? `${fmtExact(e.primary_metric)} ${e.primary_unit}` : "Unavailable"],
+        ["Primary", isFiniteNum(e.primary_metric) ? `${fmtExact(e.primary_metric, e.primary_unit)} ${displayUnit(e.primary_unit)}` : "Unavailable"],
         ["Baseline", e.baseline || "Unavailable"],
         ["Scaling / Δ", fmtDelta(e)],
         ["Hardware", e.silicon],
@@ -557,6 +709,63 @@
   function closeCompareModal() {
     document.getElementById("cmp-backdrop").classList.add("hidden");
     document.getElementById("cmp-modal").classList.add("hidden");
+  }
+
+  function serializeChartSvg() {
+    const svg = document.getElementById("bar-chart");
+    if (!svg || !svg.firstChild) return null;
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", SVG_NS);
+    const vb = (clone.getAttribute("viewBox") || "0 0 1000 200").split(/\s+/).map(Number);
+    clone.setAttribute("width", String(vb[2] || 1000));
+    clone.setAttribute("height", String(vb[3] || 200));
+    const bg = document.createElementNS(SVG_NS, "rect");
+    bg.setAttribute("width", "100%");
+    bg.setAttribute("height", "100%");
+    bg.setAttribute("fill", themeColors().bg);
+    clone.insertBefore(bg, clone.firstChild);
+    return new XMLSerializer().serializeToString(clone);
+  }
+
+  function exportChartSvg() {
+    const data = serializeChartSvg();
+    if (!data) return;
+    const blob = new Blob([data], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = el("a", { href: url, download: `boylenet_${state.activeGroup}.svg` });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportChartPng() {
+    const data = serializeChartSvg();
+    if (!data) return;
+    const svg = document.getElementById("bar-chart");
+    const vb = (svg.getAttribute("viewBox") || "0 0 1000 200").split(/\s+/).map(Number);
+    const w = Math.max(800, vb[2] || 1000);
+    const h = Math.max(160, vb[3] || 200);
+    const img = new Image();
+    const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(data)}`;
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = w * 2;
+      canvas.height = h * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0, w, h);
+      canvas.toBlob((pngBlob) => {
+        if (!pngBlob) return;
+        const pngUrl = URL.createObjectURL(pngBlob);
+        const a = el("a", { href: pngUrl, download: `boylenet_${state.activeGroup}.png` });
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(pngUrl);
+      }, "image/png");
+    };
+    img.src = dataUrl;
   }
 
   function exportData(format) {
@@ -585,6 +794,26 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  }
+
+  function resetAllFilters() {
+    state.activeGroup = "triad-3node-scaling";
+    state.hwChip = "";
+    state.search = "";
+    state.project = "";
+    state.silicon = "";
+    state.workload = "";
+    state.showTrials = false;
+    Object.keys(state.statuses).forEach((k) => { state.statuses[k] = true; });
+    document.getElementById("filter-group").value = state.activeGroup;
+    document.getElementById("filter-search").value = "";
+    document.getElementById("filter-project").value = "";
+    document.getElementById("filter-silicon").value = "";
+    document.getElementById("filter-workload").value = "";
+    document.getElementById("chk-show-trials").checked = false;
+    syncChipUI();
+    state.page = 1;
+    render();
   }
 
   function render() {
@@ -630,12 +859,16 @@
       state.page = 1;
       render();
     });
+    document.getElementById("chk-show-trials").addEventListener("change", (ev) => {
+      state.showTrials = ev.target.checked;
+      state.page = 1;
+      render();
+    });
     document.getElementById("filter-search").addEventListener("input", (ev) => {
       state.search = ev.target.value;
-      // Searching across catalog should not be hidden behind a narrow default group.
       if (state.search.trim().length > 0 && state.activeGroup === "triad-3node-scaling") {
         const matchInGroup = (state.catalog.entries || []).some(
-          (e) => e.comparison_group === state.activeGroup && `${e.id} ${e.title}`.toLowerCase().includes(state.search.trim().toLowerCase())
+          (e) => e.comparison_group === state.activeGroup && `${e.id} ${displayTitle(e)} ${e.title}`.toLowerCase().includes(state.search.trim().toLowerCase())
         );
         if (!matchInGroup) {
           state.activeGroup = "all";
@@ -648,7 +881,6 @@
     for (const btn of document.querySelectorAll("#hw-chips .chip")) {
       btn.addEventListener("click", () => {
         state.hwChip = btn.dataset.hw || "";
-        // When user clicks a hardware chip that has 0 entries in the current narrow group, broaden to all rows cleanly!
         if (state.hwChip && state.activeGroup !== "all") {
           const anyInGroup = (state.catalog.entries || []).some(
             (e) => e.comparison_group === state.activeGroup && `${e.silicon} ${e.title}`.toLowerCase().includes(state.hwChip.toLowerCase())
@@ -671,7 +903,6 @@
           state.activeGroup = "all";
           document.getElementById("filter-group").value = "all";
         } else {
-          // Clicking isolates that outcome if multiple active, or restores all if it was the sole active one.
           const activeKeys = Object.keys(state.statuses).filter((k) => state.statuses[k]);
           if (activeKeys.length === 1 && activeKeys[0] === f) {
             Object.keys(state.statuses).forEach((k) => { state.statuses[k] = true; });
@@ -706,25 +937,13 @@
         render();
       });
     }
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      state.activeGroup = "triad-3node-scaling";
-      state.hwChip = "";
-      state.search = "";
-      state.project = "";
-      state.silicon = "";
-      state.workload = "";
-      Object.keys(state.statuses).forEach((k) => { state.statuses[k] = true; });
-      document.getElementById("filter-group").value = state.activeGroup;
-      document.getElementById("filter-search").value = "";
-      document.getElementById("filter-project").value = "";
-      document.getElementById("filter-silicon").value = "";
-      document.getElementById("filter-workload").value = "";
-      syncChipUI();
-      state.page = 1;
-      render();
-    });
+    document.getElementById("btn-reset").addEventListener("click", resetAllFilters);
+    document.getElementById("btn-reset-top").addEventListener("click", resetAllFilters);
+    document.getElementById("btn-reset-empty").addEventListener("click", resetAllFilters);
     document.getElementById("btn-export-csv").addEventListener("click", () => exportData("csv"));
     document.getElementById("btn-export-json").addEventListener("click", () => exportData("json"));
+    document.getElementById("btn-export-svg").addEventListener("click", exportChartSvg);
+    document.getElementById("btn-export-png").addEventListener("click", exportChartPng);
     document.getElementById("btn-show-all").addEventListener("click", () => {
       state.showAll = !state.showAll;
       state.page = 1;

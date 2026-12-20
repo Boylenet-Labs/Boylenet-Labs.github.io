@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Broadwell &amp; Skylake-SP Xeon Servers</title>
+  <meta name="description" content="Dual-socket Xeon E5-2690 v4, E5-2699 v4, and Platinum 8164 CPU inner-product sweeps under oneDNN benchdnn FWD_I.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/hardware/xeon.html">
+  <meta property="og:title" content="Boylenet Labs — Broadwell &amp; Skylake-SP Xeon Servers">
+  <meta property="og:description" content="Dual-socket Xeon E5-2690 v4, E5-2699 v4, and Platinum 8164 CPU inner-product sweeps under oneDNN benchdnn FWD_I.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Broadwell &amp; Skylake-SP Xeon Servers">
+  <meta name="twitter:description" content="Dual-socket Xeon E5-2690 v4, E5-2699 v4, and Platinum 8164 CPU inner-product sweeps under oneDNN benchdnn FWD_I.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#research">Research</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../highlights.html">Highlights</a>
+        <a href="../hardware.html" aria-current="page">Hardware</a>
+        <a href="../explorer/index.html">Benchmarks</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../upstream.html">Upstream</a>
+        <a href="../about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Hardware Research Landing Page</span></div>
+      <h1>Broadwell &amp; Skylake-SP Xeon Servers</h1>
+      <p class="hero-copy">Dual-socket Xeon E5-2690 v4, E5-2699 v4, and Platinum 8164 CPU inner-product sweeps under oneDNN benchdnn FWD_I.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../explorer/index.html?group=onednn-ic8192-avx2&amp;hw=Xeon">Filter in Explorer →</a>
+        <a class="btn btn-secondary" href="../hardware.html">All Hardware Tiers</a>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="metric-grid"><button class="metric-card" type="button" data-metric-id="onednn347-bdw2690v4-ic8192"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">12.2375 ms</div><div class="metric-title">oneDNN#347 ic8192 (bdw2690v4, 1500ms steady-state)</div><div class="metric-foot"><span class="mono">b7ee735364…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="onednn347-bdw2699v4-ic8192"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">9.0192 ms</div><div class="metric-title">oneDNN#347 ic8192 (bdw2699v4, 1500ms steady-state)</div><div class="metric-foot"><span class="mono">b7ee735364…</span><span class="metric-caret">Inspect evidence →</span></div></button></div>
+    </div></section>
+    <section class="section"><div class="container"><div class="charter-grid">
+      <article class="charter-card"><div class="charter-num">POWER TELEMETRY</div><h3>Measurement Domain</h3><p>No direct power telemetry attached to CPU microbenchmark receipts (N/A).</p></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS &amp; CAVEATS</div><h3>Disclosed Constraints</h3><p>A/A=0.789 baseline drift disclosed transparently on E5-2690 v4 alongside 1500 ms steady-state A–B–B–A sweeps.</p></article>
+    </div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../index.html">
+            <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../highlights.html">Research Highlights</a></li>
+            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
+            <li><a href="../hardware.html">Hardware Inventory</a></li>
+            <li><a href="../upstream.html">Upstream Tracker</a></li>
+            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../feed.xml">Atom Feed</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/evidence-drawer.js" defer></script>
+  <script src="../pages.js" defer></script>
+</body>
+</html>

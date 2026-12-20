@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../assets/evidence-drawer.css">
   <meta property="og:type" content="website">
@@ -33,7 +34,8 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../index.html#research">Research</a>
-        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../projects/index.html" aria-current="page">Projects</a>
+        <a href="../highlights.html">Highlights</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
@@ -55,6 +57,7 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Filter in Explorer →</a>
         <a class="btn btn-secondary" href="https://github.com/mcboyle/boylenet-multipath" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
       </div>
     </div></section>
     <section class="section"><div class="container">
@@ -65,6 +68,13 @@
             <div class="metric-value">4.322 Gbps</div>
             <div class="metric-title">MPTCP v2 Fixed v2_agg (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
             <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.253/0.5ms; negative control was 0.002 Gbps stall.</p>
+            <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="mp-phys-v2-0-nobackup-default">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">MEASURED</span></div>
+            <div class="metric-value">4.314 Gbps</div>
+            <div class="metric-title">MPTCP v2 Fixed default (nobackup, node-a_to_node-b_usbc3.4G_eth1G)</div>
+            <p class="metric-brief">Post-fix physical verification; rpc p50/p99=0.234/0.59ms; negative control was 0.002 Gbps stall.</p>
             <div class="metric-foot"><span class="mono">d0a735314f…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
           <button class="metric-card" type="button" data-metric-id="mp-phys-v2-8-nobackup-v2_low_lat">
@@ -85,8 +95,8 @@
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
       <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Implements 4 runtime scheduling objective modes (agg, usbc_pref, low_lat, adaptive) with build-time BTF ABI verification, cgroup-v2 CO-RE eBPF transparent upgrade, and reproducible Linux netns emulation harnesses.</p></article>
-      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Physical 2-node USB-C 10G + 2.5GbE active-active</li><li>Linux netns asymmetric emulation (Synthetic Transport)</li></ul></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>Ubuntu 7.0.0-48 hits MPTCP backlog_list livelock without buffer/settle guard; pre-fix 0.002 Gbps stall control preserved; netns runs explicitly separated as Synthetic Transport.</p></article>
+      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Physical 2-node USB-C 10G + 1000Mb/s MTU 9000 Ethernet active-active</li><li>Linux netns asymmetric emulation (Synthetic Transport)</li></ul></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>Against healthy stock MPTCP default (4.314 Gbps), v2_agg (4.322 Gbps) is +0.19% near-parity. Ubuntu 7.0.0-48 hits MPTCP backlog_list livelock without buffer/settle guard; pre-fix 0.002 Gbps stall is preserved separately as regression recovery; eth0 confirmed 1000Mb/s Duplex: Full MTU 9000 (not 2.5GbE); netns runs explicitly separated as Synthetic Transport.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -115,9 +125,12 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../highlights.html">Research Highlights</a></li>
+            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
             <li><a href="../hardware.html">Hardware Inventory</a></li>
             <li><a href="../upstream.html">Upstream Tracker</a></li>
             <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../feed.xml">Atom Feed</a></li>
             <li><a href="../about.html">About</a></li>
           </ul>
         </div>

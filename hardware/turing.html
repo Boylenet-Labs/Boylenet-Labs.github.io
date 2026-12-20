@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Turing GPUs (Tesla T4 &amp; RTX 2080 Ti)</title>
+  <meta name="description" content="sm_75 CUDA/PTX kernels, FlashAttention-Turing 3-way attribution, ExLlamaV3 72-shape crossovers, and Triton KV codecs.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/hardware/turing.html">
+  <meta property="og:title" content="Boylenet Labs — Turing GPUs (Tesla T4 &amp; RTX 2080 Ti)">
+  <meta property="og:description" content="sm_75 CUDA/PTX kernels, FlashAttention-Turing 3-way attribution, ExLlamaV3 72-shape crossovers, and Triton KV codecs.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Turing GPUs (Tesla T4 &amp; RTX 2080 Ti)">
+  <meta name="twitter:description" content="sm_75 CUDA/PTX kernels, FlashAttention-Turing 3-way attribution, ExLlamaV3 72-shape crossovers, and Triton KV codecs.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#research">Research</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../highlights.html">Highlights</a>
+        <a href="../hardware.html" aria-current="page">Hardware</a>
+        <a href="../explorer/index.html">Benchmarks</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../upstream.html">Upstream</a>
+        <a href="../about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Hardware Research Landing Page</span></div>
+      <h1>Turing GPUs (Tesla T4 &amp; RTX 2080 Ti)</h1>
+      <p class="hero-copy">sm_75 CUDA/PTX kernels, FlashAttention-Turing 3-way attribution, ExLlamaV3 72-shape crossovers, and Triton KV codecs.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../explorer/index.html?group=fa-turing-t4-s8192&amp;hw=Tesla+T4">Filter in Explorer →</a>
+        <a class="btn btn-secondary" href="../hardware.html">All Hardware Tiers</a>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="metric-grid"><button class="metric-card" type="button" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">3545.1 tok/s</div><div class="metric-title">P0-A Qwen3-1.7B Prefill S=8192 (C_patched)</div><div class="metric-foot"><span class="mono">8b8cdd818f…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="p0c-t4-m256-n4096-k4096"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">0.3283 ms</div><div class="metric-title">P0-C GEMM M=256 N=4096 K=4096 (winner: ext_hgemm)</div><div class="metric-foot"><span class="mono">159da9a487…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="p0a-e2e-pf-2080ti-s8192-a_sdpa"><div class="metric-top"><span class="tag tag-teal">Skipped (VRAM Guard)</span><span class="tag">MEASURED</span></div><div class="metric-value">Unavailable (tok/s)</div><div class="metric-title">P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</div><div class="metric-foot"><span class="mono">0a313756b4…</span><span class="metric-caret">Inspect evidence →</span></div></button></div>
+    </div></section>
+    <section class="section"><div class="container"><div class="charter-grid">
+      <article class="charter-card"><div class="charter-num">POWER TELEMETRY</div><h3>Measurement Domain</h3><p>NVML GPU board power (excludes host CPU/DRAM/PSU losses).</p></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS &amp; CAVEATS</div><h3>Disclosed Constraints</h3><p>76 original T4 &gt;=80°C trials rejected &amp; rerun cool; 22/23 T4 rows note SwPowerCap; SDPA Math VRAM-guard skips at S=8192/16384 on 11 GiB RTX 2080 Ti.</p></article>
+    </div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../index.html">
+            <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../highlights.html">Research Highlights</a></li>
+            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
+            <li><a href="../hardware.html">Hardware Inventory</a></li>
+            <li><a href="../upstream.html">Upstream Tracker</a></li>
+            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../feed.xml">Atom Feed</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/evidence-drawer.js" defer></script>
+  <script src="../pages.js" defer></script>
+</body>
+</html>

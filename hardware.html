@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/evidence-drawer.css">
   <meta property="og:type" content="website">
@@ -33,7 +34,8 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="./index.html#research">Research</a>
-        <a href="./index.html#projects">Projects</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="./highlights.html">Highlights</a>
         <a href="./hardware.html" aria-current="page">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
@@ -53,6 +55,16 @@
       <p class="hero-copy">Sanitized overview of the six hardware tiers behind all 590 results across 34 source datasets. Zero internal hostnames, private IP addresses, physical locations, or asset tags are published.</p>
     </div></section>
     <section class="section"><div class="container">
+      <div class="section-header"><div><span class="section-kicker">Dedicated Research Views</span><h2>Explore By Platform</h2></div></div>
+      <div class="charter-grid">
+          <article class="charter-card"><div class="charter-num">LANDING PAGE</div><h3><a href="./hardware/turing.html">Turing GPUs (T4 &amp; RTX 2080 Ti) →</a></h3><p>sm_75 CUDA/PTX, FA-Turing 3-way attribution, ExLlamaV3 crossovers, KV codec PPL.</p></article>
+          <article class="charter-card"><div class="charter-num">LANDING PAGE</div><h3><a href="./hardware/arrow-lake.html">3× Arrow Lake-S Cluster →</a></h3><p>Core Ultra 5 235T CPU + Arc Vulkan 1.4 + NPU 3720 + RAPL pkg/psys power.</p></article>
+          <article class="charter-card"><div class="charter-num">LANDING PAGE</div><h3><a href="./hardware/xeon.html">Broadwell &amp; Skylake-SP Xeons →</a></h3><p>E5-2690/2699 v4 &amp; Platinum 8164 oneDNN#347 AVX2 inner-product &amp; drift notes.</p></article>
+          <article class="charter-card"><div class="charter-num">LANDING PAGE</div><h3><a href="./hardware/interconnects.html">Interconnects (USB-C &amp; 25GbE) →</a></h3><p>xHCI DbC L3 mesh, MPTCP usbc_blest, and dual-pair ConnectX-4 Lx RoCEv2.</p></article>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="section-header"><div><span class="section-kicker">Full Tier Matrix</span><h2>Telemetry Domains &amp; Constraints</h2></div></div>
       <div class="charter-grid">
           <article class="charter-card">
             <div class="charter-num">Turing Datacenter GPU</div>
@@ -89,7 +101,7 @@
           <article class="charter-card">
             <div class="charter-num">Commodity Kernel Interconnect</div>
             <h3>USB-C 10G xhci_dbc Mesh &amp; MPTCP Links</h3>
-            <p><strong>Verified specs:</strong> Arrow Lake PCH xHCI (DCCTRL.bMaxBurst=0 RO), DA310 hub (516 ns wHubDelay), v5 CRC32C superframes + TSO, XDP DEVMAP_HASH, USB-C + 2.5GbE MPTCP</p>
+            <p><strong>Verified specs:</strong> Arrow Lake PCH xHCI (DCCTRL.bMaxBurst=0 RO), DA310 hub (516 ns wHubDelay), v5 CRC32C superframes + TSO, XDP DEVMAP_HASH, USB-C + 1000Mb/s MTU 9000 Ethernet MPTCP</p>
             <p><strong>Power domain:</strong> No direct power telemetry attached to transport receipts (N/A)</p>
             <p><strong>Thermal / caveats:</strong> Synthetic Linux netns emulations strictly separated from bare-metal NIC runs (Synthetic Transport label)</p>
             <p><a class="btn-text-link" href="./explorer/index.html?group=mptcp-physical-v2-nobackup">Filter matching results →</a></p>
@@ -119,9 +131,12 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./highlights.html">Research Highlights</a></li>
+            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
             <li><a href="./hardware.html">Hardware Inventory</a></li>
             <li><a href="./upstream.html">Upstream Tracker</a></li>
             <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./feed.xml">Atom Feed</a></li>
             <li><a href="./about.html">About</a></li>
           </ul>
         </div>

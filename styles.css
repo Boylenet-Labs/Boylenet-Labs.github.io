@@ -2286,3 +2286,236 @@ a:focus-visible .topo-node rect {
   font-size: 0.82rem;
   color: var(--ink-muted);
 }
+
+/* ============================================================================
+ * V2.1 Scientific Integrity, Topology Motion, Mobile Order, Breakdown & Print
+ * ============================================================================ */
+.flagship-headline {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-top: 0.1rem;
+}
+
+/* Connected Interactive SVG Hardware Topology */
+.topo-kicker {
+  fill: var(--ink-subtle);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+.topo-led-mint { fill: var(--mint); }
+.topo-led-purple { fill: var(--purple); }
+.topo-led-orange { fill: var(--orange); }
+.topo-arr-fill-mint { fill: var(--mint); }
+.topo-arr-fill-purple { fill: var(--purple); }
+.topo-flow {
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  animation: topoDash 2.6s linear infinite;
+}
+.topo-flow-mint { stroke: var(--mint); }
+.topo-flow-purple { stroke: var(--purple); }
+.topo-flow-orange { stroke: var(--orange); }
+@keyframes topoDash {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+.topo-link-node:focus-visible .topo-node rect {
+  stroke-width: 3;
+  fill: var(--accent-soft);
+}
+.topo-node {
+  cursor: pointer;
+}
+
+/* Separate zoomed dot plot card styling */
+.triad-dot-svg {
+  margin-top: 0.8rem;
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 0.65rem;
+}
+.tchart-axis-zero {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tchart-mean-lbl {
+  font-family: var(--font-mono);
+}
+
+/* Verify this catalog disclosure */
+.verify-catalog-details {
+  margin-top: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 0.7rem 1rem;
+}
+.verify-catalog-details summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.verify-catalog-body {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Proportional Outcome Breakdown bar & swatches */
+.outcome-breakdown {
+  margin-bottom: 1.35rem;
+}
+.ob-bar-svg {
+  display: block;
+  width: 100%;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 1rem;
+}
+.highlight-cta {
+  margin-top: 0.9rem;
+  margin-bottom: 0;
+}
+.ob-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+.ob-mint { background: var(--mint); }
+.ob-purple { background: var(--purple); }
+.ob-orange { background: var(--orange); }
+.ob-gray { background: var(--ink-subtle); }
+.ob-skipped { background: #64748b; }
+
+/* End-to-End Walkthrough */
+.walkthrough-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.walkthrough-list li {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--mint);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.92rem;
+}
+.walkthrough-list .trace-pre {
+  margin-top: 0.6rem;
+}
+
+/* Structured Highlights & Changelog cards */
+.highlight-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.highlight-card.is-negative {
+  border-left: 4px solid var(--orange);
+}
+.highlight-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+.highlight-head h2, .highlight-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.highlight-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.88rem;
+}
+.highlight-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+.highlight-box.is-limit strong { color: var(--orange); }
+
+/* Mobile dedupe logo + exact mobile section ordering */
+@media (max-width: 780px) {
+  .hero-logo-inline { display: none; }
+  #top .container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .hero-split { display: contents; }
+  .hero-copy-col { order: 1; }
+  .flagship-row { order: 2; }
+  .hero-topo-col { order: 3; }
+  main#main {
+    display: flex;
+    flex-direction: column;
+  }
+  main#main > #top { order: 1; }
+  main#main > #hardware { order: 2; }
+  main#main > #projects { order: 3; }
+  main#main > #research { order: 4; }
+  main#main > #about { order: 5; }
+  main#main > #upstream { order: 6; }
+  main#main > #gallery { order: 7; }
+  .highlight-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-flow {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@media print {
+  .site-header, .site-footer, .nav-toggle, .header-actions, .print-summary-btn,
+  .copy-bib-btn, .copy-hash-btn, .hero-cta, .ev-backdrop, .ev-drawer, .skip-link {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .section { padding: 1rem 0 !important; border-color: #cccccc !important; }
+  .highlight-card, .charter-card, .metric-card, .bib-box, .walkthrough-list li {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  a { color: #000000 !important; text-decoration: underline !important; }
+}

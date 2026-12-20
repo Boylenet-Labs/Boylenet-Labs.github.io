@@ -1,4 +1,7 @@
-/* Shared Unified Evidence Drawer — Boylenet Labs (zero CDN, safe DOM APIs) */
+/* Shared Unified Evidence Drawer V2.1 — Boylenet Labs
+ * Strictly zero-origin magnitude bar charts, separate zoomed dot plot for trial spread,
+ * plain-English hierarchy, mobile compact action disclosure, zero CDN, safe DOM APIs.
+ */
 (function (global) {
   "use strict";
 
@@ -9,6 +12,27 @@
     NEGATIVE_RESULT: "Negative Result",
     SKIPPED_VRAM_SPILL: "Skipped (VRAM Guard)",
     INCONCLUSIVE: "Inconclusive"
+  };
+
+  var READABLE_TITLES = {
+    "triad-3node-sync-embed-mean": "Three-node synchronized embedding throughput",
+    "triad-1node-sync-embed-mean": "Single-node synchronized embedding baseline",
+    "triad-3node-sync-embed-t1": "Three-node embedding throughput (Trial 1)",
+    "triad-3node-sync-embed-t2": "Three-node embedding throughput (Trial 2)",
+    "triad-3node-sync-embed-t3": "Three-node embedding throughput (Trial 3)",
+    "mp-phys-v2-4-nobackup-v2_agg": "USB-C + Ethernet multipath (v2_agg, no-backup)",
+    "mp-phys-v2-0-nobackup-default": "Stock MPTCP default baseline (no-backup)",
+    "mp-phys-aa-3-usbc_blest": "USB-C + Ethernet v1 reverse-direction stall (regression)",
+    "onednn347-bdw2690v4-ic8192": "Broadwell Xeon E5-2690 v4 AVX2 inner-product",
+    "onednn347-bdw2699v4-ic8192": "Broadwell Xeon E5-2699 v4 AVX2 inner-product"
+  };
+
+  var POWER_LABELS = {
+    RAPL_pkg: "Intel RAPL package power (not AC wall meter)",
+    RAPL_psys: "Intel RAPL platform power (not AC wall meter)",
+    RAPL_pkg_psys: "Intel RAPL package/platform power (not AC wall meter)",
+    NVML: "NVIDIA NVML GPU board power (excludes host CPU/DRAM/PSU)",
+    NVML_board: "NVIDIA NVML GPU board power (excludes host CPU/DRAM/PSU)"
   };
 
   var state = {
@@ -53,9 +77,33 @@
     return HUMAN_STATUS[tag] || String(tag || "Unknown");
   }
 
+  function displayUnit(unit) {
+    return unit === "sent/s" ? "sentences/s" : String(unit || "");
+  }
+
+  function readableTitle(entry) {
+    if (!entry) return "";
+    if (READABLE_TITLES[entry.id]) return READABLE_TITLES[entry.id];
+    if (entry.readable_title) return entry.readable_title;
+    return String(entry.title || entry.id || "");
+  }
+
+  function powerPlainLabel(basis) {
+    if (!basis || basis === "N/A" || basis === "none") return "No power sensor attached (N/A)";
+    if (POWER_LABELS[basis]) return POWER_LABELS[basis];
+    if (String(basis).toUpperCase().indexOf("RAPL") !== -1) {
+      return "Intel RAPL package/platform power (not AC wall meter)";
+    }
+    if (String(basis).toUpperCase().indexOf("NVML") !== -1) {
+      return "NVIDIA NVML GPU board power (excludes host CPU/DRAM/PSU)";
+    }
+    return String(basis);
+  }
+
   function fmtExact(val, unit) {
     if (typeof val !== "number" || !Number.isFinite(val)) return "Unavailable";
     if (unit === "sent/s") return val.toFixed(2);
+    if (unit === "Gbps") return val.toFixed(3);
     return Number.isInteger(val) ? String(val) : String(val);
   }
 
@@ -66,12 +114,50 @@
     if (kind.indexOf("pct") !== -1) {
       return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
     }
-    return v.toFixed(v >= 10 ? 2 : 3) + "×";
+    var base = v.toFixed(v >= 10 ? 2 : 3) + "×";
+    var eff = (entry.meta && entry.meta.embed_efficiency_pct_of_3x) || entry.scaling_efficiency_pct;
+    if (typeof eff === "number" && Number.isFinite(eff)) {
+      return base + " scaling (" + eff.toFixed(2) + "% of ideal)";
+    }
+    return base;
+  }
+
+  function niceAxisMax(rawMax) {
+    var m = Math.max(rawMax, 0.0001);
+    var exp = Math.floor(Math.log10(m));
+    var base = Math.pow(10, exp);
+    var frac = m / base;
+    var nice;
+    if (frac <= 1) nice = 1;
+    else if (frac <= 2) nice = 2;
+    else if (frac <= 4) nice = 4;
+    else if (frac <= 5) nice = 5;
+    else if (frac <= 8) nice = 8;
+    else nice = 10;
+    return nice * base;
+  }
+
+  function niceTicks(axisMax) {
+    if (axisMax === 800) return [0, 200, 400, 600, 800];
+    return [0, axisMax * 0.25, axisMax * 0.5, axisMax * 0.75, axisMax];
+  }
+
+  function fmtTick(t, axisMax) {
+    if (t === 0) return "0";
+    if (axisMax >= 10) return Number.isInteger(Math.round(t * 100) / 100) ? String(Math.round(t)) : t.toFixed(1);
+    return t.toFixed(2);
   }
 
   function shortHash(h) {
     if (!h || h.length < 20) return h || "Unavailable";
     return h.slice(0, 8) + "…" + h.slice(-7);
+  }
+
+  function friendlyTrialLabel(raw, idx) {
+    var s = String(raw || "");
+    var m = s.match(/(\d+)/);
+    if (s.toLowerCase().indexOf("trial") !== -1 && m) return "Trial " + m[1];
+    return s || ("Trial " + (idx + 1));
   }
 
   function copyText(text, btn, origLabel) {
@@ -107,6 +193,16 @@
     } catch (_err) { /* ignore */ }
   }
 
+  function permalinkFor(entryId) {
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("evidence", entryId);
+      return u.toString();
+    } catch (_err) {
+      return "?evidence=" + encodeURIComponent(entryId);
+    }
+  }
+
   function mount() {
     if (state.mounted) return;
     state.mounted = true;
@@ -125,10 +221,12 @@
     var badgeRow = el("div", "ev-badge-row");
     var kindBadge = el("span", "ev-badge ev-badge-mint", "Measured", { id: "ev-kind" });
     var statusBadge = el("span", "ev-badge ev-badge-purple", "Measured", { id: "ev-status" });
-    var powerBadge = el("span", "ev-badge", "Power: N/A", { id: "ev-power" });
+    var reproBadge = el("span", "ev-badge", "Reproducible", { id: "ev-repro-status" });
+    var confBadge = el("span", "ev-badge", "Evidence", { id: "ev-confidence" });
     badgeRow.appendChild(kindBadge);
     badgeRow.appendChild(statusBadge);
-    badgeRow.appendChild(powerBadge);
+    badgeRow.appendChild(reproBadge);
+    badgeRow.appendChild(confBadge);
     var titleEl = el("h2", "ev-title", "Evidence Summary", { id: "ev-title" });
     var subEl = el("p", "ev-subtitle", "", { id: "ev-id" });
     headerText.appendChild(badgeRow);
@@ -144,49 +242,78 @@
 
     var body = el("div", "ev-body");
 
-    // 6-tile scannable summary
-    var kpiGrid = el("div", "ev-kpi-grid");
-    var makeKpi = function (label, id, extraCls) {
-      var box = el("div", "ev-kpi" + (extraCls ? " " + extraCls : ""));
+    // V2.1 Hero Result Headline (largest & clearest above everything else!)
+    var heroBox = el("div", "ev-hero-result");
+    var heroMain = el("div", "ev-hero-primary", "—", { id: "ev-hero-primary" });
+    var heroSub = el("div", "ev-hero-scaling", "—", { id: "ev-hero-scaling" });
+    var heroPower = el("div", "ev-hero-power", "", { id: "ev-hero-power" });
+    heroBox.appendChild(heroMain);
+    heroBox.appendChild(heroSub);
+    heroBox.appendChild(heroPower);
+
+    // Zero-origin magnitude bar chart RIGHT BELOW headline!
+    var magCard = el("div", "ev-runs-card", null, { id: "ev-mag-card" });
+    var magHead = el("div", "ev-runs-head");
+    magHead.appendChild(el("span", "ev-runs-title", "Comparison Magnitude (Zero-Origin Bar Chart)"));
+    var dirBadge = el("span", "ev-badge ev-badge-mint", "Higher is better", { id: "ev-dir-badge" });
+    magHead.appendChild(dirBadge);
+    var magSvgWrap = el("div", null, null, { id: "ev-mag-svg-wrap" });
+    magCard.appendChild(magHead);
+    magCard.appendChild(magSvgWrap);
+
+    // Compact secondary summary grid (Baseline, Range, Sample Size, Date)
+    var kpiGrid = el("div", "ev-kpi-grid ev-kpi-grid-4");
+    var makeKpi = function (label, id) {
+      var box = el("div", "ev-kpi");
       box.appendChild(el("span", "ev-kpi-label", label));
       var val = el("strong", "ev-kpi-val", "—", { id: id });
       box.appendChild(val);
       kpiGrid.appendChild(box);
       return val;
     };
-    var kPrimary = makeKpi("Primary Result", "ev-primary", "ev-kpi-primary");
     var kBaseline = makeKpi("Baseline", "ev-baseline");
-    var kDelta = makeKpi("Scaling / Δ", "ev-delta");
-    var kN = makeKpi("Sample Size", "ev-n");
     var kRange = makeKpi("Observed Range", "ev-range");
+    var kN = makeKpi("Trials / Sample Size", "ev-n");
     var kDate = makeKpi("Date (UTC)", "ev-date");
 
     var limBox = el("div", "ev-limitation-box", null, { id: "ev-lim-box" });
 
-    // Action Bar
-    var actions = el("div", "ev-actions");
+    // Action Bar (desktop shows all cleanly; mobile collapses secondary actions into "More actions" disclosure!)
+    var actions = el("div", "ev-actions", null, { id: "ev-actions-bar" });
     var btnLink = el("button", "ev-action-btn ev-action-primary", "Copy link", { type: "button", id: "ev-copy-link" });
+    var btnRaw = el("button", "ev-action-btn", "View raw data", { type: "button", id: "ev-view-raw" });
+
+    var moreWrap = el("details", "ev-more-actions", null, { id: "ev-more-actions" });
+    moreWrap.appendChild(el("summary", "ev-action-btn ev-more-summary", "More actions ▾"));
+    var morePanel = el("div", "ev-more-panel");
     var btnCite = el("button", "ev-action-btn", "Copy citation", { type: "button", id: "ev-copy-cite" });
     var btnBib = el("button", "ev-action-btn", "Copy BibTeX", { type: "button", id: "ev-copy-bibtex" });
-    var btnRaw = el("button", "ev-action-btn", "View raw data", { type: "button", id: "ev-view-raw" });
+    var btnRepro = el("button", "ev-action-btn", "Copy reproduction command", { type: "button", id: "ev-copy-repro" });
     var aGh = el("a", "ev-action-btn", "Open in GitHub ↗", {
       id: "ev-gh-link",
       href: "#",
       target: "_blank",
       rel: "noopener noreferrer"
     });
-    var btnRepro = el("button", "ev-action-btn", "Copy repro command", { type: "button", id: "ev-copy-repro" });
-    actions.appendChild(btnLink);
-    actions.appendChild(btnCite);
-    actions.appendChild(btnBib);
-    actions.appendChild(btnRaw);
-    actions.appendChild(aGh);
-    actions.appendChild(btnRepro);
+    var aPerma = el("a", "ev-action-btn", "Stable permalink", {
+      id: "ev-permalink",
+      href: "#"
+    });
+    morePanel.appendChild(btnCite);
+    morePanel.appendChild(btnBib);
+    morePanel.appendChild(btnRepro);
+    morePanel.appendChild(aGh);
+    morePanel.appendChild(aPerma);
+    moreWrap.appendChild(morePanel);
 
-    // Visual runs strip
+    actions.appendChild(btnLink);
+    actions.appendChild(btnRaw);
+    actions.appendChild(moreWrap);
+
+    // Separate Zoomed Trial Variation DOT PLOT (NEVER truncated bar chart!)
     var runsCard = el("div", "ev-runs-card", null, { id: "ev-runs-card" });
     var runsHead = el("div", "ev-runs-head");
-    runsHead.appendChild(el("span", "ev-runs-title", "Individual Runs & Uncertainty"));
+    runsHead.appendChild(el("span", "ev-runs-title", "Zoomed trial variation (dot plot — non-zero axis)"));
     var uncBadge = el("span", "ev-badge ev-badge-orange", "UNAVAILABLE", { id: "ev-unc-tag" });
     runsHead.appendChild(uncBadge);
     var runsSvgWrap = el("div", null, null, { id: "ev-runs-svg-wrap" });
@@ -206,10 +333,12 @@
     };
     var accTrials = makeAccordion("Individual Trial Data", "ev-acc-trials", false);
     var accCalc = makeAccordion("Calculation & Formula", "ev-acc-calc", false);
-    var accHw = makeAccordion("Hardware & Software Configuration", "ev-acc-hw", false);
+    var accHw = makeAccordion("Hardware, Software & Power Telemetry", "ev-acc-hw", false);
     var accRaw = makeAccordion("Raw JSON Field Path & Snippet", "ev-acc-raw", false);
     var accInt = makeAccordion("Source Integrity (Hash & Pinned Commit)", "ev-acc-integrity", false);
 
+    body.appendChild(heroBox);
+    body.appendChild(magCard);
     body.appendChild(kpiGrid);
     body.appendChild(limBox);
     body.appendChild(actions);
@@ -231,21 +360,30 @@
       closeBtn: closeBtn,
       kindBadge: kindBadge,
       statusBadge: statusBadge,
-      powerBadge: powerBadge,
+      reproBadge: reproBadge,
+      confBadge: confBadge,
       titleEl: titleEl,
       subEl: subEl,
-      kPrimary: kPrimary,
+      heroMain: heroMain,
+      heroSub: heroSub,
+      heroPower: heroPower,
+      dirBadge: dirBadge,
+      magCard: magCard,
+      magSvgWrap: magSvgWrap,
       kBaseline: kBaseline,
-      kDelta: kDelta,
-      kN: kN,
       kRange: kRange,
+      kN: kN,
       kDate: kDate,
       limBox: limBox,
       btnLink: btnLink,
       btnCite: btnCite,
+      btnBib: btnBib,
       btnRaw: btnRaw,
       aGh: aGh,
+      aPerma: aPerma,
       btnRepro: btnRepro,
+      moreWrap: moreWrap,
+      runsCard: runsCard,
       uncBadge: uncBadge,
       runsSvgWrap: runsSvgWrap,
       uncPlain: uncPlain,
@@ -260,16 +398,14 @@
     backdrop.addEventListener("click", close);
     btnLink.addEventListener("click", function () {
       if (!state.activeEntry) return;
-      var u = new URL(window.location.href);
-      u.searchParams.set("evidence", state.activeEntry.id);
-      copyText(u.toString(), btnLink, "Copy link");
+      copyText(permalinkFor(state.activeEntry.id), btnLink, "Copy link");
     });
     btnCite.addEventListener("click", function () {
       var e = state.activeEntry;
       if (!e) return;
       var cite =
         "Boylenet Labs (" + (e.measurement_date || "2026") + "). " +
-        e.title + " [" + e.id + "]: " + fmtExact(e.primary_metric, e.primary_unit) + " " + e.primary_unit +
+        readableTitle(e) + " [" + e.id + "]: " + fmtExact(e.primary_metric, e.primary_unit) + " " + displayUnit(e.primary_unit) +
         ". Commit " + e.pinned_commit + ", SHA-256 " + e.receipt_sha256 +
         ". " + e.github_blob_url;
       copyText(cite, btnCite, "Copy citation");
@@ -282,7 +418,7 @@
       var bib =
         "@misc{" + key + ",\n" +
         "  author = {Boyle, Matthew and Boylenet Labs},\n" +
-        "  title = {" + e.title + " (" + fmtExact(e.primary_metric, e.primary_unit) + " " + e.primary_unit + ")},\n" +
+        "  title = {" + readableTitle(e) + " (" + fmtExact(e.primary_metric, e.primary_unit) + " " + displayUnit(e.primary_unit) + ")},\n" +
         "  year = {" + yr + "},\n" +
         "  howpublished = {\\url{" + e.github_blob_url + "}},\n" +
         "  note = {Pinned commit " + e.pinned_commit + "; source SHA-256 " + e.receipt_sha256 + "; DOI pending Zenodo mint}\n" +
@@ -296,10 +432,15 @@
     btnRepro.addEventListener("click", function () {
       var e = state.activeEntry;
       if (!e || !e.repro_command || e.repro_command === "UNAVAILABLE") return;
-      copyText(e.repro_command, btnRepro, "Copy repro command");
+      copyText(e.repro_command, btnRepro, "Copy reproduction command");
     });
 
-    // Keyboard Escape + Focus Trap
+    window.addEventListener("resize", function () {
+      if (!state.dom.moreWrap) return;
+      if (window.innerWidth > 640) state.dom.moreWrap.setAttribute("open", "");
+      else if (state.dom.drawer.hidden) state.dom.moreWrap.removeAttribute("open");
+    });
+
     document.addEventListener("keydown", function (ev) {
       if (state.dom.drawer.hidden) return;
       if (ev.key === "Escape") {
@@ -327,84 +468,220 @@
     });
   }
 
-  function renderRunsStrip(entry) {
+  function renderZeroOriginBarChart(entry) {
+    var wrap = state.dom.magSvgWrap;
+    clearNode(wrap);
+    var rows = [];
+    var hasBase = typeof entry.baseline_metric === "number" && Number.isFinite(entry.baseline_metric) && entry.baseline_metric >= 0;
+    var hasPrim = typeof entry.primary_metric === "number" && Number.isFinite(entry.primary_metric) && entry.primary_metric >= 0;
+    var isSynthetic = entry.status_tag === "SYNTHETIC_TRANSPORT";
+    var unitLbl = displayUnit(entry.primary_unit);
+
+    if (!hasPrim && !hasBase) {
+      state.dom.magCard.hidden = true;
+      return;
+    }
+    state.dom.magCard.hidden = false;
+
+    if (hasBase) {
+      rows.push({
+        label: "Baseline",
+        value: entry.baseline_metric,
+        fill: "var(--ev-purple)",
+        role: "baseline",
+        dashed: false
+      });
+    }
+    if (hasPrim) {
+      rows.push({
+        label: entry.kind === "derived" && Array.isArray(entry.trials) && entry.trials.length > 1
+          ? "Mean (" + entry.trials.length + " trials)"
+          : "Result",
+        value: entry.primary_metric,
+        fill: entry.status_tag === "NEGATIVE_RESULT"
+          ? "var(--ev-orange)"
+          : (entry.status_tag === "INCONCLUSIVE" || entry.status_tag === "SKIPPED_VRAM_SPILL"
+            ? "var(--ev-muted)"
+            : "var(--ev-mint)"),
+        role: entry.status_tag === "NEGATIVE_RESULT" ? "regression" : "primary",
+        dashed: isSynthetic
+      });
+    }
+
+    var rawMax = Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    var axisMax = niceAxisMax(rawMax * 1.04);
+    var ticks = niceTicks(axisMax);
+
+    var left = 104;
+    var plotW = 346;
+    var rightX = left + plotW + 14;
+    var top = 22;
+    var rowH = 38;
+    var height = top + rows.length * rowH + 34;
+    var xOf = function (v) { return left + (v / axisMax) * plotW; };
+
+    var svg = svgEl("svg", {
+      viewBox: "0 0 640 " + height,
+      class: "ev-runs-svg ev-zero-bar-svg",
+      role: "img",
+      "data-chart-type": "bar",
+      "data-axis-min": "0",
+      "data-axis-max": String(axisMax),
+      "data-direction": entry.higher_is_better === false ? "lower-is-better" : "higher-is-better",
+      "aria-label": "Zero-origin bar chart comparing " + rows.map(function (r) {
+        return r.label + " " + fmtExact(r.value, entry.primary_unit) + " " + unitLbl;
+      }).join(" vs ")
+    });
+
+    ticks.forEach(function (tick) {
+      var tx = xOf(tick);
+      svg.appendChild(svgEl("line", {
+        x1: tx, y1: top - 6, x2: tx, y2: height - 26,
+        stroke: tick === 0 ? "var(--ev-ink)" : "var(--ev-chart-grid)",
+        "stroke-width": tick === 0 ? 1.5 : 1,
+        "stroke-dasharray": tick === 0 ? "" : "3 3"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: tx, y: height - 9, "text-anchor": "middle",
+        fill: "var(--ev-muted)", "font-size": 10.5,
+        "font-family": "ui-monospace, monospace"
+      }, fmtTick(tick, axisMax)));
+    });
+
+    rows.forEach(function (r, idx) {
+      var y = top + idx * rowH;
+      var bw = Math.max(2, (r.value / axisMax) * plotW);
+      svg.appendChild(svgEl("text", {
+        x: left - 10, y: y + 19, "text-anchor": "end",
+        fill: "var(--ev-ink)", "font-size": 11.5, "font-weight": 700
+      }, r.label));
+      var rectAttrs = {
+        x: left,
+        y: y + 4,
+        width: bw.toFixed(2),
+        height: 22,
+        rx: 4,
+        fill: r.dashed ? "transparent" : r.fill,
+        stroke: r.fill,
+        "stroke-width": r.dashed ? 2 : 0,
+        "stroke-dasharray": r.dashed ? "5 3" : "",
+        "data-bar-role": r.role,
+        "data-bar-value": String(r.value),
+        "data-bar-x": String(left)
+      };
+      svg.appendChild(svgEl("rect", rectAttrs));
+      svg.appendChild(svgEl("text", {
+        x: rightX, y: y + 19,
+        fill: "var(--ev-ink)", "font-size": 11.5, "font-weight": 700,
+        "font-family": "ui-monospace, monospace"
+      }, fmtExact(r.value, entry.primary_unit) + " " + unitLbl));
+    });
+
+    wrap.appendChild(svg);
+  }
+
+  function renderZoomedTrialDotPlot(entry) {
     var wrap = state.dom.runsSvgWrap;
     clearNode(wrap);
     var trials = Array.isArray(entry.trials) ? entry.trials : [];
-    var isLight = document.documentElement.getAttribute("data-theme") === "light";
-    void isLight;
-
-    if (!trials.length) {
+    if (trials.length < 2) {
+      state.dom.runsCard.hidden = false;
       wrap.appendChild(
         el(
           "p",
           "ev-uncertainty ev-mono",
-          "Individual trial strip unavailable for this single summary row (see Raw JSON snippet below)."
+          trials.length === 1
+            ? "Single measurement recorded (no multi-trial spread dot plot applicable)."
+            : "No per-trial array extracted from source dataset (see Raw JSON snippet below)."
         )
       );
       return;
     }
 
     var vals = trials.map(function (t) { return Number(t.value); }).filter(Number.isFinite);
-    if (typeof entry.baseline_metric === "number" && Number.isFinite(entry.baseline_metric)) {
-      vals.push(entry.baseline_metric);
-    }
     if (typeof entry.primary_metric === "number" && Number.isFinite(entry.primary_metric)) {
       vals.push(entry.primary_metric);
     }
     var minV = Math.min.apply(null, vals);
     var maxV = Math.max.apply(null, vals);
-    var pad = Math.max((maxV - minV) * 0.14, maxV * 0.05, 1);
-    var lo = Math.max(0, minV - pad);
-    var hi = maxV + pad;
-    var left = 82;
-    var plotW = 390;
+    var span = Math.max(maxV - minV, maxV * 0.02, 1);
+    var lo = Math.floor((minV - span * 0.25) / 5) * 5;
+    var hi = Math.ceil((maxV + span * 0.25) / 5) * 5;
+    if (hi <= lo) hi = lo + 10;
+    lo = Math.max(0, lo);
+
+    var left = 86;
+    var plotW = 374;
     var valColX = left + plotW + 18;
     var rowH = 30;
     var top = 28;
     var height = top + trials.length * rowH + 28;
     var xOf = function (v) { return left + ((v - lo) / (hi - lo)) * plotW; };
+    var unitLbl = displayUnit(entry.primary_unit);
 
     var svg = svgEl("svg", {
-      viewBox: "0 0 640 " + height,
-      class: "ev-runs-svg",
+      viewBox: "0 0 620 " + height,
+      class: "ev-runs-svg ev-dot-plot-svg",
       role: "img",
-      "aria-label": "Individual trial dot and bar plot for " + entry.title
+      "data-chart-type": "dot-plot",
+      "data-axis-min": String(lo),
+      "data-axis-max": String(hi),
+      "aria-label": "Zoomed dot plot showing trial variation (non-zero axis from " + lo + " to " + hi + ") for " + readableTitle(entry)
     });
 
-    // Dedicated plot track subtle background separator
-    svg.appendChild(svgEl("line", { x1: left + plotW + 6, y1: top - 8, x2: left + plotW + 6, y2: height - 22, stroke: "var(--ev-chart-grid)", "stroke-width": 1 }));
+    svg.appendChild(svgEl("line", {
+      x1: left + plotW + 6, y1: top - 8, x2: left + plotW + 6, y2: height - 22,
+      stroke: "var(--ev-chart-grid)", "stroke-width": 1
+    }));
 
-    // Grid lines
     [lo, (lo + hi) / 2, hi].forEach(function (tick) {
       var tx = xOf(tick);
-      svg.appendChild(svgEl("line", { x1: tx, y1: top - 6, x2: tx, y2: height - 22, stroke: "var(--ev-chart-grid)", "stroke-dasharray": "3 3" }));
-      svg.appendChild(svgEl("text", { x: tx, y: height - 7, "text-anchor": "middle", fill: "var(--ev-muted)", "font-size": 10.5, "font-family": "ui-monospace, monospace" }, tick.toFixed(1)));
+      svg.appendChild(svgEl("line", {
+        x1: tx, y1: top - 6, x2: tx, y2: height - 22,
+        stroke: "var(--ev-chart-grid)", "stroke-dasharray": "3 3"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: tx, y: height - 7, "text-anchor": "middle",
+        fill: "var(--ev-muted)", "font-size": 10.5,
+        "font-family": "ui-monospace, monospace"
+      }, tick.toFixed(0)));
     });
 
-    // Baseline marker
-    if (typeof entry.baseline_metric === "number" && Number.isFinite(entry.baseline_metric) && entry.baseline_metric >= lo) {
-      var bx = xOf(entry.baseline_metric);
-      svg.appendChild(svgEl("line", { x1: bx, y1: top - 8, x2: bx, y2: height - 22, stroke: "var(--ev-purple)", "stroke-width": 2 }));
-      svg.appendChild(svgEl("text", { x: bx, y: top - 12, "text-anchor": "middle", fill: "var(--ev-purple)", "font-size": 10, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "Base " + fmtExact(entry.baseline_metric, entry.primary_unit)));
-    }
-
-    // Mean dashed line
     if (typeof entry.primary_metric === "number" && Number.isFinite(entry.primary_metric)) {
       var mx = xOf(entry.primary_metric);
-      svg.appendChild(svgEl("line", { x1: mx, y1: top - 8, x2: mx, y2: height - 22, stroke: "var(--ev-orange)", "stroke-width": 2, "stroke-dasharray": "4 3" }));
-      svg.appendChild(svgEl("text", { x: mx, y: top - 12, "text-anchor": "end", dx: "-4", fill: "var(--ev-orange)", "font-size": 10, "font-weight": 700, "font-family": "ui-monospace, monospace" }, "Mean " + fmtExact(entry.primary_metric, entry.primary_unit)));
+      svg.appendChild(svgEl("line", {
+        x1: mx, y1: top - 8, x2: mx, y2: height - 22,
+        stroke: "var(--ev-orange)", "stroke-width": 2, "stroke-dasharray": "4 3"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: mx, y: top - 12, "text-anchor": "middle",
+        fill: "var(--ev-orange)", "font-size": 10, "font-weight": 700,
+        "font-family": "ui-monospace, monospace"
+      }, "Mean " + fmtExact(entry.primary_metric, entry.primary_unit)));
     }
 
-    // Bars & dots with numeric value in dedicated right column outside plot track (zero overlap!)
+    // Pure DOT PLOT (horizontal thin guide track + dots, ZERO bars!)
     trials.forEach(function (t, i) {
       var y = top + i * rowH;
       var v = Number(t.value);
       var x = xOf(v);
-      svg.appendChild(svgEl("text", { x: left - 8, y: y + 17, "text-anchor": "end", fill: "var(--ev-ink)", "font-size": 11, "font-family": "ui-monospace, monospace" }, t.trial || ("Run " + (i + 1))));
-      svg.appendChild(svgEl("rect", { x: left, y: y + 7, width: Math.max(4, x - left), height: 12, rx: 4, fill: "var(--ev-mint)", opacity: "0.84" }));
-      svg.appendChild(svgEl("circle", { cx: x, cy: y + 13, r: 5, fill: "var(--ev-mint)", stroke: "var(--ev-ink)", "stroke-width": 1.2 }));
-      svg.appendChild(svgEl("text", { x: valColX, y: y + 17, fill: "var(--ev-ink)", "font-size": 11.5, "font-weight": 700, "font-family": "ui-monospace, monospace" }, fmtExact(v, t.unit || entry.primary_unit) + " " + (t.unit || entry.primary_unit)));
+      svg.appendChild(svgEl("text", {
+        x: left - 10, y: y + 17, "text-anchor": "end",
+        fill: "var(--ev-ink)", "font-size": 11, "font-weight": 600
+      }, friendlyTrialLabel(t.trial, i)));
+      svg.appendChild(svgEl("line", {
+        x1: left, y1: y + 13, x2: left + plotW, y2: y + 13,
+        stroke: "var(--ev-chart-grid)", "stroke-width": 2
+      }));
+      svg.appendChild(svgEl("circle", {
+        cx: x, cy: y + 13, r: 6,
+        fill: "var(--ev-mint)", stroke: "var(--ev-ink)", "stroke-width": 1.5
+      }));
+      svg.appendChild(svgEl("text", {
+        x: valColX, y: y + 17,
+        fill: "var(--ev-ink)", "font-size": 11, "font-weight": 700,
+        "font-family": "ui-monospace, monospace"
+      }, fmtExact(v, t.unit || entry.primary_unit) + " " + displayUnit(t.unit || entry.primary_unit)));
     });
 
     wrap.appendChild(svg);
@@ -427,59 +704,86 @@
     if (!entry) return false;
     state.activeEntry = entry;
     state.lastFocused = triggerEl || document.activeElement;
+    if (state.dom.moreWrap) {
+      if (window.innerWidth > 640) state.dom.moreWrap.setAttribute("open", "");
+      else state.dom.moreWrap.removeAttribute("open");
+    }
 
-    // Badges
-    state.dom.kindBadge.textContent = entry.kind === "derived" ? "Derived" : "Measured";
-    state.dom.kindBadge.className = "ev-badge " + (entry.kind === "derived" ? "ev-badge-orange" : "ev-badge-mint");
+    // Badges (Reproducibility + Evidence/Confidence + Kind + Outcome)
+    var isDerived = entry.kind === "derived";
+    state.dom.kindBadge.textContent = isDerived ? "Derived from measured data" : "Measured";
+    state.dom.kindBadge.className = "ev-badge " + (isDerived ? "ev-badge-orange" : "ev-badge-mint");
     state.dom.statusBadge.textContent = humanStatus(entry.status_tag);
     state.dom.statusBadge.className = "ev-badge " + (
       entry.status_tag === "NEGATIVE_RESULT" ? "ev-badge-orange"
       : entry.status_tag === "SYNTHETIC_TRANSPORT" || entry.status_tag === "SKIPPED_VRAM_SPILL" ? "ev-badge-purple"
       : "ev-badge-mint"
     );
-    state.dom.powerBadge.textContent = "Power: " + (entry.power_basis || "N/A");
+    var hasRepro = entry.repro_command && entry.repro_command !== "UNAVAILABLE";
+    state.dom.reproBadge.textContent = entry.repro_status || (hasRepro ? "Reproducible (command attached)" : "Source hash pinned");
+    var uncStr = entry.uncertainty || "UNAVAILABLE";
+    state.dom.confBadge.textContent = entry.confidence_label || (
+      uncStr.indexOf("UNAVAILABLE") !== -1 ? "No CI reported" : "Uncertainty reported"
+    );
 
-    state.dom.titleEl.textContent = entry.title || metricId;
+    state.dom.titleEl.textContent = readableTitle(entry);
     state.dom.subEl.textContent = entry.id;
 
-    // Above-the-fold KPIs
-    state.dom.kPrimary.textContent = entry.primary_metric !== null && entry.primary_metric !== undefined
-      ? fmtExact(entry.primary_metric, entry.primary_unit) + " " + entry.primary_unit
-      : "Unavailable (" + entry.primary_unit + ")";
+    // Hero primary + scaling + plain-English power line
+    var unitLbl = displayUnit(entry.primary_unit);
+    state.dom.heroMain.textContent = entry.primary_metric !== null && entry.primary_metric !== undefined
+      ? fmtExact(entry.primary_metric, entry.primary_unit) + " " + unitLbl
+      : "Unavailable (" + unitLbl + ")";
+    state.dom.heroSub.textContent = fmtSpeedup(entry) !== "—"
+      ? fmtSpeedup(entry)
+      : (entry.baseline_metric !== null && entry.baseline_metric !== undefined ? "vs " + fmtExact(entry.baseline_metric, entry.primary_unit) + " " + unitLbl : "Single summary measurement");
+    state.dom.heroPower.textContent = "Power: " + powerPlainLabel(entry.power_basis);
+
+    state.dom.dirBadge.textContent = entry.higher_is_better === false ? "Lower is better" : "Higher is better";
+    renderZeroOriginBarChart(entry);
+
+    // Compact summary grid
     state.dom.kBaseline.textContent = entry.baseline_metric !== null && entry.baseline_metric !== undefined
-      ? fmtExact(entry.baseline_metric, entry.primary_unit) + " " + entry.primary_unit
+      ? fmtExact(entry.baseline_metric, entry.primary_unit) + " " + unitLbl
       : "Unavailable";
-    state.dom.kDelta.textContent = fmtSpeedup(entry);
+    state.dom.kRange.textContent = entry.observed_range
+      ? String(entry.observed_range).replace("sent/s", "sentences/s")
+      : "Unavailable";
     state.dom.kN.textContent = entry.sample_count !== null && entry.sample_count !== undefined && entry.sample_count !== "UNAVAILABLE"
-      ? (typeof entry.sample_count === "number" ? "N=" + entry.sample_count : String(entry.sample_count))
+      ? (typeof entry.sample_count === "number" ? entry.sample_count + (entry.sample_count === 1 ? " trial" : " short-window trials") : String(entry.sample_count))
       : "Unavailable";
-    state.dom.kRange.textContent = entry.observed_range || "Unavailable";
     state.dom.kDate.textContent = entry.measurement_date || "Unavailable";
 
-    // Key limitation box
     clearNode(state.dom.limBox);
     state.dom.limBox.appendChild(el("strong", null, "Key Limitations: "));
     state.dom.limBox.appendChild(document.createTextNode(entry.key_limitation_short || entry.limitations || entry.caveats || "None recorded."));
 
     // Action bar
     state.dom.aGh.href = entry.github_blob_url || "#";
-    var hasRepro = entry.repro_command && entry.repro_command !== "UNAVAILABLE";
+    state.dom.aPerma.href = permalinkFor(entry.id);
     state.dom.btnRepro.disabled = !hasRepro;
-    state.dom.btnRepro.textContent = hasRepro ? "Copy repro command" : "Repro unavailable";
+    state.dom.btnRepro.textContent = hasRepro ? "Copy reproduction command" : "Reproduction command unavailable";
 
-    // Uncertainty plain-English + structured tag
-    var uncStr = entry.uncertainty || "UNAVAILABLE";
-    state.dom.uncBadge.textContent = uncStr.indexOf("UNAVAILABLE") !== -1 ? "UNAVAILABLE (No CI)" : "Reported";
-    state.dom.uncPlain.textContent = entry.uncertainty_plain || uncStr;
-    renderRunsStrip(entry);
+    // Plain-English uncertainty + Zoomed dot plot (never truncated bars!)
+    state.dom.uncBadge.textContent = uncStr.indexOf("UNAVAILABLE") !== -1 ? "No 95% CI" : "CI Reported";
+    var plainUnc;
+    if (entry.id === "triad-3node-sync-embed-mean") {
+      plainUnc = "3 short 32 s runs; no 95% confidence interval reported. Observed range: 685.79–722.65 sentences/s (stdev 20.58).";
+    } else if (entry.uncertainty_plain) {
+      plainUnc = String(entry.uncertainty_plain).replace("sent/s", "sentences/s");
+    } else {
+      plainUnc = uncStr;
+    }
+    state.dom.uncPlain.textContent = plainUnc;
+    renderZoomedTrialDotPlot(entry);
 
     // Accordion 1: Individual trials
     clearNode(state.dom.accTrials.body);
     if (Array.isArray(entry.trials) && entry.trials.length) {
       var ul = el("ul", "ev-trial-list");
-      entry.trials.forEach(function (t) {
+      entry.trials.forEach(function (t, i) {
         var li = el("li", "ev-trial-item");
-        li.appendChild(el("strong", "ev-mono", (t.trial || "trial") + ": " + fmtExact(t.value, t.unit || entry.primary_unit) + " " + (t.unit || entry.primary_unit)));
+        li.appendChild(el("strong", "ev-mono", friendlyTrialLabel(t.trial, i) + ": " + fmtExact(t.value, t.unit || entry.primary_unit) + " " + displayUnit(t.unit || entry.primary_unit)));
         var parts = [];
         if (t.order) parts.push("order=" + t.order);
         if (t.nodes) parts.push("A:" + t.nodes.node_a + " + B:" + t.nodes.node_b + " + C:" + t.nodes.node_c);
@@ -499,21 +803,22 @@
     // Accordion 2: Calculation & Formula
     clearNode(state.dom.accCalc.body);
     var dlCalc = el("dl", "ev-dl");
-    addDlRow(dlCalc, "Metric Kind", entry.kind === "derived" ? "DERIVED (computed from raw runs)" : "MEASURED (direct observation)");
-    addDlRow(dlCalc, "Formula", entry.kind === "derived" ? entry.formula : "None — directly measured value.", true);
+    addDlRow(dlCalc, "Metric Kind", isDerived ? "Derived from measured data" : "Measured (direct observation)");
+    addDlRow(dlCalc, "Formula", isDerived ? entry.formula : "None — directly measured value.", true);
     addDlRow(dlCalc, "Baseline", entry.baseline || "UNAVAILABLE");
     addDlRow(dlCalc, "Uncertainty", entry.uncertainty || "UNAVAILABLE");
     state.dom.accCalc.body.appendChild(dlCalc);
 
-    // Accordion 3: Hardware & Software
+    // Accordion 3: Hardware, Software & Exact Power Domain
     clearNode(state.dom.accHw.body);
     var dlHw = el("dl", "ev-dl");
     addDlRow(dlHw, "Hardware / Software", entry.hardware_software_config || entry.silicon);
-    addDlRow(dlHw, "Power Domain", entry.power_basis || "N/A");
+    addDlRow(dlHw, "Power Domain (Plain)", powerPlainLabel(entry.power_basis));
+    addDlRow(dlHw, "Power Domain (Raw)", entry.power_basis || "N/A", true);
     addDlRow(dlHw, "Workload Class", entry.workload_class || "—");
     addDlRow(dlHw, "Full Limitations", entry.limitations || entry.caveats || "—");
     if (hasRepro) {
-      addDlRow(dlHw, "Repro Command", entry.repro_command, true);
+      addDlRow(dlHw, "Reproduction Command", entry.repro_command, true);
     }
     state.dom.accHw.body.appendChild(dlHw);
 
@@ -533,7 +838,7 @@
     state.dom.accRaw.body.appendChild(dlRaw);
     state.dom.accRaw.body.appendChild(el("pre", "ev-pre", JSON.stringify(entry, null, 2)));
 
-    // Accordion 5: Source Integrity (collapsed hash + copy buttons)
+    // Accordion 5: Source Integrity
     clearNode(state.dom.accInt.body);
     var dlInt = el("dl", "ev-dl");
     var hashRow = el("div", "ev-hash-row");
@@ -589,7 +894,6 @@
     if (opts && opts.explorerHref) state.explorerHref = opts.explorerHref;
     if (opts && opts.onOpenChange) state.onOpenChange = opts.onOpenChange;
 
-    // Auto-open deep link ?evidence=<id>
     try {
       var params = new URLSearchParams(window.location.search);
       var eid = params.get("evidence");

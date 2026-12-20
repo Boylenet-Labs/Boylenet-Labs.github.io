@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Research Highlights</title>
+  <meta name="description" content="Five structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/highlights.html">
+  <meta property="og:title" content="Boylenet Labs — Research Highlights">
+  <meta property="og:description" content="Five structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Research Highlights">
+  <meta name="twitter:description" content="Five structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="./">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./index.html#research">Research</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="./highlights.html" aria-current="page">Highlights</a>
+        <a href="./hardware.html">Hardware</a>
+        <a href="./explorer/index.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./upstream.html">Upstream</a>
+        <a href="./about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <h1>Research Highlights</h1>
+      <p class="hero-copy">Five structured findings — four verified systems studies plus one documented negative result — answering what problem existed, what changed, what was measured, and where improvements stop working.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./explorer/index.html">Explore All 590 Results →</a>
+        <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <article class="highlight-card">
+        <div class="highlight-head"><h2>1. FlashAttention-Turing 3-Way Attribution</h2><span class="tag tag-teal">Turing (sm_75) · Attention</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>Early Turing attention forks conflated upstream speedups with local correctness fixes, and PyTorch SDPA fell back to slow/OOM-prone math paths at long contexts.</div>
+          <div class="highlight-box"><strong>What changed</strong>Randomized 3-way attribution comparing PyTorch SDPA, upstream ssiu, and Fork #1 patched (CUDAGraph mutation tracking, stream races, and guards).</div>
+          <div class="highlight-box"><strong>What was measured</strong>On Tesla T4 at S=8192 (Qwen3-1.7B FP16), patched Fork #1 sustains 6.43× prefill speedup over SDPA MATH while matching upstream ssiu speed.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>76 original T4 trials hitting &gt;=80°C were rejected and rerun cool (66°C target); 22/23 T4 rows still note SwPowerCap. SDPA Math OOM-skips at S=8192/16384 on 11 GiB RTX 2080 Ti.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <button class="btn btn-primary" type="button" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched">Inspect evidence →</button>
+          <a class="btn btn-secondary" href="./projects/turing.html">Deep dive ↗</a>
+        </div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-head"><h2>2. Triad 3-Node Concurrent CPU + Arc + NPU Scaling</h2><span class="tag tag-teal">Arrow Lake · Heterogeneous Cluster</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>Consumer Intel Arrow Lake nodes combine CPU, Arc iGPU, and NPU 3720, yet vendor stacks crash or under-utilize accelerators under mixed embedding + LLM workloads.</div>
+          <div class="highlight-box"><strong>What changed</strong>Coordinated OpenVINO FP32 MiniLM-L6-v2 (CPU b=6 + NPU static b=1 workaround for openvino#40411) alongside Vulkan0 Qwen2.5-Coder 0.5B Q8_0 across 3× Core Ultra 5 235T nodes.</div>
+          <div class="highlight-box"><strong>What was measured</strong>709.51 sentences/s aggregate mean vs 239.66 single-node mean (2.960× scaling · 98.68% of 3× ideal; Trial 1 722.65, Trial 2 685.79, Trial 3 720.10).</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Short 3× 32.0 s windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys power ONLY (not AC wall meter); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); no 95% CI reported.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <button class="btn btn-primary" type="button" data-metric-id="triad-3node-sync-embed-mean">Inspect evidence →</button>
+          <a class="btn btn-secondary" href="./projects/triad.html">Deep dive ↗</a>
+        </div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-head"><h2>3. Fabric CPU Codec Collapse → Triton sm_75 Turnaround</h2><span class="tag tag-teal">KV Codec · Disaggregated Serving</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>CPU NumPy encode (up to 66.4 s) and decode (up to 15.6 s) overwhelmed wire time (0.11–1.01 s), making disaggregated dual-T4 serving 1.3–18× slower than single-T4.</div>
+          <div class="highlight-box"><strong>What changed</strong>Moved KV quantization and FWHT packing onto fused Triton sm_75 kernels with IEEE-754 tl.div_rn and validated &lt;=256 MiB CRC32C MAGKV02 chunks.</div>
+          <div class="highlight-box"><strong>What was measured</strong>Cut S=4096 RotatedK4V4_L01Fp16 encode from 66,442.0 ms to 48.8 ms (1,363× faster); AffineK8V4 reaches 64/64 greedy match at S=2048/4096.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Dual-T4 TCP arms remain Synthetic Transport (not hardware RDMA). Unbatched dual-independent still leads aggregate throughput &amp; J/tok; RoCEv2 Arms 4–7 fail closed as Inconclusive.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <button class="btn btn-primary" type="button" data-metric-id="fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096">Inspect evidence →</button>
+          <a class="btn btn-secondary" href="./projects/fabric.html">Deep dive ↗</a>
+        </div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-head"><h2>4. Multipath USB-C + Ethernet Scheduling &amp; Stall Recovery</h2><span class="tag tag-teal">Interconnect · USB-C + MPTCP</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>Combining asymmetric USB-C xhci_dbc (3.4/2.2 Gbps) with 1000Mb/s Ethernet suffered a severe 0.002 Gbps reverse-direction stall on Ubuntu 7.0.0-48 core MPTCP.</div>
+          <div class="highlight-box"><strong>What changed</strong>Implemented usbc_blest v2 (4 runtime objective modes, bounded fallback chain, EWMA pacing) alongside harness buffer/settle mitigation for the core backlog livelock.</div>
+          <div class="highlight-box"><strong>What was measured</strong>v2_agg achieves 4.322 Gbps forward (+0.19% vs matched healthy stock MPTCP default 4.314 Gbps) and 3.120 Gbps reverse (+0.65% vs default 3.100 Gbps).</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Against healthy stock MPTCP in the same direction, v2_agg is near-parity (not a dramatic speedup). The 0.002 Gbps stall recovery is a separate regression fix; earlier v1 receipts mislabeled 1000Mb/s MTU 9000 eth0 as 2.5GbE MTU 1500.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <button class="btn btn-primary" type="button" data-metric-id="mp-phys-v2-4-nobackup-v2_agg">Inspect evidence →</button>
+          <a class="btn btn-secondary" href="./projects/multipath.html">Deep dive ↗</a>
+        </div>
+      </article>
+      <article class="highlight-card is-negative">
+        <div class="highlight-head"><h2>5. ExLlamaV3 sm_75 hgemm_f16acc Loses to cuBLAS on 71/72 T4 Shapes</h2><span class="tag tag-amber">Documented Negative Result · sm_75 HGEMM</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>A proposed Turing (sm_75) half-accumulation GEMM path (Config&lt;64,true&gt; and Config&lt;128,true&gt;) claimed potential speedups across decode and prefill shapes.</div>
+          <div class="highlight-box"><strong>What changed</strong>Executed a full 72-shape M=1..4096 crossover sweep on both Tesla T4 (40 SMs) and RTX 2080 Ti (68 SMs) vs cuBLAS FP32/FP16 acc and ext_hgemm.</div>
+          <div class="highlight-box"><strong>What was measured</strong>Tesla T4: Config&lt;64,true&gt; beats cuBLAS on only 1/72 shapes (M=4096, N=11008, K=4096) and loses on 71/72 shapes (cuBLAS/ext_hgemm wins 71/72; Config&lt;128&gt; wins 1/72). RTX 2080 Ti: Config&lt;64,true&gt; wins 7/72 (M=1 and 96&lt;=M&lt;=128) and 0/32 at M&gt;=256.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Default dispatch is rejected! Opt-in PR turboderp-org/exllamav3#824 gates EXL3_HGEMM_F16ACC=1 strictly to the narrow [96,128] single-wave band and rejects Config&lt;128&gt; on RTX 2080 Ti.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <button class="btn btn-primary" type="button" data-metric-id="p0c-t4-m256-n4096-k4096">Inspect evidence →</button>
+          <a class="btn btn-secondary" href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">Deep dive ↗</a>
+        </div>
+      </article>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="./index.html">
+            <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./highlights.html">Research Highlights</a></li>
+            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
+            <li><a href="./hardware.html">Hardware Inventory</a></li>
+            <li><a href="./upstream.html">Upstream Tracker</a></li>
+            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./feed.xml">Atom Feed</a></li>
+            <li><a href="./about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/evidence-drawer.js" defer></script>
+  <script src="./pages.js" defer></script>
+</body>
+</html>

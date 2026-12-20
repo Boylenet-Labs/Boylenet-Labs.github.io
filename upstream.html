@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/evidence-drawer.css">
   <meta property="og:type" content="website">
@@ -33,7 +34,8 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="./index.html#research">Research</a>
-        <a href="./index.html#projects">Projects</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="./highlights.html">Highlights</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
@@ -52,14 +54,38 @@
       <h1>Upstream Contributions Tracker</h1>
       <p class="hero-copy">Strict status separation: external PRs/comments awaiting maintainer review, locally verified items pending submission, and Boylenet-Labs org merges are never conflated.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
-        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (17)</button>
-        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (11)</button>
-        <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (3)</button>
-        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (3)</button>
+        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (26)</button>
+        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (15)</button>
+        <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (2)</button>
+        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (9)</button>
       </div>
     </div></section>
     <section class="section"><div class="container">
       <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Status</th><th scope="col">Repository / Item</th><th scope="col">Type</th><th scope="col">Summary &amp; Evidence</th></tr></thead><tbody>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">qdrant/qdrant#11838 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</strong><br><span class="row-sub">Identified inter-workgroup/buffer barrier gap at run_insert_vector.comp:117 alongside the PR&#x27;s existing barrier race analysis.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#342 ↗</a></td>
+                <td>Open PR (Wave 3)</td>
+                <td><strong>network_monitor: prefer IFA_LOCAL over IFA_ADDRESS</strong><br><span class="row-sub">Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#343 ↗</a></td>
+                <td>Open PR (Wave 3)</td>
+                <td><strong>netmon: emit delete_address before link removal</strong><br><span class="row-sub">Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#41354 ↗</a></td>
+                <td>Open Issue (Reproducer)</td>
+                <td><strong>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</strong><br><span class="row-sub">Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN when |acc| &gt; 65,504).</span></td>
+              </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">uxlfoundation/oneDNN#6900 ↗</a></td>
@@ -138,11 +164,41 @@
                 <td>Local Sweep</td>
                 <td><strong>Broadwell Xeon E5-2699 v4 (4.38×) &amp; E5-2690 v4 (4.79×) AVX2</strong><br><span class="row-sub">1500 ms steady-state A–B–B–A sweep with A/A=0.789 drift disclosed on E5-2690 v4; pending upstream follow-up (separate from uxlfoundation/oneDNN#6900 Level Zero fix).</span></td>
               </tr>
-              <tr data-up-state="local_verified">
-                <td><span class="tag tag-amber">Locally Verified (Pending Submission)</span></td>
-                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/pull/2" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino (MatMulInteger) ↗</a></td>
-                <td>Minimal Repro (58 lines)</td>
-                <td><strong>Synthetic 2-layer ONNX MatMulInteger int32→f16 overflow reproducer</strong><br><span class="row-sub">Zero-download repro shipped in Boylenet-Labs/triad#2; confirms int32 accumulator overflow &gt;65,504 prior to scaling.</span></td>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/pull/3" target="_blank" rel="noopener noreferrer">Boylenet-Labs/triad#3 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal Boylenet-Labs maturity PR merged to main (distinct from external upstream).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/pull/2" target="_blank" rel="noopener noreferrer">Boylenet-Labs/fabric#2 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal Boylenet-Labs maturity PR merged to main (distinct from external upstream).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/pull/4" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-turing#4 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-multipath/pull/6" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-multipath#6 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-usbc-net/pull/2" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-usbc-net#2 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-security-showcase/pull/6" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-security-showcase#6 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
@@ -180,9 +236,12 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./highlights.html">Research Highlights</a></li>
+            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
             <li><a href="./hardware.html">Hardware Inventory</a></li>
             <li><a href="./upstream.html">Upstream Tracker</a></li>
             <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./feed.xml">Atom Feed</a></li>
             <li><a href="./about.html">About</a></li>
           </ul>
         </div>

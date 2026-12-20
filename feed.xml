@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://boylenet-labs.github.io/feed.xml</id>
+  <title>Boylenet Labs — Research Updates</title>
+  <subtitle>Independent systems research, validated benchmarks, and honest negative results.</subtitle>
+  <link href="https://boylenet-labs.github.io/feed.xml" rel="self"/>
+  <link href="https://boylenet-labs.github.io/"/>
+  <updated>2026-12-20T21:40:00Z</updated>
+  <author><name>Boylenet Labs</name></author>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/triad-v11</id>
+    <title>Triad v1.1: 3-node Arrow Lake scaling (709.51 sentences/s, 2.96x)</title>
+    <link href="https://boylenet-labs.github.io/projects/triad.html"/>
+    <updated>2026-12-20T21:40:00Z</updated>
+    <summary>Counterbalanced 3-node OpenVINO MiniLM-L6-v2 + Qwen2.5-Coder 0.5B Vulkan0 scaling (98.68% of 3x ideal; PL1 12/12, RAPL pkg/psys disclosed).</summary>
+  </entry>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/wave3-upstream</id>
+    <title>Wave 3 Upstream Live: qdrant#11838, mptcpd#342/#343, openvino#41354</title>
+    <link href="https://boylenet-labs.github.io/upstream.html"/>
+    <updated>2026-12-20T21:40:00Z</updated>
+    <summary>15 live external upstream items (8 open PRs + 1 open issue + 6 technical comments) clearly segregated from internal org/portfolio merges.</summary>
+  </entry>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/highlights-exl3-neg</id>
+    <title>Documented Negative Result: ExLlamaV3 sm_75 HGEMM loses to cuBLAS on 71/72 T4 shapes</title>
+    <link href="https://boylenet-labs.github.io/highlights.html"/>
+    <updated>2026-12-20T21:40:00Z</updated>
+    <summary>Catalog now tracks 590 entries across 34 datasets including 73 non-positive outcomes visible by default.</summary>
+  </entry>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/changelog-v21</id>
+    <title>V2.1 Scientific Integrity Audit: zero-origin charts, link-speed correction &amp; dot-plot spread</title>
+    <link href="https://boylenet-labs.github.io/changelog.html"/>
+    <updated>2026-12-20T21:40:00Z</updated>
+    <summary>All bar charts strictly start at 0 with rounded ticks; Multipath 1000Mb/s MTU 9000 correction and 76 rejected T4 &gt;=80C trials logged transparently.</summary>
+  </entry>
+</feed>

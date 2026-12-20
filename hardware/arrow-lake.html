@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Arrow Lake-S (3× Core Ultra 5 235T)</title>
+  <meta name="description" content="Heterogeneous CPU (6P+8E), Arc iGPU (Vulkan 1.4.354 / Mesa 26.2.4), and Intel NPU 3720 (compiler 524293) cluster.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/hardware/arrow-lake.html">
+  <meta property="og:title" content="Boylenet Labs — Arrow Lake-S (3× Core Ultra 5 235T)">
+  <meta property="og:description" content="Heterogeneous CPU (6P+8E), Arc iGPU (Vulkan 1.4.354 / Mesa 26.2.4), and Intel NPU 3720 (compiler 524293) cluster.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Arrow Lake-S (3× Core Ultra 5 235T)">
+  <meta name="twitter:description" content="Heterogeneous CPU (6P+8E), Arc iGPU (Vulkan 1.4.354 / Mesa 26.2.4), and Intel NPU 3720 (compiler 524293) cluster.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#research">Research</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../highlights.html">Highlights</a>
+        <a href="../hardware.html" aria-current="page">Hardware</a>
+        <a href="../explorer/index.html">Benchmarks</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../upstream.html">Upstream</a>
+        <a href="../about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Hardware Research Landing Page</span></div>
+      <h1>Arrow Lake-S (3× Core Ultra 5 235T)</h1>
+      <p class="hero-copy">Heterogeneous CPU (6P+8E), Arc iGPU (Vulkan 1.4.354 / Mesa 26.2.4), and Intel NPU 3720 (compiler 524293) cluster.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../explorer/index.html?group=triad-3node-scaling&amp;hw=Arrow+Lake">Filter in Explorer →</a>
+        <a class="btn btn-secondary" href="../hardware.html">All Hardware Tiers</a>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="metric-grid"><button class="metric-card" type="button" data-metric-id="triad-3node-sync-embed-mean"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">709.51 sentences/s</div><div class="metric-title">Triad 3-Node Sync Embeddings Mean (N=3 Counterbalanced)</div><div class="metric-foot"><span class="mono">73b44661d5…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="triad-solo-npu-3720-minilm"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">158.38 sentences/s</div><div class="metric-title">Triad Solo NPU 3720 MiniLM-L6-v2 (12.95x incr eff)</div><div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="triad-arc-nan-gpu_quant_default"><div class="metric-top"><span class="tag tag-teal">Negative Result</span><span class="tag">DERIVED</span></div><div class="metric-value">98304.0 nan_count</div><div class="metric-title">Arc f16 NaN Triage: gpu_quant_default</div><div class="metric-foot"><span class="mono">dc5a6fcc00…</span><span class="metric-caret">Inspect evidence →</span></div></button></div>
+    </div></section>
+    <section class="section"><div class="container"><div class="charter-grid">
+      <article class="charter-card"><div class="charter-num">POWER TELEMETRY</div><h3>Measurement Domain</h3><p>On-package Intel RAPL pkg/psys MSR powercap counters (NOT external AC wall meter).</p></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS &amp; CAVEATS</div><h3>Disclosed Constraints</h3><p>PL1 active on 12/12 Triad 3-node phases (PROCHOT=False, max 63–65°C); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); NPU odd(b) workaround static batch=1.</p></article>
+    </div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../index.html">
+            <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../highlights.html">Research Highlights</a></li>
+            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
+            <li><a href="../hardware.html">Hardware Inventory</a></li>
+            <li><a href="../upstream.html">Upstream Tracker</a></li>
+            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../feed.xml">Atom Feed</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/evidence-drawer.js" defer></script>
+  <script src="../pages.js" defer></script>
+</body>
+</html>

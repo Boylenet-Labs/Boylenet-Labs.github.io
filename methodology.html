@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/evidence-drawer.css">
   <meta property="og:type" content="website">
@@ -35,7 +36,8 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="./index.html#research">Research</a>
-        <a href="./index.html#projects">Projects</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="./highlights.html">Highlights</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html" aria-current="page">Methodology</a>
@@ -62,17 +64,18 @@
         <p class="mission-lead">
           “Every published result is backed by raw measurements, reproducible calculations, and documented limitations. We publish regressions, failed experiments, and inconclusive findings alongside successful results.”
         </p>
-        <div class="hash-hero-bar">
-          <span>Catalog integrity hash:</span>
-          <details class="hash-details">
-            <summary class="mono">d250ce5b…cc17b84</summary>
-            <div class="mono hash-full">d250ce5bcebf5524ba499b654d7656b66ddb32324fc43f9b1efb0a6b7cc17b84</div>
-          </details>
-          <button class="copy-hash-btn" type="button" data-copy="d250ce5bcebf5524ba499b654d7656b66ddb32324fc43f9b1efb0a6b7cc17b84">Copy hash</button>
-        </div>
-        <div class="hero-meta">
-          <span>12/12 privacy & sanitization self-tests · 34 strict RFC 8259 source datasets · 213 binary GiB checks · 0 RAPL-as-wall violations</span>
-        </div>
+        <details class="verify-catalog-details" id="verify-catalog-details">
+          <summary>Verify this catalog (SHA-256 &amp; validation gates)</summary>
+          <div class="verify-catalog-body">
+            <div class="hash-hero-bar">
+              <span>Catalog SHA-256:</span>
+              <span class="mono hash-full">c3f33c9cde9b9a14aa12b4f5853068ada5ab56d731210441d69e5793c96f7fe2</span>
+              <button class="copy-hash-btn" type="button" data-copy="c3f33c9cde9b9a14aa12b4f5853068ada5ab56d731210441d69e5793c96f7fe2">Copy hash</button>
+            </div>
+            <p class="hero-meta"><span>12/12 privacy & sanitization self-tests · 34 strict RFC 8259 source datasets · 213 binary GiB checks · 0 RAPL-as-wall violations</span></p>
+            <p class="strip-footnote">Short digest: <code class="mono">c3f33c9c…96f7fe2</code> · Transparent corrections log: <a href="./changelog.html">Changelog →</a></p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -80,10 +83,21 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Unified Catalog Status</span>
-            <h2 id="catalog-overview-heading">Validation Rules &amp; Outcome Counts</h2>
+            <span class="section-kicker">Unified Catalog Breakdown</span>
+            <h2 id="catalog-overview-heading">Outcome Breakdown &amp; Classification Rules</h2>
+            <p class="section-lead">Every entry in <code class="mono">data/validated_catalog.json</code> is categorized once — keeping regressions, synthetic emulations, blocked runs, and VRAM-guard skips visible alongside measured hardware runs.</p>
           </div>
         </div>
+<div class="outcome-breakdown" aria-label="Proportional outcome breakdown of 590 catalog entries">
+  <svg class="ob-bar-svg" viewBox="0 0 1000 24" preserveAspectRatio="none" role="img" aria-label="Proportional bar: Measured (Real Hardware) 488 (82.7%), Synthetic Transport 29 (4.9%), Negative Result 48 (8.1%), Inconclusive 22 (3.7%), Skipped (VRAM Guard) 3 (0.5%)"><rect x="0.00" y="0" width="827.12" height="24" fill="var(--mint)"><title>Measured (Real Hardware): 488 (82.7%)</title></rect><rect x="827.12" y="0" width="49.15" height="24" fill="var(--purple)"><title>Synthetic Transport: 29 (4.9%)</title></rect><rect x="876.27" y="0" width="81.36" height="24" fill="var(--orange)"><title>Negative Result: 48 (8.1%)</title></rect><rect x="957.63" y="0" width="37.29" height="24" fill="var(--ink-subtle)"><title>Inconclusive: 22 (3.7%)</title></rect><rect x="994.92" y="0" width="5.08" height="24" fill="#64748b"><title>Skipped (VRAM Guard): 3 (0.5%)</title></rect></svg>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Category</th><th scope="col">Count</th><th scope="col">Share</th><th scope="col">Classification Rule</th></tr></thead><tbody>
+<tr><td><span class="ob-swatch ob-mint"></span><strong>Measured (Real Hardware)</strong></td><td class="mono-cell">488</td><td class="mono-cell">82.7%</td><td>Empirical real-hardware runs including baselines and wins.</td></tr>
+<tr><td><span class="ob-swatch ob-purple"></span><strong>Synthetic Transport</strong></td><td class="mono-cell">29</td><td class="mono-cell">4.9%</td><td>10GbE TCP surrogates and Linux netns emulations (dashed outlines).</td></tr>
+<tr><td><span class="ob-swatch ob-orange"></span><strong>Negative Result</strong></td><td class="mono-cell">48</td><td class="mono-cell">8.1%</td><td>Regressions, slower arms, NaN failures, and stalled controls.</td></tr>
+<tr><td><span class="ob-swatch ob-gray"></span><strong>Inconclusive</strong></td><td class="mono-cell">22</td><td class="mono-cell">3.7%</td><td>Blocked arms, A/A drift warnings, or pending hardware validation.</td></tr>
+<tr><td><span class="ob-swatch ob-skipped"></span><strong>Skipped (VRAM Guard)</strong></td><td class="mono-cell">3</td><td class="mono-cell">0.5%</td><td>OOM-prevented runs explicitly preserved instead of silently dropped.</td></tr>
+</tbody></table></div>
+</div>
           <div class="catalog-summary-strip" id="catalog-summary-strip" role="status" aria-live="polite">
             <span class="pill-stat"><strong id="stat-total">590</strong> results</span>
             <span class="pill-stat"><strong id="stat-sources">34</strong> source datasets</span>
@@ -96,36 +110,63 @@
           </div>
         <div class="charter-grid">
           <div class="charter-card">
-            <div class="charter-num">RULE 01 · DATA FORMAT</div>
-            <h3>Strict Finite JSON</h3>
-            <p>All source datasets and generated catalog files reject duplicate keys, <code class="mono">NaN</code>, and <code class="mono">Infinity</code> under RFC 8259 strict parsing.</p>
+            <div class="charter-num">CHARTER 01 · NEGATIVE FINDINGS</div>
+            <h3>Publish Failures &amp; Regressions</h3>
+            <p>Negative results, VRAM-guard skips, blocked arms, and inconclusive runs remain published and checked by default — never silently filtered out to flatter headline charts.</p>
           </div>
           <div class="charter-card">
-            <div class="charter-num">RULE 02 · UNITS</div>
-            <h3>Binary GiB (MiB ÷ 1024)</h3>
-            <p>Every VRAM and payload memory measurement is verified against IEC binary conversion (<code class="mono">1 GiB = 1024 MiB</code>) to prevent silent decimal slips.</p>
+            <div class="charter-num">CHARTER 02 · SYNTHETIC VS REAL</div>
+            <h3>Separate Emulation From Hardware</h3>
+            <p>Surrogate TCP and Linux <code class="mono">netns</code> emulations are explicitly labeled <strong>Synthetic Transport</strong> (dashed outlines) and never pooled with bare-metal NIC or RDMA runs.</p>
           </div>
           <div class="charter-card">
-            <div class="charter-num">RULE 03 · POWER BASIS</div>
-            <h3>Intel RAPL ≠ NVML ≠ Wall Meter</h3>
-            <p>On-package <strong>Intel RAPL <code class="mono">pkg</code>/<code class="mono">psys</code></strong> and <strong>NVML GPU board power</strong> are labeled explicitly alongside idle baselines — never presented as external AC wall-outlet wattage.</p>
+            <div class="charter-num">CHARTER 03 · CONFIG &amp; VERSION VARIANCE</div>
+            <h3>Disclose Mixed Versions</h3>
+            <p>Software version differences (e.g., Ollama <code class="mono">0.40.18</code> vs <code class="mono">0.40.12</code>), link speed corrections, and kernel builds stay documented beside every affected measurement.</p>
           </div>
           <div class="charter-card">
-            <div class="charter-num">RULE 04 · SANITIZATION</div>
-            <h3>Privacy &amp; Sanitization Checks</h3>
-            <p>Automated 12-rule checks (verified with positive controls) confirm zero private IP addresses, internal hostnames, local user paths, or credentials ship in public data.</p>
+            <div class="charter-num">CHARTER 04 · THERMAL &amp; POWER</div>
+            <h3>RAPL ≠ NVML ≠ Wall Meter</h3>
+            <p>On-package <strong>Intel RAPL <code class="mono">pkg</code>/<code class="mono">psys</code></strong> and <strong>NVML GPU board power</strong> are labeled explicitly alongside PL1 / SwPowerCap / PROCHOT states — never presented as external AC wall wattage.</p>
           </div>
           <div class="charter-card">
-            <div class="charter-num">RULE 05 · TRANSPORT LABELS</div>
-            <h3>Synthetic Transport Separated</h3>
-            <p>Surrogate TCP and Linux <code class="mono">netns</code> emulations are explicitly labeled <strong>Synthetic Transport</strong> — never pooled with direct physical RDMA or bare-metal NIC results.</p>
+            <div class="charter-num">CHARTER 05 · MEASURED VS PROJECTED</div>
+            <h3>Strict Measured / Derived Labeling</h3>
+            <p>Every number identifies whether it is directly measured or derived from raw runs (with explicit formula). Projections and unverified targets are never presented as measurements.</p>
           </div>
           <div class="charter-card">
-            <div class="charter-num">RULE 06 · HONESTY</div>
-            <h3>Non-Positive Results Visible By Default</h3>
-            <p>Regressions, VRAM-guard skips, blocked arms, and inconclusive runs stay visible by default across both this page and the Interactive Benchmark Explorer.</p>
+            <div class="charter-num">CHARTER 06 · AI ASSISTANCE</div>
+            <h3>Human Accountability &amp; Disclosure</h3>
+            <p>AI engineering tools assist with harnesses, builds, and cross-family review under direct human operator direction and live-hardware verification. Matthew Boyle takes final responsibility for every commit and claim.</p>
+          </div>
+          <div class="charter-card">
+            <div class="charter-num">CHARTER 07 · PRESERVATION</div>
+            <h3>Immutable Data &amp; Transparent Corrections</h3>
+            <p>Original receipts stay archived untouched with SHA-256 hashes. Every label correction, reclassification, or rejected thermal batch is logged transparently in the <a href="./changelog.html">Research Changelog →</a>.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="walkthrough" aria-labelledby="walk-heading">
+      <div class="container">
+        <div class="section-header"><div>
+          <span class="section-kicker">End-to-End Verification</span>
+          <h2 id="walk-heading">Reproduction Walkthrough: Triad 709.51 sentences/s</h2>
+          <p class="section-lead">Follow one published headline figure from web UI card down to the immutable GitHub file, raw JSON keys, formula, and local digest check.</p>
+        </div></div>
+        <ol class="walkthrough-list">
+          <li><strong>1. Published headline:</strong> <button class="link-btn" type="button" data-metric-id="triad-3node-sync-embed-mean">709.51 sentences/s (2.96× · 98.68% of 3× ideal)</button> — derived from 3 counterbalanced 32.0 s windows.</li>
+          <li><strong>2. Pinned immutable commit:</strong> <a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json" target="_blank" rel="noopener noreferrer">Boylenet-Labs/triad@31c281e490 ↗</a> (never floating <code>main</code>).</li>
+          <li><strong>3. Source file SHA-256:</strong> <code class="mono">73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914</code> (<a href="./data/receipts/boylenet-triad/benchmarks/receipts/triad_3node_scaling.json" target="_blank" rel="noopener noreferrer">open local JSON copy ↗</a>).</li>
+          <li><strong>4. Exact JSON path &amp; formula:</strong> <code>counterbalanced_trials.trial_{1..3}.three_node_sync.sum_embed_win_sent_per_s</code> → <code>mean(722.65, 685.79, 720.10) = 709.51 sent/s</code>; <code>709.51 / 239.66 = 2.960×</code>.</li>
+          <li><strong>5. Verify locally:</strong>
+            <pre class="code-block trace-pre"><code>git clone https://github.com/Boylenet-Labs/triad.git
+git -C triad checkout 31c281e490c632c8ba0216be8ab9b6e07a77e59f
+sha256sum triad/benchmarks/receipts/triad_3node_scaling.json
+# Expected: 73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914</code></pre>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -321,7 +362,10 @@
           <ul class="footer-links">
             <li><a href="./index.html">Home</a></li>
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./highlights.html">Highlights</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
             <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./feed.xml">Atom Feed</a></li>
           </ul>
         </div>
         <div>

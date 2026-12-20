@@ -80,6 +80,11 @@
     });
   });
 
+  /* Print summary buttons */
+  document.querySelectorAll(".print-summary-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { window.print(); });
+  });
+
   /* Clickable evidence triggers */
   var basePrefix = document.body.dataset.basePrefix || "./";
   document.querySelectorAll("[data-metric-id]").forEach(function (node) {

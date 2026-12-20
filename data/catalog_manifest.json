@@ -1,6 +1,6 @@
 {
   "catalog_file": "data/validated_catalog.json",
-  "catalog_sha256": "d250ce5bcebf5524ba499b654d7656b66ddb32324fc43f9b1efb0a6b7cc17b84",
+  "catalog_sha256": "c3f33c9cde9b9a14aa12b4f5853068ada5ab56d731210441d69e5793c96f7fe2",
   "deterministic": true,
   "headline_entry_ids": [
     "triad-3node-sync-embed-mean",

@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>Boylenet Labs — Interactive Benchmarks Explorer</title>
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
   <link rel="stylesheet" href="explorer.css">
   <link rel="stylesheet" href="../assets/evidence-drawer.css">
   <meta property="og:type" content="website">
@@ -33,7 +34,8 @@
 
       <nav class="site-subnav" id="exp-site-nav" aria-label="Primary">
         <a href="../index.html#research">Research</a>
-        <a href="../index.html#projects">Projects</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../highlights.html">Highlights</a>
         <a href="../hardware.html">Hardware</a>
         <a href="./index.html" aria-current="page">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
@@ -53,9 +55,10 @@
     <div class="page-head">
       <div>
         <h1>Interactive Benchmarks</h1>
-        <p class="subtitle">Strictly comparable groups only — never apples-to-oranges plots. Click any bar or row to inspect full evidence.</p>
+        <p class="subtitle">Grouped by compatible workload, metric, and method. Click any bar, card, or row to inspect full evidence.</p>
       </div>
       <div class="head-actions">
+        <button id="btn-reset-top" class="btn btn-reset-inline hidden" type="button">Reset filters</button>
         <button id="btn-compare" class="btn btn-ghost" type="button" disabled>Compare (0/3)</button>
         <button id="btn-copy-url" class="btn btn-primary" type="button">Copy filtered URL</button>
       </div>
@@ -66,27 +69,32 @@
       <span id="load-error-detail">Serve this directory over HTTP to view live interactive benchmarks.</span>
     </section>
 
-    <!-- Primary search + quick hardware chips (immediately above fold on mobile!) -->
     <section class="quick-bar" aria-label="Search and hardware quick filters">
       <div class="search-row">
         <label class="sr-only" for="filter-search">Search benchmarks</label>
-        <input id="filter-search" class="search-input" type="search" placeholder="Search ID, title, codec, caveats, or source (e.g. triad, 709.51, k8v4, oneDNN)..." autocomplete="off">
+        <input id="filter-search" class="search-input" type="search" placeholder="Search title, codec, caveats, or source (e.g. triad, 709.51, k8v4, oneDNN)..." autocomplete="off">
         <label class="group-select-wrap" for="filter-group">
-          <span class="group-label">Comparable group</span>
-          <select id="filter-group" aria-label="Comparable benchmark group"></select>
+          <span class="group-label">Compatible group</span>
+          <select id="filter-group" aria-label="Compatible benchmark group"></select>
         </label>
       </div>
 
-      <div class="hw-chips" id="hw-chips" role="group" aria-label="Quick hardware filters">
-        <button class="chip is-active" type="button" data-hw="" aria-pressed="true">All Hardware</button>
-        <button class="chip" type="button" data-hw="Tesla T4" aria-pressed="false">Tesla T4</button>
-        <button class="chip" type="button" data-hw="RTX 2080 Ti" aria-pressed="false">RTX 2080 Ti</button>
-        <button class="chip" type="button" data-hw="Arrow Lake" aria-pressed="false">Arrow Lake</button>
-        <button class="chip" type="button" data-hw="Xeon" aria-pressed="false">Xeon</button>
+      <div class="quick-controls-row">
+        <div class="hw-chips" id="hw-chips" role="group" aria-label="Quick hardware filters">
+          <button class="chip is-active" type="button" data-hw="" aria-pressed="true">All Hardware</button>
+          <button class="chip" type="button" data-hw="Tesla T4" aria-pressed="false">Tesla T4</button>
+          <button class="chip" type="button" data-hw="RTX 2080 Ti" aria-pressed="false">RTX 2080 Ti</button>
+          <button class="chip" type="button" data-hw="Arrow Lake" aria-pressed="false">Arrow Lake</button>
+          <button class="chip" type="button" data-hw="Xeon" aria-pressed="false">Xeon</button>
+        </div>
+        <label class="chk-pill chk-trials" id="wrap-show-trials">
+          <input id="chk-show-trials" type="checkbox">
+          <span>Show individual trials</span>
+        </label>
       </div>
     </section>
 
-    <!-- Clickable outcome summary pills / cards (compact horizontal strip on mobile!) -->
+    <!-- Responsive 2×3 / 3×2 / 6-col Summary Grid (ZERO sideways scroll or clipping!) -->
     <section class="kpi-strip" aria-label="Outcome filters and counts">
       <button class="kpi-card is-all" type="button" data-kpi-filter="all">
         <span class="kpi-label">Catalog Total</span>
@@ -96,10 +104,10 @@
       <button class="kpi-card kpi-measured" type="button" data-kpi-filter="MEASURED" aria-pressed="true">
         <span class="kpi-label">Measured</span>
         <strong id="kpi-measured" class="kpi-value">0</strong>
-        <span class="kpi-sub">empirical runs</span>
+        <span class="kpi-sub">real hardware</span>
       </button>
       <button class="kpi-card kpi-synthetic" type="button" data-kpi-filter="SYNTHETIC_TRANSPORT" aria-pressed="true">
-        <span class="kpi-label">Synthetic Transport</span>
+        <span class="kpi-label">Synthetic</span>
         <strong id="kpi-synthetic" class="kpi-value">0</strong>
         <span class="kpi-sub">TCP / netns</span>
       </button>
@@ -109,9 +117,9 @@
         <span class="kpi-sub">regressions</span>
       </button>
       <button class="kpi-card kpi-skipped" type="button" data-kpi-filter="SKIPPED_VRAM_SPILL" aria-pressed="true">
-        <span class="kpi-label">Skipped / VRAM Guard</span>
+        <span class="kpi-label">Skipped</span>
         <strong id="kpi-skipped" class="kpi-value">0</strong>
-        <span class="kpi-sub">OOM prevented</span>
+        <span class="kpi-sub">VRAM guard</span>
       </button>
       <button class="kpi-card kpi-inconclusive" type="button" data-kpi-filter="INCONCLUSIVE" aria-pressed="true">
         <span class="kpi-label">Inconclusive</span>
@@ -120,19 +128,18 @@
       </button>
     </section>
 
-    <!-- Advanced filters & split outcome toggles (collapsible drawer on mobile!) -->
     <details class="filters-drawer" id="filters-drawer">
       <summary class="filters-summary">
         <span>Filters &amp; Outcomes</span>
-        <span id="active-filter-badge" class="pill-muted">All 73 non-positive outcomes shown</span>
+        <span id="active-filter-badge" class="pill-muted">All 73 non-positive shown</span>
       </summary>
       <div class="filters-body">
         <div class="outcome-toggles" role="group" aria-label="Outcome visibility toggles">
           <label class="chk-pill"><input id="chk-measured" type="checkbox" checked> <span>Measured (<strong id="cnt-measured">0</strong>)</span></label>
-          <label class="chk-pill"><input id="chk-synthetic" type="checkbox" checked> <span>Synthetic Transport (<strong id="cnt-synthetic">0</strong>)</span></label>
+          <label class="chk-pill chk-dashed"><input id="chk-synthetic" type="checkbox" checked> <span>Synthetic Transport (<strong id="cnt-synthetic">0</strong>)</span></label>
           <label class="chk-pill chk-orange"><input id="chk-negative" type="checkbox" checked> <span>Negative (<strong id="cnt-negative">0</strong>)</span></label>
-          <label class="chk-pill chk-purple"><input id="chk-skipped" type="checkbox" checked> <span>Skipped / VRAM Guard (<strong id="cnt-skipped">0</strong>)</span></label>
-          <label class="chk-pill"><input id="chk-inconclusive" type="checkbox" checked> <span>Inconclusive (<strong id="cnt-inconclusive">0</strong>)</span></label>
+          <label class="chk-pill chk-gray"><input id="chk-skipped" type="checkbox" checked> <span>Skipped / VRAM Guard (<strong id="cnt-skipped">0</strong>)</span></label>
+          <label class="chk-pill chk-gray"><input id="chk-inconclusive" type="checkbox" checked> <span>Inconclusive (<strong id="cnt-inconclusive">0</strong>)</span></label>
         </div>
 
         <div class="filter-grid">
@@ -149,7 +156,7 @@
             <select id="filter-workload"><option value="">All Workloads</option></select>
           </div>
           <div class="field-actions">
-            <button id="btn-reset" class="btn btn-ghost" type="button">Reset Filters</button>
+            <button id="btn-reset" class="btn btn-ghost" type="button">Reset filters</button>
             <button id="btn-export-csv" class="btn btn-ghost" type="button">Export CSV</button>
             <button id="btn-export-json" class="btn btn-ghost" type="button">Export JSON</button>
           </div>
@@ -157,38 +164,57 @@
       </div>
     </details>
 
-    <!-- Comparison Chart (STRICT comparable groups only!) -->
-    <section class="panel chart-panel" aria-label="Comparable benchmark chart">
+    <!-- Zero-Origin Comparison Chart (desktop SVG + stacked mobile cards!) -->
+    <section class="panel chart-panel" aria-label="Compatible benchmark comparison chart">
       <div class="panel-header">
         <div>
           <h2 id="chart-title">Comparison Chart</h2>
-          <p id="chart-caption" class="panel-sub">Select a comparable group above to plot homogeneous measurements.</p>
+          <p id="chart-caption" class="panel-sub">Select a compatible group above to plot comparable measurements.</p>
         </div>
-        <div class="chart-legend" aria-label="Chart legend">
-          <span class="leg-item"><span class="leg-swatch sw-mint"></span> Measured / Improvement</span>
-          <span class="leg-item"><span class="leg-swatch sw-purple"></span> Synthetic / Baseline</span>
-          <span class="leg-item"><span class="leg-swatch sw-orange"></span> Negative / Regression</span>
-          <span class="leg-item"><span class="leg-line"></span> Baseline reference</span>
+        <div class="chart-tools">
+          <span id="chart-direction-badge" class="dir-badge">Higher is better</span>
+          <button id="btn-export-svg" class="btn btn-ghost btn-sm" type="button">Export SVG</button>
+          <button id="btn-export-png" class="btn btn-ghost btn-sm" type="button">Export PNG</button>
         </div>
+      </div>
+
+      <div class="chart-legend" aria-label="Chart color and pattern legend">
+        <span class="leg-item"><span class="leg-swatch sw-mint"></span> Improvement</span>
+        <span class="leg-item"><span class="leg-swatch sw-purple"></span> Baseline</span>
+        <span class="leg-item"><span class="leg-swatch sw-orange"></span> Regression / Negative</span>
+        <span class="leg-item"><span class="leg-swatch sw-gray"></span> Inconclusive / Skipped</span>
+        <span class="leg-item"><span class="leg-outline leg-solid"></span> Real hardware</span>
+        <span class="leg-item"><span class="leg-outline leg-dashed"></span> Synthetic / netns</span>
       </div>
 
       <div id="group-meta-banner" class="group-meta-banner hidden">
         <div><strong>What varies:</strong> <span id="gm-varies"></span></div>
         <div><strong>Held constant:</strong> <span id="gm-fixed"></span></div>
+        <div id="gm-trials-note" class="gm-note hidden">Showing summary means only so averages are never ranked against their own trials. Toggle <strong>Show individual trials</strong> above to inspect constituent runs.</div>
       </div>
 
       <div id="chart-paused" class="paused-banner hidden" role="status">
         <h3>Comparison chart paused — heterogeneous workloads selected</h3>
-        <p>To prevent misleading apples-to-oranges plots across different workloads, units, or methods, the bar chart only renders one comparable group at a time. All matched rows remain browsable and sortable in the table below.</p>
+        <p>This view mixes different workloads, units, or measurement methods. Pick a compatible group below to plot a valid zero-origin comparison. All matched rows remain browsable below.</p>
         <div id="paused-group-buttons" class="paused-buttons"></div>
       </div>
 
-      <div class="chart-wrap" id="chart-wrap">
-        <svg id="bar-chart" class="bar-chart" role="img" aria-label="Horizontal bar chart of comparable benchmarks"></svg>
+      <div id="chart-empty" class="paused-banner empty-banner hidden" role="status">
+        <h3>No matching results</h3>
+        <p>Current search or filter settings matched zero entries. Clear or relax filters to view results.</p>
+        <button id="btn-reset-empty" class="btn btn-primary" type="button">Reset filters</button>
       </div>
+
+      <!-- Desktop zero-origin SVG bar chart -->
+      <div class="chart-wrap desktop-chart-only" id="chart-wrap">
+        <svg id="bar-chart" class="bar-chart" role="img" aria-label="Zero-origin horizontal bar chart of compatible benchmarks"></svg>
+      </div>
+
+      <!-- Mobile stacked result cards with 100%-visible zero-origin bars (zero sideways scroll!) -->
+      <div class="mobile-bars-only" id="mobile-bars-list" aria-label="Stacked mobile benchmark comparison bars"></div>
     </section>
 
-    <!-- Results Table with Side-by-Side Compare Checkboxes -->
+    <!-- Results Table (desktop) & stacked fallback -->
     <section class="panel table-panel" aria-label="Benchmark results table">
       <div class="panel-header">
         <div>
@@ -203,10 +229,10 @@
           <thead>
             <tr>
               <th class="col-cmp">Cmp</th>
-              <th data-sort="title" tabindex="0">Result / ID <span class="sort-ind"></span></th>
+              <th data-sort="title" tabindex="0">Result <span class="sort-ind"></span></th>
               <th data-sort="project" tabindex="0">Project <span class="sort-ind"></span></th>
               <th data-sort="silicon" tabindex="0">Hardware <span class="sort-ind"></span></th>
-              <th data-sort="status_tag" tabindex="0">Outcome <span class="sort-ind"></span></th>
+              <th data-sort="status_tag" tabindex="0">Outcome / Type <span class="sort-ind"></span></th>
               <th data-sort="primary_metric" class="num" tabindex="0">Primary <span class="sort-ind"></span></th>
               <th data-sort="baseline_metric" class="num" tabindex="0">Baseline <span class="sort-ind"></span></th>
               <th data-sort="speedup_or_delta" class="num" tabindex="0">Scaling / Δ <span class="sort-ind"></span></th>
@@ -228,11 +254,10 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
-      <span>Single catalog: <code id="footer-schema">boylenet.labs.validated_catalog.v1</code> · <a href="../methodology.html">Research Integrity &amp; Methodology</a></span>
+      <span>Single catalog: <code id="footer-schema">boylenet.labs.validated_catalog.v1</code> · <a href="../methodology.html">Methodology</a> · <a href="../changelog.html">Changelog</a> · <a href="../feed.xml">Atom Feed</a></span>
     </div>
   </footer>
 
-  <!-- Side-by-Side Comparison Modal -->
   <div id="cmp-backdrop" class="cmp-backdrop hidden"></div>
   <aside id="cmp-modal" class="cmp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cmp-title">
     <div class="cmp-head">
