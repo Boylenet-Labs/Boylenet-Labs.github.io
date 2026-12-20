@@ -30,7 +30,21 @@
     ty: 0.0,
     selectedId: null,
     lastTrigger: null,
+    simOn: false,
+    simState: "active",
+    simPaused: false,
+    mode: "architecture",
+    replayExpId: "triad-6phase",
+    replayIdx: 0,
+    replayPlaying: false,
+    replaySpeed: 1,
   };
+  var replayTimer = null;
+  var replayDataEl = document.getElementById("arch-replay-data");
+  var replayBundle = replayDataEl ? JSON.parse(replayDataEl.textContent || '{"experiments":[]}') : { experiments: [] };
+  var replayExps = replayBundle.experiments || [];
+  var replayById = Object.create(null);
+  replayExps.forEach(function (ex) { replayById[ex.id] = ex; });
 
   var activePointers = new Map();
   var dragInfo = null;
@@ -312,6 +326,255 @@
     }
   });
 
+  // --- PART B: Strictly Separate Local-Only SIMULATED Live Telemetry Concept ---
+  var simToggle = document.getElementById("arch-sim-toggle");
+  var simPause = document.getElementById("arch-sim-pause");
+  var simPanel = document.getElementById("arch-sim-panel");
+  var simBanner = document.getElementById("arch-sim-banner");
+  var simStateBanner = document.getElementById("arch-sim-state-banner");
+  var simOverlay = document.getElementById("arch-sim-overlay");
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) state.simPaused = true;
+
+  var SIM_SAMPLES = {
+    active: {
+      util: "42% (sample)",
+      power: "580 W / 1,440 W cap (sample)",
+      xfer: "14.2 Gbps agg. (sample)",
+      ts: "2026-12-20T22:30:00Z",
+      freshness: "Simulated ACTIVE state · 0 live feeds",
+      bannerText: "SIMULATED PREVIEW · SAMPLE DATA ONLY — NOT CONNECTED TO LIVE INFRASTRUCTURE. Static verified benchmark evidence remains strictly separate above.",
+      bannerCls: "arch-sim-banner",
+      inlineCls: "arch-sim-inline-warn",
+    },
+    stale: {
+      util: "42% (STALE >5m)",
+      power: "580 W (STALE >5m)",
+      xfer: "14.2 Gbps (STALE >5m)",
+      ts: "2026-12-20T22:18:00Z (12 min old)",
+      freshness: "FAIL-CLOSED: STALE snapshot — do not act on delayed data",
+      bannerText: "SIMULATED · STALE (>5 min delayed — fail-closed) — SAMPLE DATA ONLY. Snapshot frozen; zero live connections.",
+      bannerCls: "arch-sim-banner is-stale",
+      inlineCls: "arch-sim-inline-warn is-stale",
+    },
+    offline: {
+      util: "UNAVAILABLE",
+      power: "UNAVAILABLE",
+      xfer: "UNAVAILABLE",
+      ts: "UNAVAILABLE",
+      freshness: "FAIL-CLOSED: OFFLINE — never renders fabricated zeros",
+      bannerText: "SIMULATED · OFFLINE (Unavailable — fail-closed) — SAMPLE DATA ONLY. No live collector connected.",
+      bannerCls: "arch-sim-banner is-offline",
+      inlineCls: "arch-sim-inline-warn is-offline",
+    },
+  };
+
+  function renderSimState() {
+    if (!simPanel || !simBanner || !simOverlay) return;
+    simPanel.hidden = !state.simOn;
+    simBanner.hidden = !state.simOn;
+    simOverlay.hidden = !state.simOn;
+    if (simPause) {
+      simPause.hidden = !state.simOn;
+      simPause.setAttribute("aria-pressed", state.simPaused ? "true" : "false");
+      simPause.textContent = state.simPaused ? "Resume animation" : "Pause animation";
+    }
+    if (simToggle) {
+      simToggle.setAttribute("aria-pressed", state.simOn ? "true" : "false");
+      simToggle.textContent = state.simOn ? "Disable Simulated Preview" : "Enable Simulated Preview";
+    }
+    var s = SIM_SAMPLES[state.simState] || SIM_SAMPLES.active;
+    simBanner.className = s.bannerCls;
+    simBanner.textContent = s.bannerText;
+    if (simStateBanner) {
+      simStateBanner.className = s.inlineCls;
+      simStateBanner.textContent = s.bannerText;
+    }
+    document.getElementById("sim-util").textContent = s.util;
+    document.getElementById("sim-power").textContent = s.power;
+    document.getElementById("sim-xfer").textContent = s.xfer;
+    document.getElementById("sim-ts").textContent = s.ts;
+    document.getElementById("sim-freshness").textContent = s.freshness;
+
+    simOverlay.classList.toggle("arch-sim-paused", state.simPaused);
+    simOverlay.classList.toggle("arch-sim-stale", state.simState === "stale");
+    simOverlay.classList.toggle("arch-sim-offline", state.simState === "offline");
+
+    document.querySelectorAll(".arch-sim-state-btn").forEach(function (b) {
+      var on = b.getAttribute("data-sim-state") === state.simState;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  if (simToggle) {
+    simToggle.addEventListener("click", function () {
+      state.simOn = !state.simOn;
+      renderSimState();
+    });
+  }
+  if (simPause) {
+    simPause.addEventListener("click", function () {
+      state.simPaused = !state.simPaused;
+      renderSimState();
+    });
+  }
+  document.querySelectorAll(".arch-sim-state-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.simState = b.getAttribute("data-sim-state") || "active";
+      renderSimState();
+    });
+  });
+
+  // --- MODE 2: Real-Receipt Replay (100% SHA-256-pinned historical receipts) ---
+  var replayDock = document.getElementById("arch-replay-dock");
+  var replayOverlay = document.getElementById("arch-replay-overlay");
+  var replayScrubber = document.getElementById("replay-scrubber");
+  var replayPlayBtn = document.getElementById("replay-play");
+  var replaySpeedBtn = document.getElementById("replay-speed");
+
+  function stopReplayTimer() {
+    if (replayTimer !== null) {
+      window.clearInterval(replayTimer);
+      replayTimer = null;
+    }
+    state.replayPlaying = false;
+    if (replayPlayBtn) {
+      replayPlayBtn.textContent = "Play";
+      replayPlayBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function renderReplay() {
+    if (!replayDock || !replayOverlay) return;
+    var active = state.mode === "replay";
+    replayDock.hidden = !active;
+    replayOverlay.hidden = !active;
+    var exp = replayById[state.replayExpId] || replayExps[0];
+    if (!exp || !exp.steps || !exp.steps.length) return;
+    state.replayIdx = clamp(state.replayIdx, 0, exp.steps.length - 1);
+    var st = exp.steps[state.replayIdx];
+
+    document.getElementById("replay-exp-title").textContent = exp.title;
+    document.getElementById("replay-exp-disclaimer").textContent = exp.disclaimer;
+    document.getElementById("replay-step-label").textContent = st.label;
+    var tagEl = document.getElementById("replay-step-tag");
+    tagEl.textContent = st.status_tag;
+    tagEl.className = "tag " + (st.status_kind === "negative" || st.status_kind === "synthetic" ? "tag-amber" : "tag-teal");
+    document.getElementById("replay-step-note").textContent = st.note;
+    document.getElementById("replay-sha").textContent = "SHA-256: " + (st.receipt_sha256 || "").slice(0, 12) + "…";
+    document.getElementById("replay-local-link").setAttribute("href", st.local_receipt_url || "./methodology.html");
+    var ghLnk = document.getElementById("replay-gh-link");
+    if (st.github_blob_url) {
+      ghLnk.setAttribute("href", st.github_blob_url);
+      ghLnk.hidden = false;
+    } else {
+      ghLnk.hidden = true;
+    }
+    if (replayScrubber) {
+      replayScrubber.max = String(exp.steps.length - 1);
+      replayScrubber.value = String(state.replayIdx);
+    }
+    document.getElementById("replay-step-badge").textContent = (state.replayIdx + 1) + " / " + exp.steps.length;
+
+    var grid = document.getElementById("replay-metrics");
+    clearNode(grid);
+    (st.metrics || []).forEach(function (m) {
+      var card = el("div", "arch-sim-card");
+      card.appendChild(el("span", "arch-sim-k", m.k));
+      card.appendChild(el("strong", "arch-sim-v", m.v));
+      grid.appendChild(card);
+    });
+
+    document.querySelectorAll(".arch-replay-exp-btn").forEach(function (b) {
+      var on = b.getAttribute("data-replay-exp") === exp.id;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    var activeSet = new Set(st.active_panels || []);
+    svg.querySelectorAll(".arch-replay-halo").forEach(function (rect) {
+      var show = active && activeSet.has(rect.getAttribute("data-replay-panel"));
+      rect.hidden = !show;
+      if (show) rect.removeAttribute("hidden");
+      else rect.setAttribute("hidden", "");
+    });
+  }
+
+  function setMode(nextMode) {
+    state.mode = nextMode;
+    document.querySelectorAll(".arch-mode-btn").forEach(function (b) {
+      var on = b.getAttribute("data-mode") === nextMode;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (nextMode !== "replay") stopReplayTimer();
+    if (nextMode === "sim") {
+      state.simOn = true;
+      renderSimState();
+      var simSec = document.getElementById("sim-live-concept");
+      if (simSec) simSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (state.simOn) {
+      state.simOn = false;
+      renderSimState();
+    }
+    renderReplay();
+  }
+
+  document.querySelectorAll(".arch-mode-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setMode(b.getAttribute("data-mode") || "architecture");
+    });
+  });
+
+  document.querySelectorAll(".arch-replay-exp-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      stopReplayTimer();
+      state.replayExpId = b.getAttribute("data-replay-exp") || "triad-6phase";
+      state.replayIdx = 0;
+      renderReplay();
+    });
+  });
+
+  var prevBtn = document.getElementById("replay-prev");
+  var nextBtn = document.getElementById("replay-next");
+  if (prevBtn) prevBtn.addEventListener("click", function () { stopReplayTimer(); state.replayIdx -= 1; renderReplay(); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { stopReplayTimer(); state.replayIdx += 1; renderReplay(); });
+  if (replayScrubber) {
+    replayScrubber.addEventListener("input", function () {
+      stopReplayTimer();
+      state.replayIdx = Number(replayScrubber.value) || 0;
+      renderReplay();
+    });
+  }
+  if (replaySpeedBtn) {
+    replaySpeedBtn.addEventListener("click", function () {
+      state.replaySpeed = state.replaySpeed === 1 ? 2 : 1;
+      replaySpeedBtn.textContent = state.replaySpeed + "×";
+      if (state.replayPlaying) {
+        stopReplayTimer();
+        replayPlayBtn.click();
+      }
+    });
+  }
+  if (replayPlayBtn) {
+    replayPlayBtn.addEventListener("click", function () {
+      if (state.replayPlaying) {
+        stopReplayTimer();
+        return;
+      }
+      var exp = replayById[state.replayExpId] || replayExps[0];
+      if (!exp) return;
+      state.replayPlaying = true;
+      replayPlayBtn.textContent = "Pause";
+      replayPlayBtn.setAttribute("aria-pressed", "true");
+      var intervalMs = (prefersReduced ? 2200 : 1500) / state.replaySpeed;
+      replayTimer = window.setInterval(function () {
+        state.replayIdx = (state.replayIdx + 1) % exp.steps.length;
+        renderReplay();
+      }, intervalMs);
+    });
+  }
 
   // Expose deterministic read-only inspection / navigation hook for testing & deep links
   window.__archBlueprint = {
@@ -321,7 +584,20 @@
         tx: state.tx,
         ty: state.ty,
         selectedId: state.selectedId,
+        simOn: state.simOn,
+        simState: state.simState,
+        simPaused: state.simPaused,
+        mode: state.mode,
+        replayExpId: state.replayExpId,
+        replayIdx: state.replayIdx,
       };
+    },
+    setMode: setMode,
+    setReplay: function (expId, idx) {
+      stopReplayTimer();
+      state.replayExpId = expId;
+      state.replayIdx = idx || 0;
+      setMode("replay");
     },
     focusPanel: function (id, scale) {
       var p = byId[id];
@@ -340,4 +616,6 @@
   };
 
   applyTransform();
+  renderSimState();
+  renderReplay();
 })();

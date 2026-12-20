@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boylenet Labs — mcboyle/boylenet-security-showcase</title>
+  <title>Boylenet Labs — Boylenet-Labs/security-showcase</title>
   <meta name="description" content="Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -14,13 +14,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/projects/security-showcase.html">
-  <meta property="og:title" content="Boylenet Labs — mcboyle/boylenet-security-showcase">
+  <meta property="og:title" content="Boylenet Labs — Boylenet-Labs/security-showcase">
   <meta property="og:description" content="Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Boylenet Labs — mcboyle/boylenet-security-showcase">
+  <meta name="twitter:title" content="Boylenet Labs — Boylenet-Labs/security-showcase">
   <meta name="twitter:description" content="Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
 </head>
@@ -55,18 +55,18 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>MIT · Reproduction-Ready · Accent: Amber</span></div>
-      <h1>mcboyle/boylenet-security-showcase</h1>
+      <h1>Boylenet-Labs/security-showcase</h1>
       <p class="hero-copy">Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="../methodology.html">Filter in Explorer →</a>
-        <a class="btn btn-secondary" href="https://github.com/mcboyle/boylenet-security-showcase" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
       </div>
     </div></section>
     <section class="section"><div class="container">
       <div class="proj-diagram-card proj-accent-security-showcase">
         <svg class="proj-diagram-svg" viewBox="0 0 760 112" role="img" aria-labelledby="diag-t-security-showcase diag-d-security-showcase">
-<title id="diag-t-security-showcase">mcboyle/boylenet-security-showcase Architecture Diagram</title>
+<title id="diag-t-security-showcase">Boylenet-Labs/security-showcase Architecture Diagram</title>
 <desc id="diag-d-security-showcase">Four defensive layers: encode-aware DLP scrubbing, AppArmor and bubblewrap containment, OPSEC positive controls, and SHA-pinned CI provenance.</desc>
 <rect x="12" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-security)"/>
 <text x="94" y="49" text-anchor="middle" class="pd-title">Runtime DLP</text>
@@ -90,7 +90,7 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
-      <h2>Verified Defensive Validation (mcboyle/boylenet-security-showcase)</h2>
+      <h2>Verified Defensive Validation (Boylenet-Labs/security-showcase)</h2>
       <div class="charter-grid">
         <article class="charter-card proj-accent-security-showcase"><div class="charter-num">UNIT &amp; INVARIANT SUITE</div><h3>579 Passed (filterwarnings=error)</h3><p>PR #6 CI executed 579 pytest checks covering encode-aware DLP scrubbing, URL/SSRF guards, AES-GCM vault, thread-safety, ReDoS linear-CPU scaling, AppArmor 4.0/bubblewrap auditing, and SHA-bound promotion receipts.</p></article>
         <article class="charter-card proj-accent-security-showcase"><div class="charter-num">OPSEC POSITIVE CONTROLS</div><h3>9 Positive / 2 Clean Controls</h3><p><code>opsec_hygiene_check.py --self-test</code> verified 9 positive leak rules fire and 2 benign control fixtures stay clean without false positives; <code>verify_benchmarks.py --self-test --check-yaml</code> reported 0 errors.</p></article>
@@ -100,16 +100,16 @@
     <section class="section"><div class="container"><div class="charter-grid">
       <article class="charter-card proj-accent-security-showcase"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Validates defense-in-depth invariants strictly inside user-space CPU CI: in-memory literal DLP scrubbing, ReDoS linear-CPU timing assertions, AppArmor 4.0 + bubblewrap policy auditing, SHA-bound promotion receipts, and hash-pinned GitHub Actions supply-chain verification.</p></article>
       <article class="charter-card proj-accent-security-showcase"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>GitHub-hosted ubuntu-latest CI (Python 3.12, CPU-only verification)</li></ul></article>
-      <article class="charter-card proj-accent-security-showcase"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Reproduction-Ready</h3><p>Pure CPU test suite using SHA-256 hash-pinned requirements-ci.txt (`pip install --require-hashes -r requirements-ci.txt &amp;&amp; pytest -q`).</p><p>Pure defensive software/CI validation repository — no GPU throughput benchmarks belong on this page. All test counts shown below come strictly from mcboyle/boylenet-security-showcase PR #6 and ci.yml.</p></article>
+      <article class="charter-card proj-accent-security-showcase"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Reproduction-Ready</h3><p>Pure CPU test suite using SHA-256 hash-pinned requirements-ci.txt (`pip install --require-hashes -r requirements-ci.txt &amp;&amp; pytest -q`).</p><p>Pure defensive software/CI validation repository — no GPU throughput benchmarks belong on this page. All test counts shown below come strictly from Boylenet-Labs/security-showcase PR #6 and ci.yml.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
-        <div class="bib-head"><h3>Cite mcboyle/boylenet-security-showcase (BibTeX)</h3><button class="btn btn-secondary copy-bib-btn" type="button" data-target="bib-security-showcase">Copy BibTeX</button></div>
+        <div class="bib-head"><h3>Cite Boylenet-Labs/security-showcase (BibTeX)</h3><button class="btn btn-secondary copy-bib-btn" type="button" data-target="bib-security-showcase">Copy BibTeX</button></div>
         <pre class="code-block trace-pre"><code id="bib-security-showcase">@misc{boylenet_security_showcase,
   author = {Boyle, Matthew and Boylenet Labs},
-  title = {mcboyle/boylenet-security-showcase: Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.},
+  title = {Boylenet-Labs/security-showcase: Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.},
   year = {2026},
-  howpublished = {\url{https://github.com/mcboyle/boylenet-security-showcase}},
+  howpublished = {\url{https://github.com/Boylenet-Labs/security-showcase}},
   note = {Pinned ref main; license MIT; DOI pending Zenodo mint}
 }</code></pre>
       </div>
@@ -130,6 +130,7 @@
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../sim/index.html">Roofline Simulator</a></li>
             <li><a href="../search.html">Global Search</a></li>
             <li><a href="../publications.html">Publication Library</a></li>
             <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>

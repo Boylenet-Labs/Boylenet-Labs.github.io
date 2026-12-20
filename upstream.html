@@ -55,16 +55,34 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Upstream Contributions Tracker</h1>
-      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-20T22:05:00Z</code>): <strong>8</strong> submitted external PRs, <strong>0</strong> merged external PRs, <strong>1</strong> open issue/reproducer, and <strong>6</strong> technical comments across <strong>13</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
+      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-20T22:05:00Z</code>): <strong>9</strong> submitted external PRs, <strong>0</strong> merged external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
-        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (26)</button>
-        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (15)</button>
+        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (29)</button>
+        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (18)</button>
         <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (2)</button>
         <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (9)</button>
       </div>
     </div></section>
     <section class="section"><div class="container">
       <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Status</th><th scope="col">Repository / Item</th><th scope="col">Type</th><th scope="col">Summary &amp; Evidence</th></tr></thead><tbody>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer">vmware/govmomi#4235 ↗</a></td>
+                <td>Open PR (Wave 3)</td>
+                <td><strong>govc: support attaching existing RDM mapping VMDK in vm.rdm.attach</strong><br><span class="row-sub">Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788" target="_blank" rel="noopener noreferrer">vllm-project/vllm#55380 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Independent dual-Turing (SM75) FP16 + FP8 KV-cache validation</strong><br><span class="row-sub">Tested with flashinfer-python==0.7.7 across dual Turing (sm_75) GPUs.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055" target="_blank" rel="noopener noreferrer">vllm-project/vllm#43577 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Status verification against current main (stale prevention)</strong><br><span class="row-sub">Verified PR status against current vLLM main (dd32042a) to keep fix active.</span></td>
+              </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">qdrant/qdrant#11838 ↗</a></td>
@@ -181,25 +199,25 @@
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
-                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/pull/4" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-turing#4 ↗</a></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/pull/4" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing#4 ↗</a></td>
                 <td>Org PR Merged</td>
                 <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
-                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-multipath/pull/6" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-multipath#6 ↗</a></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/multipath/pull/6" target="_blank" rel="noopener noreferrer">Boylenet-Labs/multipath#6 ↗</a></td>
                 <td>Org PR Merged</td>
                 <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
-                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-usbc-net/pull/2" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-usbc-net#2 ↗</a></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/usbc-net/pull/2" target="_blank" rel="noopener noreferrer">Boylenet-Labs/usbc-net#2 ↗</a></td>
                 <td>Org PR Merged</td>
                 <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
-                <td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-security-showcase/pull/6" target="_blank" rel="noopener noreferrer">mcboyle/boylenet-security-showcase#6 ↗</a></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/security-showcase/pull/6" target="_blank" rel="noopener noreferrer">Boylenet-Labs/security-showcase#6 ↗</a></td>
                 <td>Org PR Merged</td>
                 <td><strong>chore: add repository maturity pack (docs, templates, verification CI)</strong><br><span class="row-sub">Internal portfolio maturity PR merged to main (distinct from external upstream).</span></td>
               </tr>
@@ -240,6 +258,7 @@
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./sim/index.html">Roofline Simulator</a></li>
             <li><a href="./search.html">Global Search</a></li>
             <li><a href="./publications.html">Publication Library</a></li>
             <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>

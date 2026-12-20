@@ -1,15 +1,54 @@
 {
   "counts": {
-    "external_comments": 6,
+    "external_comments": 8,
     "external_issues": 1,
     "external_prs_merged": 0,
-    "external_prs_submitted": 8,
-    "external_total": 15,
+    "external_prs_submitted": 9,
+    "external_total": 18,
     "local_pending_total": 2,
     "org_merged_total": 9,
-    "unique_external_repos": 13
+    "unique_external_repos": 15
   },
   "items": [
+    {
+      "evidence": "Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.",
+      "ext_repo": "vmware/govmomi",
+      "item_class": "pr",
+      "kind": "Open PR (Wave 3)",
+      "repo": "vmware/govmomi#4235",
+      "scope": "external",
+      "state": "submitted",
+      "state_label": "Submitted (Awaiting Maintainer Review)",
+      "title": "govc: support attaching existing RDM mapping VMDK in vm.rdm.attach",
+      "upstream_state": "open",
+      "url": "https://github.com/vmware/govmomi/pull/4235"
+    },
+    {
+      "evidence": "Tested with flashinfer-python==0.7.7 across dual Turing (sm_75) GPUs.",
+      "ext_repo": "vllm-project/vllm",
+      "item_class": "comment",
+      "kind": "Technical Comment",
+      "repo": "vllm-project/vllm#55380",
+      "scope": "external",
+      "state": "submitted",
+      "state_label": "Submitted (Awaiting Maintainer Review)",
+      "title": "Independent dual-Turing (SM75) FP16 + FP8 KV-cache validation",
+      "upstream_state": "open",
+      "url": "https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788"
+    },
+    {
+      "evidence": "Verified PR status against current vLLM main (dd32042a) to keep fix active.",
+      "ext_repo": "vllm-project/vllm",
+      "item_class": "comment",
+      "kind": "Technical Comment",
+      "repo": "vllm-project/vllm#43577",
+      "scope": "external",
+      "state": "submitted",
+      "state_label": "Submitted (Awaiting Maintainer Review)",
+      "title": "Status verification against current main (stale prevention)",
+      "upstream_state": "open",
+      "url": "https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055"
+    },
     {
       "evidence": "Identified inter-workgroup buffer barrier gap at run_insert_vector.comp:117 alongside the PR's existing barrier race analysis.",
       "ext_repo": "qdrant/qdrant",
@@ -259,55 +298,55 @@
     },
     {
       "evidence": "Internal portfolio maturity PR merged to main (distinct from external upstream).",
-      "ext_repo": "mcboyle/boylenet-turing",
+      "ext_repo": "Boylenet-Labs/turing",
       "item_class": "org_pr",
       "kind": "Org PR Merged",
-      "repo": "mcboyle/boylenet-turing#4",
+      "repo": "Boylenet-Labs/turing#4",
       "scope": "org_merged",
       "state": "merged_org",
       "state_label": "Merged (Boylenet-Labs Org)",
       "title": "chore: add repository maturity pack (docs, templates, verification CI)",
       "upstream_state": "merged",
-      "url": "https://github.com/mcboyle/boylenet-turing/pull/4"
+      "url": "https://github.com/Boylenet-Labs/turing/pull/4"
     },
     {
       "evidence": "Internal portfolio maturity PR merged to main (distinct from external upstream).",
-      "ext_repo": "mcboyle/boylenet-multipath",
+      "ext_repo": "Boylenet-Labs/multipath",
       "item_class": "org_pr",
       "kind": "Org PR Merged",
-      "repo": "mcboyle/boylenet-multipath#6",
+      "repo": "Boylenet-Labs/multipath#6",
       "scope": "org_merged",
       "state": "merged_org",
       "state_label": "Merged (Boylenet-Labs Org)",
       "title": "chore: add repository maturity pack (docs, templates, verification CI)",
       "upstream_state": "merged",
-      "url": "https://github.com/mcboyle/boylenet-multipath/pull/6"
+      "url": "https://github.com/Boylenet-Labs/multipath/pull/6"
     },
     {
       "evidence": "Internal portfolio maturity PR merged to main (distinct from external upstream).",
-      "ext_repo": "mcboyle/boylenet-usbc-net",
+      "ext_repo": "Boylenet-Labs/usbc-net",
       "item_class": "org_pr",
       "kind": "Org PR Merged",
-      "repo": "mcboyle/boylenet-usbc-net#2",
+      "repo": "Boylenet-Labs/usbc-net#2",
       "scope": "org_merged",
       "state": "merged_org",
       "state_label": "Merged (Boylenet-Labs Org)",
       "title": "chore: add repository maturity pack (docs, templates, verification CI)",
       "upstream_state": "merged",
-      "url": "https://github.com/mcboyle/boylenet-usbc-net/pull/2"
+      "url": "https://github.com/Boylenet-Labs/usbc-net/pull/2"
     },
     {
       "evidence": "Internal portfolio maturity PR merged to main (distinct from external upstream).",
-      "ext_repo": "mcboyle/boylenet-security-showcase",
+      "ext_repo": "Boylenet-Labs/security-showcase",
       "item_class": "org_pr",
       "kind": "Org PR Merged",
-      "repo": "mcboyle/boylenet-security-showcase#6",
+      "repo": "Boylenet-Labs/security-showcase#6",
       "scope": "org_merged",
       "state": "merged_org",
       "state_label": "Merged (Boylenet-Labs Org)",
       "title": "chore: add repository maturity pack (docs, templates, verification CI)",
       "upstream_state": "merged",
-      "url": "https://github.com/mcboyle/boylenet-security-showcase/pull/6"
+      "url": "https://github.com/Boylenet-Labs/security-showcase/pull/6"
     },
     {
       "evidence": "Squash-merged to main at 31c281e490c6 (3/3 CI PASS, independent review complete).",

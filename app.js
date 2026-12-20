@@ -11,9 +11,9 @@
       desc: "Low-level compute kernels and concurrent heterogeneous execution extracted directly from Turing GPUs and consumer Arrow Lake silicon.",
       items: [
         {
-          name: "mcboyle/boylenet-turing",
+          name: "Boylenet-Labs/turing",
           role: "Inline-PTX sm_75 sparse QSA (52.12× T4 FP16 kernel), FlashAttention-Turing 3-way attribution, ExLlamaV3 crossover, Humming ladder, and SageAttention NO-GO roofline.",
-          href: "https://github.com/mcboyle/boylenet-turing"
+          href: "https://github.com/Boylenet-Labs/turing"
         },
         {
           name: "Boylenet-Labs/triad",
@@ -42,14 +42,14 @@
       desc: "Turns commodity USB-C cables and asymmetric Ethernet links into low-latency, multipath-routed L3 fabric links using Linux kernel primitives.",
       items: [
         {
-          name: "mcboyle/boylenet-usbc-net",
+          name: "Boylenet-Labs/usbc-net",
           role: "In-kernel xHCI Debug Capability (xhci_dbc) L3 net_device with v5 CRC32C superframes + TSO (4.379 Gbps bidir, 65 µs min RTT) and XDP DEVMAP_HASH forwarding.",
-          href: "https://github.com/mcboyle/boylenet-usbc-net"
+          href: "https://github.com/Boylenet-Labs/usbc-net"
         },
         {
-          name: "mcboyle/boylenet-multipath",
+          name: "Boylenet-Labs/multipath",
           role: "usbc_blest MPTCP scheduler (4 runtime modes: agg, usbc_pref, low_lat, adaptive), cgroup-v2 CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD templates.",
-          href: "https://github.com/mcboyle/boylenet-multipath"
+          href: "https://github.com/Boylenet-Labs/multipath"
         }
       ],
       constraint: "Measured constraint: Arrow Lake PCH xHCI hardwires DCCTRL.bMaxBurst = 0; Ubuntu 7.0.0-48 hits MPTCP backlog_list livelock without buffer/settle guard."
@@ -65,9 +65,9 @@
           href: "./methodology.html"
         },
         {
-          name: "mcboyle/boylenet-security-showcase",
+          name: "Boylenet-Labs/security-showcase",
           role: "Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, sanitization checks, and Linux xhci_dbc Bugzilla #222348 RCA.",
-          href: "https://github.com/mcboyle/boylenet-security-showcase"
+          href: "https://github.com/Boylenet-Labs/security-showcase"
         }
       ],
       constraint: "Zero-leak invariant: RFC 5737 documentation IPs only, zero hardcoded tokens or local host paths, and positive controls beside every zero result."
