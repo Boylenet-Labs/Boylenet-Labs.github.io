@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Independent Systems &amp; Compute Research</title>
+  <meta name="description" content="How much useful computation can we extract from hardware people already own? Reproducible GPU kernels, disaggregated KV-cache serving, Arrow Lake NPU/iGPU studies, USB-C kernel networking, and honest negative results.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/">
+  <meta property="og:title" content="Boylenet Labs — Independent Systems &amp; Compute Research">
+  <meta property="og:description" content="How much useful computation can we extract from hardware people already own? Reproducible AI inference, heterogeneous computing, high-speed networking, and energy efficiency.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Independent Systems &amp; Compute Research">
+  <meta name="twitter:description" content="How much useful computation can we extract from hardware people already own? Reproducible AI inference, heterogeneous computing, high-speed networking, and energy efficiency.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="32" height="32">
+        <span>Boylenet Labs</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="./hardware.html">Hardware</a>
+        <a href="./explorer/index.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./upstream.html">Upstream</a>
+        <a href="./about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          <span id="theme-label">Light</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero (Evidence-first above the fold on 1440×900) -->
+    <section class="hero hero-v2" id="top">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-copy-col">
+            <h1 class="hero-wordmark">
+              <img class="hero-logo-inline" src="./assets/boylenet-labs-logo-transparent.png" alt="" width="48" height="48" aria-hidden="true">
+              <span>Boylenet Labs</span>
+            </h1>
+            <p class="mission">“How much useful computation can we extract from hardware people already own?”</p>
+            <p class="hero-copy">
+              Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="./explorer/index.html">Explore Benchmarks</a>
+              <a class="btn-text-link" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+            </div>
+          <div class="hero-stat-strip" id="hero-stat-strip">
+            <a class="hero-stat" href="./explorer/index.html?group=all"><strong>590</strong> results</a>
+            <a class="hero-stat" href="./methodology.html#source-datasets"><strong>34</strong> source datasets</a>
+            <a class="hero-stat hero-stat-neg" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=1&amp;skip=0&amp;inc=0"><strong>48</strong> negative</a>
+            <a class="hero-stat hero-stat-inc" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=0&amp;skip=0&amp;inc=1"><strong>22</strong> inconclusive</a>
+          </div>
+          </div>
+
+          <div class="hero-topo-col" aria-label="Sanitized hardware testbed topology">
+            <svg class="topo-svg" viewBox="0 0 420 264" role="img" aria-label="Interactive four-tier sanitized Boylenet Labs hardware topology">
+              <text x="16" y="20" class="topo-heading">MEASURED HARDWARE TIERS (CLICK TO FILTER)</text>
+              <line x1="210" y1="74" x2="210" y2="88" class="topo-link"/>
+              <line x1="210" y1="136" x2="210" y2="150" class="topo-link"/>
+              <line x1="210" y1="198" x2="210" y2="212" class="topo-link"/>
+
+              <a href="./explorer/index.html?group=all&amp;hw=RTX+2080+Ti">
+                <g class="topo-node topo-mint">
+                  <rect x="16" y="32" width="388" height="42" rx="8"/>
+                  <text x="32" y="50" class="topo-title">Turing GPUs · Tesla T4 &amp; RTX 2080 Ti</text>
+                  <text x="32" y="65" class="topo-sub">sm_75 PTX · FA-Turing · ExLlamaV3 · Triton KV Codec</text>
+                </g>
+              </a>
+              <a href="./explorer/index.html?group=triad-3node-scaling&amp;hw=Arrow+Lake">
+                <g class="topo-node topo-purple">
+                  <rect x="16" y="88" width="388" height="48" rx="8"/>
+                  <text x="32" y="109" class="topo-title">3× Arrow Lake-S · CPU + Arc + NPU</text>
+                  <text x="32" y="125" class="topo-sub">Vulkan 1.4 · NPU 3720 · Intel RAPL pkg/psys</text>
+                </g>
+              </a>
+              <a href="./explorer/index.html?group=onednn-ic8192-avx2&amp;hw=Xeon">
+                <g class="topo-node topo-orange">
+                  <rect x="16" y="150" width="388" height="48" rx="8"/>
+                  <text x="32" y="171" class="topo-title">Broadwell &amp; Skylake-SP Xeons</text>
+                  <text x="32" y="187" class="topo-sub">oneDNN#347 AVX2 inner-product &amp; AVX-512 control</text>
+                </g>
+              </a>
+              <a href="./explorer/index.html?group=mptcp-physical-v2-nobackup">
+                <g class="topo-node topo-mint">
+                  <rect x="16" y="212" width="388" height="44" rx="8"/>
+                  <text x="32" y="232" class="topo-title">USB-C 10G Mesh &amp; 25GbE Fabric</text>
+                  <text x="32" y="247" class="topo-sub">xhci_dbc L3 · MPTCP usbc_blest · Dual-Pair RoCEv2</text>
+                </g>
+              </a>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flagship-row" aria-label="Three flagship measured findings">
+            <button class="flagship-card" type="button" data-metric-id="triad-3node-sync-embed-mean" aria-label="Open evidence for Triad 3-node scaling 709.51 sentences per second">
+              <div class="flagship-head"><span class="f-tag f-tag-mint">Arrow Lake Triad</span><span class="f-kind">Derived · N=3</span></div>
+              <div class="flagship-val">709.51 <span>sent/s</span></div>
+              <p class="flagship-sub"><strong>2.96×</strong> 3-node scaling vs 239.66 sent/s 1-node mean (PL1 12/12).</p>
+              <svg class="mini-svg" viewBox="0 0 232 58" aria-hidden="true"><rect x="8" y="29.6" width="26" height="10.4" rx="3" fill="var(--purple)"/><text x="21" y="53" text-anchor="middle" class="mini-lbl">1N</text><rect x="52" y="8.5" width="26" height="31.5" rx="3" fill="var(--mint)"/><text x="65" y="53" text-anchor="middle" class="mini-lbl">T1</text><rect x="96" y="10.1" width="26" height="29.9" rx="3" fill="var(--mint)"/><text x="109" y="53" text-anchor="middle" class="mini-lbl">T2</text><rect x="140" y="8.6" width="26" height="31.4" rx="3" fill="var(--mint)"/><text x="153" y="53" text-anchor="middle" class="mini-lbl">T3</text><rect x="184" y="9.1" width="26" height="30.9" rx="3" fill="var(--orange)"/><text x="197" y="53" text-anchor="middle" class="mini-lbl">Avg</text></svg>
+              <span class="flagship-cta">Inspect evidence →</span>
+            </button>
+            <button class="flagship-card" type="button" data-metric-id="mp-phys-v2-4-nobackup-v2_agg" aria-label="Open evidence for Physical USB-C plus Ethernet MPTCP 4.322 Gbps">
+              <div class="flagship-head"><span class="f-tag f-tag-purple">USB-C &amp; MPTCP</span><span class="f-kind">Measured</span></div>
+              <div class="flagship-val">4.322 <span>Gbps</span></div>
+              <p class="flagship-sub">Physical USB-C + Eth active-active vs 0.002 Gbps stall (xHCI DbC raw 4.379G bidir · 65 µs min RTT).</p>
+              <svg class="mini-svg" viewBox="0 0 232 58" aria-hidden="true"><rect x="8" y="34" width="60" height="6" rx="2" fill="var(--orange)"/><text x="38" y="53" text-anchor="middle" class="mini-lbl">Stall</text><rect x="82" y="13" width="60" height="27" rx="3" fill="var(--purple)"/><text x="112" y="53" text-anchor="middle" class="mini-lbl">2.5G+10G</text><rect x="156" y="7" width="60" height="33" rx="3" fill="var(--mint)"/><text x="186" y="53" text-anchor="middle" class="mini-lbl">v2_agg</text></svg>
+              <span class="flagship-cta">Inspect evidence →</span>
+            </button>
+            <button class="flagship-card" type="button" data-metric-id="onednn347-bdw2690v4-ic8192" aria-label="Open evidence for Broadwell oneDNN 347 4.79x AVX2 speedup">
+              <div class="flagship-head"><span class="f-tag f-tag-orange">Broadwell Xeon</span><span class="f-kind">Derived · Local</span></div>
+              <div class="flagship-val">4.79× <span>AVX2</span></div>
+              <p class="flagship-sub">oneDNN#347 E5-2690 v4 ic8192: 58.6 → 12.2 ms (A/A drift 0.789 disclosed).</p>
+              <svg class="mini-svg" viewBox="0 0 232 58" aria-hidden="true"><rect x="16" y="8" width="84" height="32" rx="3" fill="var(--orange)" opacity="0.82"/><text x="58" y="53" text-anchor="middle" class="mini-lbl">Base 58.6 ms</text><rect x="128" y="32" width="84" height="8" rx="3" fill="var(--mint)"/><text x="170" y="53" text-anchor="middle" class="mini-lbl">PR#347 12.2 ms</text></svg>
+              <span class="flagship-cta">Inspect evidence →</span>
+            </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research / Complete Headline Findings -->
+    <section class="section" id="research" aria-labelledby="metrics-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Single Authoritative Catalog · Click Any Finding To Inspect</span>
+            <h2 id="metrics-heading">Featured Research Results</h2>
+            <p class="section-lead">
+              Every figure below is computed from <code class="mono">data/validated_catalog.json</code>. Click any card or chart point to open the shared evidence drawer with baseline, individual runs, formula, limitations, and immutable GitHub commit link.
+            </p>
+          </div>
+        </div>
+
+          <div class="catalog-summary-strip" id="catalog-summary-strip" role="status" aria-live="polite">
+            <span class="pill-stat"><strong id="stat-total">590</strong> results</span>
+            <span class="pill-stat"><strong id="stat-sources">34</strong> source datasets</span>
+            <span class="pill-stat pill-measured"><strong id="stat-measured">488</strong> Measured</span>
+            <span class="pill-stat pill-synthetic"><strong id="stat-synthetic">29</strong> Synthetic Transport</span>
+            <span class="pill-stat pill-negative"><strong id="stat-negative">48</strong> Negative</span>
+            <span class="pill-stat pill-skipped"><strong id="stat-skipped">3</strong> Skipped (VRAM Guard)</span>
+            <span class="pill-stat pill-inconclusive"><strong id="stat-inconclusive">22</strong> Inconclusive</span>
+            <a class="pill-link" href="./methodology.html">View Methodology →</a>
+          </div>
+
+        <div class="metric-grid" id="headline-metric-grid">
+          <button class="metric-card" type="button" data-metric="triad_3node_709" data-metric-id="triad-3node-sync-embed-mean" data-sha256="73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914" data-commit="31c281e490c632c8ba0216be8ab9b6e07a77e59f" aria-expanded="false" aria-controls="ev-drawer">
+            <div class="metric-top">
+              <span class="tag tag-teal">DERIVED · 3-NODE N=3</span>
+              <span class="tag">98.7% OF 3×</span>
+            </div>
+            <div class="metric-value">709.51 sentences/s</div>
+            <div class="metric-title">Arrow Lake 3-Node Triad Scaling</div>
+            <p class="metric-brief">Mean of 3× 32s NTP-aligned trials (722.65, 685.79, 720.10); 2.960× vs 1-node mean (239.66).</p>
+            <div class="metric-foot">
+              <span class="mono">Boylenet-Labs/triad · 73b44661d57f · DERIVED</span>
+              <span class="metric-caret">Trace →</span>
+            </div>
+          </button>
+          <button class="metric-card" type="button" data-metric="rocev2" data-metric-id="p1b-roce-ib-clean_pair1_pair2" data-sha256="ddbb8de405924559e39f4ea59e045838bde5dc737b4dc788bc306ff1e55ae963" data-commit="da38d6222c5765f6c509d1daa2ede67fd46c9c7e" aria-expanded="false" aria-controls="ev-drawer">
+            <div class="metric-top">
+              <span class="tag tag-accent">MEASURED · RDMA</span>
+              <span class="tag">99.33% OF 50G</span>
+            </div>
+            <div class="metric-value">49.666 Gbps</div>
+            <div class="metric-title">Dual-Pair 25GbE RoCEv2</div>
+            <p class="metric-brief">Synchronized common-window median HW TX (peak RX 49.705 Gbps; pair1 24.856 + pair2 24.810 Gbps).</p>
+            <div class="metric-foot">
+              <span class="mono">mcboyle/boylenet-turing · ddbb8de40592 · DERIVED</span>
+              <span class="metric-caret">Trace →</span>
+            </div>
+          </button>
+          <button class="metric-card" type="button" data-metric="triton_kv" data-metric-id="fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096" data-sha256="db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f" data-commit="42a59d45b6685e38c4f0c78487b6ae82290fca26" aria-expanded="false" aria-controls="ev-drawer">
+            <div class="metric-top">
+              <span class="tag tag-amber">SYNTHETIC_TRANSPORT</span>
+              <span class="tag">SM_75 · K4V4_L01</span>
+            </div>
+            <div class="metric-value">1,362.73×</div>
+            <div class="metric-title">Triton KV Encode Acceleration</div>
+            <p class="metric-brief">T4 Qwen3-1.7B S=4096 k4v4_l01 encode_ms=48.756 ms (E2E 7.86 vs 0.82 tok/s CPU NumPy; greedy 33/64).</p>
+            <div class="metric-foot">
+              <span class="mono">Boylenet-Labs/fabric · db8bd5ed32d1 · DERIVED</span>
+              <span class="metric-caret">Trace →</span>
+            </div>
+          </button>
+          <button class="metric-card" type="button" data-metric="npu_rapl" data-metric-id="triad-solo-npu-3720-minilm" data-sha256="6de66529bcc743cc1335aeeccaf3082965cbbfc059257a3a1011a985c1aded05" data-commit="31c281e490c632c8ba0216be8ab9b6e07a77e59f" aria-expanded="false" aria-controls="ev-drawer">
+            <div class="metric-top">
+              <span class="tag tag-teal">MEASURED · RAPL PSYS</span>
+              <span class="tag">NOT WALL METER</span>
+            </div>
+            <div class="metric-value">2.99× / 9.97×</div>
+            <div class="metric-title">Arrow Lake NPU 3720 Efficiency</div>
+            <p class="metric-brief">NPU 158.38 vs CPU 153.28 sent/s (RAPL psys total/incr; pkg 4.49× / 12.95× — not wall).</p>
+            <div class="metric-foot">
+              <span class="mono">Boylenet-Labs/triad · 6de66529bcc7 · DERIVED</span>
+              <span class="metric-caret">Trace →</span>
+            </div>
+          </button>
+          <button class="metric-card" type="button" data-metric="fa_turing" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched" data-sha256="8b8cdd818f97fc19b4d14f806cb5b4aab19a95b0aeb7ad6774e8fbc6b236ebaf" data-commit="da38d6222c5765f6c509d1daa2ede67fd46c9c7e" aria-expanded="false" aria-controls="ev-drawer">
+            <div class="metric-top">
+              <span class="tag tag-teal">MEASURED · T4 S=8192</span>
+              <span class="tag">3-WAY ATTRIBUTION</span>
+            </div>
+            <div class="metric-value">6.43×</div>
+            <div class="metric-title">FA-Turing Prefill vs SDPA MATH</div>
+            <p class="metric-brief">Qwen3-1.7B T4 3,545.1 vs 551.2 tok/s MATH (1.115× vs A_sdpa_eff; 1.002× vs upstream ssiu).</p>
+            <div class="metric-foot">
+              <span class="mono">mcboyle/boylenet-turing · 8b8cdd818f97 · DERIVED</span>
+              <span class="metric-caret">Trace →</span>
+            </div>
+          </button>
+          <button class="metric-card" type="button" data-metric="broadwell_avx2" data-metric-id="onednn347-bdw2699v4-ic8192" data-sha256="b7ee73536400855ed4948a7f87c9d9ee9d87d6fd6bafe5d1ed84b7571a3dd278" data-commit="local-validation" aria-expanded="false" aria-controls="ev-drawer">
+            <div class="metric-top">
+              <span class="tag tag-accent">DERIVED · AVX2</span>
+              <span class="tag">LOCAL RECEIPT</span>
+            </div>
+            <div class="metric-value">4.384×–4.792×</div>
+            <div class="metric-title">Broadwell oneDNN#347 AVX2</div>
+            <p class="metric-brief">Native brgemm:avx2 ic8192 (1500 ms): E5-2699 v4 39.54→9.02 ms; E5-2690 v4 58.64→12.24 ms.</p>
+            <div class="metric-foot">
+              <span class="mono">oneDNN#347 (local receipt) · b7ee73536400 · DERIVED</span>
+              <span class="metric-caret">Trace →</span>
+            </div>
+          </button>
+        </div>
+
+          <div class="triad-chart-card">
+            <div class="triad-chart-head">
+              <div>
+                <span class="tag tag-teal">INTERACTIVE PROVENANCE CHART · CLICK OR PRESS ENTER ON ANY BAR/POINT</span>
+                <h3>Arrow Lake-S 3-Node Counterbalanced Triad Scaling (2.960× · 98.68% of 3× Ideal)</h3>
+                <p class="section-lead">Every point maps to an exact <code>validated_catalog.json</code> entry with pinned commit <code>31c281e4</code>, raw SHA-256, PL1/PROCHOT/RAPL/Ollama limitations, and all 3 individual 32s windows.</p>
+              </div>
+              <a class="btn btn-secondary" href="./explorer/index.html?group=triad-3node-scaling">Open in Explorer →</a>
+            </div>
+            <svg class="triad-svg" viewBox="0 0 720 296" role="img" aria-label="Interactive Triad 3-node counterbalanced scaling bar chart in sentences per second">
+              <text x="155" y="20" class="tchart-title">Aggregate Embeddings Throughput (sentences/s · 32.0s NTP-aligned windows)</text>
+              <line x1="155.0" y1="32" x2="155.0" y2="262" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="155.0" y="280" text-anchor="middle" class="tchart-axis">0</text>
+              <line x1="262.5" y1="32" x2="262.5" y2="262" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="262.5" y="280" text-anchor="middle" class="tchart-axis">200</text>
+              <line x1="370.0" y1="32" x2="370.0" y2="262" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="370.0" y="280" text-anchor="middle" class="tchart-axis">400</text>
+              <line x1="477.5" y1="32" x2="477.5" y2="262" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="477.5" y="280" text-anchor="middle" class="tchart-axis">600</text>
+              <line x1="585.0" y1="32" x2="585.0" y2="262" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="585.0" y="280" text-anchor="middle" class="tchart-axis">800</text>
+              <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-1node-sync-embed-mean" aria-label="Trace 1-Node Mean: 239.66 sentences per second (triad-1node-sync-embed-mean)">
+                <text x="143" y="62" text-anchor="end" class="tchart-label">1-Node Mean</text>
+                <rect x="155" y="46" width="128.8" height="24" rx="4" fill="#60a5fa" class="tchart-bar"/>
+                <circle cx="283.8" cy="58" r="5.5" fill="#60a5fa" stroke="#0b0e14" stroke-width="1.8" class="tchart-dot"/>
+                <text x="295.8" y="62" class="tchart-val">239.66 sent/s</text>
+              </g>
+              <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-t1" aria-label="Trace Trial 1: 722.65 sentences per second (triad-3node-sync-embed-t1)">
+                <text x="143" y="106" text-anchor="end" class="tchart-label">Trial 1</text>
+                <rect x="155" y="90" width="388.4" height="24" rx="4" fill="#34d1b2" class="tchart-bar"/>
+                <circle cx="543.4" cy="102" r="5.5" fill="#34d1b2" stroke="#0b0e14" stroke-width="1.8" class="tchart-dot"/>
+                <text x="555.4" y="106" class="tchart-val">722.65 sent/s</text>
+              </g>
+              <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-t2" aria-label="Trace Trial 2: 685.79 sentences per second (triad-3node-sync-embed-t2)">
+                <text x="143" y="150" text-anchor="end" class="tchart-label">Trial 2</text>
+                <rect x="155" y="134" width="368.6" height="24" rx="4" fill="#34d1b2" class="tchart-bar"/>
+                <circle cx="523.6" cy="146" r="5.5" fill="#34d1b2" stroke="#0b0e14" stroke-width="1.8" class="tchart-dot"/>
+                <text x="535.6" y="150" class="tchart-val">685.79 sent/s</text>
+              </g>
+              <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-t3" aria-label="Trace Trial 3: 720.10 sentences per second (triad-3node-sync-embed-t3)">
+                <text x="143" y="194" text-anchor="end" class="tchart-label">Trial 3</text>
+                <rect x="155" y="178" width="387.1" height="24" rx="4" fill="#34d1b2" class="tchart-bar"/>
+                <circle cx="542.1" cy="190" r="5.5" fill="#34d1b2" stroke="#0b0e14" stroke-width="1.8" class="tchart-dot"/>
+                <text x="554.1" y="194" class="tchart-val">720.10 sent/s</text>
+              </g>
+              <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-mean" aria-label="Trace 3-Node Mean: 709.51 sentences per second (triad-3node-sync-embed-mean)">
+                <text x="143" y="238" text-anchor="end" class="tchart-label">3-Node Mean</text>
+                <rect x="155" y="222" width="381.4" height="24" rx="4" fill="#f2b44b" class="tchart-bar"/>
+                <circle cx="536.4" cy="234" r="5.5" fill="#f2b44b" stroke="#0b0e14" stroke-width="1.8" class="tchart-dot"/>
+                <text x="548.4" y="238" class="tchart-val">709.51 sent/s</text>
+              </g>
+              <text x="370.0" y="292" text-anchor="middle" class="tchart-axis">sentences / second (higher is better; 3× ideal = 718.98 sent/s)</text>
+            </svg>
+          </div>
+
+        <noscript>
+          <div class="noscript-catalog">
+            <h3>Static Receipt Snapshot (Non-JS Fallback)</h3>
+            <p>Rendered from the exact same <code class="mono">data/validated_catalog.json</code> catalog used by the interactive views and Benchmark Explorer.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Entry ID</th>
+                    <th scope="col">Metric</th>
+                    <th scope="col">Outcome (Kind)</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Power Basis</th>
+                    <th scope="col">Receipt SHA-256</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr><td class="mono-cell">triad-3node-sync-embed-mean</td><td>Arrow Lake 3-Node Triad Scaling</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">709.51 sentences/s</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json" rel="noopener noreferrer">73b44661d57f</a></td></tr>
+              <tr><td class="mono-cell">p1b-roce-ib-clean_pair1_pair2</td><td>Dual-Pair 25GbE RoCEv2</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">49.666 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json" rel="noopener noreferrer">ddbb8de40592</a></td></tr>
+              <tr><td class="mono-cell">fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096</td><td>Triton KV Encode Acceleration</td><td><span class="tag">SYNTHETIC_TRANSPORT (derived)</span></td><td class="mono-cell">1,362.73×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json" rel="noopener noreferrer">db8bd5ed32d1</a></td></tr>
+              <tr><td class="mono-cell">triad-solo-npu-3720-minilm</td><td>Arrow Lake NPU 3720 Efficiency</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">2.99× / 9.97×</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/arrow_lake_triad_benchmark.json" rel="noopener noreferrer">6de66529bcc7</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-t4-s8192-c_patched</td><td>FA-Turing Prefill vs SDPA MATH</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">6.43×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json" rel="noopener noreferrer">8b8cdd818f97</a></td></tr>
+              <tr><td class="mono-cell">onednn347-bdw2699v4-ic8192</td><td>Broadwell oneDNN#347 AVX2</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">4.384×–4.792×</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" rel="noopener noreferrer">b7ee73536400</a></td></tr>
+              <tr><td class="mono-cell">mp-phys-aa-3-usbc_blest</td><td>MPTCP Active-Active usbc_blest (active_active_node-b_to_node-a_usbc2.2G_plus_eth2.5G)</td><td><span class="tag tag-amber">NEGATIVE_RESULT</span></td><td class="mono-cell">0.002 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json" rel="noopener noreferrer">852c52839d1f</a></td></tr>
+              <tr><td class="mono-cell">p1a-ft-2080ti-fork5_c1574b3_tc0</td><td>P1-A FreeToken Serve fork5_c1574b3_tc0</td><td><span class="tag tag-amber">NEGATIVE_RESULT</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json" rel="noopener noreferrer">43a01c7bf7b5</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s16384-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=16384 (A_sdpa)</td><td><span class="tag tag-amber">SKIPPED_VRAM_SPILL</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s8192-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</td><td><span class="tag tag-amber">SKIPPED_VRAM_SPILL</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
+              <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s2048</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=2048</td><td><span class="tag tag-amber">INCONCLUSIVE</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
+              <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s4096</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=4096</td><td><span class="tag tag-amber">INCONCLUSIVE</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </noscript>
+
+        <p class="strip-footnote">
+          No cross-class conflation: kernel microbenchmarks, synthetic slabs, pretrained LLMs, and Intel RAPL on-package/platform sensors are never pooled into a single undifferentiated claim.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Stack -->
+    <section class="section" id="hardware" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">End-to-End Systems Design</span>
+            <h2 id="arch-heading">Interactive Architecture Stack</h2>
+            <p class="section-lead">
+              Select any layer in the stack diagram to inspect silicon targets, wire protocols, measured hardware constraints, and public repository links.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-diagram-card">
+            <svg class="arch-svg" viewBox="0 0 640 420" role="img" aria-label="Four-layer Boylenet Labs interactive architecture stack">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path class="arrow-path" d="M 0 1 L 8 5 L 0 9 z"/>
+                </marker>
+              </defs>
+
+              <!-- Layer 1: Hardware Acceleration -->
+              <g class="stack-layer is-active" data-layer="accel" tabindex="0" role="button" aria-label="Inspect Hardware Acceleration layer">
+                <rect class="layer-bg" x="16" y="14" width="608" height="82" rx="8"/>
+                <text class="layer-index" x="34" y="36">L1 · HARDWARE ACCELERATION</text>
+                <text class="layer-sub" x="34" y="54">Turing sm_75 PTX · Intel Arrow Lake CPU / Arc Vulkan 1.4 / NPU 3720</text>
+                <g class="stack-node">
+                  <rect x="34" y="62" width="276" height="24" rx="4"/>
+                  <text x="172" y="78" text-anchor="middle">boylenet-turing</text>
+                </g>
+                <g class="stack-node">
+                  <rect x="328" y="62" width="276" height="24" rx="4"/>
+                  <text x="466" y="78" text-anchor="middle">Boylenet-Labs/triad</text>
+                </g>
+              </g>
+
+              <line class="stack-arrow" x1="320" y1="96" x2="320" y2="112" marker-end="url(#arrow-head)"/>
+
+              <!-- Layer 2: Disaggregated Runtime -->
+              <g class="stack-layer" data-layer="runtime" tabindex="0" role="button" aria-label="Inspect Disaggregated Runtime layer">
+                <rect class="layer-bg" x="16" y="114" width="608" height="82" rx="8"/>
+                <text class="layer-index" x="34" y="136">L2 · DISAGGREGATED RUNTIME</text>
+                <text class="layer-sub" x="34" y="154">Prefill → Triton KV Codec → ≤256 MiB CRC32C Chunks → Decode</text>
+                <g class="stack-node">
+                  <rect x="34" y="162" width="570" height="24" rx="4"/>
+                  <text x="319" y="178" text-anchor="middle">Boylenet-Labs/fabric  (AffineK8V4 · RotatedK4V4_L01Fp16 · MAGKV02)</text>
+                </g>
+              </g>
+
+              <line class="stack-arrow" x1="320" y1="196" x2="320" y2="212" marker-end="url(#arrow-head)"/>
+
+              <!-- Layer 3: Interconnect & Transport -->
+              <g class="stack-layer" data-layer="transport" tabindex="0" role="button" aria-label="Inspect Interconnect and Transport layer">
+                <rect class="layer-bg" x="16" y="214" width="608" height="82" rx="8"/>
+                <text class="layer-index" x="34" y="236">L3 · INTERCONNECT &amp; TRANSPORT</text>
+                <text class="layer-sub" x="34" y="254">xHCI DbC L3 + XDP Cut-Through · Asymmetric MPTCP + OSPF/BFD</text>
+                <g class="stack-node">
+                  <rect x="34" y="262" width="276" height="24" rx="4"/>
+                  <text x="172" y="278" text-anchor="middle">boylenet-usbc-net</text>
+                </g>
+                <g class="stack-node">
+                  <rect x="328" y="262" width="276" height="24" rx="4"/>
+                  <text x="466" y="278" text-anchor="middle">boylenet-multipath</text>
+                </g>
+              </g>
+
+              <line class="stack-arrow" x1="320" y1="296" x2="320" y2="312" marker-end="url(#arrow-head)"/>
+
+              <!-- Layer 4: Reproducibility & Security -->
+              <g class="stack-layer" data-layer="verify" tabindex="0" role="button" aria-label="Inspect Reproducibility and Security layer">
+                <rect class="layer-bg" x="16" y="314" width="608" height="82" rx="8"/>
+                <text class="layer-index" x="34" y="336">L4 · REPRODUCIBILITY &amp; SECURITY</text>
+                <text class="layer-sub" x="34" y="354">Finite-JSON Receipts · Binary GiB Gates · Runtime DLP &amp; OPSEC</text>
+                <g class="stack-node">
+                  <rect x="34" y="362" width="276" height="24" rx="4"/>
+                  <text x="172" y="378" text-anchor="middle">boylenet-bench</text>
+                </g>
+                <g class="stack-node">
+                  <rect x="328" y="362" width="276" height="24" rx="4"/>
+                  <text x="466" y="378" text-anchor="middle">boylenet-security-showcase</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="arch-inspector-card" aria-live="polite" aria-label="Architecture layer inspector">
+            <div class="inspector-header">
+              <div>
+                <span class="tag tag-accent" id="insp-badge">LAYER 01 · SILICON EXECUTION</span>
+                <h3 class="inspector-title" id="insp-title">Hardware Acceleration</h3>
+              </div>
+            </div>
+            <p class="inspector-desc" id="insp-desc"></p>
+            <ul class="inspector-list" id="insp-list"></ul>
+            <div class="inspector-constraint" id="insp-constraint"></div>
+          </aside>
+        </div>
+
+        <details class="mermaid-panel" open>
+          <summary class="mermaid-summary">
+            <span>Mermaid Source — Portable Architecture Definition</span>
+            <span class="mono mermaid-toggle-label">Toggle</span>
+          </summary>
+          <div class="mermaid-bar">
+            <span>architecture.mmd (flowchart TD)</span>
+            <button class="icon-btn mermaid-copy-btn" id="copy-mermaid" type="button">Copy Mermaid</button>
+          </div>
+          <pre class="code-block"><code class="language-mermaid" id="mermaid-source">flowchart TD
+    subgraph L1["L1: Hardware Acceleration"]
+        TURING["mcboyle/boylenet-turing&lt;br/&gt;sm_75 PTX · FA-Turing · ExLlamaV3 · Humming"]
+        TRIAD["Boylenet-Labs/triad&lt;br/&gt;CPU + Arc Vulkan 1.4 + NPU 3720 + RAPL"]
+    end
+
+    subgraph L2["L2: Disaggregated Runtime"]
+        FABRIC["Boylenet-Labs/fabric&lt;br/&gt;Triton KV Codec (AffineK8V4 / RotatedK4V4_L01Fp16)&lt;br/&gt;Validated &lt;=256 MiB MAGKV02 + SSE4.2 CRC32C"]
+    end
+
+    subgraph L3["L3: Interconnect &amp; Transport"]
+        USBC["mcboyle/boylenet-usbc-net&lt;br/&gt;xHCI DbC L3 net_device · v5 TSO · XDP"]
+        MPTCP["mcboyle/boylenet-multipath&lt;br/&gt;usbc_blest MPTCP · CO-RE eBPF · FRR OSPF/BFD"]
+    end
+
+    subgraph L4["L4: Reproducibility &amp; Security"]
+        BENCH["boylenet-bench&lt;br/&gt;Receipt Suite &amp; Integrity Gates (explorer.html)"]
+        SEC["mcboyle/boylenet-security-showcase&lt;br/&gt;DLP · Containment · SHA-Bound CI · OPSEC"]
+    end
+
+    TURING --&gt; FABRIC
+    TRIAD --&gt; FABRIC
+    FABRIC --&gt; USBC
+    FABRIC --&gt; MPTCP
+    USBC --&gt; BENCH
+    MPTCP --&gt; SEC
+    BENCH --- SEC</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- Flagship Repositories -->
+    <section class="section" id="projects" aria-labelledby="repos-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Open-Source Portfolio</span>
+            <h2 id="repos-heading">Flagship Repositories</h2>
+            <p class="section-lead">
+              Six public repositories under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> and <code class="mono">mcboyle</code> — each with CI hygiene, explicit licenses, and reproducible harnesses.
+            </p>
+          </div>
+          <div class="filter-row" id="repo-filters" role="group" aria-label="Filter repositories">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All (6)</button>
+            <button class="filter-pill" type="button" data-filter="gpu" aria-pressed="false">GPU &amp; Serving</button>
+            <button class="filter-pill" type="button" data-filter="edge" aria-pressed="false">Edge &amp; NPU</button>
+            <button class="filter-pill" type="button" data-filter="net" aria-pressed="false">Interconnect</button>
+            <button class="filter-pill" type="button" data-filter="sec" aria-pressed="false">Security</button>
+          </div>
+        </div>
+
+        <div class="repo-grid">
+          <article class="repo-card" data-category="gpu">
+            <div class="repo-head">
+              <a class="repo-name" href="./projects/fabric.html">Boylenet-Labs/fabric →</a>
+              <span class="tag tag-teal">Apache-2.0</span>
+            </div>
+            <p class="repo-desc">
+              Disaggregated LLM serving runtime: Prefill → fused Triton <code class="mono">sm_75</code> KV codec (<code class="mono">AffineK8V4</code> / <code class="mono">RotatedK4V4_L01Fp16</code>) → validated ≤256 MiB <code class="mono">MAGKV02</code> chunks → Decode. Fail-closed <code class="mono">RoCEv2</code> boundary with zero silent TCP fallback.
+            </p>
+            <div class="repo-stats">
+              <span class="tag">43×–1,363× ENC</span>
+              <span class="tag">64/64 greedy (k8v4)</span>
+              <span class="tag">SSE4.2 CRC32C</span>
+            </div>
+          </article>
+
+          <article class="repo-card" data-category="edge">
+            <div class="repo-head">
+              <a class="repo-name" href="./projects/triad.html">Boylenet-Labs/triad →</a>
+              <span class="tag tag-teal">Apache-2.0</span>
+            </div>
+            <p class="repo-desc">
+              Concurrent CPU + Arc iGPU (Vulkan 1.4) + NPU 3720 toolkit for Intel Arrow Lake-S with wrap-safe Intel RAPL <code class="mono">pkg</code>/<code class="mono">psys</code> sampling, <code class="mono">openvino#40411</code> guards, and <code class="mono">MatMulInteger</code> <code class="mono">f16</code> NaN attribution triage.
+            </p>
+            <div class="repo-stats">
+              <span class="tag">158.38 sent/s NPU</span>
+              <span class="tag">243.58 + 12.29 Triad</span>
+              <span class="tag">0 PROCHOT</span>
+            </div>
+          </article>
+
+          <article class="repo-card" data-category="gpu net">
+            <div class="repo-head">
+              <a class="repo-name" href="./projects/turing.html">mcboyle/boylenet-turing →</a>
+              <span class="tag tag-teal">Apache-2.0</span>
+            </div>
+            <p class="repo-desc">
+              Turing (<code class="mono">sm_75</code>) CUDA/PTX kernels (<code class="mono">qsa_sm75_tc</code>), 3-way <code class="mono">FlashAttention-Turing</code> attribution, <code class="mono">ExLlamaV3</code> 72-shape crossover, <code class="mono">Humming</code> precision ladder, <code class="mono">SageAttention NO-GO</code> roofline, and 25GbE <code class="mono">RoCEv2</code> receipts.
+            </p>
+            <div class="repo-stats">
+              <span class="tag">49.705 Gbps RDMA</span>
+              <span class="tag">6.43× T4 S=8192</span>
+              <span class="tag">9 Charts</span>
+            </div>
+          </article>
+
+          <article class="repo-card" data-category="net">
+            <div class="repo-head">
+              <a class="repo-name" href="./projects/multipath.html">mcboyle/boylenet-multipath →</a>
+              <span class="tag">GPL-2.0-only</span>
+            </div>
+            <p class="repo-desc">
+              Asymmetric USB-C + Ethernet <code class="mono">usbc_blest</code> MPTCP scheduler (4 runtime objective modes), cgroup-v2 CO-RE eBPF TCP→MPTCP upgrader, FRR OSPF+BFD templates, Ubuntu <code class="mono">backlog_list</code> livelock RCA, and reproducible <code class="mono">netns</code> harness.
+            </p>
+            <div class="repo-stats">
+              <span class="tag">4.539 Gbps inv. asym</span>
+              <span class="tag">7.700 Gbps 3-path</span>
+              <span class="tag">CO-RE eBPF</span>
+            </div>
+          </article>
+
+          <article class="repo-card" data-category="net">
+            <div class="repo-head">
+              <a class="repo-name" href="./projects/usbc-net.html">mcboyle/boylenet-usbc-net →</a>
+              <span class="tag">GPL-2.0-only</span>
+            </div>
+            <p class="repo-desc">
+              In-kernel Linux L3 <code class="mono">net_device</code> networking over xHCI Debug Capability (<code class="mono">xhci_dbc</code>) with v5 CRC32C superframes + TSO, native XDP <code class="mono">DEVMAP_HASH</code> cut-through forwarding, and <code class="mono">Bugzilla #222348</code> 254-TRB wedge fix.
+            </p>
+            <div class="repo-stats">
+              <span class="tag">2.223 / 3.424 Gbps</span>
+              <span class="tag">65 µs min RTT</span>
+              <span class="tag">1.65% CPU</span>
+            </div>
+          </article>
+
+          <article class="repo-card" data-category="sec">
+            <div class="repo-head">
+              <a class="repo-name" href="./projects/security-showcase.html">mcboyle/boylenet-security-showcase →</a>
+              <span class="tag tag-accent">MIT</span>
+            </div>
+            <p class="repo-desc">
+              Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC hygiene verification scanners, and upstream Linux <code class="mono">xhci_dbc</code> root-cause analysis (<code class="mono">Bugzilla #222348</code>).
+            </p>
+            <div class="repo-stats">
+              <span class="tag">Runtime DLP</span>
+              <span class="tag">SHA-Bound CI</span>
+              <span class="tag">OPSEC Gate</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="explorer-banner">
+          <div>
+            <span class="tag tag-accent">INTEGRATED EXPLORER</span>
+            <h3>Interactive Benchmark &amp; Receipt Explorer</h3>
+            <p>
+              Inspect every validated trial, cross-silicon latency, negative result, and 12-field provenance trace directly from the single authoritative <code class="mono">data/validated_catalog.json</code>.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="./explorer/index.html">Launch Benchmark Explorer →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Scientific Integrity Charter -->
+    <section class="section" id="about" aria-labelledby="method-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Measurement Discipline</span>
+            <h2 id="method-heading">Methodology &amp; Scientific Integrity Charter</h2>
+            <p class="section-lead">
+              A systems benchmark is only useful when a skeptical reader can falsify it. These six rules govern every published table, chart, and upstream report.
+            </p>
+          </div>
+        </div>
+
+        <div class="charter-grid">
+          <div class="charter-card">
+            <div class="charter-num">01 · UNITS</div>
+            <h3>Binary GiB (1024 MiB)</h3>
+            <p>
+              All memory caps, KV-cache footprints (<code class="mono">448.0 MiB</code> vs <code class="mono">1024.0 MiB</code>), VRAM deltas, and pack sweeps use binary MiB/GiB (<code class="mono">1 GiB = 1024 MiB</code>) — never silent decimal GB mixing.
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <div class="charter-num">02 · TIMING</div>
+            <h3>Matched Measurement Windows</h3>
+            <p>
+              Whole-run sustained windows are never compared against steady-state tails (preventing Arrow Lake CPU-vs-Vulkan <code class="mono">J/tok</code> artifact flips). Dual-pair <code class="mono">RoCEv2</code> uses synchronized windows (skew ≤0.06 ms).
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <div class="charter-num">03 · POWER</div>
+            <h3>RAPL pkg/psys ≠ Wall Meters</h3>
+            <p>
+              On-package Intel RAPL <code class="mono">pkg</code> and platform <code class="mono">psys</code> sensors are labeled explicitly alongside idle baselines (both gross and net-of-idle). They are never presented as external AC wall-outlet wattage.
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <div class="charter-num">04 · HONESTY</div>
+            <h3>Preserved Negative Results</h3>
+            <p>
+              <code class="mono">SageAttention NO-GO</code> (<code class="mono">1.29×</code> ceiling), <code class="mono">MXFP4 NONFINITE</code>, <code class="mono">SKIPPED_THERMAL</code>, immutable <code class="mono">0.002 Gbps</code> <code class="mono">CLOSE-WAIT</code> stalls, and Broadwell <code class="mono">A/A=0.789</code> drift stay published next to every win.
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <div class="charter-num">05 · AUDIT</div>
+            <h3>Cross-Family Multi-Vendor Review</h3>
+            <p>
+              Claims, diffs, and receipts undergo independent cross-family model review paired with deterministic gates: finite RFC 8259 JSON, formula recalculation, <code class="mono">gcc</code>/<code class="mono">clang</code>/<code class="mono">rustc</code> checks, and OPSEC scanners.
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <div class="charter-num">06 · DISCLOSURE</div>
+            <h3>AI-Assisted Engineering</h3>
+            <p>
+              Code, harnesses, analyses, and this static site are built with AI engineering assistants under direct human operator direction, review, and live-hardware verification. Human accountability applies to every line and claim.
+            </p>
+          </div>
+        </div>
+
+        <article class="case-study" aria-labelledby="neg-result-heading">
+          <div>
+            <span class="tag tag-amber">CASE STUDY · NEGATIVE RESULT → TURNAROUND</span>
+            <h3 id="neg-result-heading">Boylenet-Labs/fabric: CPU Codec Collapse → Triton GPU Turnaround</h3>
+            <p>
+              <strong>Preserved Negative Result (Before):</strong> Early dual-T4 disaggregated serving runs proved network wire time (<code class="mono">111–1,014 ms</code>) and SSE4.2 CRC32C (<code class="mono">12–85 ms</code>) were minor. CPU NumPy encode (<code class="mono">3.0–66.4 s</code>) and decode (<code class="mono">0.12–15.6 s</code>) dominated TTFT (<code class="mono">5.4–74.0 s</code>), making disaggregation <strong>1.3–18× slower</strong> than single-T4 at <code class="mono">17.3–82.0 J/tok</code>.
+            </p>
+            <p>
+              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>, byte-exact <code class="mono">MAGKV02</code> parity <code class="mono">32/32</code>) cut encode <strong>43×–1,363×</strong> (<code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>) and decode <strong>1.6×–438.7×</strong>. <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
+            </p>
+            <p>
+              <strong>Honest Trade-offs Remaining:</strong> Unbatched dual-independent still leads aggregate throughput (<code class="mono">24.72 / 14.72 tok/s</code>) and energy (<code class="mono">4.81 / 7.92 J/tok</code> vs <code class="mono">9.83–15.82 J/tok</code>). Native 25GbE <code class="mono">RoCEv2</code> Arms 4–7 fail closed as <code class="mono">BLOCKED_TOPOLOGY_AND_STUB</code>.
+            </p>
+          </div>
+          <div class="case-svg-box">
+            <svg viewBox="0 0 380 224" width="100%" role="img" aria-label="Log10-scale comparison of Boylenet Fabric S=4096 RotatedK4V4_L01Fp16 encode latency and TTFT before and after Triton GPU codec">
+              <text x="12" y="18" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">arm3c S=4096 · k4v4_l01 (exact log10 scale, ms)</text>
+              <!-- Decade gridlines: x = 12 + log10(ms) * 68 -->
+              <line x1="80" y1="32" x2="80" y2="204" stroke="var(--grid-line)" stroke-width="1"/>
+              <line x1="148" y1="32" x2="148" y2="204" stroke="var(--grid-line)" stroke-width="1"/>
+              <line x1="216" y1="32" x2="216" y2="204" stroke="var(--grid-line)" stroke-width="1"/>
+              <line x1="284" y1="32" x2="284" y2="204" stroke="var(--grid-line)" stroke-width="1"/>
+              <line x1="352" y1="32" x2="352" y2="204" stroke="var(--grid-line)" stroke-width="1"/>
+              <!-- Encode group -->
+              <text x="12" y="48" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">ENCODE — CPU NumPy (66,442.0 ms)</text>
+              <rect x="12" y="54" width="327.9" height="19" rx="3" fill="var(--danger)"/>
+              <text x="12" y="92" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">ENCODE — Triton sm_75 (48.8 ms · 1,363× faster)</text>
+              <rect x="12" y="98" width="114.8" height="19" rx="3" fill="var(--teal)"/>
+              <!-- TTFT group -->
+              <text x="12" y="140" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">TTFT — CPU NumPy (74,003.4 ms)</text>
+              <rect x="12" y="146" width="331.1" height="17" rx="3" fill="var(--danger)" fill-opacity="0.72"/>
+              <text x="12" y="179" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">TTFT — Triton sm_75 (3,892.6 ms · 19.0× faster)</text>
+              <rect x="12" y="185" width="244.1" height="15" rx="3" fill="var(--accent)"/>
+              <!-- Axis baseline and labels -->
+              <line x1="12" y1="32" x2="12" y2="204" stroke="var(--border-strong)" stroke-width="1"/>
+              <text x="12" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">1</text>
+              <text x="74" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">10</text>
+              <text x="139" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">100</text>
+              <text x="208" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">1s</text>
+              <text x="275" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">10s</text>
+              <text x="339" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">100s</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Open-Source Upstream Contributions -->
+    <section class="section" id="upstream" aria-labelledby="upstream-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Wave 1 Live Giveback · 2026-12-20</span>
+            <h2 id="upstream-heading">Open-Source Upstream Contributions</h2>
+            <p class="section-lead">
+              Targeted fixes and hardware-validated collaborative evidence posted upstream under explicit scoping, honest caveats, and AI-assisted disclosures. <a href="./upstream.html">Open full filterable tracker →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="upstream-block">
+          <h3 class="upstream-subhead">
+            <span>Authored Pull Requests</span>
+            <span class="tag tag-accent">2 OPEN</span>
+          </h3>
+          <div class="pr-grid">
+            <article class="pr-card">
+              <div class="pr-meta">
+                <a class="mono" href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer"><strong>tracel-ai/cubecl#2570 ↗</strong></a>
+                <span class="tag tag-teal">OPEN · Refs #2305</span>
+              </div>
+              <p class="pr-title">fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</p>
+              <p class="pr-desc">
+                142/142 unit tests passed (<code class="mono">ir</code>, <code class="mono">cpp</code>, <code class="mono">cuda</code>, <code class="mono">hip</code>); <code class="mono">rustfmt</code> and <code class="mono">clippy -D warnings</code> clean. Explicitly documents CUDA <code class="mono">ex2.approx.ftz.f32</code> denormal behavior and keeps <code class="mono">Refs</code> (non-closing) for standalone <code class="mono">cubek-attention</code> on T4.
+              </p>
+            </article>
+
+            <article class="pr-card">
+              <div class="pr-meta">
+                <a class="mono" href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer"><strong>FRRouting/frr#24995 ↗</strong></a>
+                <span class="tag tag-teal">OPEN · Refs #22877</span>
+              </div>
+              <p class="pr-title">bfdd: stop periodic TX when RemoteMinRxInterval is zero</p>
+              <p class="pr-desc">
+                Restores RFC 5880 §6.8.1 periodic TX suppression when a peer advertises zero receive interval. Standalone harness verified <code class="mono">9/13</code> RED → <code class="mono">13/13</code> GREEN under both <code class="mono">gcc</code> and <code class="mono">clang -Werror</code>; awaits full FRR topotest CI runner.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="upstream-block">
+          <h3 class="upstream-subhead">
+            <span>Collaborative Evidence &amp; Review Comments</span>
+            <span class="tag">5 LIVE</span>
+          </h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Upstream Thread</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Hardware / Empirical Contribution</th>
+                  <th scope="col">Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-cell">open-mpi/hwloc#779</td>
+                  <td><span class="tag">PR</span></td>
+                  <td>Arrow Lake-S Mesa Vulkan 1.4 matrix and 8 <code class="mono">pNext</code>/ABI bugs &amp; fixes vs PR <code class="mono">#779</code>, offering patches cleanly to maintainer first.</td>
+                  <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">influxdata/telegraf#19954</td>
+                  <td><span class="tag">Issue</span></td>
+                  <td>Redfish <code class="mono">ThermalSubsystem</code>/<code class="mono">PowerSubsystem</code> fallback analysis, sanitized fixtures, and <code class="mono">go test -race</code> PASS.</td>
+                  <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">openvinotoolkit/openvino#40411</td>
+                  <td><span class="tag">Issue</span></td>
+                  <td>Linux Arrow Lake-S NPU 3720 compiler <code class="mono">524293</code> reproduction, <code class="mono">odd(b)</code> law, static <code class="mono">batch=1</code> guidance, and Arc iGPU NaN side note.</td>
+                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">openvinotoolkit/oneDNN#347</td>
+                  <td><span class="tag">PR</span></td>
+                  <td>Skylake-SP <code class="mono">2.59×</code> forced AVX2 (<code class="mono">0</code> AVX-512 regression), Arrow Lake-S E/P-core <code class="mono">2.08×/2.38×</code>, and Xbyak CPUID <code class="mono">0x4.0</code> L1d discovery.</td>
+                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">restic/restic#4371</td>
+                  <td><span class="tag">Issue</span></td>
+                  <td>Empirical <code class="mono">16..512 MiB</code> pack-size sweep: <code class="mono">3.0×</code> fewer packs, <code class="mono">1.99 GiB</code> peak temp, <code class="mono">+26%</code> vol / <code class="mono">+44%</code> time prune cost, warm-cache caveat.</td>
+                  <td class="mono-cell"><a href="https://github.com/restic/restic/issues/4371#issuecomment-7892081303" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="strip-footnote">
+          Status discipline: the Broadwell <code class="mono">oneDNN#347</code> <code class="mono">4.38–4.79×</code> sweep and <a href="https://github.com/ggml-org/llama.cpp/issues/30954" target="_blank" rel="noopener noreferrer"><code class="mono">ggml-org/llama.cpp#30954</code></a> <code class="mono">25/25</code> Vulkan USB-C fix are validated local receipts &amp; patches pending separate upstream submission review.
+        </p>
+      </div>
+    </section>
+
+    <!-- Visual Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Publication Plates · Click To Zoom</span>
+            <h2 id="gallery-heading">Embedded Visual Gallery</h2>
+            <p class="section-lead">
+              OPSEC-scrubbed matplotlib charts rendered directly from JSON receipts in <a href="https://github.com/mcboyle/boylenet-turing" target="_blank" rel="noopener noreferrer"><code class="mono">mcboyle/boylenet-turing</code></a>. Select any chart for full-resolution lightbox inspection.
+            </p>
+          </div>
+          <div class="filter-row" id="gallery-filters" role="group" aria-label="Filter charts">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All (9)</button>
+            <button class="filter-pill" type="button" data-filter="kernels" aria-pressed="false">Kernels</button>
+            <button class="filter-pill" type="button" data-filter="serving" aria-pressed="false">Serving</button>
+            <button class="filter-pill" type="button" data-filter="interconnect" aria-pressed="false">Interconnect</button>
+            <button class="filter-pill" type="button" data-filter="efficiency" aria-pressed="false">Efficiency</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card" data-category="serving" data-title="FlashAttention-Turing 3-Way Attribution" data-caption="Upstream ssiu vs Fork #1 patched vs PyTorch 2.11 SDPA on RTX 2080 Ti and Tesla T4 (Qwen3-1.7B FP16). Upstream delivers the prefill speedup; Fork #1 fixes CUDAGraph mutation tracking, stream races, and guards." data-receipt="p0a_2080ti_3way.json · p0a_t4_3way.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect FlashAttention-Turing 3-Way Attribution chart">
+              <img src="./assets/charts/fa_turing_3way_attribution.png" alt="FlashAttention-Turing 3-way attribution chart comparing SDPA, upstream ssiu, and patched fork" loading="lazy" width="4246" height="1897">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>FlashAttention-Turing 3-Way Attribution</h3>
+              <p>Separates upstream <code class="mono">ssiu</code> speedup from Fork #1 correctness fixes on RTX 2080 Ti &amp; Tesla T4.</p>
+              <div class="gallery-meta">
+                <span class="tag tag-teal">Serving</span>
+                <span>p0a_*_3way.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kernels" data-title="ExLlamaV3 hgemm_f16acc 72-Shape Crossover" data-caption="Measured crossover across M=1..4096 showing opt-in Config<64,true> wins strictly inside 96 <= M <= 128 on RTX 2080 Ti and full rejection of Config<128,true> (0/72 wins)." data-receipt="p0c_2080ti_crossover.json · p0c_t4_crossover.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect ExLlamaV3 hgemm_f16acc 72-Shape Crossover chart">
+              <img src="./assets/charts/exl3_hgemm_m_crossover.png" alt="ExLlamaV3 hgemm_f16acc M=1 to 4096 crossover chart and Config 128 rejection" loading="lazy" width="4246" height="1897">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>ExLlamaV3 <code class="mono">hgemm_f16acc</code> Crossover</h3>
+              <p>72-shape sweep showing narrow <code class="mono">96 ≤ M ≤ 128</code> win band and <code class="mono">Config&lt;128&gt;</code> rejection.</p>
+              <div class="gallery-meta">
+                <span class="tag tag-accent">Kernels</span>
+                <span>p0c_*_crossover.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="interconnect" data-title="25GbE RoCEv2 KV Transfer vs Recomputation &amp; ΔPPL Rescue" data-caption="Compares ideal raw ib_write_bw and measured end-to-end mag-roce-kv transfer latency against prefill recomputation, plus Qwen3-1.7B KV-codec ΔPPL rescue via Layer 0–1 FP16 Keys." data-receipt="p1b_kv_transfer_vs_recompute.json · p1b_kv_codec_ppl_2080ti.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect 25GbE RoCEv2 KV Transfer vs Recomputation chart">
+              <img src="./assets/charts/rocev2_kv_vs_recompute_crossover.png" alt="25GbE RoCEv2 KV transfer vs prefill recomputation crossover and KV codec delta PPL rescue chart" loading="lazy" width="4246" height="1897">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>RoCEv2 KV Transfer vs Recompute</h3>
+              <p>Crossover <code class="mono">S*</code> (ideal wire vs measured end-to-end) and Layer-0/1 kurtosis <code class="mono">ΔPPL</code> rescue.</p>
+              <div class="gallery-meta">
+                <span class="tag">Interconnect</span>
+                <span>p1b_kv_transfer_*.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="interconnect" data-title="25GbE RoCEv2 Latency &amp; 49.705 Gbps Sync Window" data-caption="Apples-to-apples server wire RDMA/TCP latency (1.50× fp16, 1.20× k8v4, 1.08× k4v4) alongside client double-SHA-256 bottleneck analysis and synchronized dual-pair 49.705 Gbps peak." data-receipt="p1b_rdma_sync_window.json · p1b_tcp_vs_rdma_equiv.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect 25GbE RoCEv2 Latency and Sync Window chart">
+              <img src="./assets/charts/rocev2_kv_transfer_latency.png" alt="25GbE RoCEv2 KV-slab server wire vs client double SHA latency and 49.7 Gbps sync window" loading="lazy" width="4186" height="1832">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>RoCEv2 Latency &amp; 49.7 Gbps Window</h3>
+              <p>Isolates Broadwell double-SHA-256 timer artifact from true server wire RDMA vs TCP.</p>
+              <div class="gallery-meta">
+                <span class="tag">Interconnect</span>
+                <span>p1b_rdma_sync_window.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kernels" data-title="ExLlamaV3 fa75 vs PyTorch 2.11 SDPA" data-caption="Isolated attention kernel throughput on Tesla T4 (15.43×, 12.81 TFLOPS) and RTX 2080 Ti (13.81×, 47.84 TFLOPS) vs PyTorch 2.11 SDPA." data-receipt="fa75_t4.json · fa75_2080ti.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect ExLlamaV3 fa75 vs PyTorch SDPA chart">
+              <img src="./assets/charts/fa75_vs_sdpa_turing.png" alt="ExLlamaV3 fa75 vs PyTorch 2.11 SDPA throughput on Turing GPUs" loading="lazy" width="4066" height="1832">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>ExLlamaV3 <code class="mono">fa75</code> vs SDPA</h3>
+              <p><code class="mono">15.43×</code> on Tesla T4 (<code class="mono">12.81 TF</code>) and <code class="mono">13.81×</code> / <code class="mono">47.84 TF</code> on RTX 2080 Ti.</p>
+              <div class="gallery-meta">
+                <span class="tag tag-accent">Kernels</span>
+                <span>fa75_*.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kernels" data-title="qsa_sm75_tc (M1) vs Triton 3.6 Scalar-FMA" data-caption="Inline-PTX m16n8k8 sparse QSA prefill kernel vs Triton 3.6 scalar-FMA lowering on Turing (0 mma instructions): up to 52.12× FP16 on T4 and 40.16× K8V5 on RTX 2080 Ti." data-receipt="m1_qsa_t4.json · m1_qsa_2080ti.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect qsa_sm75_tc vs Triton 3.6 chart">
+              <img src="./assets/charts/m1_qsa_tc_vs_triton36.png" alt="qsa_sm75_tc inline PTX Tensor Core kernel vs Triton 3.6 scalar FMA baseline" loading="lazy" width="4186" height="1897">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3><code class="mono">qsa_sm75_tc</code> vs Triton 3.6</h3>
+              <p>Inline-PTX <code class="mono">m16n8k8</code> sparse QSA kernel (<code class="mono">52/52 PASS</code> on both GPUs).</p>
+              <div class="gallery-meta">
+                <span class="tag tag-accent">Kernels</span>
+                <span>m1_qsa_*.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="kernels" data-title="Humming sm_75 Precision Ladder" data-caption="W4A4, W4A8, W8A8, and MoE W4A16 quantized GEMM TOPS on RTX 2080 Ti (155.86 TOPS peak) and Tesla T4 (54.21 TOPS peak), plus cubin patch-off regression disclosure." data-receipt="humming_fork4_2080ti.json · humming_fork4_t4_full.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect Humming sm_75 Precision Ladder chart">
+              <img src="./assets/charts/humming_sm75_precision_ladder.png" alt="Humming sm_75 quantized GEMM precision ladder and cubin patch regression" loading="lazy" width="4246" height="1930">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>Humming <code class="mono">sm_75</code> Precision Ladder</h3>
+              <p>64 KiB SMEM-tuned <code class="mono">W4A4</code> reaches <code class="mono">155.86</code> (2080 Ti) / <code class="mono">54.21 TOPS</code> (T4 peak).</p>
+              <div class="gallery-meta">
+                <span class="tag tag-accent">Kernels</span>
+                <span>humming_fork4_*.json</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="efficiency" data-title="SageAttention sm_75 Amdahl Roofline (NO-GO)" data-caption="Static roofline proof showing INT8 QK + FP16 PV SageAttention caps at 1.29× kernel and 1.05–1.14× end-to-end LLM prefill on Tesla T4 — preserved as an honest NO-GO decision." data-receipt="writeups/02_turing_sm75_precision_ladder_and_sage_nogo.md">
+            <button class="gallery-trigger" type="button" aria-label="Inspect SageAttention sm_75 Amdahl Roofline chart">
+              <img src="./assets/charts/sage_attention_amdahl_roofline.png" alt="SageAttention sm_75 Amdahl roofline NO-GO proof chart" loading="lazy" width="4066" height="1800">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>SageAttention Roofline (<code class="mono">NO-GO</code>)</h3>
+              <p>Honest roofline stop: <code class="mono">1.29×</code> kernel / <code class="mono">1.05–1.14×</code> LLM e2e prefill ceiling on T4.</p>
+              <div class="gallery-meta">
+                <span class="tag tag-amber">Efficiency</span>
+                <span>static roofline</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-category="efficiency" data-title="Heterogeneous Silicon Efficiency (RAPL vs TDP)" data-caption="Matched whole-run Arrow Lake Gemma-4-26B CPU vs Arc Vulkan RAPL pkg/psys J/tok (separate basis from wall meter) alongside Turing kernel TFLOPS per rated TDP-Watt." data-receipt="p1b_arl_cpu_diag_followup.json · p1b_arl_sustained_batching.json">
+            <button class="gallery-trigger" type="button" aria-label="Inspect Heterogeneous Silicon Efficiency chart">
+              <img src="./assets/charts/tok_per_watt_crown.png" alt="Heterogeneous silicon efficiency comparing Arrow Lake RAPL pkg/psys gross and net energy against Turing TDP-Watt" loading="lazy" width="4246" height="1865">
+            </button>
+            <figcaption class="gallery-caption">
+              <h3>RAPL <code class="mono">pkg/psys</code> vs Turing TDP</h3>
+              <p>Separate bases strictly labeled: CPU beats Vulkan on matched whole-run RAM-fitting energy.</p>
+              <div class="gallery-meta">
+                <span class="tag tag-amber">Efficiency</span>
+                <span>p1b_arl_*.json</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <h3 class="lightbox-title" id="lightbox-title">Chart</h3>
+        <div class="lightbox-actions">
+          <button class="lightbox-btn" id="lb-prev" type="button" aria-label="Previous chart">← Prev</button>
+          <button class="lightbox-btn" id="lb-next" type="button" aria-label="Next chart">Next →</button>
+          <button class="lightbox-btn" id="lb-close" type="button" aria-label="Close lightbox">Esc · Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="">
+      </div>
+      <div class="lightbox-foot">
+        <span id="lightbox-caption"></span>
+        <span class="mono lightbox-receipt-label" id="lightbox-receipt"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="#top">
+            <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">
+            Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.
+          </p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./hardware.html">Hardware Inventory</a></li>
+            <li><a href="./upstream.html">Upstream Tracker</a></li>
+            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric (Apache-2.0) ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad (Apache-2.0) ↗</a></li>
+            <li><a href="https://github.com/mcboyle/boylenet-turing" target="_blank" rel="noopener noreferrer">boylenet-turing (Apache-2.0) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT). Built with transparent AI-assisted engineering under human review.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/evidence-drawer.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

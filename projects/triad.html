@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Boylenet-Labs/triad</title>
+  <meta name="description" content="Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/projects/triad.html">
+  <meta property="og:title" content="Boylenet Labs — Boylenet-Labs/triad">
+  <meta property="og:description" content="Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Boylenet-Labs/triad">
+  <meta name="twitter:description" content="Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="../explorer/index.html">Benchmarks</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../upstream.html">Upstream</a>
+        <a href="../about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Project Overview</span></div>
+      <h1>Boylenet-Labs/triad</h1>
+      <p class="hero-copy">Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../explorer/index.html?group=triad-3node-scaling">Filter in Explorer →</a>
+        <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>Key Results (Click To Inspect Evidence)</h2>
+      <div class="metric-grid">
+          <button class="metric-card" type="button" data-metric-id="triad-3node-sync-embed-mean">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">709.51 sent/s</div>
+            <div class="metric-title">Triad 3-Node Sync Embeddings Mean (N=3 Counterbalanced)</div>
+            <p class="metric-brief">Short 32s windows; PL1 power limiting active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys only (NOT wall meter); mixed Ollama </p>
+            <div class="metric-foot"><span class="mono">73b44661d5…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="triad-solo-npu-3720-minilm">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">158.38 sent/s</div>
+            <div class="metric-title">Triad Solo NPU 3720 MiniLM-L6-v2 (12.95x incr eff)</div>
+            <p class="metric-brief">12.95x incremental sent/s/pkg-W efficiency over CPU (31.74 vs 2.45).</p>
+            <div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="triad-pair-npu-plus-arc">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">156.97 sent/s</div>
+            <div class="metric-title">Triad Pair NPU 3720 + Arc Vulkan (Additivity)</div>
+            <p class="metric-brief">Near-additive concurrency: NPU retention=99.11%, Arc retention=96.28%, measured incr pkg W=14.55W vs sum 14.51W.</p>
+            <div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="triad-arc-nan-gpu_quant_default">
+            <div class="metric-top"><span class="tag tag-teal">Negative Result</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">98304.0 nan_count</div>
+            <div class="metric-title">Arc f16 NaN Triage: gpu_quant_default</div>
+            <p class="metric-brief">98304/98304 NaN outputs! OpenVINO#41305-family f16 overflow: OpenVINO f16 compression narrows Convert(int32 -&gt; f32) MatMulInteger accumulator outputs </p>
+            <div class="metric-foot"><span class="mono">dc5a6fcc00…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+      </div>
+    </div></section>
+    <section class="section"><div class="container"><div class="charter-grid">
+      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Coordinates OpenVINO FP32 MiniLM-L6-v2 embeddings on CPU (batch=6) and NPU 3720 (static batch=1 workaround for openvino#40411) concurrently with ephemeral Ollama Qwen2.5-Coder 0.5B Q8_0 decode (25/25 tensors / 24/24 transformer layers offloaded to Vulkan0).</p></article>
+      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>3× Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP)</li><li>Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354)</li><li>Intel NPU 3720 (compiler 524293)</li></ul></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>3× 32.0 s NTP-aligned windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65°C); Intel RAPL pkg/psys are NOT external AC wall meters; mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); Arc/CPU f16 MatMulInteger overflow documented with 58-line reproducer.</p></article>
+    </div></div></section>
+    <section class="section"><div class="container">
+      <div class="bib-box">
+        <div class="bib-head"><h3>Cite Boylenet-Labs/triad (BibTeX)</h3><button class="btn btn-secondary copy-bib-btn" type="button" data-target="bib-triad">Copy BibTeX</button></div>
+        <pre class="code-block trace-pre"><code id="bib-triad">@misc{boylenet_triad,
+  author = {Boyle, Matthew and Boylenet Labs},
+  title = {Boylenet-Labs/triad: Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.},
+  year = {2026},
+  howpublished = {\url{https://github.com/Boylenet-Labs/triad}},
+  note = {Pinned ref 31c281e490c632c8ba0216be8ab9b6e07a77e59f; license Apache-2.0; DOI pending Zenodo mint}
+}</code></pre>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../index.html">
+            <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../hardware.html">Hardware Inventory</a></li>
+            <li><a href="../upstream.html">Upstream Tracker</a></li>
+            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/evidence-drawer.js" defer></script>
+  <script src="../pages.js" defer></script>
+</body>
+</html>

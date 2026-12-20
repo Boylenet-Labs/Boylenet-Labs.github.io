@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — mcboyle/boylenet-turing</title>
+  <meta name="description" content="Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/projects/turing.html">
+  <meta property="og:title" content="Boylenet Labs — mcboyle/boylenet-turing">
+  <meta property="og:description" content="Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — mcboyle/boylenet-turing">
+  <meta name="twitter:description" content="Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="../explorer/index.html">Benchmarks</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../upstream.html">Upstream</a>
+        <a href="../about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Project Overview</span></div>
+      <h1>mcboyle/boylenet-turing</h1>
+      <p class="hero-copy">Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../explorer/index.html?group=fa-turing-t4-s8192">Filter in Explorer →</a>
+        <a class="btn btn-secondary" href="https://github.com/mcboyle/boylenet-turing" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>Key Results (Click To Inspect Evidence)</h2>
+      <div class="metric-grid">
+          <button class="metric-card" type="button" data-metric-id="p0a-e2e-pf-t4-s8192-c_patched">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">3545.1 tok/s</div>
+            <div class="metric-title">P0-A Qwen3-1.7B Prefill S=8192 (C_patched)</div>
+            <p class="metric-brief">Qwen3-1.7B E2E prefill S=8192 vs A_sdpa_eff baseline; FA calls/fwd=28, fallback=0, post temp=[75.0, 75.0]C, power=[34.57, 60.8]W, non_idle_throttles=[</p>
+            <div class="metric-foot"><span class="mono">8b8cdd818f…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="p1b-roce-ib-clean_pair1_pair2">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">49.6662 Gbps</div>
+            <div class="metric-title">P1-B RoCEv2 ib_write_bw Clean Dual-Pair (median HW Gbps)</div>
+            <p class="metric-brief">Common-window HW counters over 2×25GbE (50 Gbps nominal); tx_max=49.7037 Gbps, rx_max=49.7048 Gbps, line_efficiency=99.33%.</p>
+            <div class="metric-foot"><span class="mono">ddbb8de405…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="p0a-e2e-pf-2080ti-s8192-a_sdpa">
+            <div class="metric-top"><span class="tag tag-teal">Skipped (VRAM Guard)</span><span class="tag">MEASURED</span></div>
+            <div class="metric-value">Unavailable (tok/s)</div>
+            <div class="metric-title">P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</div>
+            <p class="metric-brief">SKIPPED_VRAM_SPILL guard triggered: SDPA backend=MATH; est O(S^2) attn buffers 6144.0 MiB &gt; 85% free VRAM 6745.0 MiB</p>
+            <div class="metric-foot"><span class="mono">0a313756b4…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+          <button class="metric-card" type="button" data-metric-id="p1b-roce-kv-crc32c-sustained">
+            <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div>
+            <div class="metric-value">14.3772 Gbps</div>
+            <div class="metric-title">P1-B RoCEv2 KV Transfer + CRC32C Sustained (4 GiB)</div>
+            <p class="metric-brief">End-to-end CPU-staged KV transfer with CRC32C verification across contended dual-pair window; lower than raw ib_write_bw due to staging/CRC.</p>
+            <div class="metric-foot"><span class="mono">ddbb8de405…</span><span class="metric-caret">Inspect evidence →</span></div>
+          </button>
+      </div>
+    </div></section>
+    <section class="section"><div class="container"><div class="charter-grid">
+      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Provides inline-PTX m16n8k8 sparse attention (working around Triton 3.x scalar-FMA lowering on sm_75), randomized 3-way attribution isolating upstream ssiu speedups from Fork #1 correctness fixes, 72-shape ExLlamaV3 GEMM sweeps, and synchronized dual-pair RoCEv2 common-window measurements.</p></article>
+      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Tesla T4 (sm_75, 16 GiB)</li><li>RTX 2080 Ti (sm_75, 11 GiB)</li><li>Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric</li></ul></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>SageAttention INT8 QK + FP16 PV caps at 1.29× kernel ceiling (NO-GO); 22/23 FA-Turing T4 rows saw SwPowerCap; SDPA Math triggers VRAM-guard skips at S=8192/16384 on RTX 2080 Ti.</p></article>
+    </div></div></section>
+    <section class="section"><div class="container">
+      <div class="bib-box">
+        <div class="bib-head"><h3>Cite mcboyle/boylenet-turing (BibTeX)</h3><button class="btn btn-secondary copy-bib-btn" type="button" data-target="bib-turing">Copy BibTeX</button></div>
+        <pre class="code-block trace-pre"><code id="bib-turing">@misc{boylenet_turing,
+  author = {Boyle, Matthew and Boylenet Labs},
+  title = {mcboyle/boylenet-turing: Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.},
+  year = {2026},
+  howpublished = {\url{https://github.com/mcboyle/boylenet-turing}},
+  note = {Pinned ref da38d6222c5765f6c509d1daa2ede67fd46c9c7e; license Apache-2.0; DOI pending Zenodo mint}
+}</code></pre>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../index.html">
+            <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../hardware.html">Hardware Inventory</a></li>
+            <li><a href="../upstream.html">Upstream Tracker</a></li>
+            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/evidence-drawer.js" defer></script>
+  <script src="../pages.js" defer></script>
+</body>
+</html>

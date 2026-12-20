@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Hardware Testbed Inventory</title>
+  <meta name="description" content="Sanitized hardware tiers, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/hardware.html">
+  <meta property="og:title" content="Boylenet Labs — Hardware Testbed Inventory">
+  <meta property="og:description" content="Sanitized hardware tiers, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Hardware Testbed Inventory">
+  <meta name="twitter:description" content="Sanitized hardware tiers, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="./">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./index.html#research">Research</a>
+        <a href="./index.html#projects">Projects</a>
+        <a href="./hardware.html" aria-current="page">Hardware</a>
+        <a href="./explorer/index.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./upstream.html">Upstream</a>
+        <a href="./about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <h1>Hardware Testbed Inventory</h1>
+      <p class="hero-copy">Sanitized overview of the six hardware tiers behind all 590 results across 34 source datasets. Zero internal hostnames, private IP addresses, physical locations, or asset tags are published.</p>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="charter-grid">
+          <article class="charter-card">
+            <div class="charter-num">Turing Datacenter GPU</div>
+            <h3>NVIDIA Tesla T4 (sm_75)</h3>
+            <p><strong>Verified specs:</strong> 16 GiB GDDR6 (binary 15,360 MiB class), 70 W rated TDP, PCIe, CUDA + Tensor Cores</p>
+            <p><strong>Power domain:</strong> NVML GPU board/chip telemetry (excludes host CPU/DRAM/PSU losses)</p>
+            <p><strong>Thermal / caveats:</strong> SwPowerCap disclosed where active (e.g., 22/23 FA-Turing T4 rows); idle gate prior to runs</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=all&amp;hw=Tesla+T4">Filter matching results →</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">Turing Consumer GPU</div>
+            <h3>NVIDIA GeForce RTX 2080 Ti (sm_75)</h3>
+            <p><strong>Verified specs:</strong> 11 GiB GDDR6 (11,263.56 MiB / 10.9996 GiB binary), 250 W rated TDP, CUDA + Tensor Cores</p>
+            <p><strong>Power domain:</strong> NVML GPU board/chip telemetry (excludes host CPU/DRAM/PSU losses)</p>
+            <p><strong>Thermal / caveats:</strong> VRAM-spill OOM guards trigger explicit Skipped (VRAM Guard) entries (e.g. S=8192/16384 SDPA Math)</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=all&amp;hw=RTX+2080+Ti">Filter matching results →</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">Heterogeneous Edge Cluster</div>
+            <h3>3× Intel Core Ultra 5 235T (Arrow Lake-S)</h3>
+            <p><strong>Verified specs:</strong> 6P+8E cores (35 W base TDP class), Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354), Intel NPU 3720 (compiler 524293), Ubuntu 26.04.1 LTS / Linux 7.0.0</p>
+            <p><strong>Power domain:</strong> On-package Intel RAPL pkg/psys/core/uncore MSR powercap counters (NOT external AC wall meter)</p>
+            <p><strong>Thermal / caveats:</strong> PL1 active on 12/12 Triad 3-node phases; PROCHOT=False (max pkg temp 63.0–65.0°C)</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=triad-3node-scaling&amp;hw=Arrow+Lake">Filter matching results →</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">Dual-Socket Server CPUs</div>
+            <h3>Intel Xeon E5-2690 v4 / E5-2699 v4 / Platinum 8164</h3>
+            <p><strong>Verified specs:</strong> Broadwell AVX2 (8T pinned) &amp; Skylake-SP AVX2 / AVX-512 control shapes (oneDNN benchdnn inner-product FWD_I)</p>
+            <p><strong>Power domain:</strong> No direct power telemetry attached to CPU microbenchmark receipts (N/A)</p>
+            <p><strong>Thermal / caveats:</strong> A/A=0.789 baseline drift disclosed transparently on E5-2690 v4 alongside 1500 ms steady-state A–B–B–A</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=onednn-ic8192-avx2&amp;hw=Xeon">Filter matching results →</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">Commodity Kernel Interconnect</div>
+            <h3>USB-C 10G xhci_dbc Mesh &amp; MPTCP Links</h3>
+            <p><strong>Verified specs:</strong> Arrow Lake PCH xHCI (DCCTRL.bMaxBurst=0 RO), DA310 hub (516 ns wHubDelay), v5 CRC32C superframes + TSO, XDP DEVMAP_HASH, USB-C + 2.5GbE MPTCP</p>
+            <p><strong>Power domain:</strong> No direct power telemetry attached to transport receipts (N/A)</p>
+            <p><strong>Thermal / caveats:</strong> Synthetic Linux netns emulations strictly separated from bare-metal NIC runs (Synthetic Transport label)</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=mptcp-physical-v2-nobackup">Filter matching results →</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">RDMA Interconnect (50 Gbps Nominal)</div>
+            <h3>Dual-Pair 25GbE RoCEv2 Fabric</h3>
+            <p><strong>Verified specs:</strong> Dual-pair ConnectX-4 Lx 25GbE hardware RDMA (ib_write_bw synchronized common window, skew &lt;= 0.06 ms) + CRC32C staged KV transfer</p>
+            <p><strong>Power domain:</strong> No direct power telemetry attached to RDMA transport receipts (N/A)</p>
+            <p><strong>Thermal / caveats:</strong> Sender background CPU load artifacts isolated via synchronized window &amp; direction reversal</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=rocev2-line-rate">Filter matching results →</a></p>
+          </article>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="./index.html">
+            <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./hardware.html">Hardware Inventory</a></li>
+            <li><a href="./upstream.html">Upstream Tracker</a></li>
+            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/evidence-drawer.js" defer></script>
+  <script src="./pages.js" defer></script>
+</body>
+</html>

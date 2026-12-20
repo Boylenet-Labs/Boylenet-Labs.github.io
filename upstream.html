@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Upstream Contributions Tracker</title>
+  <meta name="description" content="External upstream PRs and technical comments, locally verified pending patches, and org merges clearly separated.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/upstream.html">
+  <meta property="og:title" content="Boylenet Labs — Upstream Contributions Tracker">
+  <meta property="og:description" content="External upstream PRs and technical comments, locally verified pending patches, and org merges clearly separated.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — Upstream Contributions Tracker">
+  <meta name="twitter:description" content="External upstream PRs and technical comments, locally verified pending patches, and org merges clearly separated.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="./">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./index.html#research">Research</a>
+        <a href="./index.html#projects">Projects</a>
+        <a href="./hardware.html">Hardware</a>
+        <a href="./explorer/index.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./upstream.html" aria-current="page">Upstream</a>
+        <a href="./about.html">About</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <h1>Upstream Contributions Tracker</h1>
+      <p class="hero-copy">Strict status separation: external PRs/comments awaiting maintainer review, locally verified items pending submission, and Boylenet-Labs org merges are never conflated.</p>
+      <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
+        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (17)</button>
+        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (11)</button>
+        <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (3)</button>
+        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (3)</button>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Status</th><th scope="col">Repository / Item</th><th scope="col">Type</th><th scope="col">Summary &amp; Evidence</th></tr></thead><tbody>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">uxlfoundation/oneDNN#6900 ↗</a></td>
+                <td>Open PR (Wave 2)</td>
+                <td><strong>ze: detect interop command list ordering and fail closed to out-of-order</strong><br><span class="row-sub">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference; separate from openvinotoolkit/oneDNN#347 AVX2 comment).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer">ggml-org/llama.cpp#35331 ↗</a></td>
+                <td>Open PR (Wave 2)</td>
+                <td><strong>rpc : cut subgraph boundary recursion and use lockstep FIFO cache</strong><br><span class="row-sub">Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer">herumi/xbyak#282 ↗</a></td>
+                <td>Open PR (Wave 2)</td>
+                <td><strong>xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs</strong><br><span class="row-sub">Fixes Xbyak::util::Cpu::setCacheHierarchy() coresSharingDataCache_ misreporting on Intel Arrow Lake-S (Core Ultra 5 235T, CPUID 0x000C0662).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">turboderp-org/exllamav3#824 ↗</a></td>
+                <td>Open PR (Wave 2)</td>
+                <td><strong>Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard</strong><br><span class="row-sub">72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) &amp; Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config&lt;64,true&gt;.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer">FRRouting/frr#24995 ↗</a></td>
+                <td>Open PR (Wave 1)</td>
+                <td><strong>bfdd: stop periodic TX when RemoteMinRxInterval is zero</strong><br><span class="row-sub">RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer">tracel-ai/cubecl#2570 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</strong><br><span class="row-sub">142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#779 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Arrow Lake-S Mesa Vulkan 1.4 matrix &amp; pNext/ABI findings</strong><br><span class="row-sub">8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; patches offered cleanly to maintainer first.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">influxdata/telegraf#19954 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Redfish ThermalSubsystem / PowerSubsystem fallback evidence</strong><br><span class="row-sub">Sanitized Redfish fixtures, fallback analysis, and go test -race PASS.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#40411 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Linux Arrow Lake-S NPU 3720 compiler 524293 repro &amp; odd(b) law</strong><br><span class="row-sub">Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">openvinotoolkit/oneDNN#347 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Skylake-SP 2.59× forced AVX2, ARL E/P-core 2.08×/2.38× &amp; CPUID 0x4.0</strong><br><span class="row-sub">Zero AVX-512 regression verified on Skylake-SP; Xbyak CPUID 0x4.0 L1d discovery note.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/restic/restic/issues/4371#issuecomment-7892081303" target="_blank" rel="noopener noreferrer">restic/restic#4371 ↗</a></td>
+                <td>Technical Comment</td>
+                <td><strong>Empirical 16–512 MiB pack-size sweep with warm-cache caveat</strong><br><span class="row-sub">3.0× fewer packs, 1.99 GiB peak temp, +26% volume / +44% time prune cost disclosed.</span></td>
+              </tr>
+              <tr data-up-state="local_verified">
+                <td><span class="tag tag-amber">Locally Verified (Pending Submission)</span></td>
+                <td class="mono-cell"><a href="https://github.com/ggml-org/llama.cpp/issues/30954" target="_blank" rel="noopener noreferrer">ggml-org/llama.cpp#30954 ↗</a></td>
+                <td>Local Patch (25/25)</td>
+                <td><strong>ggml-vulkan USB-C unsynced_nodes_* UAF fix (+29/-1 lines)</strong><br><span class="row-sub">25/25 pass (5/5 layer, 10/10 tensor, 10/10 no-comm) vs crashing baseline; pending separate upstream PR.</span></td>
+              </tr>
+              <tr data-up-state="local_verified">
+                <td><span class="tag tag-amber">Locally Verified (Pending Submission)</span></td>
+                <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" target="_blank" rel="noopener noreferrer">openvinotoolkit/oneDNN#347 (Broadwell follow-up) ↗</a></td>
+                <td>Local Sweep</td>
+                <td><strong>Broadwell Xeon E5-2699 v4 (4.38×) &amp; E5-2690 v4 (4.79×) AVX2</strong><br><span class="row-sub">1500 ms steady-state A–B–B–A sweep with A/A=0.789 drift disclosed on E5-2690 v4; pending upstream follow-up (separate from uxlfoundation/oneDNN#6900 Level Zero fix).</span></td>
+              </tr>
+              <tr data-up-state="local_verified">
+                <td><span class="tag tag-amber">Locally Verified (Pending Submission)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/pull/2" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino (MatMulInteger) ↗</a></td>
+                <td>Minimal Repro (58 lines)</td>
+                <td><strong>Synthetic 2-layer ONNX MatMulInteger int32→f16 overflow reproducer</strong><br><span class="row-sub">Zero-download repro shipped in Boylenet-Labs/triad#2; confirms int32 accumulator overflow &gt;65,504 prior to scaling.</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/pull/2" target="_blank" rel="noopener noreferrer">Boylenet-Labs/triad#2 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(v1.1): 3-node Arrow Lake Triad scaling &amp; MatMulInteger reproducer</strong><br><span class="row-sub">Squash-merged to main at 31c281e490c6 (3/3 CI PASS, independent review complete; distinct from external upstream).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/pull/1" target="_blank" rel="noopener noreferrer">Boylenet-Labs/triad#1 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>docs: add the Boylenet Triad tagline</strong><br><span class="row-sub">Internal Boylenet-Labs organization PR merged to main.</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/pull/1" target="_blank" rel="noopener noreferrer">Boylenet-Labs/fabric#1 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>docs: add the Boylenet Fabric tagline</strong><br><span class="row-sub">Internal Boylenet-Labs organization PR merged to main.</span></td>
+              </tr>
+</tbody></table></div>
+      <p class="strip-footnote">Note: External upstream items remain explicitly unmerged until merged by repository maintainers. All linked URLs are verified HTTP 200.</p>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="./index.html">
+            <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./hardware.html">Hardware Inventory</a></li>
+            <li><a href="./upstream.html">Upstream Tracker</a></li>
+            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/evidence-drawer.js" defer></script>
+  <script src="./pages.js" defer></script>
+</body>
+</html>
