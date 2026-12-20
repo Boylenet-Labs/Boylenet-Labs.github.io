@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Boylenet-Labs/fabric</title>
-  <meta name="description" content="Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with &lt;=256 MiB CRC32C-verified MAGKV02 chunks.">
+  <meta name="description" content="Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/projects/fabric.html">
   <meta property="og:title" content="Boylenet Labs — Boylenet-Labs/fabric">
-  <meta property="og:description" content="Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with &lt;=256 MiB CRC32C-verified MAGKV02 chunks.">
+  <meta property="og:description" content="Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Boylenet-Labs/fabric">
-  <meta name="twitter:description" content="Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with &lt;=256 MiB CRC32C-verified MAGKV02 chunks.">
+  <meta name="twitter:description" content="Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
 </head>
 <body data-base-prefix="../">
@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -51,9 +54,9 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Project Overview</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Evidence-Verifiable · Accent: Cyan</span></div>
       <h1>Boylenet-Labs/fabric</h1>
-      <p class="hero-copy">Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with &lt;=256 MiB CRC32C-verified MAGKV02 chunks.</p>
+      <p class="hero-copy">Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="../explorer/index.html?group=fabric-gpu-codec-e2e">Filter in Explorer →</a>
         <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
@@ -61,42 +64,68 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
+      <div class="proj-diagram-card proj-accent-fabric">
+        <svg class="proj-diagram-svg" viewBox="0 0 760 112" role="img" aria-labelledby="diag-t-fabric diag-d-fabric">
+<title id="diag-t-fabric">Boylenet-Labs/fabric Architecture Diagram</title>
+<desc id="diag-d-fabric">Prefill GPU encodes KV cache via fused Triton kernels into checksummed MAGKV02 chunks transferred to the decode GPU.</desc>
+<rect x="12" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-fabric)"/>
+<text x="94" y="49" text-anchor="middle" class="pd-title">Prefill GPU</text>
+<text x="94" y="69" text-anchor="middle" class="pd-sub">Qwen3-1.7B FP16</text>
+<line x1="176" y1="55" x2="202" y2="55" class="pd-arrow"/>
+<polygon points="196,50 202,55 196,60" fill="var(--proj-fabric)"/>
+<rect x="202" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-fabric)"/>
+<text x="284" y="49" text-anchor="middle" class="pd-title">Triton KV Codec</text>
+<text x="284" y="69" text-anchor="middle" class="pd-sub">K8V4 / K4V4_L01</text>
+<line x1="366" y1="55" x2="392" y2="55" class="pd-arrow"/>
+<polygon points="386,50 392,55 386,60" fill="var(--proj-fabric)"/>
+<rect x="392" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-fabric)"/>
+<text x="474" y="49" text-anchor="middle" class="pd-title">MAGKV02 Wire</text>
+<text x="474" y="69" text-anchor="middle" class="pd-sub">≤256 MiB CRC32C</text>
+<line x1="556" y1="55" x2="582" y2="55" class="pd-arrow"/>
+<polygon points="576,50 582,55 576,60" fill="var(--proj-fabric)"/>
+<rect x="582" y="18" width="164" height="74" rx="10" class="pd-box" stroke="var(--proj-fabric)"/>
+<text x="664" y="49" text-anchor="middle" class="pd-title">Decode GPU</text>
+<text x="664" y="69" text-anchor="middle" class="pd-sub">Fail-closed RDMA</text>
+</svg>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
       <h2>Key Results (Click To Inspect Evidence)</h2>
       <div class="metric-grid">
-          <button class="metric-card" type="button" data-metric-id="fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096">
-            <div class="metric-top"><span class="tag tag-teal">Synthetic Transport</span><span class="tag">DERIVED</span></div>
+          <button class="metric-card proj-accent-fabric" type="button" data-metric-id="fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096">
+            <div class="metric-top"><span class="tag tag-teal">Synthetic Transport</span><span class="tag">Evidence-Verifiable</span></div>
             <div class="metric-value">7.8641 tok/s</div>
             <div class="metric-title">Fabric (Triton GPU) arm3c_disagg_tcp_k4v4_l01 K4V4_L01 S=4096</div>
-            <p class="metric-brief">Tagged SYNTHETIC_TRANSPORT (commit 85e289d1 family): 10GbE TCP surrogate while RoCEv2 arms 4-7 are BLOCKED_TOPOLOGY_AND_STUB. Codec=Triton GPU, encode</p>
+            <p class="metric-brief">Synthetic 10GbE TCP surrogate (commit family 85e289d1); RoCEv2 arms 4–7 remain blocked pending physical RDMA wiring. Fused Triton sm_75 GPU codec measured.</p>
             <div class="metric-foot"><span class="mono">db8bd5ed32…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="fab-gpu-arm3b_disagg_tcp_k8v4-k8v4-s2048">
-            <div class="metric-top"><span class="tag tag-teal">Synthetic Transport</span><span class="tag">DERIVED</span></div>
+          <button class="metric-card proj-accent-fabric" type="button" data-metric-id="fab-gpu-arm3b_disagg_tcp_k8v4-k8v4-s2048">
+            <div class="metric-top"><span class="tag tag-teal">Synthetic Transport</span><span class="tag">Evidence-Verifiable</span></div>
             <div class="metric-value">14.7455 tok/s</div>
             <div class="metric-title">Fabric (Triton GPU) arm3b_disagg_tcp_k8v4 K8V4 S=2048</div>
-            <p class="metric-brief">Tagged SYNTHETIC_TRANSPORT (commit 85e289d1 family): 10GbE TCP surrogate while RoCEv2 arms 4-7 are BLOCKED_TOPOLOGY_AND_STUB. Codec=Triton GPU, encode</p>
+            <p class="metric-brief">Synthetic 10GbE TCP surrogate (commit family 85e289d1); RoCEv2 arms 4–7 remain blocked pending physical RDMA wiring. Fused Triton sm_75 GPU codec measured.</p>
             <div class="metric-foot"><span class="mono">db8bd5ed32…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
-          <button class="metric-card" type="button" data-metric-id="fab-cpu-arm4_disagg_roce_fp16-fp16-s2048">
-            <div class="metric-top"><span class="tag tag-teal">Inconclusive</span><span class="tag">MEASURED</span></div>
+          <button class="metric-card proj-accent-fabric" type="button" data-metric-id="fab-cpu-arm4_disagg_roce_fp16-fp16-s2048">
+            <div class="metric-top"><span class="tag tag-teal">Inconclusive</span><span class="tag">Evidence-Verifiable</span></div>
             <div class="metric-value">Unavailable (tok/s)</div>
             <div class="metric-title">Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=2048</div>
-            <p class="metric-brief">RoCEv2 arm BLOCKED_TOPOLOGY_AND_STUB (zero silent TCP fallback): a-&gt;b(False): ROUTE=NODE_B_ROCE_IP via MGMT_GW_IP dev MGMT_NIC_A src NODE_A_MGMT_IP ui</p>
+            <p class="metric-brief">RoCEv2 arm blocked pending physical RDMA wiring (zero silent TCP fallback): route check resolved over the management interface instead of the direct RoCEv2 link.</p>
             <div class="metric-foot"><span class="mono">b8e003d278…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
       </div>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Separates prefill from decode with IEEE-754 tl.div_rn Triton kernels (AffineK8V4 &amp; RotatedK4V4_L01Fp16), byte-exact MAGKV02 chunk framing, SSE4.2 CRC32C integrity, and fail-closed RoCEv2 boundary checks (zero silent TCP fallback).</p></article>
-      <article class="charter-card"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Dual Tesla T4 (10GbE TCP surrogate — Synthetic Transport)</li><li>RTX 2080 Ti (sm_75, v2.1 codec latency &amp; PPL quality)</li></ul></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS</div><h3>Honest Caveats &amp; Negative Results</h3><p>Disaggregated dual-T4 TCP arms are explicitly labeled Synthetic Transport; RoCEv2 Arms 4–7 remain fail-closed Inconclusive pending hardware RDMA wiring; unbatched dual-independent still leads aggregate throughput &amp; J/tok.</p></article>
+      <article class="charter-card proj-accent-fabric"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Separates prefill from decode with IEEE-754 tl.div_rn Triton kernels (AffineK8V4 &amp; RotatedK4V4_L01Fp16), byte-exact MAGKV02 chunk framing, SSE4.2 CRC32C integrity, and fail-closed RoCEv2 boundary checks (zero silent TCP fallback).</p></article>
+      <article class="charter-card proj-accent-fabric"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Dual Tesla T4 (10GbE TCP surrogate — Synthetic Transport)</li><li>RTX 2080 Ti (sm_75, codec latency &amp; PPL quality)</li></ul></article>
+      <article class="charter-card proj-accent-fabric"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Evidence-Verifiable</h3><p>Pinned commit, SHA-256 receipts, and deterministic math verified. Digest validation alone does not rerun GPU benchmarks.</p><p>Disaggregated dual-T4 TCP arms (commit family 85e289d1) are explicitly labeled Synthetic Transport; RoCEv2 Arms 4–7 remain fail-closed Inconclusive pending physical RDMA wiring; unbatched dual-independent still leads aggregate throughput &amp; J/tok.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
         <div class="bib-head"><h3>Cite Boylenet-Labs/fabric (BibTeX)</h3><button class="btn btn-secondary copy-bib-btn" type="button" data-target="bib-fabric">Copy BibTeX</button></div>
         <pre class="code-block trace-pre"><code id="bib-fabric">@misc{boylenet_fabric,
   author = {Boyle, Matthew and Boylenet Labs},
-  title = {Boylenet-Labs/fabric: Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with &lt;=256 MiB CRC32C-verified MAGKV02 chunks.},
+  title = {Boylenet-Labs/fabric: Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.},
   year = {2026},
   howpublished = {\url{https://github.com/Boylenet-Labs/fabric}},
   note = {Pinned ref 42a59d45b6685e38c4f0c78487b6ae82290fca26; license Apache-2.0; DOI pending Zenodo mint}
@@ -118,22 +147,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -145,5 +175,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

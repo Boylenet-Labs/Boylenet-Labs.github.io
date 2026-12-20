@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — RAPL Efficiency Calculator</title>
+  <meta name="description" content="Interactive Arrow Lake throughput-per-watt calculator grounded strictly in measured Intel RAPL pkg/psys data.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/evidence-drawer.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/calculator.html">
+  <meta property="og:title" content="Boylenet Labs — RAPL Efficiency Calculator">
+  <meta property="og:description" content="Interactive Arrow Lake throughput-per-watt calculator grounded strictly in measured Intel RAPL pkg/psys data.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boylenet Labs — RAPL Efficiency Calculator">
+  <meta name="twitter:description" content="Interactive Arrow Lake throughput-per-watt calculator grounded strictly in measured Intel RAPL pkg/psys data.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
+</head>
+<body data-base-prefix="./">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./index.html#research">Research</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="./highlights.html">Highlights</a>
+        <a href="./architecture.html">Architecture</a>
+        <a href="./hardware.html" aria-current="page">Hardware</a>
+        <a href="./explorer/index.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./publications.html">Library</a>
+        <a href="./upstream.html">Upstream</a>
+        <a href="./about.html">About</a>
+        <a href="./search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero-compact"><div class="container hero-inner">
+      <h1>Arrow Lake RAPL Efficiency Calculator</h1>
+      <p class="hero-copy">Grounded strictly in measured single-node Arrow Lake-S data (<code>arrow_lake_triad_benchmark.json</code>). Zero unmeasured GPUs or extrapolated hardware claims.</p>
+      <p class="ev-limitation-box"><strong>Power Disclaimer:</strong> Intel RAPL <code>pkg</code> and <code>psys</code> are on-package/platform MSR counters — <strong>NOT external AC wall-outlet meters</strong>. PSU efficiency, storage, and display losses are excluded.</p>
+    </div></section>
+    <section class="section"><div class="container"><div class="tool-panel" id="rapl-calculator" data-measured="{&quot;idle&quot;: {&quot;pkg_w&quot;: 12.21, &quot;psys_w&quot;: 34.46}, &quot;cpu&quot;: {&quot;sent_per_s&quot;: 153.28, &quot;pkg_w&quot;: 74.75, &quot;psys_w&quot;: 127.89}, &quot;npu&quot;: {&quot;sent_per_s&quot;: 158.38, &quot;pkg_w&quot;: 17.2, &quot;psys_w&quot;: 44.14}, &quot;triad&quot;: {&quot;sent_per_s&quot;: 243.58, &quot;pkg_w&quot;: 66.63, &quot;psys_w&quot;: 118.21}}">
+      <div class="tool-controls">
+        <div class="tool-field"><label for="calc-power-mode">Power Basis</label><select id="calc-power-mode" class="tool-select"><option value="gross">Gross power (total RAPL W)</option><option value="net">Net-of-idle (minus idle baseline)</option></select></div>
+        <div class="tool-field"><label for="calc-power-domain">RAPL Domain</label><select id="calc-power-domain" class="tool-select"><option value="psys_w">psys (platform domain)</option><option value="pkg_w">pkg (CPU package domain)</option></select></div>
+        <div class="tool-field"><label for="calc-target-sent">Target Workload (sentences)</label><input id="calc-target-sent" class="tool-input" type="number" min="1000" step="10000" value="1000000"></div>
+      </div>
+      <div class="calc-grid" id="calc-output-grid"></div>
+      <p class="strip-footnote">Source: <a href="./data/receipts/boylenet-triad/benchmarks/receipts/arrow_lake_triad_benchmark.json" target="_blank" rel="noopener noreferrer">arrow_lake_triad_benchmark.json ↗</a> (idle pkg 12.21 W, psys 34.46 W). Triad mode also runs Arc Vulkan0 decode concurrently.</p>
+    </div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="./index.html">
+            <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./search.html">Global Search</a></li>
+            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="./reproduce.html">Submit Reproduction</a></li>
+            <li><a href="./highlights.html">Research Highlights</a></li>
+            <li><a href="./changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="./feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT).</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/evidence-drawer.js" defer></script>
+  <script src="./pages.js" defer></script>
+  <script src="./v22_tools.js" defer></script>
+</body>
+</html>

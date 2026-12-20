@@ -346,8 +346,8 @@
     return (state.catalog.entries || []).filter((e) => {
       if (!state.statuses[e.status_tag]) return false;
       if (state.activeGroup !== "all" && e.comparison_group !== state.activeGroup) return false;
-      // Hide constituent trials when in a summary comparison group unless toggled on!
-      if (!state.showTrials && state.activeGroup !== "all" && isTrialEntry(e)) return false;
+      // V2.2: Always keep constituent trials separate from ranked aggregate bars in a group!
+      if (state.activeGroup !== "all" && isTrialEntry(e)) return false;
       if (state.project && e.project !== state.project) return false;
       if (state.silicon && e.silicon !== state.silicon) return false;
       if (state.workload && e.workload_class !== state.workload) return false;
@@ -444,20 +444,27 @@
     document.getElementById("gm-varies").textContent = activeGroupObj.varying_dimension;
     document.getElementById("gm-fixed").textContent = activeGroupObj.fixed_conditions;
 
-    const groupHasHiddenTrials = (state.catalog.entries || []).some(
-      (e) => e.comparison_group === activeGroupObj.id && isTrialEntry(e)
+    const groupTrials = (state.catalog.entries || []).filter(
+      (e) => e.comparison_group === activeGroupObj.id && isTrialEntry(e) && isFiniteNum(e.primary_metric)
     );
+    const trialSec = document.getElementById("trial-dots-section");
+    const trialSvg = document.getElementById("trial-dots-svg");
+    if (trialSvg) clearNode(trialSvg);
+    const groupHasHiddenTrials = groupTrials.length > 0;
     trialsNote.classList.toggle("hidden", !(groupHasHiddenTrials && !state.showTrials));
+    if (trialSec) trialSec.classList.toggle("hidden", !(groupHasHiddenTrials && state.showTrials));
 
     const plottable = rows.filter((r) => isFiniteNum(r.primary_metric));
     if (!plottable.length) {
       wrap.classList.add("hidden");
       mobileList.classList.add("hidden");
+      if (trialSec) trialSec.classList.add("hidden");
       return;
     }
 
-    // Strictly ZERO-ORIGIN rounded axis!
-    const rawMax = Math.max(...plottable.map((r) => r.primary_metric));
+    // Strictly ZERO-ORIGIN rounded axis shared by aggregate bars and optional trial dots!
+    const allPlotVals = [...plottable.map((r) => r.primary_metric), ...groupTrials.map((t) => t.primary_metric)];
+    const rawMax = Math.max(...allPlotVals);
     const axisMax = niceAxisMax(rawMax * 1.04);
     const ticks = niceTicks(axisMax);
 
@@ -583,6 +590,86 @@
       card.appendChild(actBtn);
       mobileList.appendChild(card);
     });
+
+    // V2.2: Render constituent trials strictly as SEPARATE dots (NEVER interleaved bars!)
+    if (groupTrials.length && state.showTrials && trialSvg) {
+      const tOrdered = groupTrials.slice().sort((a, b) => a.id.localeCompare(b.id));
+      const dLeft = 220;
+      const dPlotW = 470;
+      const dWidth = 920;
+      const dRowH = 34;
+      const dTop = 26;
+      const dHeight = dTop + tOrdered.length * dRowH + 34;
+      const dxOf = (v) => dLeft + (Math.max(0, v) / axisMax) * dPlotW;
+
+      trialSvg.setAttribute("viewBox", `0 0 ${dWidth} ${dHeight}`);
+      trialSvg.setAttribute("data-axis-min", "0");
+      trialSvg.setAttribute("data-axis-max", String(axisMax));
+
+      ticks.forEach((tv) => {
+        const tx = dxOf(tv);
+        trialSvg.appendChild(svgEl("line", {
+          x1: tx, y1: dTop - 8, x2: tx, y2: dHeight - 26,
+          stroke: tv === 0 ? col.ink : col.grid,
+          "stroke-width": tv === 0 ? 1.5 : 1,
+          "stroke-dasharray": tv === 0 ? "" : "3 3",
+        }));
+        trialSvg.appendChild(svgEl("text", {
+          x: tx, y: dHeight - 8, "text-anchor": "middle",
+          fill: col.muted, "font-size": 11, "font-family": "ui-monospace, monospace",
+        }, fmtTick(tv, axisMax)));
+      });
+
+      const aggMean = plottable.find((r) => r.id === "triad-3node-sync-embed-mean");
+      if (aggMean && isFiniteNum(aggMean.primary_metric)) {
+        const mx = dxOf(aggMean.primary_metric);
+        trialSvg.appendChild(svgEl("line", {
+          x1: mx, y1: dTop - 10, x2: mx, y2: dHeight - 26,
+          stroke: col.orange, "stroke-width": 2, "stroke-dasharray": "4 3",
+        }));
+        trialSvg.appendChild(svgEl("text", {
+          x: mx, y: dTop - 13, "text-anchor": "middle",
+          fill: col.orange, "font-size": 10.5, "font-weight": 700, "font-family": "ui-monospace, monospace",
+        }, `Mean ${fmtExact(aggMean.primary_metric, aggMean.primary_unit)}`));
+      }
+
+      tOrdered.forEach((te, i) => {
+        const y = dTop + i * dRowH;
+        const cx = dxOf(te.primary_metric);
+        const tg = svgEl("g", {
+          class: "chart-bar-group trial-dot-group",
+          tabindex: "0",
+          role: "button",
+          "data-metric-id": te.id,
+          "aria-label": `Inspect ${displayTitle(te)}: ${fmtExact(te.primary_metric, te.primary_unit)} ${unitLbl}`,
+        });
+        tg.appendChild(svgEl("text", {
+          x: dLeft - 14, y: y + 18, "text-anchor": "end",
+          fill: col.ink, "font-size": 12, "font-weight": 650,
+        }, displayTitle(te).replace(/^Three-node /, "")));
+        tg.appendChild(svgEl("line", {
+          x1: dLeft, y1: y + 14, x2: dLeft + dPlotW, y2: y + 14,
+          stroke: col.grid, "stroke-width": 2,
+        }));
+        tg.appendChild(svgEl("circle", {
+          cx: cx.toFixed(2), cy: y + 14, r: 6.5,
+          fill: col.mint, stroke: col.ink, "stroke-width": 1.6,
+          "data-trial-value": String(te.primary_metric),
+        }));
+        tg.appendChild(svgEl("text", {
+          x: dLeft + dPlotW + 16, y: y + 18,
+          fill: col.ink, "font-size": 12, "font-weight": 700, "font-family": "ui-monospace, monospace",
+        }, `${fmtExact(te.primary_metric, te.primary_unit)} ${unitLbl}`));
+        tg.addEventListener("click", () => window.BoylenetEvidenceDrawer.open(te.id, tg));
+        tg.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            window.BoylenetEvidenceDrawer.open(te.id, tg);
+          }
+        });
+        trialSvg.appendChild(tg);
+      });
+    }
   }
 
   function renderTable(rows) {
@@ -630,6 +717,9 @@
       tr.appendChild(el("td", null, entry.silicon));
       const stTd = el("td");
       stTd.appendChild(el("span", { class: `st-badge ${cls.badgeCls}` }, HUMAN_STATUS[entry.status_tag] || entry.status_tag));
+      if (entry.repro_tier) {
+        stTd.appendChild(el("div", { class: "cell-id" }, entry.repro_tier));
+      }
       tr.appendChild(stTd);
       tr.appendChild(el("td", { class: "num" }, isFiniteNum(entry.primary_metric) ? `${fmtExact(entry.primary_metric, entry.primary_unit)} ${displayUnit(entry.primary_unit)}` : "—"));
       tr.appendChild(el("td", { class: "num" }, isFiniteNum(entry.baseline_metric) ? `${fmtExact(entry.baseline_metric, entry.primary_unit)} ${displayUnit(entry.primary_unit)}` : "—"));
@@ -685,6 +775,7 @@
       [
         ["ID", e.id],
         ["Outcome", HUMAN_STATUS[e.status_tag] || e.status_tag],
+        ["Reproducibility", e.repro_tier || "Evidence-Verifiable"],
         ["Primary", isFiniteNum(e.primary_metric) ? `${fmtExact(e.primary_metric, e.primary_unit)} ${displayUnit(e.primary_unit)}` : "Unavailable"],
         ["Baseline", e.baseline || "Unavailable"],
         ["Scaling / Δ", fmtDelta(e)],

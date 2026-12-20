@@ -38,11 +38,14 @@
         <a href="#research">Research</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
+        <a href="./architecture.html">Architecture</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
+        <a href="./publications.html">Library</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html">About</a>
+        <a href="./search.html" aria-label="Global search">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
 
@@ -143,6 +146,7 @@
                 </g>
               </a>
             </svg>
+            <a class="topo-cta-link" href="./architecture.html">Open interactive 4K Architecture Blueprint →</a>
           </div>
         </div>
 
@@ -228,12 +232,12 @@
           </button>
           <button class="metric-card" type="button" data-metric="triton_kv" data-metric-id="fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096" data-sha256="db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f" data-commit="42a59d45b6685e38c4f0c78487b6ae82290fca26" aria-expanded="false" aria-controls="ev-drawer">
             <div class="metric-top">
-              <span class="tag tag-amber">SYNTHETIC_TRANSPORT</span>
+              <span class="tag tag-amber">Synthetic Transport</span>
               <span class="tag">SM_75 · K4V4_L01</span>
             </div>
             <div class="metric-value">1,362.73×</div>
             <div class="metric-title">Triton KV Encode Acceleration</div>
-            <p class="metric-brief">T4 Qwen3-1.7B S=4096 k4v4_l01 encode_ms=48.756 ms (E2E 7.86 vs 0.82 tok/s CPU NumPy; greedy 33/64).</p>
+            <p class="metric-brief">T4 Qwen3-1.7B S=4096 k4v4_l01 encode 48.756 ms (E2E 7.86 vs 0.82 tok/s CPU NumPy; greedy 33/64).</p>
             <div class="metric-foot">
               <span class="mono">Boylenet-Labs/fabric · db8bd5ed32d1 · DERIVED</span>
               <span class="metric-caret">Trace →</span>
@@ -363,18 +367,18 @@
                   </tr>
                 </thead>
                 <tbody>
-              <tr><td class="mono-cell">triad-3node-sync-embed-mean</td><td>Arrow Lake 3-Node Triad Scaling</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">709.51 sentences/s</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json" rel="noopener noreferrer">73b44661d57f</a></td></tr>
-              <tr><td class="mono-cell">p1b-roce-ib-clean_pair1_pair2</td><td>Dual-Pair 25GbE RoCEv2</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">49.666 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json" rel="noopener noreferrer">ddbb8de40592</a></td></tr>
-              <tr><td class="mono-cell">fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096</td><td>Triton KV Encode Acceleration</td><td><span class="tag">SYNTHETIC_TRANSPORT (derived)</span></td><td class="mono-cell">1,362.73×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json" rel="noopener noreferrer">db8bd5ed32d1</a></td></tr>
-              <tr><td class="mono-cell">triad-solo-npu-3720-minilm</td><td>Arrow Lake NPU 3720 Efficiency</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">2.99× / 9.97×</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/arrow_lake_triad_benchmark.json" rel="noopener noreferrer">6de66529bcc7</a></td></tr>
-              <tr><td class="mono-cell">p0a-e2e-pf-t4-s8192-c_patched</td><td>FA-Turing Prefill vs SDPA MATH</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">6.43×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json" rel="noopener noreferrer">8b8cdd818f97</a></td></tr>
-              <tr><td class="mono-cell">onednn347-bdw2699v4-ic8192</td><td>Broadwell oneDNN#347 AVX2</td><td><span class="tag">MEASURED (derived)</span></td><td class="mono-cell">4.384×–4.792×</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" rel="noopener noreferrer">b7ee73536400</a></td></tr>
-              <tr><td class="mono-cell">mp-phys-aa-3-usbc_blest</td><td>MPTCP Active-Active usbc_blest (active_active_node-b_to_node-a_usbc2.2G_plus_eth2.5G)</td><td><span class="tag tag-amber">NEGATIVE_RESULT</span></td><td class="mono-cell">0.002 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json" rel="noopener noreferrer">852c52839d1f</a></td></tr>
-              <tr><td class="mono-cell">p1a-ft-2080ti-fork5_c1574b3_tc0</td><td>P1-A FreeToken Serve fork5_c1574b3_tc0</td><td><span class="tag tag-amber">NEGATIVE_RESULT</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json" rel="noopener noreferrer">43a01c7bf7b5</a></td></tr>
-              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s16384-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=16384 (A_sdpa)</td><td><span class="tag tag-amber">SKIPPED_VRAM_SPILL</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
-              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s8192-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</td><td><span class="tag tag-amber">SKIPPED_VRAM_SPILL</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
-              <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s2048</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=2048</td><td><span class="tag tag-amber">INCONCLUSIVE</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
-              <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s4096</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=4096</td><td><span class="tag tag-amber">INCONCLUSIVE</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
+              <tr><td class="mono-cell">triad-3node-sync-embed-mean</td><td>Arrow Lake 3-Node Triad Scaling</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">709.51 sentences/s</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/triad_3node_scaling.json" rel="noopener noreferrer">73b44661d57f</a></td></tr>
+              <tr><td class="mono-cell">p1b-roce-ib-clean_pair1_pair2</td><td>Dual-Pair 25GbE RoCEv2</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">49.666 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json" rel="noopener noreferrer">ddbb8de40592</a></td></tr>
+              <tr><td class="mono-cell">fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096</td><td>Triton KV Encode Acceleration</td><td><span class="tag">Synthetic Transport (derived)</span></td><td class="mono-cell">1,362.73×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json" rel="noopener noreferrer">db8bd5ed32d1</a></td></tr>
+              <tr><td class="mono-cell">triad-solo-npu-3720-minilm</td><td>Arrow Lake NPU 3720 Efficiency</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">2.99× / 9.97×</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/arrow_lake_triad_benchmark.json" rel="noopener noreferrer">6de66529bcc7</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-t4-s8192-c_patched</td><td>FA-Turing Prefill vs SDPA MATH</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">6.43×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json" rel="noopener noreferrer">8b8cdd818f97</a></td></tr>
+              <tr><td class="mono-cell">onednn347-bdw2699v4-ic8192</td><td>Broadwell oneDNN#347 AVX2</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">4.384×–4.792×</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" rel="noopener noreferrer">b7ee73536400</a></td></tr>
+              <tr><td class="mono-cell">mp-phys-aa-3-usbc_blest</td><td>MPTCP Active-Active usbc_blest (active_active_node-b_to_node-a_usbc2.2G_plus_eth2.5G)</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">0.002 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json" rel="noopener noreferrer">852c52839d1f</a></td></tr>
+              <tr><td class="mono-cell">p1a-ft-2080ti-fork5_c1574b3_tc0</td><td>P1-A FreeToken Serve fork5_c1574b3_tc0</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json" rel="noopener noreferrer">43a01c7bf7b5</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s16384-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=16384 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
+              <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s8192-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=8192 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/mcboyle/boylenet-turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
+              <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s2048</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=2048</td><td><span class="tag tag-amber">Inconclusive</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
+              <tr><td class="mono-cell">fab-cpu-arm4_disagg_roce_fp16-fp16-s4096</td><td>Fabric (CPU NumPy) arm4_disagg_roce_fp16 FP16 S=4096</td><td><span class="tag tag-amber">Inconclusive</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_live_matrix.json" rel="noopener noreferrer">b8e003d278d6</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -471,6 +475,7 @@
                 </g>
               </g>
             </svg>
+            <a class="topo-cta-link" href="./architecture.html">Open interactive 4K Architecture Blueprint →</a>
           </div>
 
           <aside class="arch-inspector-card" aria-live="polite" aria-label="Architecture layer inspector">
@@ -762,103 +767,82 @@
       </div>
     </section>
 
-    <!-- Open-Source Upstream Contributions -->
+    <!-- Open-Source Upstream Contributions (single authoritative contributions_catalog.json) -->
     <section class="section" id="upstream" aria-labelledby="upstream-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Wave 1 Live Giveback · 2026-12-20</span>
+            <span class="section-kicker">Synced From contributions_catalog.json · 2026-12-20T22:05:00Z</span>
             <h2 id="upstream-heading">Open-Source Upstream Contributions</h2>
-            <p class="section-lead">
-              Targeted fixes and hardware-validated collaborative evidence posted upstream under explicit scoping, honest caveats, and AI-assisted disclosures. <a href="./upstream.html">Open full filterable tracker →</a>
-            </p>
+            <p class="section-lead"><strong>15</strong> live external items across <strong>13</strong> repositories: <strong>8</strong> open PRs, <strong>1</strong> open issue/reproducer, <strong>6</strong> technical comments, and <strong>0</strong> merged external PRs (9 internal org/portfolio merges tracked separately). <a href="./upstream.html">Open full filterable tracker →</a></p>
           </div>
         </div>
-
         <div class="upstream-block">
-          <h3 class="upstream-subhead">
-            <span>Authored Pull Requests</span>
-            <span class="tag tag-accent">2 OPEN</span>
-          </h3>
+          <h3 class="upstream-subhead"><span>Recent External Pull Requests</span><span class="tag tag-accent">8 OPEN</span></h3>
           <div class="pr-grid">
             <article class="pr-card">
               <div class="pr-meta">
-                <a class="mono" href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer"><strong>tracel-ai/cubecl#2570 ↗</strong></a>
-                <span class="tag tag-teal">OPEN · Refs #2305</span>
+                <a class="mono" href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer"><strong>multipath-tcp/mptcpd#342 ↗</strong></a>
+                <span class="tag tag-teal">OPEN</span>
               </div>
-              <p class="pr-title">fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</p>
-              <p class="pr-desc">
-                142/142 unit tests passed (<code class="mono">ir</code>, <code class="mono">cpp</code>, <code class="mono">cuda</code>, <code class="mono">hip</code>); <code class="mono">rustfmt</code> and <code class="mono">clippy -D warnings</code> clean. Explicitly documents CUDA <code class="mono">ex2.approx.ftz.f32</code> denormal behavior and keeps <code class="mono">Refs</code> (non-closing) for standalone <code class="mono">cubek-attention</code> on T4.
-              </p>
+              <p class="pr-title">network_monitor: prefer IFA_LOCAL over IFA_ADDRESS</p>
+              <p class="pr-desc">Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.</p>
             </article>
-
             <article class="pr-card">
               <div class="pr-meta">
-                <a class="mono" href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer"><strong>FRRouting/frr#24995 ↗</strong></a>
-                <span class="tag tag-teal">OPEN · Refs #22877</span>
+                <a class="mono" href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer"><strong>multipath-tcp/mptcpd#343 ↗</strong></a>
+                <span class="tag tag-teal">OPEN</span>
               </div>
-              <p class="pr-title">bfdd: stop periodic TX when RemoteMinRxInterval is zero</p>
-              <p class="pr-desc">
-                Restores RFC 5880 §6.8.1 periodic TX suppression when a peer advertises zero receive interval. Standalone harness verified <code class="mono">9/13</code> RED → <code class="mono">13/13</code> GREEN under both <code class="mono">gcc</code> and <code class="mono">clang -Werror</code>; awaits full FRR topotest CI runner.
-              </p>
+              <p class="pr-title">netmon: emit delete_address before link removal</p>
+              <p class="pr-desc">Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.</p>
+            </article>
+            <article class="pr-card">
+              <div class="pr-meta">
+                <a class="mono" href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer"><strong>uxlfoundation/oneDNN#6900 ↗</strong></a>
+                <span class="tag tag-teal">OPEN</span>
+              </div>
+              <p class="pr-title">ze: detect interop command list ordering and fail closed to out-of-order</p>
+              <p class="pr-desc">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).</p>
+            </article>
+            <article class="pr-card">
+              <div class="pr-meta">
+                <a class="mono" href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer"><strong>ggml-org/llama.cpp#35331 ↗</strong></a>
+                <span class="tag tag-teal">OPEN</span>
+              </div>
+              <p class="pr-title">rpc : cut subgraph boundary recursion and use lockstep FIFO cache</p>
+              <p class="pr-desc">Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).</p>
             </article>
           </div>
         </div>
-
         <div class="upstream-block">
-          <h3 class="upstream-subhead">
-            <span>Collaborative Evidence &amp; Review Comments</span>
-            <span class="tag">5 LIVE</span>
-          </h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
+          <h3 class="upstream-subhead"><span>Recent Issues &amp; Technical Reviews</span><span class="tag">7 LIVE</span></h3>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Upstream Thread</th><th scope="col">Type</th><th scope="col">Contribution</th><th scope="col">Link</th></tr></thead><tbody>
                 <tr>
-                  <th scope="col">Upstream Thread</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Hardware / Empirical Contribution</th>
-                  <th scope="col">Link</th>
+                  <td class="mono-cell">qdrant/qdrant#11838</td>
+                  <td><span class="tag">Technical Comment</span></td>
+                  <td>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</td>
+                  <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
                 </tr>
-              </thead>
-              <tbody>
+                <tr>
+                  <td class="mono-cell">openvinotoolkit/openvino#41354</td>
+                  <td><span class="tag">Open Issue (Reproducer)</span></td>
+                  <td>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</td>
+                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                </tr>
                 <tr>
                   <td class="mono-cell">open-mpi/hwloc#779</td>
-                  <td><span class="tag">PR</span></td>
-                  <td>Arrow Lake-S Mesa Vulkan 1.4 matrix and 8 <code class="mono">pNext</code>/ABI bugs &amp; fixes vs PR <code class="mono">#779</code>, offering patches cleanly to maintainer first.</td>
-                  <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                  <td><span class="tag">Technical Comment</span></td>
+                  <td>Arrow Lake-S Mesa Vulkan 1.4 matrix &amp; pNext/ABI findings</td>
+                  <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
                 </tr>
                 <tr>
                   <td class="mono-cell">influxdata/telegraf#19954</td>
-                  <td><span class="tag">Issue</span></td>
-                  <td>Redfish <code class="mono">ThermalSubsystem</code>/<code class="mono">PowerSubsystem</code> fallback analysis, sanitized fixtures, and <code class="mono">go test -race</code> PASS.</td>
-                  <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
+                  <td><span class="tag">Technical Comment</span></td>
+                  <td>Redfish ThermalSubsystem / PowerSubsystem fallback evidence</td>
+                  <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
                 </tr>
-                <tr>
-                  <td class="mono-cell">openvinotoolkit/openvino#40411</td>
-                  <td><span class="tag">Issue</span></td>
-                  <td>Linux Arrow Lake-S NPU 3720 compiler <code class="mono">524293</code> reproduction, <code class="mono">odd(b)</code> law, static <code class="mono">batch=1</code> guidance, and Arc iGPU NaN side note.</td>
-                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
-                </tr>
-                <tr>
-                  <td class="mono-cell">openvinotoolkit/oneDNN#347</td>
-                  <td><span class="tag">PR</span></td>
-                  <td>Skylake-SP <code class="mono">2.59×</code> forced AVX2 (<code class="mono">0</code> AVX-512 regression), Arrow Lake-S E/P-core <code class="mono">2.08×/2.38×</code>, and Xbyak CPUID <code class="mono">0x4.0</code> L1d discovery.</td>
-                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
-                </tr>
-                <tr>
-                  <td class="mono-cell">restic/restic#4371</td>
-                  <td><span class="tag">Issue</span></td>
-                  <td>Empirical <code class="mono">16..512 MiB</code> pack-size sweep: <code class="mono">3.0×</code> fewer packs, <code class="mono">1.99 GiB</code> peak temp, <code class="mono">+26%</code> vol / <code class="mono">+44%</code> time prune cost, warm-cache caveat.</td>
-                  <td class="mono-cell"><a href="https://github.com/restic/restic/issues/4371#issuecomment-7892081303" target="_blank" rel="noopener noreferrer">Comment ↗</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+</tbody></table></div>
         </div>
-
-        <p class="strip-footnote">
-          Status discipline: the Broadwell <code class="mono">oneDNN#347</code> <code class="mono">4.38–4.79×</code> sweep and <a href="https://github.com/ggml-org/llama.cpp/issues/30954" target="_blank" rel="noopener noreferrer"><code class="mono">ggml-org/llama.cpp#30954</code></a> <code class="mono">25/25</code> Vulkan USB-C fix are validated local receipts &amp; patches pending separate upstream submission review.
-        </p>
       </div>
     </section>
 
@@ -1050,19 +1034,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
-            <li><a href="./hardware.html">Hardware Inventory</a></li>
-            <li><a href="./upstream.html">Upstream Tracker</a></li>
-            <li><a href="./methodology.html">Methodology</a></li>
-            <li><a href="./about.html">About</a></li>
+            <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./search.html">Global Search</a></li>
+            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="./reproduce.html">Submit Reproduction</a></li>
+            <li><a href="./highlights.html">Research Highlights</a></li>
+            <li><a href="./changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="./feed.xml">Atom Feed</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric (Apache-2.0) ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad (Apache-2.0) ↗</a></li>
-            <li><a href="https://github.com/mcboyle/boylenet-turing" target="_blank" rel="noopener noreferrer">boylenet-turing (Apache-2.0) ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>

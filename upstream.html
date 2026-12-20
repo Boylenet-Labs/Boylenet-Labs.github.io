@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Upstream Contributions Tracker</title>
-  <meta name="description" content="External upstream PRs and technical comments, locally verified pending patches, and org merges clearly separated.">
+  <meta name="description" content="Single authoritative tracker for external PRs, issues, technical comments, locally verified drafts, and internal org merges.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/upstream.html">
   <meta property="og:title" content="Boylenet Labs — Upstream Contributions Tracker">
-  <meta property="og:description" content="External upstream PRs and technical comments, locally verified pending patches, and org merges clearly separated.">
+  <meta property="og:description" content="Single authoritative tracker for external PRs, issues, technical comments, locally verified drafts, and internal org merges.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Upstream Contributions Tracker">
-  <meta name="twitter:description" content="External upstream PRs and technical comments, locally verified pending patches, and org merges clearly separated.">
+  <meta name="twitter:description" content="Single authoritative tracker for external PRs, issues, technical comments, locally verified drafts, and internal org merges.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
 </head>
 <body data-base-prefix="./">
@@ -36,11 +36,14 @@
         <a href="./index.html#research">Research</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
+        <a href="./architecture.html">Architecture</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
+        <a href="./publications.html">Library</a>
         <a href="./upstream.html" aria-current="page">Upstream</a>
         <a href="./about.html">About</a>
+        <a href="./search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -52,7 +55,7 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Upstream Contributions Tracker</h1>
-      <p class="hero-copy">Strict status separation: external PRs/comments awaiting maintainer review, locally verified items pending submission, and Boylenet-Labs org merges are never conflated.</p>
+      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-20T22:05:00Z</code>): <strong>8</strong> submitted external PRs, <strong>0</strong> merged external PRs, <strong>1</strong> open issue/reproducer, and <strong>6</strong> technical comments across <strong>13</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
         <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (26)</button>
         <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (15)</button>
@@ -66,7 +69,7 @@
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">qdrant/qdrant#11838 ↗</a></td>
                 <td>Technical Comment</td>
-                <td><strong>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</strong><br><span class="row-sub">Identified inter-workgroup/buffer barrier gap at run_insert_vector.comp:117 alongside the PR&#x27;s existing barrier race analysis.</span></td>
+                <td><strong>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</strong><br><span class="row-sub">Identified inter-workgroup buffer barrier gap at run_insert_vector.comp:117 alongside the PR&#x27;s existing barrier race analysis.</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
@@ -84,13 +87,13 @@
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#41354 ↗</a></td>
                 <td>Open Issue (Reproducer)</td>
-                <td><strong>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</strong><br><span class="row-sub">Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN when |acc| &gt; 65,504).</span></td>
+                <td><strong>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</strong><br><span class="row-sub">Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504).</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">uxlfoundation/oneDNN#6900 ↗</a></td>
                 <td>Open PR (Wave 2)</td>
-                <td><strong>ze: detect interop command list ordering and fail closed to out-of-order</strong><br><span class="row-sub">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference; separate from openvinotoolkit/oneDNN#347 AVX2 comment).</span></td>
+                <td><strong>ze: detect interop command list ordering and fail closed to out-of-order</strong><br><span class="row-sub">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
@@ -119,7 +122,7 @@
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer">tracel-ai/cubecl#2570 ↗</a></td>
-                <td>Open PR</td>
+                <td>Open PR (Wave 1)</td>
                 <td><strong>fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</strong><br><span class="row-sub">142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).</span></td>
               </tr>
               <tr data-up-state="submitted">
@@ -162,7 +165,7 @@
                 <td><span class="tag tag-amber">Locally Verified (Pending Submission)</span></td>
                 <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" target="_blank" rel="noopener noreferrer">openvinotoolkit/oneDNN#347 (Broadwell follow-up) ↗</a></td>
                 <td>Local Sweep</td>
-                <td><strong>Broadwell Xeon E5-2699 v4 (4.38×) &amp; E5-2690 v4 (4.79×) AVX2</strong><br><span class="row-sub">1500 ms steady-state A–B–B–A sweep with A/A=0.789 drift disclosed on E5-2690 v4; pending upstream follow-up (separate from uxlfoundation/oneDNN#6900 Level Zero fix).</span></td>
+                <td><strong>Broadwell Xeon E5-2699 v4 (4.38×) &amp; E5-2690 v4 (4.79×) AVX2</strong><br><span class="row-sub">1500 ms steady-state A–B–B–A sweep with A/A=0.789 drift disclosed on E5-2690 v4; pending upstream follow-up.</span></td>
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
@@ -204,7 +207,7 @@
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
                 <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/pull/2" target="_blank" rel="noopener noreferrer">Boylenet-Labs/triad#2 ↗</a></td>
                 <td>Org PR Merged</td>
-                <td><strong>feat(v1.1): 3-node Arrow Lake Triad scaling &amp; MatMulInteger reproducer</strong><br><span class="row-sub">Squash-merged to main at 31c281e490c6 (3/3 CI PASS, independent review complete; distinct from external upstream).</span></td>
+                <td><strong>feat(v1.1): 3-node Arrow Lake Triad scaling &amp; MatMulInteger reproducer</strong><br><span class="row-sub">Squash-merged to main at 31c281e490c6 (3/3 CI PASS, independent review complete).</span></td>
               </tr>
               <tr data-up-state="merged_org">
                 <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
@@ -219,7 +222,7 @@
                 <td><strong>docs: add the Boylenet Fabric tagline</strong><br><span class="row-sub">Internal Boylenet-Labs organization PR merged to main.</span></td>
               </tr>
 </tbody></table></div>
-      <p class="strip-footnote">Note: External upstream items remain explicitly unmerged until merged by repository maintainers. All linked URLs are verified HTTP 200.</p>
+      <p class="strip-footnote">Scheduled refresh workflow (<code>refresh_contributions.py</code>) is implemented read-only and tested locally with <code>--dry-run</code>; GitHub workflow activation remains pending.</p>
     </div></section>
   </main>
   <footer class="site-footer">
@@ -236,22 +239,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./search.html">Global Search</a></li>
+            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="./reproduce.html">Submit Reproduction</a></li>
             <li><a href="./highlights.html">Research Highlights</a></li>
-            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="./hardware.html">Hardware Inventory</a></li>
-            <li><a href="./upstream.html">Upstream Tracker</a></li>
-            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="./feed.xml">Atom Feed</a></li>
-            <li><a href="./about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -263,5 +267,6 @@
   </footer>
   <script src="./assets/evidence-drawer.js" defer></script>
   <script src="./pages.js" defer></script>
+  <script src="./v22_tools.js" defer></script>
 </body>
 </html>

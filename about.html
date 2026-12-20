@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boylenet Labs — About</title>
-  <meta name="description" content="Independent systems engineering research led by Matthew Boyle — principles, AI transparency, and open collaboration.">
+  <title>Boylenet Labs — About Matthew Boyle</title>
+  <meta name="description" content="Independent systems research led by Matthew Boyle — biography, research interests, collaboration guide, and public contact links.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/about.html">
-  <meta property="og:title" content="Boylenet Labs — About">
-  <meta property="og:description" content="Independent systems engineering research led by Matthew Boyle — principles, AI transparency, and open collaboration.">
+  <meta property="og:title" content="Boylenet Labs — About Matthew Boyle">
+  <meta property="og:description" content="Independent systems research led by Matthew Boyle — biography, research interests, collaboration guide, and public contact links.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Boylenet Labs — About">
-  <meta name="twitter:description" content="Independent systems engineering research led by Matthew Boyle — principles, AI transparency, and open collaboration.">
+  <meta name="twitter:title" content="Boylenet Labs — About Matthew Boyle">
+  <meta name="twitter:description" content="Independent systems research led by Matthew Boyle — biography, research interests, collaboration guide, and public contact links.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
 </head>
 <body data-base-prefix="./">
@@ -36,11 +36,14 @@
         <a href="./index.html#research">Research</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
+        <a href="./architecture.html">Architecture</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
+        <a href="./publications.html">Library</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html" aria-current="page">About</a>
+        <a href="./search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -53,17 +56,18 @@
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>About Boylenet Labs</h1>
       <p class="mission-lead">“How much useful computation can we extract from hardware people already own?”</p>
-      <p class="hero-copy">Boylenet Labs is an independent systems engineering research lab led by <strong>Matthew Boyle</strong>, publishing reproducible benchmarks, kernel patches, disaggregated serving pipelines, and commodity networking tools across hardware people already own.</p>
+      <p class="hero-copy">Matthew Boyle — Founder &amp; Systems Engineer. Boylenet Labs started with a simple curiosity about how much performance could still be extracted from previous-generation hardware. What began as a personal infrastructure lab grew into an independent research environment spanning distributed computing, AI inference, networking, systems security and energy efficiency. I build, measure and document these systems because I enjoy understanding how they work, where they break down, and what becomes possible when hardware is pushed beyond its conventional applications.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs GitHub ↗</a>
-        <a class="btn btn-secondary" href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">Matthew Boyle (@mcboyle) ↗</a>
+        <a class="btn btn-secondary" href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">@mcboyle ↗</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">PRINCIPLE 01</div><h3>Open, Falsifiable Evidence</h3><p>Every published performance claim ties directly to strict finite JSON source datasets, immutable GitHub commit SHAs, binary GiB conversions, and preserved negative or inconclusive outcomes.</p></article>
-      <article class="charter-card"><div class="charter-num">PRINCIPLE 02</div><h3>AI-Assisted Engineering Disclosure</h3><p>Code, harnesses, statistical analyses, and static site builds are developed with AI engineering assistants under direct human operator direction, cross-family review, and live-hardware verification. Human accountability applies to every commit and claim.</p></article>
-      <article class="charter-card"><div class="charter-num">PRINCIPLE 03</div><h3>Privacy &amp; Operational Separation</h3><p>Public repositories omit private network addresses, internal hostnames, credentials, and local paths. External contact profiles are linked only when verified (unverified social profiles are intentionally omitted).</p></article>
-      <article class="charter-card"><div class="charter-num">CONTACT</div><h3>Discussions &amp; Collaboration</h3><p>Open technical issues or discussions directly on the relevant repository under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">github.com/Boylenet-Labs</a> or <a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">github.com/mcboyle</a>.</p></article>
+      <article class="charter-card"><div class="charter-num">RESEARCH INTERESTS</div><h3>Focus Areas</h3><p>Disaggregated LLM inference, consumer heterogeneous compute (CPU + iGPU + NPU), commodity kernel interconnects (USB-C xHCI DbC, asymmetric MPTCP, RoCEv2), reproducibility engineering, and practical systems security.</p></article>
+      <article class="charter-card"><div class="charter-num">COLLABORATION</div><h3>Working Together</h3><p>Independent reproductions, bug reports, kernel reviews, and hardware benchmark contributions are welcome. Use the <a href="./reproduce.html">Reproduction Report Generator →</a> or open an issue directly on the target repository.</p></article>
+      <article class="charter-card"><div class="charter-num">AI TRANSPARENCY</div><h3>Human Accountability</h3><p>AI engineering tools assist with harnesses, builds, and cross-family reviews under direct human operator direction and live-hardware verification. Matthew Boyle takes final responsibility for every commit and claim.</p></article>
+      <article class="charter-card"><div class="charter-num">AUTHORIZED CONTACTS</div><h3>Public Channels Only</h3><ul class="contact-list"><li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matthewboyle21 ↗</a></li><li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">github.com/mcboyle ↗</a></li><li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li></ul></article>
     </div></div></section>
   </main>
   <footer class="site-footer">
@@ -80,22 +84,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./search.html">Global Search</a></li>
+            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="./reproduce.html">Submit Reproduction</a></li>
             <li><a href="./highlights.html">Research Highlights</a></li>
-            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="./hardware.html">Hardware Inventory</a></li>
-            <li><a href="./upstream.html">Upstream Tracker</a></li>
-            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="./feed.xml">Atom Feed</a></li>
-            <li><a href="./about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -107,5 +112,6 @@
   </footer>
   <script src="./assets/evidence-drawer.js" defer></script>
   <script src="./pages.js" defer></script>
+  <script src="./v22_tools.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Hardware Testbed Inventory</title>
-  <meta name="description" content="Sanitized hardware tiers, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
+  <meta name="description" content="Sanitized hardware tiers, verified demonstrations, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/hardware.html">
   <meta property="og:title" content="Boylenet Labs — Hardware Testbed Inventory">
-  <meta property="og:description" content="Sanitized hardware tiers, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
+  <meta property="og:description" content="Sanitized hardware tiers, verified demonstrations, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Hardware Testbed Inventory">
-  <meta name="twitter:description" content="Sanitized hardware tiers, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
+  <meta name="twitter:description" content="Sanitized hardware tiers, verified demonstrations, power telemetry domains (NVML vs Intel RAPL pkg/psys), and thermal notes.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og-card.png">
 </head>
 <body data-base-prefix="./">
@@ -36,11 +36,14 @@
         <a href="./index.html#research">Research</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
+        <a href="./architecture.html">Architecture</a>
         <a href="./hardware.html" aria-current="page">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./methodology.html">Methodology</a>
+        <a href="./publications.html">Library</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html">About</a>
+        <a href="./search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -52,7 +55,10 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Hardware Testbed Inventory</h1>
-      <p class="hero-copy">Sanitized overview of the six hardware tiers behind all 590 results across 34 source datasets. Zero internal hostnames, private IP addresses, physical locations, or asset tags are published.</p>
+      <p class="hero-copy">Sanitized overview of the six hardware tiers behind all 590 results across 34 source datasets — showing exact specs, verified outcomes, power telemetry domains, and caveats. Zero internal hostnames, private IP addresses, locations, or asset tags are published.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./calculator.html">Open RAPL Efficiency Calculator →</a>
+      </div>
     </div></section>
     <section class="section"><div class="container">
       <div class="section-header"><div><span class="section-kicker">Dedicated Research Views</span><h2>Explore By Platform</h2></div></div>
@@ -64,54 +70,69 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
-      <div class="section-header"><div><span class="section-kicker">Full Tier Matrix</span><h2>Telemetry Domains &amp; Constraints</h2></div></div>
+      <div class="section-header">
+        <div><span class="section-kicker">Interactive Spec Filter</span><h2>What Each Machine Demonstrated</h2></div>
+        <div class="filter-row" id="hw-spec-tabs" role="group" aria-label="Filter hardware tiers">
+          <button class="filter-pill is-active" type="button" data-tier="all" aria-pressed="true">All Tiers (6)</button>
+          <button class="filter-pill" type="button" data-tier="turing" aria-pressed="false">Turing GPUs</button>
+          <button class="filter-pill" type="button" data-tier="arrow-lake" aria-pressed="false">Arrow Lake</button>
+          <button class="filter-pill" type="button" data-tier="xeon" aria-pressed="false">Xeon</button>
+          <button class="filter-pill" type="button" data-tier="interconnects" aria-pressed="false">Interconnects</button>
+        </div>
+      </div>
       <div class="charter-grid">
-          <article class="charter-card">
+          <article class="charter-card" data-hw-tier="turing">
             <div class="charter-num">Turing Datacenter GPU</div>
             <h3>NVIDIA Tesla T4 (sm_75)</h3>
-            <p><strong>Verified specs:</strong> 16 GiB GDDR6 (binary 15,360 MiB class), 70 W rated TDP, PCIe, CUDA + Tensor Cores</p>
+            <p><strong>What it demonstrated:</strong> 6.43× Qwen3-1.7B prefill speedup via patched FlashAttention-Turing (S=8192); honest 71/72 cuBLAS wins in ExLlamaV3 hgemm_f16acc sweep.</p>
+            <p><strong>Verified specs:</strong> 16 GiB GDDR6 (15,360 MiB binary class), 70 W rated TDP, PCIe, CUDA + Tensor Cores</p>
             <p><strong>Power domain:</strong> NVML GPU board/chip telemetry (excludes host CPU/DRAM/PSU losses)</p>
-            <p><strong>Thermal / caveats:</strong> SwPowerCap disclosed where active (e.g., 22/23 FA-Turing T4 rows); idle gate prior to runs</p>
-            <p><a class="btn-text-link" href="./explorer/index.html?group=all&amp;hw=Tesla+T4">Filter matching results →</a></p>
+            <p><strong>Thermal / caveats:</strong> 76 original &gt;=80°C trials rejected &amp; rerun cool; residual SwPowerCap disclosed on 22/23 T4 rows.</p>
+            <p><a class="btn-text-link" href="./explorer/index.html?group=fa-turing-t4-s8192&amp;hw=Tesla+T4">Filter matching results →</a></p>
           </article>
-          <article class="charter-card">
+          <article class="charter-card" data-hw-tier="turing">
             <div class="charter-num">Turing Consumer GPU</div>
             <h3>NVIDIA GeForce RTX 2080 Ti (sm_75)</h3>
+            <p><strong>What it demonstrated:</strong> ExLlamaV3 7/72 win band (M=1 and 96≤M≤128; 0/32 at M≥256), fa75 kernel throughput, and Triton KV codec perplexity rescue.</p>
             <p><strong>Verified specs:</strong> 11 GiB GDDR6 (11,263.56 MiB / 10.9996 GiB binary), 250 W rated TDP, CUDA + Tensor Cores</p>
             <p><strong>Power domain:</strong> NVML GPU board/chip telemetry (excludes host CPU/DRAM/PSU losses)</p>
-            <p><strong>Thermal / caveats:</strong> VRAM-spill OOM guards trigger explicit Skipped (VRAM Guard) entries (e.g. S=8192/16384 SDPA Math)</p>
+            <p><strong>Thermal / caveats:</strong> VRAM-spill OOM guards trigger explicit Skipped (VRAM Guard) entries at S=8192/16384 SDPA Math.</p>
             <p><a class="btn-text-link" href="./explorer/index.html?group=all&amp;hw=RTX+2080+Ti">Filter matching results →</a></p>
           </article>
-          <article class="charter-card">
+          <article class="charter-card" data-hw-tier="arrow-lake">
             <div class="charter-num">Heterogeneous Edge Cluster</div>
             <h3>3× Intel Core Ultra 5 235T (Arrow Lake-S)</h3>
+            <p><strong>What it demonstrated:</strong> 709.51 sentences/s 3-node counterbalanced Triad scaling (2.960×, 98.68% of ideal) and openvino#41354 MatMulInteger overflow reproducer.</p>
             <p><strong>Verified specs:</strong> 6P+8E cores (35 W base TDP class), Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354), Intel NPU 3720 (compiler 524293), Ubuntu 26.04.1 LTS / Linux 7.0.0</p>
-            <p><strong>Power domain:</strong> On-package Intel RAPL pkg/psys/core/uncore MSR powercap counters (NOT external AC wall meter)</p>
-            <p><strong>Thermal / caveats:</strong> PL1 active on 12/12 Triad 3-node phases; PROCHOT=False (max pkg temp 63.0–65.0°C)</p>
+            <p><strong>Power domain:</strong> On-package Intel RAPL pkg/psys MSR powercap counters (NOT external AC wall meter)</p>
+            <p><strong>Thermal / caveats:</strong> PL1 active on 12/12 Triad 3-node phases; PROCHOT=False (max pkg temp 63.0–65.0 °C).</p>
             <p><a class="btn-text-link" href="./explorer/index.html?group=triad-3node-scaling&amp;hw=Arrow+Lake">Filter matching results →</a></p>
           </article>
-          <article class="charter-card">
+          <article class="charter-card" data-hw-tier="xeon">
             <div class="charter-num">Dual-Socket Server CPUs</div>
             <h3>Intel Xeon E5-2690 v4 / E5-2699 v4 / Platinum 8164</h3>
+            <p><strong>What it demonstrated:</strong> 4.38× (E5-2699 v4) and 4.79× (E5-2690 v4) steady-state AVX2 inner-product acceleration plus zero AVX-512 regression on Skylake-SP.</p>
             <p><strong>Verified specs:</strong> Broadwell AVX2 (8T pinned) &amp; Skylake-SP AVX2 / AVX-512 control shapes (oneDNN benchdnn inner-product FWD_I)</p>
             <p><strong>Power domain:</strong> No direct power telemetry attached to CPU microbenchmark receipts (N/A)</p>
-            <p><strong>Thermal / caveats:</strong> A/A=0.789 baseline drift disclosed transparently on E5-2690 v4 alongside 1500 ms steady-state A–B–B–A</p>
+            <p><strong>Thermal / caveats:</strong> A/A=0.789 baseline drift disclosed transparently on E5-2690 v4 alongside 1500 ms steady-state A–B–B–A sweeps.</p>
             <p><a class="btn-text-link" href="./explorer/index.html?group=onednn-ic8192-avx2&amp;hw=Xeon">Filter matching results →</a></p>
           </article>
-          <article class="charter-card">
+          <article class="charter-card" data-hw-tier="interconnects">
             <div class="charter-num">Commodity Kernel Interconnect</div>
             <h3>USB-C 10G xhci_dbc Mesh &amp; MPTCP Links</h3>
+            <p><strong>What it demonstrated:</strong> 4.379 Gbps bidirectional raw xhci_dbc (65 µs min RTT README table), 4.322 Gbps MPTCP v2_agg (+0.19% vs 4.314 Gbps healthy stock), and 0.002 Gbps stall recovery.</p>
             <p><strong>Verified specs:</strong> Arrow Lake PCH xHCI (DCCTRL.bMaxBurst=0 RO), DA310 hub (516 ns wHubDelay), v5 CRC32C superframes + TSO, XDP DEVMAP_HASH, USB-C + 1000Mb/s MTU 9000 Ethernet MPTCP</p>
             <p><strong>Power domain:</strong> No direct power telemetry attached to transport receipts (N/A)</p>
-            <p><strong>Thermal / caveats:</strong> Synthetic Linux netns emulations strictly separated from bare-metal NIC runs (Synthetic Transport label)</p>
+            <p><strong>Thermal / caveats:</strong> Synthetic Linux netns emulations strictly separated from bare-metal NIC runs (Synthetic Transport label).</p>
             <p><a class="btn-text-link" href="./explorer/index.html?group=mptcp-physical-v2-nobackup">Filter matching results →</a></p>
           </article>
-          <article class="charter-card">
+          <article class="charter-card" data-hw-tier="interconnects">
             <div class="charter-num">RDMA Interconnect (50 Gbps Nominal)</div>
             <h3>Dual-Pair 25GbE RoCEv2 Fabric</h3>
-            <p><strong>Verified specs:</strong> Dual-pair ConnectX-4 Lx 25GbE hardware RDMA (ib_write_bw synchronized common window, skew &lt;= 0.06 ms) + CRC32C staged KV transfer</p>
+            <p><strong>What it demonstrated:</strong> 49.666 Gbps median dual-pair hardware TX (49.705 Gbps peak RX, 99.33% line efficiency).</p>
+            <p><strong>Verified specs:</strong> Dual-pair ConnectX-4 Lx 25GbE hardware RDMA (ib_write_bw synchronized common window, skew ≤0.06 ms) + CRC32C staged KV transfer</p>
             <p><strong>Power domain:</strong> No direct power telemetry attached to RDMA transport receipts (N/A)</p>
-            <p><strong>Thermal / caveats:</strong> Sender background CPU load artifacts isolated via synchronized window &amp; direction reversal</p>
+            <p><strong>Thermal / caveats:</strong> Sender background CPU load artifacts isolated via synchronized window &amp; direction reversal.</p>
             <p><a class="btn-text-link" href="./explorer/index.html?group=rocev2-line-rate">Filter matching results →</a></p>
           </article>
       </div>
@@ -131,22 +152,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="./search.html">Global Search</a></li>
+            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="./reproduce.html">Submit Reproduction</a></li>
             <li><a href="./highlights.html">Research Highlights</a></li>
-            <li><a href="./changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="./hardware.html">Hardware Inventory</a></li>
-            <li><a href="./upstream.html">Upstream Tracker</a></li>
-            <li><a href="./methodology.html">Methodology</a></li>
+            <li><a href="./changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="./feed.xml">Atom Feed</a></li>
-            <li><a href="./about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -158,5 +180,6 @@
   </footer>
   <script src="./assets/evidence-drawer.js" defer></script>
   <script src="./pages.js" defer></script>
+  <script src="./v22_tools.js" defer></script>
 </body>
 </html>

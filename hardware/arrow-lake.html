@@ -36,11 +36,14 @@
         <a href="../index.html#research">Research</a>
         <a href="../projects/index.html">Projects</a>
         <a href="../highlights.html">Highlights</a>
+        <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html" aria-current="page">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Library</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
         <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
       <div class="header-actions">
@@ -60,11 +63,11 @@
       </div>
     </div></section>
     <section class="section"><div class="container">
-      <div class="metric-grid"><button class="metric-card" type="button" data-metric-id="triad-3node-sync-embed-mean"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">709.51 sentences/s</div><div class="metric-title">Triad 3-Node Sync Embeddings Mean (N=3 Counterbalanced)</div><div class="metric-foot"><span class="mono">73b44661d5…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="triad-solo-npu-3720-minilm"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">DERIVED</span></div><div class="metric-value">158.38 sentences/s</div><div class="metric-title">Triad Solo NPU 3720 MiniLM-L6-v2 (12.95x incr eff)</div><div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="triad-arc-nan-gpu_quant_default"><div class="metric-top"><span class="tag tag-teal">Negative Result</span><span class="tag">DERIVED</span></div><div class="metric-value">98304.0 nan_count</div><div class="metric-title">Arc f16 NaN Triage: gpu_quant_default</div><div class="metric-foot"><span class="mono">dc5a6fcc00…</span><span class="metric-caret">Inspect evidence →</span></div></button></div>
+      <div class="metric-grid"><button class="metric-card" type="button" data-metric-id="triad-3node-sync-embed-mean"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Partial / Hardware-Dependent</span></div><div class="metric-value">709.51 sentences/s</div><div class="metric-title">Triad 3-Node Sync Embeddings Mean (N=3 Counterbalanced)</div><div class="metric-foot"><span class="mono">73b44661d5…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="triad-solo-npu-3720-minilm"><div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Evidence-Verifiable</span></div><div class="metric-value">158.38 sentences/s</div><div class="metric-title">Triad Solo NPU 3720 MiniLM-L6-v2 (12.95x incr eff)</div><div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div></button><button class="metric-card" type="button" data-metric-id="triad-arc-nan-gpu_quant_default"><div class="metric-top"><span class="tag tag-teal">Negative Result</span><span class="tag">Reproduction-Ready</span></div><div class="metric-value">98304.0 nan_count</div><div class="metric-title">Arc f16 NaN Triage: gpu_quant_default</div><div class="metric-foot"><span class="mono">dc5a6fcc00…</span><span class="metric-caret">Inspect evidence →</span></div></button></div>
     </div></section>
     <section class="section"><div class="container"><div class="charter-grid">
       <article class="charter-card"><div class="charter-num">POWER TELEMETRY</div><h3>Measurement Domain</h3><p>On-package Intel RAPL pkg/psys MSR powercap counters (NOT external AC wall meter).</p></article>
-      <article class="charter-card"><div class="charter-num">LIMITATIONS &amp; CAVEATS</div><h3>Disclosed Constraints</h3><p>PL1 active on 12/12 Triad 3-node phases (PROCHOT=False, max 63–65°C); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); NPU odd(b) workaround static batch=1.</p></article>
+      <article class="charter-card"><div class="charter-num">LIMITATIONS &amp; CAVEATS</div><h3>Disclosed Constraints</h3><p>PL1 active on 12/12 Triad 3-node phases (PROCHOT=False, max 63–65 °C); mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); NPU odd(b) workaround static batch=1.</p></article>
     </div></div></section>
   </main>
   <footer class="site-footer">
@@ -81,22 +84,23 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>
-            <li><a href="../changelog.html">Changelog &amp; Corrections</a></li>
-            <li><a href="../hardware.html">Hardware Inventory</a></li>
-            <li><a href="../upstream.html">Upstream Tracker</a></li>
-            <li><a href="../methodology.html">Methodology</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
             <li><a href="../feed.xml">Atom Feed</a></li>
-            <li><a href="../about.html">About</a></li>
           </ul>
         </div>
         <div>
-          <p class="footer-heading">Public GitHub</p>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
           <ul class="footer-links">
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a></li>
-            <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
           </ul>
         </div>
       </div>
@@ -108,5 +112,6 @@
   </footer>
   <script src="../assets/evidence-drawer.js" defer></script>
   <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
 </body>
 </html>

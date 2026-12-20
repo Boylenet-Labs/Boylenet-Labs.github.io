@@ -720,7 +720,7 @@
       : "ev-badge-mint"
     );
     var hasRepro = entry.repro_command && entry.repro_command !== "UNAVAILABLE";
-    state.dom.reproBadge.textContent = entry.repro_status || (hasRepro ? "Reproducible (command attached)" : "Source hash pinned");
+    state.dom.reproBadge.textContent = entry.repro_tier || entry.repro_status || "Evidence-Verifiable";
     var uncStr = entry.uncertainty || "UNAVAILABLE";
     state.dom.confBadge.textContent = entry.confidence_label || (
       uncStr.indexOf("UNAVAILABLE") !== -1 ? "No CI reported" : "Uncertainty reported"
@@ -804,6 +804,7 @@
     clearNode(state.dom.accCalc.body);
     var dlCalc = el("dl", "ev-dl");
     addDlRow(dlCalc, "Metric Kind", isDerived ? "Derived from measured data" : "Measured (direct observation)");
+    addDlRow(dlCalc, "Reproducibility Tier", (entry.repro_tier || "Evidence-Verifiable") + (entry.repro_tier_detail ? " — " + entry.repro_tier_detail : ""));
     addDlRow(dlCalc, "Formula", isDerived ? entry.formula : "None — directly measured value.", true);
     addDlRow(dlCalc, "Baseline", entry.baseline || "UNAVAILABLE");
     addDlRow(dlCalc, "Uncertainty", entry.uncertainty || "UNAVAILABLE");
