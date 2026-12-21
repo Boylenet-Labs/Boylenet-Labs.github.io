@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Boylenet Dispatch v0.1 — Offline Adaptive Workload Routing Explorer</title>
+  <meta property="og:title" content="Boylenet Dispatch v0.1 — Offline Adaptive Workload Routing Explorer">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="dispatch.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <a href="../index.html" class="brand-home-link" aria-label="Boylenet Labs home">
+          <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="34" height="34">
+        </a>
+        <div class="brand-text">
+          <h1>Boylenet Dispatch <span class="ver-pill">v0.1</span></h1>
+          <p class="subtitle">Atlas + Grid + Bench/Replay 4-Stage Fail-Closed Simulator &middot; Zero CDN &middot; Zero Live Hooks</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="sim-chip">SIMULATION ONLY — NO PRODUCTION DISPATCH</span>
+        <button id="btn-export-json" class="btn" type="button">Export Plan JSON</button>
+        <button id="btn-reset" class="btn" type="button">Reset</button>
+        <button id="theme-toggle" class="btn btn-accent" type="button" aria-label="Toggle light or dark theme">Light Mode</button>
+      </div>
+    </div>
+    <nav class="tool-sitenav" aria-label="Boylenet Labs navigation">
+      <a href="../index.html">Home</a>
+      <a href="../tools/index.html">All Tools</a>
+      <a href="../sim/index.html">Roofline Sim</a>
+      <a href="../economics/index.html">Economics</a>
+      <a href="../advisor/index.html">Advisor</a>
+      <a href="../compare/index.html">Compare</a>
+      <a href="../impact/index.html">Impact</a>
+      <a href="./index.html" aria-current="page">Dispatch</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../explorer/index.html">Benchmarks</a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section class="honest-banner" aria-label="Simulation and measurement honesty notice">
+      <p class="banner-title">Strict Receipt Grounding &middot; Zero Invented Numbers &middot; Fail-Closed Routing</p>
+      <p class="banner-sub">
+        Every throughput, negative result, VRAM spill guard, and silicon power reading comes verbatim from pinned Boylenet Labs receipts with SHA-256 digests.
+        Missing workload/hardware pairs return <strong>UNKNOWN / UNMEASURED (Not Instrumented)</strong>.
+        NVML board sensors and Intel RAPL pkg/psys MSRs are <strong>NOT</strong> external AC wall meters — modeled provisional PSU multipliers (RAPL pkg 1.30&times;, NVML board 1.25&times;, RAPL psys 1.15&times; — not calibrated AC wall-meter readings) apply for NEC 80% continuous branch admission.
+      </p>
+    </section>
+
+    <section class="panel presets-panel" aria-label="Canonical workload presets">
+      <div class="panel-head">
+        <h2>Canonical Scenarios <span class="muted">(16 parity-tested presets)</span></h2>
+        <span id="active-preset-label" class="mono muted-sm"></span>
+      </div>
+      <div id="preset-chips" class="preset-chips"></div>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="panel controls-panel" aria-label="Workload specification controls">
+        <h2>Workload Spec</h2>
+
+        <div class="field">
+          <label for="ctrl-task">Task Type</label>
+          <select id="ctrl-task">
+            <option value="llm_decode">llm_decode (Qwen3-1.7B)</option>
+            <option value="llm_prefill_disagg">llm_prefill_disagg (Fabric)</option>
+            <option value="embeddings">embeddings (MiniLM-L6-v2)</option>
+            <option value="mixed_triad">mixed_triad (CPU+NPU+Arc)</option>
+            <option value="avx2_matmul">avx2_matmul (oneDNN#347)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="ctrl-context">Context / IC Size (S)</label>
+            <span id="val-context" class="mono accent-val">512</span>
+          </div>
+          <input id="ctrl-context" type="range" min="0" max="6" step="1" value="1">
+          <div class="ticks mono">
+            <span>256</span><span>512</span><span>2K</span><span>4K</span><span>8K</span><span>16K</span><span>32K</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="ctrl-gen">Generation Length (G)</label>
+            <span id="val-gen" class="mono accent-val">128</span>
+          </div>
+          <input id="ctrl-gen" type="range" min="0" max="512" step="64" value="128">
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="ctrl-concurrency">Concurrency (C)</label>
+            <span id="val-concurrency" class="mono accent-val">8</span>
+          </div>
+          <input id="ctrl-concurrency" type="range" min="0" max="4" step="1" value="3">
+          <div class="ticks mono">
+            <span>1</span><span>2</span><span>4</span><span>8</span><span>16?</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ctrl-quality">Quality / KV Codec Floor</label>
+          <select id="ctrl-quality">
+            <option value="fp16_strict">fp16_strict (lossless)</option>
+            <option value="k8v4_validated">k8v4_validated (-0.07% ΔPPL)</option>
+            <option value="k4v4_experimental">k4v4_experimental (blocked NO-GO)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ctrl-attn">Attention / Kernel Path</label>
+          <select id="ctrl-attn">
+            <option value="auto">auto (FA-Turing safe path)</option>
+            <option value="fa_turing">fa_turing (C_patched)</option>
+            <option value="sdpa_math">sdpa_math (triggers VRAM spill)</option>
+            <option value="sage_int8_sm75">sage_int8_sm75 (NO-GO)</option>
+            <option value="exl3_hgemm_gt128">exl3_hgemm_gt128 (regression)</option>
+          </select>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field">
+            <label for="ctrl-embed-batch">Embed Batch</label>
+            <select id="ctrl-embed-batch">
+              <option value="1">1 (safe)</option>
+              <option value="2">2 (#40411)</option>
+              <option value="4">4 (#40411)</option>
+              <option value="6">6 (#40411)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ctrl-gemm-m">GEMM M Gate</label>
+            <select id="ctrl-gemm-m">
+              <option value="">auto</option>
+              <option value="64">64</option>
+              <option value="128">128</option>
+              <option value="160">160 (&gt;128)</option>
+              <option value="256">256 (&gt;128)</option>
+              <option value="512">512 (&gt;128)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <h3>Grid Power Envelope</h3>
+
+        <div class="field">
+          <label for="ctrl-circuit">Branch Circuit (NEC 80%)</label>
+          <select id="ctrl-circuit">
+            <option value="">None (unconstrained)</option>
+            <option value="15A">15A @ 120V (1,440 W cont.)</option>
+            <option value="20A" selected>20A @ 120V (1,920 W cont.)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="ctrl-existing-load">Existing Circuit Load (W)</label>
+            <span id="val-existing-load" class="mono accent-val">0 W</span>
+          </div>
+          <input id="ctrl-existing-load" type="range" min="0" max="1800" step="20" value="0">
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="ctrl-max-power">Per-Job Wall Cap (W)</label>
+            <span id="val-max-power" class="mono accent-val">Off</span>
+          </div>
+          <div class="inline-check-range">
+            <input id="ctrl-max-power-enabled" type="checkbox" aria-label="Enable per-job wall power cap">
+            <input id="ctrl-max-power" type="range" min="40" max="500" step="10" value="120" disabled>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="ctrl-low-power" type="checkbox">
+          <span>Prefer low-power efficiency (metric / Grid-adj. W)</span>
+        </label>
+
+        <hr class="divider">
+
+        <h3>Fabric V2.1 Plug-In Hook</h3>
+        <p class="muted-sm">Optional local JSON matching <code>boylenet.fabric.v21.operating_regions.v1</code> (read strictly client-side).</p>
+        <input id="ctrl-v21-file" class="file-input" type="file" accept=".json,application/json">
+        <div id="v21-status" class="v21-status mono">Not loaded — v2.0 synthetic-only guard active.</div>
+      </aside>
+
+      <div class="results-col">
+        <section id="decision-hero" class="panel decision-hero status-selected" aria-live="polite">
+          <div class="hero-main">
+            <div>
+              <div class="eyebrow">SIMULATION DECISION &middot; 4-STAGE FAIL-CLOSED VERDICT</div>
+              <div id="hero-target" class="hero-target">RTX 2080 Ti</div>
+              <p id="hero-rationale" class="hero-rationale"></p>
+            </div>
+            <div class="hero-badge-col">
+              <span id="hero-status-pill" class="pill pill-selected">SELECTED</span>
+              <span id="hero-metric" class="hero-metric mono">541.2 tok/s</span>
+              <span id="hero-power" class="hero-power mono">338.36 W est. wall</span>
+            </div>
+          </div>
+          <div class="hero-meta mono">
+            <span id="hero-digest">digest: —</span>
+            <span id="hero-v21-badge">Fabric V2.1: pending</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="4-stage pipeline trace diagram">
+          <div class="panel-head">
+            <h2>4-Stage Pipeline Trace Matrix</h2>
+            <div class="legend">
+              <span class="leg"><i class="dot dot-pass"></i>PASS / SELECTED</span>
+              <span class="leg"><i class="dot dot-warn"></i>WARN</span>
+              <span class="leg"><i class="dot dot-defer"></i>DEFER</span>
+              <span class="leg"><i class="dot dot-block"></i>BLOCKED / DENY</span>
+              <span class="leg"><i class="dot dot-unmeas"></i>UNMEASURED</span>
+            </div>
+          </div>
+          <div class="stage-headers" aria-hidden="true">
+            <div class="sh-target">Execution Target</div>
+            <div class="sh-stage">1. Atlas Hardware Gate</div>
+            <div class="sh-stage">2. Grid Power Gate</div>
+            <div class="sh-stage">3. Bench/Replay Guard</div>
+            <div class="sh-stage">4. Decision Ranking</div>
+          </div>
+          <div id="pipeline-matrix" class="pipeline-matrix"></div>
+        </section>
+
+        <section class="panel" aria-label="NEC 80 percent branch circuit headroom chart">
+          <div class="panel-head">
+            <h2>Grid NEC 80% Continuous Branch Headroom</h2>
+            <span id="nec-chart-subtitle" class="mono muted-sm"></span>
+          </div>
+          <div class="svg-wrap">
+            <svg id="nec-svg" viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Projected wall power draw versus NEC 80 percent branch limit"></svg>
+          </div>
+          <p class="chart-footnote">
+            Projected watts = existing branch load + (measured peak silicon draw &times; modeled provisional PSU multiplier (NOT calibrated AC wall-meter readings):
+            NVML board <code>1.25&times;</code>, RAPL psys <code>1.15&times;</code>, RAPL pkg <code>1.30&times;</code>). Broadwell AVX2 power is uninstrumented (<code>Unmeasured / Not Instrumented</code>).
+          </p>
+        </section>
+
+        <section class="panel" aria-label="Cited receipts and SHA-256 provenance">
+          <div class="panel-head">
+            <h2>Cited Receipts &amp; SHA-256 Provenance</h2>
+            <span id="receipt-count" class="mono muted-sm">0 receipts</span>
+          </div>
+          <div class="table-wrap">
+            <table class="receipts-table">
+              <thead>
+                <tr>
+                  <th>Receipt ID</th>
+                  <th>Status</th>
+                  <th>SHA-256</th>
+                  <th>Source &amp; Power Basis</th>
+                </tr>
+              </thead>
+              <tbody id="receipts-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Boylenet Labs &middot; Boylenet Dispatch v0.1 &middot; Offline Simulation Explorer (Apache-2.0)</span>
+    <span class="mono">0 CDN &middot; 0 live cluster hooks &middot; 0 invented numbers</span>
+  </footer>
+
+  <script src="catalog_data.js"></script>
+  <script src="dispatch.js"></script>
+</body>
+</html>

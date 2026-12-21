@@ -103,10 +103,10 @@ html[data-theme="light"], html[data-theme="light"] body {
 }
 .brand-logo { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
 .site-subnav {
-  display: flex; align-items: center; gap: 9px; flex-wrap: nowrap;
+  display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
 }
 .site-subnav a {
-  color: var(--text-muted); text-decoration: none; font-size: 11.8px; font-weight: 600; white-space: nowrap;
+  color: var(--text-muted); text-decoration: none; font-size: 11.2px; font-weight: 600; white-space: nowrap;
 }
 .site-subnav a:hover, .site-subnav a[aria-current="page"] {
   color: var(--text); text-decoration: underline; text-underline-offset: 4px;

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Boylenet Labs — What Can My Hardware Run? Advisor</title>
+  <meta property="og:title" content="Boylenet Labs — Hardware Advisor">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="advisor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <a href="../index.html" class="brand-home-link" aria-label="Boylenet Labs home">
+          <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="34" height="34">
+        </a>
+        <div class="brand-text">
+          <h1>Boylenet Labs — What Can My Hardware Run?</h1>
+          <p class="subtitle">100% receipt-grounded hardware advisor &amp; NO-GO trap finder &middot; Offline file:// ready &middot; Zero CDN</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-copy-summary" class="btn" type="button">Copy Receipt Summary</button>
+        <button id="btn-clear" class="btn" type="button">Clear All</button>
+        <button id="theme-toggle" class="btn btn-accent" type="button" aria-label="Toggle light or dark theme">Light Mode</button>
+      </div>
+    </div>
+    <nav class="tool-sitenav" aria-label="Boylenet Labs navigation">
+      <a href="../index.html">Home</a>
+      <a href="../tools/index.html">All Tools</a>
+      <a href="../sim/index.html">Roofline Sim</a>
+      <a href="../economics/index.html">Economics</a>
+      <a href="./index.html" aria-current="page">Advisor</a>
+      <a href="../compare/index.html">Compare</a>
+      <a href="../impact/index.html">Impact</a>
+      <a href="../dispatch/index.html">Dispatch</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../explorer/index.html">Benchmarks</a>
+      <a href="../publications.html">Library</a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section class="honest-banner" aria-label="Scientific honesty disclosure">
+      <div class="banner-copy">
+        <p class="banner-title">Honest Hardware Guidance — Proven Wins, Preserved NO-GO Traps &amp; Evidence Coverage Limits</p>
+        <p class="banner-sub">
+          Every recommendation and warning cites a pinned repository commit, receipt SHA-256, and reproducibility tier from <code>validated_catalog.json</code> or pinned <code>Boylenet-Labs/*</code> publications. Combinations outside our lab corpus report <strong>Unmeasured / Not Instrumented</strong> — never extrapolated guesses. RAPL/NVML MSRs are never labeled AC wall power.
+        </p>
+      </div>
+      <div class="banner-badges">
+        <span class="pill pill-purple">Independently Reproduced: 0</span>
+        <span id="corpus-badge" class="pill pill-mint">590 Catalog Entries</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Advisor result summary">
+      <div id="kpi-coverage-card" class="kpi-card kpi-mint">
+        <span class="kpi-label">Coverage Verdict</span>
+        <strong id="kpi-coverage" class="kpi-value kpi-value-sm">—</strong>
+        <span id="kpi-coverage-sub" class="kpi-sub">Lab corpus coverage check</span>
+      </div>
+      <div class="kpi-card kpi-mint">
+        <span class="kpi-label">Proven Wins</span>
+        <strong id="kpi-recs" class="kpi-value">0</strong>
+        <span class="kpi-sub">receipt-backed recommendations</span>
+      </div>
+      <div class="kpi-card kpi-danger">
+        <span class="kpi-label">NO-GO &amp; Traps</span>
+        <strong id="kpi-warnings" class="kpi-value">0</strong>
+        <span id="kpi-warnings-sub" class="kpi-sub">NO-GO / Trap / Caveat</span>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <span class="kpi-label">Distinct Receipts</span>
+        <strong id="kpi-receipts" class="kpi-value">0</strong>
+        <span class="kpi-sub">unique SHA-256 digests</span>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <span class="kpi-label">Evidence-Verifiable</span>
+        <strong id="kpi-ev" class="kpi-value">0</strong>
+        <span id="kpi-ev-sub" class="kpi-sub">vs Partial / HW-Dependent</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="panel selector-panel" aria-label="Hardware and goal selector">
+        <div class="preset-block">
+          <h2 class="group-title">Quick Lab Presets</h2>
+          <div id="preset-grid" class="preset-grid"></div>
+        </div>
+
+        <section class="axis-group" aria-labelledby="gpu-heading">
+          <div class="axis-head">
+            <h2 id="gpu-heading" class="group-title">GPU (Multi-Select)</h2>
+            <span class="axis-hint">Pick 1 or more</span>
+          </div>
+          <div id="chips-gpus" class="chip-list"></div>
+        </section>
+
+        <section class="axis-group" aria-labelledby="cpu-heading">
+          <div class="axis-head">
+            <h2 id="cpu-heading" class="group-title">CPU / NPU (Multi-Select)</h2>
+            <span class="axis-hint">Pick 1 or more</span>
+          </div>
+          <div id="chips-cpus" class="chip-list"></div>
+        </section>
+
+        <section class="axis-group" aria-labelledby="net-heading">
+          <div class="axis-head">
+            <h2 id="net-heading" class="group-title">Interconnect (Multi-Select)</h2>
+            <span class="axis-hint">Pick 1 or more</span>
+          </div>
+          <div id="chips-interconnects" class="chip-list"></div>
+        </section>
+
+        <section class="axis-group" aria-labelledby="goal-heading">
+          <div class="axis-head">
+            <h2 id="goal-heading" class="group-title">Goal Filter (Multi-Select)</h2>
+            <span class="axis-hint">Optional filter</span>
+          </div>
+          <div id="chips-goals" class="chip-list"></div>
+        </section>
+      </aside>
+
+      <div class="results-col">
+        <section id="coverage-card" class="coverage-card coverage-MEASURED" aria-live="polite">
+          <div class="coverage-top">
+            <h2 id="coverage-title" class="coverage-title">—</h2>
+            <span id="coverage-pill" class="pill pill-mint">—</span>
+          </div>
+          <p id="coverage-desc" class="coverage-desc">—</p>
+          <div id="measured-pair-pills" class="pair-pills"></div>
+          <ul id="unmeasured-list" class="unmeasured-list hidden"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="nogo-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="nogo-heading">Explicit NO-GO &amp; Trap Warnings</h2>
+              <p class="panel-sub">Dead ends, silent-corruption bugs, thermal/PL1 cliffs, and synthetic-transport boundaries saved in our receipts.</p>
+            </div>
+            <div class="filter-row" role="group" aria-label="Filter warnings by severity">
+              <button class="filter-btn active" type="button" data-severity-filter="ALL" aria-pressed="true">All</button>
+              <button class="filter-btn" type="button" data-severity-filter="NO-GO" aria-pressed="false">NO-GO</button>
+              <button class="filter-btn" type="button" data-severity-filter="TRAP" aria-pressed="false">TRAP</button>
+              <button class="filter-btn" type="button" data-severity-filter="CAVEAT" aria-pressed="false">CAVEAT</button>
+            </div>
+          </div>
+          <div id="warnings-container" class="card-stack"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="recs-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="recs-heading">Recommended Stack &amp; Proven Wins</h2>
+              <p class="panel-sub">Ranked by hardware axis match count and verified receipt evidence. Every figure traces to a pinned commit and SHA-256 digest.</p>
+            </div>
+          </div>
+          <div id="recs-container" class="card-stack"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="matrix-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="matrix-heading">Lab Corpus Coverage Matrix</h2>
+              <p class="panel-sub">What Boylenet Labs has physically measured versus explicitly left as <code>Unmeasured / Not Instrumented</code>.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="cov-table">
+              <thead>
+                <tr>
+                  <th>Hardware Configuration</th>
+                  <th>Measured Interconnect(s)</th>
+                  <th>Status</th>
+                  <th>Evidence Scope</th>
+                  <th>Anchor Receipt SHA-256</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer" aria-label="Methodology and corpus limitations">
+      <p class="footer-title">Methodology &amp; Scientific Limitations</p>
+      <ul id="limitations-list" class="footer-list"></ul>
+      <div id="footer-meta" class="footer-meta mono">—</div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data/advisor_corpus.js"></script>
+  <script src="advisor.js"></script>
+</body>
+</html>

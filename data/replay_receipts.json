@@ -256,7 +256,7 @@
       "disclaimer": "Real physical USB-C + 1000Mb/s Ethernet MTU 9000 runs · Historical 0.002 Gbps stall separated from healthy 4.314 Gbps stock baseline",
       "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
       "negative_control_sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "steps": [
         {
           "step": 1,
@@ -293,8 +293,8 @@
           "note": "Historical broken v1 negative control — NEVER conflated with healthy stock MPTCP baseline.",
           "receipt_sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
           "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_active_active.json",
-          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json",
-          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_active_active.json",
+          "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131"
         },
         {
           "step": 2,
@@ -332,8 +332,8 @@
           "note": "Pinning SO_RCVBUF=4 MiB restores single-lane USB-C dominance; Ethernet backup carries 0.18 MiB.",
           "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
           "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131"
         },
         {
           "step": 3,
@@ -371,8 +371,8 @@
           "note": "Fair same-direction, same-buffer healthy stock comparison (USB-C + 1000Mb/s Ethernet MTU 9000).",
           "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
           "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131"
         },
         {
           "step": 4,
@@ -410,8 +410,8 @@
           "note": "Aggregates both physical lanes cleanly (4.322 vs 4.314 Gbps healthy stock baseline).",
           "receipt_sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
           "local_receipt_url": "./data/receipts/boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-          "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+          "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+          "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131"
         }
       ]
     },
