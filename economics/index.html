@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self';">
+  <title>Boylenet Labs — Repurposed Silicon vs Cloud Economics</title>
+  <meta property="og:title" content="Boylenet Labs — Repurposed Silicon vs Cloud Economics">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="econ.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <a href="../index.html" class="brand-home-link" aria-label="Boylenet Labs home">
+          <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="34" height="34">
+        </a>
+        <div class="brand-text">
+          <h1>Boylenet Labs — Repurposed Silicon vs Cloud Economics</h1>
+          <p class="subtitle">Receipt-grounded hardware cost &amp; energy model &middot; Zero CDN &middot; Zero external telemetry</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-zero-capex" class="btn" type="button">$0 Sunk CapEx</button>
+        <button id="btn-reset" class="btn" type="button">Reset Defaults</button>
+        <button id="theme-toggle" class="btn btn-accent" type="button" aria-label="Toggle light or dark theme">Light Mode</button>
+      </div>
+    </div>
+    <nav class="tool-sitenav" aria-label="Boylenet Labs navigation">
+      <a href="../index.html">Home</a>
+      <a href="../tools/index.html">All Tools</a>
+      <a href="../sim/index.html">Roofline Sim</a>
+      <a href="./index.html" aria-current="page">Economics</a>
+      <a href="../advisor/index.html">Advisor</a>
+      <a href="../compare/index.html">Compare</a>
+      <a href="../impact/index.html">Impact</a>
+      <a href="../dispatch/index.html">Dispatch</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../explorer/index.html">Benchmarks</a>
+      <a href="../publications.html">Library</a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section class="honest-banner" aria-label="Scientific honesty disclosure">
+      <div class="banner-copy">
+        <p class="banner-title">Receipt-Grounded Hardware Economics Model — Measured Silicon Telemetry + Editable Economic Assumptions (RAPL/NVML MSRs != AC Wall-Outlet Meters)</p>
+        <p class="banner-sub">
+          Throughput and silicon power figures come verbatim from pinned local receipts with SHA-256 provenance below. Acquisition cost, PSU efficiency, host overhead watts, electricity rate, amortization window, duty cycle, and reference cloud price are <strong>user-editable assumptions</strong> — never hardcoded vendor pricing claims.
+        </p>
+      </div>
+      <div class="banner-badges">
+        <span id="power-basis-pill" class="pill pill-accent">NVML board power</span>
+        <span id="verdict-pill" class="pill pill-mint">Owned Cheaper</span>
+      </div>
+    </section>
+
+    <section class="preset-strip" aria-label="Pinned hardware presets">
+      <span class="preset-label">Hardware Presets</span>
+      <button class="preset-btn active" type="button" data-preset="t4_fa_turing_c8" aria-pressed="true">Tesla T4 (70W TDP)</button>
+      <button class="preset-btn" type="button" data-preset="rtx2080ti_fa_turing_c8" aria-pressed="false">RTX 2080 Ti (250W TDP)</button>
+      <button class="preset-btn" type="button" data-preset="triad_3node_embed" aria-pressed="false">3&times; Arrow Lake Triad</button>
+      <button class="preset-btn" type="button" data-preset="arl_1node_npu_embed" aria-pressed="false">1&times; Arrow Lake NPU</button>
+      <button class="preset-btn" type="button" data-preset="arl_1node_arc_llm" aria-pressed="false">1&times; Arrow Lake Arc</button>
+      <button class="preset-btn" type="button" data-preset="broadwell_onednn347" aria-pressed="false">Broadwell E5-2690 v4 (4.79&times;)</button>
+    </section>
+
+    <section id="preset-context-bar" class="context-bar" aria-label="Selected preset receipt notes">
+      <div class="context-main">
+        <strong id="preset-title" class="context-title">Tesla T4 &middot; Qwen3-1.7B FP16 (C=8, FA-Turing CUDAGraph)</strong>
+        <p id="preset-note" class="context-note">—</p>
+        <p id="secondary-note" class="secondary-note hidden"></p>
+      </div>
+      <div id="baseline-chip" class="baseline-chip hidden" aria-live="polite">
+        <span class="baseline-k">oneDNN#347 Measured Speedup</span>
+        <strong id="baseline-speedup" class="baseline-v mono">4.79&times;</strong>
+        <span id="baseline-sub" class="baseline-sub mono">—</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Key economic and energy metrics">
+      <div id="kpi-owned-card" class="kpi-card kpi-mint">
+        <span class="kpi-label">Owned Effective Cost</span>
+        <strong id="kpi-owned" class="kpi-value">—</strong>
+        <span id="kpi-owned-sub" class="kpi-sub">AC elec + amortized CapEx</span>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <span class="kpi-label">Ref. Cloud Input</span>
+        <strong id="kpi-cloud" class="kpi-value">—</strong>
+        <span id="kpi-cloud-sub" class="kpi-sub">user-editable reference</span>
+      </div>
+      <div id="kpi-savings-card" class="kpi-card kpi-mint">
+        <span class="kpi-label">Monthly Net Savings</span>
+        <strong id="kpi-savings" class="kpi-value">—</strong>
+        <span id="kpi-savings-sub" class="kpi-sub">cloud minus owned total</span>
+      </div>
+      <div id="kpi-breakeven-card" class="kpi-card kpi-orange">
+        <span class="kpi-label">Break-Even Payback</span>
+        <strong id="kpi-breakeven" class="kpi-value">—</strong>
+        <span id="kpi-breakeven-sub" class="kpi-sub">CapEx recovery</span>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <span class="kpi-label">Modeled AC Wall Avg</span>
+        <strong id="kpi-wall-w" class="kpi-value">—</strong>
+        <span id="kpi-wall-sub" class="kpi-sub">vs measured silicon</span>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <span class="kpi-label">AC Wall Energy / Unit</span>
+        <strong id="kpi-energy-j" class="kpi-value">—</strong>
+        <span id="kpi-energy-sub" class="kpi-sub">blended incl. idle + PSU</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="viz-col">
+        <section class="panel" aria-label="Utilization vs Effective Cost Crossover Curve">
+          <div class="panel-header">
+            <div>
+              <h2>Utilization vs Effective $/1M Crossover Curve</h2>
+              <p class="panel-sub">Zero-origin axes (0%&ndash;100% duty cycle, $0 Y-origin). Shows how always-on idle power and CapEx amortization raise $/1M at low utilization.</p>
+            </div>
+            <div class="header-controls">
+              <span id="crossover-pill" class="pill pill-orange">u* = —</span>
+            </div>
+          </div>
+
+          <div class="curve-stage">
+            <svg id="crossover-svg" class="crossover-svg" role="img" aria-label="Zero-origin Utilization versus effective cost per million units crossover curve"></svg>
+          </div>
+          <p id="curve-readout" class="plot-readout mono">Hover over the curve to inspect $/1M cost across duty cycles.</p>
+
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch swatch-mint-line"></span>Owned Total $/1M (AC Elec + CapEx)</span>
+            <span class="legend-item"><span class="swatch swatch-slate-dash"></span>AC Electricity Floor ($0 CapEx)</span>
+            <span class="legend-item"><span class="swatch swatch-purple-dash"></span>Editable Ref. Cloud $/1M</span>
+            <span class="legend-item"><span class="swatch swatch-orange-dot"></span>Break-Even u* Crossover</span>
+            <span class="legend-item"><span class="swatch swatch-owned-shade"></span>Owned Wins Region</span>
+            <span class="legend-item"><span class="swatch swatch-cloud-shade"></span>Cloud Wins Region</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Side-by-Side Cost Comparison and Break-Even Details">
+          <div class="panel-header">
+            <div>
+              <h2>Side-by-Side Cost &amp; Break-Even Breakdown</h2>
+              <p class="panel-sub">Owned hardware (<span id="unit-heading">$/1M output tokens</span>) split into active AC electricity, idle AC electricity, and amortized CapEx vs editable reference cloud input.</p>
+            </div>
+            <div class="header-controls">
+              <span id="volume-pill" class="pill pill-muted">— M/mo</span>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <div class="compare-head">
+                <span class="compare-title">Owned Hardware (Total)</span>
+                <strong id="cmp-owned-val" class="compare-val mono">—</strong>
+              </div>
+              <svg id="bar-owned-svg" class="hbar-svg" role="img" aria-label="Owned hardware cost component stacked bar"></svg>
+              <div class="compare-meta mono">
+                <span class="meta-chip"><span class="dot-si"></span><span id="cmp-elec-active">Active elec: —</span></span>
+                <span class="meta-chip"><span class="dot-idle"></span><span id="cmp-elec-idle">Idle elec: —</span></span>
+                <span class="meta-chip"><span class="dot-capex"></span><span id="cmp-capex">CapEx: —</span></span>
+              </div>
+            </div>
+
+            <div class="compare-card">
+              <div class="compare-head">
+                <span class="compare-title">Reference Cloud API (Editable Input)</span>
+                <strong id="cmp-cloud-val" class="compare-val mono">—</strong>
+              </div>
+              <svg id="bar-cloud-svg" class="hbar-svg" role="img" aria-label="Reference cloud API cost bar"></svg>
+              <div class="compare-meta mono">
+                <span id="cmp-cloud-monthly">Monthly cloud: —</span>
+                <span id="cmp-owned-monthly">Monthly owned: —</span>
+                <span id="cmp-cost-ratio">Cloud / Owned: —</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="bd-cell">
+              <span class="bd-k">Break-Even Months</span>
+              <span id="be-months" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Break-Even Active Hrs</span>
+              <span id="be-active-hrs" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Break-Even Wall Hrs</span>
+              <span id="be-wall-hrs" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Break-Even Volume</span>
+              <span id="be-millions" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Crossover Utilization u*</span>
+              <span id="be-u-star" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Marginal Active Elec</span>
+              <span id="be-marginal" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Monthly Electricity</span>
+              <span id="be-elec-mo" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Monthly CapEx Amort</span>
+              <span id="be-capex-mo" class="bd-v mono">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Measured Silicon vs Modeled AC Wall Energy Breakdown">
+          <div class="panel-header">
+            <div>
+              <h2>Energy Breakdown: Silicon MSR/NVML vs Modeled AC Wall</h2>
+              <p class="panel-sub">Never conflate on-package RAPL or NVML board watts with wall-outlet draw. Explicit host overhead, idle fraction, and PSU loss stacked separately.</p>
+            </div>
+            <div class="header-controls">
+              <label class="inline-check" for="toggle-co2">
+                <input id="toggle-co2" type="checkbox">
+                <span>Show CO&#8322;e Estimate</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="energy-stage">
+            <svg id="energy-svg" class="energy-svg" role="img" aria-label="Stacked horizontal comparison of measured silicon watts versus modeled AC wall watts"></svg>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="bd-cell">
+              <span id="en-si-label" class="bd-k">Silicon Active J/unit</span>
+              <span id="en-si-active" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Silicon Blended J/unit</span>
+              <span id="en-si-blended" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">AC Wall Active J/unit</span>
+              <span id="en-wall-active" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">AC Wall Blended J/unit</span>
+              <span id="en-wall-blended" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Active Wall / Silicon</span>
+              <span id="en-mult-active" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Blended Wall / Silicon</span>
+              <span id="en-mult-blended" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">AC kWh / 1M Units</span>
+              <span id="en-kwh-1m" class="bd-v mono">—</span>
+            </div>
+            <div class="bd-cell">
+              <span class="bd-k">Monthly Total kWh</span>
+              <span id="en-kwh-mo" class="bd-v mono">—</span>
+            </div>
+          </div>
+
+          <div id="co2-panel" class="co2-strip hidden" aria-live="polite">
+            <div class="co2-item">
+              <span class="bd-k">Grid Carbon Intensity (Editable)</span>
+              <strong id="co2-intensity-out" class="bd-v mono">0.386 kg CO&#8322;e/kWh</strong>
+            </div>
+            <div class="co2-item">
+              <span class="bd-k">CO&#8322;e per 1M Units</span>
+              <strong id="co2-per-1m" class="bd-v mono">—</strong>
+            </div>
+            <div class="co2-item">
+              <span class="bd-k">Monthly Operational CO&#8322;e</span>
+              <strong id="co2-per-mo" class="bd-v mono">—</strong>
+            </div>
+            <span class="co2-note">Operational AC electricity only (excludes embodied silicon manufacturing carbon).</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Pinned Receipt Provenance Table">
+          <details class="details-box" open>
+            <summary>Receipt Provenance Table (Exact Pinned Filenames &amp; SHA-256 Digests)</summary>
+            <div class="details-body">
+              <p class="field-note">Every measured throughput and silicon power default traces to the exact pinned receipt digest below. Local copy verified against <code>boylenet-pub03-turing/receipts/MANIFEST.json</code> where applicable.</p>
+              <div class="table-scroll">
+                <table id="provenance-table">
+                  <thead>
+                    <tr>
+                      <th>Preset / Device</th>
+                      <th>Pinned Receipt File</th>
+                      <th>Power Basis</th>
+                      <th>SHA-256 Digest</th>
+                      <th>Key Measured Figures</th>
+                    </tr>
+                  </thead>
+                  <tbody id="provenance-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="details-box">
+            <summary>Exact Equations &amp; Scientific Limitations</summary>
+            <div class="details-body">
+              <ul class="eq-list">
+                <li><strong>AC Wall Power:</strong> <code>W_wall = (W_silicon + W_host_overhead) / psu_efficiency</code> for both active and idle states. Average power = <code>u &middot; W_wall_active + (1 - u) &middot; W_wall_idle</code>.</li>
+                <li><strong>Mean Month:</strong> <code>HOURS_PER_MONTH = 730.485</code> (<code>365.2425 &times; 24 / 12</code>); active volume = <code>throughput_per_s &times; 3600 &times; 730.485 &times; u</code>.</li>
+                <li><strong>Effective $/1M:</strong> <code>(monthly_elec_usd + acquisition_cost_usd / amort_months) / millions_per_month</code>.</li>
+                <li><strong>Break-Even Months:</strong> <code>acquisition_cost_usd / (monthly_cloud_usd - monthly_elec_usd)</code> when operating savings &gt; 0; <code>0.0</code> when CapEx = $0 and OpEx &lt; Cloud; otherwise <code>NEVER</code>.</li>
+                <li><strong>Crossover Duty Cycle u*:</strong> <code>(monthly_capex + idle_wall_kw_mo &middot; rate) / (full_mo_cloud_rev - active_delta_kw_mo &middot; rate)</code>.</li>
+                <li><strong>Excluded Real-World Costs:</strong> Colocation rack fees, HVAC/PUE cooling overhead, networking egress, hardware failure spares, and operator engineering time are not included in defaults; add a conservative dollar share into electricity or CapEx if modeling commercial deployment.</li>
+                <li><strong>Parity Guarantee:</strong> <code>econ.js</code> mirrors <code>economics.py</code> identically (verified <code>&lt; 1e-6</code> by <code>pytest</code>).</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <aside class="ctrl-col" aria-label="Model assumptions and controls">
+        <section class="ctrl-card">
+          <h3>Power Telemetry Source <span class="sub-tag">MSR / NVML</span></h3>
+          <label class="field" for="power-mode-select">
+            <span>Silicon Meter / Mode</span>
+            <select id="power-mode-select"></select>
+          </label>
+          <p id="power-mode-note" class="field-note">—</p>
+          <div class="field-grid-2">
+            <label class="field" for="active-w-input">
+              <span id="active-w-label">Active Silicon (W)</span>
+              <input id="active-w-input" type="number" min="0" max="10000" step="0.1" value="58.73">
+            </label>
+            <label class="field" for="idle-w-input">
+              <span id="idle-w-label">Idle Silicon (W)</span>
+              <input id="idle-w-input" type="number" min="0" max="10000" step="0.1" value="10.98">
+            </label>
+          </div>
+          <p id="meter-status-note" class="meter-note">—</p>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>AC Wall Conversion <span class="sub-tag">Editable</span></h3>
+          <div class="field">
+            <div class="field-head">
+              <label for="psu-eff-slider">PSU Efficiency</label>
+              <input id="psu-eff-input" class="num-mini" type="number" min="0.85" max="0.94" step="0.01" value="0.90" aria-label="PSU efficiency numeric input">
+            </div>
+            <input id="psu-eff-slider" type="range" min="0.85" max="0.94" step="0.01" value="0.90">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="host-ovh-slider">Host/Chassis Overhead (+W)</label>
+              <input id="host-ovh-input" class="num-mini" type="number" min="0" max="1000" step="1" value="65" aria-label="Host overhead watts numeric input">
+            </div>
+            <input id="host-ovh-slider" type="range" min="0" max="300" step="1" value="65">
+          </div>
+          <div id="ac-wall-chip" class="chip-info">Active AC Wall: —</div>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>Hardware CapEx &amp; Utilization <span class="sub-tag">Editable</span></h3>
+          <div class="field">
+            <div class="field-head">
+              <label for="capex-input">Acquisition Cost ($)</label>
+              <button id="capex-toggle-btn" class="mini-btn" type="button">Set $0 Owned</button>
+            </div>
+            <input id="capex-input" type="number" min="0" max="100000" step="10" value="350">
+            <p class="field-note">Used/repurposed purchase price. Set <code>$0</code> for already-owned sunk hardware (electricity-only floor).</p>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="amort-slider">Amortization Window (mo)</label>
+              <input id="amort-input" class="num-mini" type="number" min="12" max="60" step="1" value="36" aria-label="Amortization months numeric input">
+            </div>
+            <input id="amort-slider" type="range" min="12" max="60" step="1" value="36">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="duty-slider">Duty-Cycle Utilization (%)</label>
+              <input id="duty-input" class="num-mini" type="number" min="10" max="100" step="1" value="50" aria-label="Duty cycle utilization percent numeric input">
+            </div>
+            <input id="duty-slider" type="range" min="10" max="100" step="1" value="50">
+          </div>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>Electricity, Cloud &amp; Carbon <span class="sub-tag">Editable</span></h3>
+          <div class="field">
+            <div class="field-head">
+              <label for="elec-rate-slider">Electricity Rate ($/kWh)</label>
+              <input id="elec-rate-input" class="num-mini" type="number" min="0" max="2" step="0.01" value="0.15" aria-label="Electricity rate dollars per kWh numeric input">
+            </div>
+            <input id="elec-rate-slider" type="range" min="0.03" max="0.60" step="0.01" value="0.15">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label id="cloud-ref-label" for="cloud-ref-input">Ref. Cloud Price ($/1M tok)</label>
+            </div>
+            <input id="cloud-ref-input" type="number" min="0" max="100" step="0.01" value="0.20">
+            <p class="field-note"><strong>User-editable reference input</strong> — NOT a hardcoded vendor pricing claim. Plug in your actual API quote.</p>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="co2-input">Grid Intensity (kg CO&#8322;e/kWh)</label>
+            </div>
+            <input id="co2-input" type="number" min="0" max="2" step="0.001" value="0.386">
+            <p class="field-note">Editable grid emissions factor (visible in Energy Breakdown when CO&#8322;e toggle is enabled).</p>
+          </div>
+        </section>
+
+        <section class="ctrl-card">
+          <h3>Workload Throughput <span class="sub-tag">Receipt</span></h3>
+          <label class="field" for="throughput-input">
+            <span id="throughput-label">Measured Throughput (tok/s)</span>
+            <input id="throughput-input" type="number" min="0.1" max="1000000" step="0.01" value="163.0">
+          </label>
+          <p id="throughput-source-note" class="field-note">Default comes verbatim from the pinned receipt. Editing marks this run as custom sensitivity.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Boylenet Labs &middot; Receipt-Grounded Repurposed Silicon vs Cloud Economics Calculator</span>
+    <span><a href="../tools/index.html">All Research Tools</a> &middot; <a href="../explorer/index.html">Benchmarks</a> &middot; <a href="../methodology.html">Methodology</a></span>
+  </footer>
+
+  <script src="econ.js"></script>
+</body>
+</html>

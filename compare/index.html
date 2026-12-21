@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self';">
+  <title>Boylenet Labs — Side-by-Side Comparison Card Builder</title>
+  <meta property="og:title" content="Boylenet Labs — Comparison Card Builder">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="compare.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <a href="../index.html" class="brand-home-link" aria-label="Boylenet Labs home">
+          <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="34" height="34">
+        </a>
+        <div class="brand-text">
+          <h1>Boylenet Labs — Comparison Card Builder</h1>
+          <p class="subtitle">
+            Strict apples-to-apples guard &middot; Zero-origin SVG &middot; Offline catalog
+            (<span id="hdr-counts">590 entries &middot; 34 receipts &middot; 73 non-positive</span>)
+          </p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-reset" class="btn" type="button">Reset Defaults</button>
+        <button id="theme-toggle" class="btn btn-accent" type="button" aria-label="Toggle light or dark theme">Light Mode</button>
+      </div>
+    </div>
+    <nav class="tool-sitenav" aria-label="Boylenet Labs navigation">
+      <a href="../index.html">Home</a>
+      <a href="../tools/index.html">All Tools</a>
+      <a href="../sim/index.html">Roofline Sim</a>
+      <a href="../economics/index.html">Economics</a>
+      <a href="../advisor/index.html">Advisor</a>
+      <a href="./index.html" aria-current="page">Compare</a>
+      <a href="../impact/index.html">Impact</a>
+      <a href="../dispatch/index.html">Dispatch</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../explorer/index.html">Benchmarks</a>
+      <a href="../publications.html">Library</a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section class="honest-banner" aria-label="Scientific integrity disclosure">
+      <div class="banner-copy">
+        <p class="banner-title">Zero Apples-to-Oranges Guarantee — Strict Unit, Method &amp; Synthetic Isolation · Zero-Origin Axes (axis_min = 0)</p>
+        <p class="banner-sub">
+          Reads verbatim from pinned local catalog <code id="catalog-sha-short">boylenet-labs-site/dist/data/validated_catalog.json</code>.
+          Mixing incompatible units, methods, directions, null/skipped rows, or <code>SYNTHETIC_TRANSPORT</code> with real-serving results is <strong>blocked</strong>.
+          On-package Intel RAPL (<code>pkg</code>/<code>psys</code>) and NVIDIA NVML readings are silicon MSRs — <strong>not</strong> AC wall-outlet power meters.
+        </p>
+      </div>
+      <div class="banner-badges">
+        <span id="dir-badge" class="pill pill-mint">Higher is Better &uarr;</span>
+        <span id="synth-badge" class="pill pill-synth hidden">Synthetic Disclosed</span>
+        <span class="pill pill-muted">Zero CDN &middot; Offline file://</span>
+      </div>
+    </section>
+
+    <section class="preset-strip" aria-label="Quick comparison group presets">
+      <span class="preset-label">Featured Groups</span>
+      <div id="quick-presets" class="preset-buttons"></div>
+    </section>
+
+    <div class="workspace">
+      <aside class="controls-col" aria-label="Comparison builder controls">
+        <section class="panel">
+          <div class="panel-header compact">
+            <div>
+              <h2>1. Compatible Group</h2>
+              <p class="panel-sub">All rows inside a group share fixed conditions &amp; compatible units.</p>
+            </div>
+            <span id="group-source-pill" class="pill pill-purple">Catalog Group</span>
+          </div>
+
+          <label class="field-label" for="group-select">Comparison Group (<span id="group-count">12</span> available)</label>
+          <select id="group-select" class="select-input"></select>
+
+          <div class="group-meta-box">
+            <div class="meta-kv">
+              <span class="meta-k">Unit &amp; Direction</span>
+              <span id="meta-unit-dir" class="meta-v mono">—</span>
+            </div>
+            <div class="meta-kv">
+              <span class="meta-k">Fixed Conditions</span>
+              <span id="meta-fixed" class="meta-v">—</span>
+            </div>
+            <div class="meta-kv">
+              <span class="meta-k">Varying Dimension</span>
+              <span id="meta-varying" class="meta-v">—</span>
+            </div>
+            <p id="meta-short-note" class="meta-note hidden"></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header compact">
+            <div>
+              <h2>2. Select 2&ndash;4 Rows</h2>
+              <p class="panel-sub">Check rows to compare and choose the baseline reference bar.</p>
+            </div>
+            <span id="sel-count-pill" class="pill pill-mint mono">4 / 4</span>
+          </div>
+
+          <div id="selection-error-inline" class="inline-alert hidden" role="alert"></div>
+          <div id="row-picker" class="row-picker" role="group" aria-label="Entries in selected comparison group"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header compact">
+            <div>
+              <h2>3. Compatibility Guard Lab</h2>
+              <p class="panel-sub">Try adding incompatible entries across all 590 catalog rows to verify refusal.</p>
+            </div>
+            <span class="pill pill-orange">Guard Active</span>
+          </div>
+
+          <div class="neg-btn-grid">
+            <button id="btn-test-unit" class="btn btn-sm btn-warn" type="button">Try Mixing tok/s + ms</button>
+            <button id="btn-test-synth" class="btn btn-sm btn-warn" type="button">Try Mixing Synthetic + Real</button>
+            <button id="btn-test-method" class="btn btn-sm btn-warn" type="button">Try Mixing Same-Unit Methods</button>
+            <button id="btn-test-null" class="btn btn-sm btn-warn" type="button">Try Adding Skipped (null)</button>
+          </div>
+
+          <div class="catalog-search-box">
+            <label class="field-label" for="catalog-search">Cross-Catalog Entry Test (590 entries)</label>
+            <div class="search-row">
+              <input id="catalog-search" class="text-input" type="search" placeholder="Search id, GPU, codec, NEGATIVE_RESULT..." autocomplete="off">
+              <select id="catalog-status-filter" class="select-input select-sm" aria-label="Filter catalog entries by status">
+                <option value="ALL">All Statuses</option>
+                <option value="NEGATIVE_RESULT">NEGATIVE_RESULT (48)</option>
+                <option value="SYNTHETIC_TRANSPORT">SYNTHETIC_TRANSPORT (29)</option>
+                <option value="INCONCLUSIVE">INCONCLUSIVE (22)</option>
+                <option value="SKIPPED_VRAM_SPILL">SKIPPED_VRAM_SPILL (3)</option>
+                <option value="MEASURED">MEASURED (488)</option>
+              </select>
+            </div>
+            <div id="catalog-results" class="catalog-results" aria-label="Catalog search results"></div>
+          </div>
+        </section>
+      </aside>
+
+      <div class="stage-col">
+        <section id="guard-refusal-banner" class="refusal-banner hidden" role="alert" aria-live="assertive">
+          <div class="refusal-head">
+            <strong id="refusal-title">Cross-Plot Refused — Apples-to-Oranges Guard Triggered</strong>
+            <button id="btn-dismiss-refusal" class="btn btn-sm" type="button">Dismiss</button>
+          </div>
+          <p id="refusal-candidate" class="refusal-candidate mono"></p>
+          <ul id="refusal-list" class="refusal-list"></ul>
+          <p class="refusal-foot">Active comparison card was preserved unchanged. No misleading bars were plotted.</p>
+        </section>
+
+        <section class="panel card-panel" aria-label="Publication comparison card preview and export">
+          <div class="panel-header export-header">
+            <div>
+              <h2>Live Comparison Card (1200 &times; 675 &middot; 16:9 Zero-Origin SVG)</h2>
+              <p class="panel-sub">Exact proportional bar widths (<code class="mono">axis_min = 0</code>), colorblind-safe status patterns, and pinned SHA-256 provenance.</p>
+            </div>
+            <div class="export-actions">
+              <button id="btn-export-png" class="btn btn-primary" type="button">Export PNG (1200&times;675)</button>
+              <button id="btn-export-svg" class="btn" type="button">Export SVG</button>
+              <button id="btn-copy-md" class="btn" type="button">Copy Markdown Table</button>
+            </div>
+          </div>
+
+          <div id="warnings-strip" class="warnings-strip hidden" aria-label="Scientific disclosure advisories"></div>
+          <p id="export-status" class="export-status mono" aria-live="polite">Ready — select 2 to 4 compatible rows and export SVG, PNG, or Markdown.</p>
+
+          <div id="svg-stage" class="svg-stage" aria-label="Rendered zero-origin SVG comparison card"></div>
+
+          <div class="legend-strip" aria-label="Bar visual encoding legend">
+            <span class="legend-chip"><span class="sw sw-imp"></span>Improvement</span>
+            <span class="legend-chip"><span class="sw sw-base"></span>Baseline (1.00&times;)</span>
+            <span class="legend-chip"><span class="sw sw-reg"></span>Regression (hatched)</span>
+            <span class="legend-chip"><span class="sw sw-inc"></span>Inconclusive (&plusmn;1%)</span>
+            <span class="legend-chip"><span class="sw sw-syn"></span>Synthetic (dashed border)</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Verbatim provenance, power domain, and limitations">
+          <div class="panel-header compact">
+            <div>
+              <h2>Receipt Provenance, Power Domain &amp; Verbatim Limitations</h2>
+              <p class="panel-sub">Full unclipped hardware/software configs, pinned receipt SHA-256 hashes, confidence intervals, and caveats.</p>
+            </div>
+            <span id="axis-audit-pill" class="pill pill-muted mono">axis_min = 0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="prov-table">
+              <thead>
+                <tr>
+                  <th>Entry</th>
+                  <th>Status</th>
+                  <th class="num">Value</th>
+                  <th>Delta / Ratio</th>
+                  <th>Power Domain</th>
+                  <th>HW/SW Config</th>
+                  <th>Receipt SHA-256</th>
+                  <th>Verbatim Limitations &amp; Caveats</th>
+                </tr>
+              </thead>
+              <tbody id="prov-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Publication Markdown table export preview">
+          <div class="panel-header compact">
+            <div>
+              <h2>Publication Markdown Export (GitHub / Reddit / Paper Footnotes)</h2>
+              <p class="panel-sub">Generated live from the active valid comparison with full receipt SHA-256 digests and footnotes.</p>
+            </div>
+            <button id="btn-copy-md-2" class="btn btn-sm" type="button">Copy Markdown</button>
+          </div>
+          <textarea id="md-preview" class="md-preview mono" rows="12" readonly aria-label="Generated publication Markdown table"></textarea>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Boylenet Labs &middot; <code>boylenet-compare</code> &middot; Offline local build (zero CDN, zero telemetry, zero remote requests)</span>
+    <span id="footer-sha" class="mono">Catalog SHA-256: —</span>
+  </footer>
+
+  <script src="data/catalog_data.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

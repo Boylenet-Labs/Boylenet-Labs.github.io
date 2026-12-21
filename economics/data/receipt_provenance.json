@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "title": "Boylenet Labs Pinned Receipt Provenance — Hardware Economics Calculator",
+  "honesty_statement": "Measured silicon telemetry (NVML board sensors / Intel RAPL pkg & psys MSRs) is strictly separated from AC wall-outlet power assumptions and user-editable economic inputs. Uninstrumented receipts are explicitly marked COULD NOT LOOK.",
+  "receipts": [
+    {
+      "id": "t4_fa_turing",
+      "filename": "boylenet-turing/benchmarks/receipts/p1a_fa_turing_serve_t4.json",
+      "bytes": 115345,
+      "sha256": "3503a90f95f640c6e762f0173ea906102b2fa6a6c284ef45f8eb7abb60164d0b",
+      "manifest_verified": true,
+      "device": "Tesla T4 (70 W rated board TDP)",
+      "workload": "Qwen/Qwen3-1.7B FP16, prompt=512, gen=64, C=8, C_patched FA-Turing CUDAGraph",
+      "field_paths": {
+        "output_throughput_tok_s": "backends.C_patched.cudagraph_serving.8.output_throughput_tok_s",
+        "decode_throughput_tok_s": "backends.C_patched.cudagraph_serving.8.decode_throughput_tok_s",
+        "prefill_throughput_tok_s": "backends.C_patched.cudagraph_serving.8.prefill_throughput_tok_s",
+        "avg_power_w": "backends.C_patched.cudagraph_serving.8.telemetry.avg_power_w",
+        "max_power_w": "backends.C_patched.cudagraph_serving.8.telemetry.max_power_w",
+        "n_samples": "backends.C_patched.cudagraph_serving.8.telemetry.n_samples"
+      },
+      "measured_values": {
+        "output_throughput_tok_s": 163.0,
+        "decode_throughput_tok_s": 269.2,
+        "prefill_throughput_tok_s": 3229.1,
+        "ttft_p50_ms": 1268.472,
+        "tpot_p50_ms": 29.716,
+        "avg_power_w": 58.73,
+        "max_power_w": 64.77,
+        "n_samples": 13,
+        "peak_temp_c": 83.0
+      },
+      "power_basis": "NVML board power (NOT AC wall meter)",
+      "caveat": "No gpu_initial idle sample inside this receipt; P8 idle (10.98 W) is cross-cited to p1a_vllm_serve_t4.json. Excludes host CPU, chassis, PCIe, NIC, and PSU losses."
+    },
+    {
+      "id": "t4_vllm_idle",
+      "filename": "boylenet-turing/benchmarks/receipts/p1a_vllm_serve_t4.json",
+      "bytes": 17848,
+      "sha256": "bff6b7a89c86bd5d50a854ab4fa581ac5196df1db4218a643a874a829955c98c",
+      "manifest_verified": true,
+      "device": "Tesla T4 (P8 idle baseline)",
+      "workload": "Pre-benchmark idle NVML snapshot (300 MHz SM / 405 MHz mem, 65 C)",
+      "field_paths": {
+        "idle_power_w": "gpu_initial.power_w"
+      },
+      "measured_values": {
+        "idle_power_w": 10.98
+      },
+      "power_basis": "NVML board power (NOT AC wall meter)",
+      "caveat": "Warm P8 snapshot (65 C); cold idle or host chassis draw is not included."
+    },
+    {
+      "id": "rtx2080ti_fa_turing",
+      "filename": "boylenet-turing/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
+      "bytes": 117622,
+      "sha256": "8ef6531e8145fb9ff7ddcce0cd303e22fa435d9a9ce42f3ee41cccb8394b22b1",
+      "manifest_verified": true,
+      "device": "NVIDIA GeForce RTX 2080 Ti (250 W rated board TDP)",
+      "workload": "Qwen/Qwen3-1.7B FP16, prompt=512, gen=128, waves=2, C=8, C_patched FA-Turing CUDAGraph",
+      "field_paths": {
+        "output_throughput_tok_s": "backends.C_patched.cudagraph_serving.8.output_throughput_tok_s",
+        "decode_throughput_tok_s": "backends.C_patched.cudagraph_serving.8.decode_throughput_tok_s",
+        "prefill_throughput_tok_s": "backends.C_patched.cudagraph_serving.8.prefill_throughput_tok_s",
+        "avg_power_w": "backends.C_patched.cudagraph_serving.8.telemetry.avg_power_w",
+        "max_power_w": "backends.C_patched.cudagraph_serving.8.telemetry.max_power_w",
+        "idle_power_w": "gpu_initial.power_w"
+      },
+      "measured_values": {
+        "output_throughput_tok_s": 541.2,
+        "decode_throughput_tok_s": 648.4,
+        "prefill_throughput_tok_s": 12600.5,
+        "ttft_p50_ms": 325.067,
+        "tpot_p50_ms": 12.339,
+        "avg_power_w": 215.72,
+        "max_power_w": 270.69,
+        "idle_power_w": 20.24,
+        "n_samples": 15,
+        "peak_temp_c": 57.0
+      },
+      "power_basis": "NVML board power (NOT AC wall meter)",
+      "caveat": "NVML power covers GPU board only; excludes host CPU, RAM, motherboard, storage, NIC, and PSU conversion losses. gen_len=128 (waves=2) differs from T4 gen_len=64 (waves=1)."
+    },
+    {
+      "id": "triad_3node_scaling",
+      "filename": "boylenet-triad/benchmarks/receipts/triad_3node_scaling.json",
+      "bytes": 26208,
+      "sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914",
+      "manifest_verified": false,
+      "device": "3x Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP class)",
+      "workload": "NTP-synced 3-node Triad: CPU+NPU all-MiniLM-L6-v2 embeddings + Arc Vulkan qwen2.5-coder:0.5b concurrent (N=3 counterbalanced)",
+      "field_paths": {
+        "embed_win_sent_per_s": "summary.three_node_sync_triad.embed_win_sent_per_s.mean",
+        "llm_win_tok_per_s": "summary.three_node_sync_triad.llm_win_tok_per_s.mean",
+        "combined_rapl_psys_w": "summary.three_node_sync_triad.combined_rapl_psys_w.mean",
+        "combined_rapl_pkg_w": "summary.three_node_sync_triad.combined_rapl_pkg_w.mean",
+        "idle_rapl_psys_w": "idle_baseline.combined_rapl_psys_w",
+        "idle_rapl_pkg_w": "idle_baseline.combined_rapl_pkg_w"
+      },
+      "measured_values": {
+        "embed_win_sent_per_s": 709.51,
+        "embed_min_sent_per_s": 685.79,
+        "embed_max_sent_per_s": 722.65,
+        "llm_win_tok_per_s": 23.9,
+        "llm_kernel_tok_per_s": 32.62,
+        "combined_rapl_psys_w": 313.65,
+        "combined_rapl_pkg_w": 175.18,
+        "idle_rapl_psys_w": 95.22,
+        "idle_rapl_pkg_w": 31.48
+      },
+      "power_basis": "Intel RAPL psys / pkg MSRs (NOT AC wall meter)",
+      "caveat": "Joint power budget produces BOTH 709.51 embed sent/s AND 23.90 LLM tok/s concurrently; default embed $/1M attributes 100% of 3-node power to embeddings (conservative). RAPL pkg mean across the 3 trials is exactly 175.18 W (trials: 180.07, 166.46, 179.02 W). Excludes external PSU, fans, NIC, and SSD losses."
+    },
+    {
+      "id": "arrow_lake_single_triad",
+      "filename": "boylenet-triad/benchmarks/receipts/arrow_lake_triad_benchmark.json",
+      "bytes": 11189,
+      "sha256": "6de66529bcc743cc1335aeeccaf3082965cbbfc059257a3a1011a985c1aded05",
+      "manifest_verified": false,
+      "device": "1x Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP class)",
+      "workload": "Solo NPU 3720 OpenVINO FP32 all-MiniLM-L6-v2 (batch=1, seq=256) & Solo Arc Vulkan qwen2.5-coder:0.5b",
+      "field_paths": {
+        "npu_sent_per_s": "phases.solo_npu_3720.npu_result.sent_per_s",
+        "npu_rapl_psys_w": "phases.solo_npu_3720.rapl_power.psys_w",
+        "npu_rapl_pkg_w": "phases.solo_npu_3720.rapl_power.pkg_w",
+        "arc_tok_per_s_wall": "phases.solo_arc_vulkan.arc_vulkan_result.eval_tok_per_s_wall",
+        "arc_rapl_psys_w": "phases.solo_arc_vulkan.rapl_power.psys_w",
+        "arc_rapl_pkg_w": "phases.solo_arc_vulkan.rapl_power.pkg_w",
+        "idle_rapl_psys_w": "phases.idle_baseline.rapl_power.psys_w",
+        "idle_rapl_pkg_w": "phases.idle_baseline.rapl_power.pkg_w"
+      },
+      "measured_values": {
+        "npu_sent_per_s": 158.38,
+        "npu_rapl_psys_w": 44.14,
+        "npu_rapl_pkg_w": 17.2,
+        "arc_tok_per_s_wall": 21.94,
+        "arc_tok_per_s_kernel": 22.05,
+        "arc_rapl_psys_w": 49.89,
+        "arc_rapl_pkg_w": 21.73,
+        "idle_rapl_psys_w": 34.46,
+        "idle_rapl_pkg_w": 12.21
+      },
+      "power_basis": "Intel RAPL psys / pkg MSRs (NOT AC wall meter)",
+      "caveat": "12-second aligned RAPL interval averages; NOT external AC wall-outlet readings. NPU batch=1 works around openvino#40411."
+    },
+    {
+      "id": "broadwell_onednn347",
+      "filename": "wave2_research/broadwell_onednn347/broadwell_onednn347_consolidated.json",
+      "bytes": 285617,
+      "sha256": "998091e46c515e9b8ffb3e00eb60e604c88a0d9d4d73a50b5d13c12c9fbe60dd",
+      "manifest_verified": false,
+      "device": "Dual-Socket Intel Xeon E5-2690 v4 (2-socket VM guest, 8T pinned NUMA0, AVX2)",
+      "workload": "oneDNN#347 FP32 inner-product mb64ic8192oc4096, 1500 ms steady-state (brgemm:avx2)",
+      "field_paths": {
+        "base_min_ms_med": "broadwell_configs.bdw_e5_2690v4_8t_native_1500ms.summary[shape_id=ic8192].base_min_ms_med",
+        "pr347_min_ms_med": "broadwell_configs.bdw_e5_2690v4_8t_native_1500ms.summary[shape_id=ic8192].pr347_min_ms_med",
+        "speedup_min_ms": "broadwell_configs.bdw_e5_2690v4_8t_native_1500ms.summary[shape_id=ic8192].speedup_min_ms",
+        "base_max_gflops_med": "broadwell_configs.bdw_e5_2690v4_8t_native_1500ms.summary[shape_id=ic8192].base_max_gflops_med",
+        "pr347_max_gflops_med": "broadwell_configs.bdw_e5_2690v4_8t_native_1500ms.summary[shape_id=ic8192].pr347_max_gflops_med"
+      },
+      "measured_values": {
+        "base_min_ms_med": 58.6377,
+        "pr347_min_ms_med": 12.2375,
+        "speedup_min_ms": 4.7916,
+        "base_max_gflops_med": 73.33,
+        "pr347_max_gflops_med": 353.17,
+        "base_calls_per_s": 17.053875066723285,
+        "pr347_calls_per_s": 81.71603677221655
+      },
+      "power_basis": "COULD NOT LOOK (not instrumented in receipt — user-editable chassis TDP assumption only)",
+      "caveat": "No RAPL, IPMI, or wall-meter telemetry exists in this receipt. Absolute $/1M and J/op depend entirely on the user-editable chassis wattage assumption; only the 4.79x latency speedup ratio is measured. DRAFT ONLY upstream note."
+    }
+  ]
+}

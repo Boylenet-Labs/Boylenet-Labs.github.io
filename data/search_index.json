@@ -34,6 +34,66 @@
     {
       "type": "page",
       "type_label": "Page",
+      "title": "Interactive Research Tools Hub",
+      "summary": "Unified hub for all client-side Boylenet Labs engineering tools: Roofline Sim, Economics, Hardware Advisor, Comparison Card Builder, and Impact Timeline.",
+      "href": "./tools/index.html",
+      "badge": "Hub",
+      "featured": true,
+      "keywords": "tools hub economics advisor compare impact timeline simulator"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
+      "title": "Repurposed Silicon vs Cloud Economics",
+      "summary": "Receipt-grounded hardware CapEx/OpEx and energy payback calculator with RAPL/NVML != AC wall disclaimers.",
+      "href": "./economics/index.html",
+      "badge": "Tool",
+      "featured": false,
+      "keywords": "economics cloud cost capex energy rapl nvml payback"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
+      "title": "What Can My Hardware Run? Advisor",
+      "summary": "100% receipt-grounded hardware recommendation and NO-GO trap finder across Turing, Arrow Lake, and Xeon.",
+      "href": "./advisor/index.html",
+      "badge": "Tool",
+      "featured": false,
+      "keywords": "advisor hardware run vram recommendation no-go trap"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
+      "title": "Side-by-Side Comparison Card Builder",
+      "summary": "Strict apples-to-apples guard with zero-origin SVG, PNG, and Markdown card export from the 590-entry catalog.",
+      "href": "./compare/index.html",
+      "badge": "Tool",
+      "featured": false,
+      "keywords": "compare card builder svg png markdown zero-origin"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
+      "title": "Research Impact & Evolution Timeline",
+      "summary": "Offline receipt-grounded dashboard tracking upstream engineering impact, review gates, and sanitized evolution timeline.",
+      "href": "./impact/index.html",
+      "badge": "Tool",
+      "featured": false,
+      "keywords": "impact timeline evolution upstream dashboard"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
+      "title": "Boylenet Dispatch v0.1 Workload Router",
+      "summary": "Atlas + Grid + Bench/Replay 4-stage fail-closed offline adaptive workload routing simulator.",
+      "href": "./dispatch/index.html",
+      "badge": "Tool",
+      "featured": false,
+      "keywords": "dispatch scheduler router atlas grid simulation"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
       "title": "Research Highlights",
       "summary": "Five structured findings including ExLlamaV3 sm_75 HGEMM negative result (71/72 cuBLAS wins on T4).",
       "href": "./highlights.html",

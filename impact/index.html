@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boylenet Labs — Research Impact &amp; Evolution Timeline</title>
+  <meta property="og:title" content="Boylenet Labs — Research Impact &amp; Evolution Timeline">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta name="description" content="Offline-ready, receipt-grounded Boylenet Labs research impact dashboard, upstream contributions tracker, pre-submission review gates, and sanitized evolution timeline.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="./impact.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="../index.html" class="brand-home-link" aria-label="Boylenet Labs home">
+          <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="34" height="34">
+        </a>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">Boylenet Labs</span>
+          </div>
+          <p class="brand-sub">Research Impact &amp; Evolution Timeline</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="view-tabs" role="tablist" aria-label="Dashboard views">
+          <button
+            class="tab-btn is-active"
+            id="tab-impact"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="view-impact"
+            data-view="impact"
+          >Research Impact</button>
+          <button
+            class="tab-btn"
+            id="tab-timeline"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="view-timeline"
+            data-view="timeline"
+          >Evolution Timeline</button>
+        </div>
+        <button
+          class="theme-btn"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >Light Mode</button>
+      </div>
+    </div>
+    <nav class="tool-sitenav container" aria-label="Boylenet Labs navigation">
+      <a href="../index.html">Home</a>
+      <a href="../tools/index.html">All Tools</a>
+      <a href="../sim/index.html">Roofline Sim</a>
+      <a href="../economics/index.html">Economics</a>
+      <a href="../advisor/index.html">Advisor</a>
+      <a href="../compare/index.html">Compare</a>
+      <a href="./index.html" aria-current="page">Impact</a>
+      <a href="../dispatch/index.html">Dispatch</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../explorer/index.html">Benchmarks</a>
+      <a href="../publications.html">Library</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container main-content">
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">INDEPENDENT SYSTEMS RESEARCH · RECEIPT-GROUNDED LEDGER</p>
+        <h1 id="hero-title">From Homelab Experiments to Verified Upstream Engineering</h1>
+        <p class="hero-lead">
+          Live counts sourced directly from <code>contributions_catalog.json</code> and
+          <code>validated_catalog.json</code>. Honest outcomes only — negative results,
+          postmortems, and zero merged external PRs to date are reported alongside verified gains.
+        </p>
+      </div>
+      <div class="sync-meta">
+        <span class="meta-label">Catalog Synced (UTC)</span>
+        <code class="meta-val" id="last-synced">—</code>
+        <span class="meta-note" id="provenance-hash">SHA-256 verified</span>
+      </div>
+    </section>
+
+    <section class="honesty-banner" aria-label="Transparency and adoption disclosure">
+      <span class="banner-tag">HONEST ADOPTION</span>
+      <p id="honesty-banner-text">
+        Zero fabricated adoption: <strong>0 merged external PRs</strong> and
+        <strong>0 independently reproduced</strong> catalog entries so far. Internal org merges
+        and locally verified drafts are kept strictly separate from live external contributions.
+      </p>
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Key verified research metrics">
+      <article class="kpi-card accent-mint">
+        <span class="kpi-label">Live External Items</span>
+        <strong class="kpi-value" id="kpi-external-total">—</strong>
+        <span class="kpi-sub" id="kpi-external-breakdown">Loading…</span>
+      </article>
+      <article class="kpi-card accent-orange">
+        <span class="kpi-label">Merged External PRs</span>
+        <strong class="kpi-value" id="kpi-external-merged">—</strong>
+        <span class="kpi-sub">All open items await review</span>
+      </article>
+      <article class="kpi-card accent-purple">
+        <span class="kpi-label">External Repos</span>
+        <strong class="kpi-value" id="kpi-external-repos">—</strong>
+        <span class="kpi-sub" id="kpi-external-repos-note">Loading…</span>
+      </article>
+      <article class="kpi-card accent-mint">
+        <span class="kpi-label">Public Org Repos</span>
+        <strong class="kpi-value" id="kpi-org-repos">—</strong>
+        <span class="kpi-sub" id="kpi-board-papers">Loading…</span>
+      </article>
+      <article class="kpi-card accent-purple">
+        <span class="kpi-label">Validated Benchmarks</span>
+        <strong class="kpi-value" id="kpi-benchmarks">—</strong>
+        <span class="kpi-sub" id="kpi-datasets">Loading…</span>
+      </article>
+      <article class="kpi-card accent-mint">
+        <span class="kpi-label">OPSEC Findings</span>
+        <strong class="kpi-value" id="kpi-opsec-findings">—</strong>
+        <span class="kpi-sub" id="kpi-opsec-controls">Loading…</span>
+      </article>
+    </section>
+
+    <!-- VIEW 1: RESEARCH IMPACT & UPSTREAM CONTRIBUTIONS -->
+    <div id="view-impact" class="view-panel" role="tabpanel" aria-labelledby="tab-impact">
+      <section class="chart-grid" aria-label="Zero-origin contribution charts">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>External Contributions by Domain</h2>
+              <p class="panel-sub">Zero-origin stacked bar chart · click a row to filter table</p>
+            </div>
+            <div class="chart-legend" aria-label="Chart legend">
+              <span class="legend-item"><span class="swatch swatch-pr"></span>Open PR</span>
+              <span class="legend-item"><span class="swatch swatch-issue"></span>Issue</span>
+              <span class="legend-item"><span class="swatch swatch-comment"></span>Comment</span>
+            </div>
+          </div>
+          <div class="svg-wrap" id="chart-domains"></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>External Funnel vs. Separated Tracking</h2>
+              <p class="panel-sub">Zero-origin counts · org merges never pooled into external adoption</p>
+            </div>
+          </div>
+          <div class="svg-wrap" id="chart-funnel"></div>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="contrib-heading">
+        <div class="panel-head panel-head-stack">
+          <div>
+            <h2 id="contrib-heading">Upstream Contributions Explorer</h2>
+            <p class="panel-sub" id="contrib-count-label">Showing 18 live external items</p>
+          </div>
+          <div class="search-wrap">
+            <label class="sr-only" for="contrib-search">Filter contributions</label>
+            <input
+              id="contrib-search"
+              class="search-input"
+              type="search"
+              placeholder="Search repo, PR, title, evidence…"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-group" id="domain-filters" role="group" aria-label="Filter by domain"></div>
+          <div class="pill-group" id="type-filters" role="group" aria-label="Filter by contribution type"></div>
+          <label class="toggle-check" for="include-non-external">
+            <input type="checkbox" id="include-non-external">
+            <span id="include-non-external-label">Show separated non-external (2 local + 9 org)</span>
+          </label>
+        </div>
+
+        <div class="table-wrap" id="contrib-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Domain &amp; Type</th>
+                <th scope="col">Repository / Permalink</th>
+                <th scope="col">Title &amp; Verified Evidence</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="contrib-tbody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="contrib-empty" hidden>No contributions match the active filters.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="gates-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="gates-heading">Pre-Submission Review Gates &amp; Caught Blockers</h2>
+            <p class="panel-sub">
+              Where internal Opus 5.5 reviews, policy audits, and sweeps stopped flawed or
+              duplicate patches <strong>before</strong> opening upstream PRs
+            </p>
+          </div>
+          <span class="section-badge" id="gates-count-badge">6 gates</span>
+        </div>
+        <div class="gates-grid" id="gates-grid"></div>
+      </section>
+
+      <section class="section-split">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Validated Benchmark Outcomes</h2>
+              <p class="panel-sub">Zero-origin distribution across all 590 catalog entries</p>
+            </div>
+          </div>
+          <div class="svg-wrap" id="chart-benchmarks"></div>
+          <p class="panel-foot" id="benchmark-integrity-note">Loading validation gates…</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>BOARD Papers &amp; Held Outlines</h2>
+              <p class="panel-sub">3 published Opus-reviewed articles + 1 held external-review draft</p>
+            </div>
+          </div>
+          <div class="papers-list" id="papers-list"></div>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="portfolio-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="portfolio-heading">Portfolio Release &amp; Citation Matrix</h2>
+            <p class="panel-sub">
+              10 public <code>Boylenet-Labs/*</code> repositories · Zenodo DOIs pending mint
+              (zero synthetic DOIs published)
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table portfolio-table">
+            <thead>
+              <tr>
+                <th scope="col">Repository</th>
+                <th scope="col">Role &amp; License</th>
+                <th scope="col">Version / Release State</th>
+                <th scope="col">CITATION.cff / Zenodo</th>
+                <th scope="col">DOI &amp; Pinned Ref</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: INTERACTIVE SANITIZED EVOLUTION TIMELINE -->
+    <div id="view-timeline" class="view-panel" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+      <section class="panel timeline-controls-panel" aria-labelledby="timeline-heading">
+        <div class="panel-head panel-head-stack">
+          <div>
+            <h2 id="timeline-heading">Homelab to Independent Systems Research Lab</h2>
+            <p class="panel-sub">
+              Sanitized public engineering arc: breakthroughs, honest setbacks, errata, and
+              <code>NO-GO</code> gates — zero private IPs, hostnames, employer details, or internal paths
+            </p>
+          </div>
+          <div class="layout-toggle" role="group" aria-label="Timeline layout">
+            <button class="pill-btn is-active" type="button" data-layout="vertical" aria-pressed="true">Vertical Spine</button>
+            <button class="pill-btn" type="button" data-layout="horizontal" aria-pressed="false">Horizontal Rail</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-group" id="track-filters" role="group" aria-label="Filter by research track"></div>
+          <div class="pill-group" id="outcome-filters" role="group" aria-label="Filter by outcome category"></div>
+        </div>
+
+        <div class="timeline-summary-row">
+          <div class="svg-wrap timeline-mini-chart" id="chart-timeline-outcomes"></div>
+          <div class="milestone-inspector" id="milestone-inspector" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="timeline-stage" aria-label="Engineering milestones">
+        <ol class="timeline-list is-vertical" id="timeline-list"></ol>
+        <p class="empty-state" id="timeline-empty" hidden>No milestones match the active filters.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>Boylenet Labs</strong> · Static offline build · Zero CDN · Zero telemetry · Strict CSP
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a>
+        <a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">@mcboyle ↗</a>
+        <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">Publications ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data/impact_data.js"></script>
+  <script src="./impact.js"></script>
+</body>
+</html>
