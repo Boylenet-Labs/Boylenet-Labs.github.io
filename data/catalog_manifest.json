@@ -1,6 +1,6 @@
 {
   "catalog_file": "data/validated_catalog.json",
-  "catalog_sha256": "ecef4c9b32e2f966d06d875e7d6a6d88cd6108cd57e4922cac078fc3c2931c55",
+  "catalog_sha256": "951d2658db0fb1a2f809a2e1f1d0ea1f95e590d426b584dcbac02cdd196b2c65",
   "deterministic": true,
   "headline_entry_ids": [
     "triad-3node-sync-embed-mean",
@@ -100,11 +100,11 @@
     },
     {
       "bytes": 4817,
-      "commit_sha": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "commit_sha": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "entries_emitted": 9,
       "file": "boylenet-multipath/benchmarks/receipts/netns_asym_v2_receipt.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/netns_asym_v2_receipt.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/netns_asym_v2_receipt.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/netns_asym_v2_receipt.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/netns_asym_v2_receipt.json",
       "hardware_platforms": [
         "Linux MPTCP (USB-C + Eth)"
       ],
@@ -119,7 +119,7 @@
       "outcome_counts": {
         "SYNTHETIC_TRANSPORT": 9
       },
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "project": "multipath",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/multipath",
@@ -127,11 +127,11 @@
     },
     {
       "bytes": 2965,
-      "commit_sha": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "commit_sha": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "entries_emitted": 4,
       "file": "boylenet-multipath/benchmarks/receipts/physical_usbc_blest_active_active.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_active_active.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_active_active.json",
       "hardware_platforms": [
         "Linux MPTCP (USB-C + Eth)"
       ],
@@ -147,7 +147,7 @@
         "MEASURED": 3,
         "NEGATIVE_RESULT": 1
       },
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "project": "multipath",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/multipath",
@@ -155,11 +155,11 @@
     },
     {
       "bytes": 2482,
-      "commit_sha": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "commit_sha": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "entries_emitted": 4,
       "file": "boylenet-multipath/benchmarks/receipts/physical_usbc_blest_backup.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_backup.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_backup.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_backup.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_backup.json",
       "hardware_platforms": [
         "Linux MPTCP (USB-C + Eth)"
       ],
@@ -174,7 +174,7 @@
       "outcome_counts": {
         "MEASURED": 4
       },
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "project": "multipath",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/multipath",
@@ -182,11 +182,11 @@
     },
     {
       "bytes": 31010,
-      "commit_sha": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "commit_sha": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "entries_emitted": 24,
       "file": "boylenet-multipath/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/multipath/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
       "hardware_platforms": [
         "Linux MPTCP (USB-C + Eth)"
       ],
@@ -201,7 +201,7 @@
       "outcome_counts": {
         "MEASURED": 24
       },
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "project": "multipath",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/multipath",
@@ -357,11 +357,11 @@
     },
     {
       "bytes": 29320,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 1,
       "file": "boylenet-turing/benchmarks/receipts/ctranslate2_2064_t4_receipt.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/ctranslate2_2064_t4_receipt.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/ctranslate2_2064_t4_receipt.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/ctranslate2_2064_t4_receipt.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/ctranslate2_2064_t4_receipt.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -376,7 +376,7 @@
       "outcome_counts": {
         "INCONCLUSIVE": 1
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -384,11 +384,11 @@
     },
     {
       "bytes": 5161,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 1,
       "file": "boylenet-turing/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json",
       "hardware_platforms": [
         "Arrow Lake Arc iGPU (Vulkan 1.4)"
       ],
@@ -403,7 +403,7 @@
       "outcome_counts": {
         "MEASURED": 1
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -411,11 +411,11 @@
     },
     {
       "bytes": 562652,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 49,
       "file": "boylenet-turing/benchmarks/receipts/p0a_2080ti_3way.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_2080ti_3way.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_2080ti_3way.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_2080ti_3way.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -432,7 +432,7 @@
         "MEASURED": 47,
         "SKIPPED_VRAM_SPILL": 2
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -440,11 +440,11 @@
     },
     {
       "bytes": 604218,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 49,
       "file": "boylenet-turing/benchmarks/receipts/p0a_t4_3way.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_t4_3way.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_t4_3way.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -461,7 +461,7 @@
         "MEASURED": 48,
         "SKIPPED_VRAM_SPILL": 1
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -469,11 +469,11 @@
     },
     {
       "bytes": 192660,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 72,
       "file": "boylenet-turing/benchmarks/receipts/p0c_2080ti_crossover.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0c_2080ti_crossover.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0c_2080ti_crossover.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0c_2080ti_crossover.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0c_2080ti_crossover.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -488,7 +488,7 @@
       "outcome_counts": {
         "MEASURED": 72
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -496,11 +496,11 @@
     },
     {
       "bytes": 192585,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 72,
       "file": "boylenet-turing/benchmarks/receipts/p0c_t4_crossover.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0c_t4_crossover.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0c_t4_crossover.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0c_t4_crossover.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0c_t4_crossover.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -515,7 +515,7 @@
       "outcome_counts": {
         "MEASURED": 72
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -523,11 +523,11 @@
     },
     {
       "bytes": 27793,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 12,
       "file": "boylenet-turing/benchmarks/receipts/p1a_exllamav3_serve_2080ti.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_exllamav3_serve_2080ti.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_exllamav3_serve_2080ti.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_exllamav3_serve_2080ti.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_exllamav3_serve_2080ti.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -542,7 +542,7 @@
       "outcome_counts": {
         "MEASURED": 12
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -550,11 +550,11 @@
     },
     {
       "bytes": 23574,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 12,
       "file": "boylenet-turing/benchmarks/receipts/p1a_exllamav3_serve_t4.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_exllamav3_serve_t4.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_exllamav3_serve_t4.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_exllamav3_serve_t4.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_exllamav3_serve_t4.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -569,7 +569,7 @@
       "outcome_counts": {
         "MEASURED": 12
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -577,11 +577,11 @@
     },
     {
       "bytes": 117622,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 8,
       "file": "boylenet-turing/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -596,7 +596,7 @@
       "outcome_counts": {
         "MEASURED": 8
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -604,11 +604,11 @@
     },
     {
       "bytes": 115345,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 8,
       "file": "boylenet-turing/benchmarks/receipts/p1a_fa_turing_serve_t4.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_t4.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_t4.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_t4.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_t4.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -623,7 +623,7 @@
       "outcome_counts": {
         "MEASURED": 8
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -631,11 +631,11 @@
     },
     {
       "bytes": 40701,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 7,
       "file": "boylenet-turing/benchmarks/receipts/p1a_freetoken_serve_2080ti.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_freetoken_serve_2080ti.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_freetoken_serve_2080ti.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -651,7 +651,7 @@
         "MEASURED": 4,
         "NEGATIVE_RESULT": 3
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -659,11 +659,11 @@
     },
     {
       "bytes": 50241,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 7,
       "file": "boylenet-turing/benchmarks/receipts/p1a_freetoken_serve_t4.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_t4.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_t4.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_freetoken_serve_t4.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_freetoken_serve_t4.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -679,7 +679,7 @@
         "MEASURED": 4,
         "NEGATIVE_RESULT": 3
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -687,11 +687,11 @@
     },
     {
       "bytes": 42372,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 6,
       "file": "boylenet-turing/benchmarks/receipts/p1a_vllm_serve_2080ti.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_2080ti.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_2080ti.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_2080ti.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_2080ti.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -707,7 +707,7 @@
         "MEASURED": 4,
         "NEGATIVE_RESULT": 2
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -715,11 +715,11 @@
     },
     {
       "bytes": 17848,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 6,
       "file": "boylenet-turing/benchmarks/receipts/p1a_vllm_serve_t4.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_t4.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_t4.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_t4.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_t4.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -735,7 +735,7 @@
         "MEASURED": 4,
         "NEGATIVE_RESULT": 2
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -743,11 +743,11 @@
     },
     {
       "bytes": 42018,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 1,
       "file": "boylenet-turing/benchmarks/receipts/p1b_arl_3x_scaling.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_3x_scaling.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_3x_scaling.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_3x_scaling.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_3x_scaling.json",
       "hardware_platforms": [
         "Arrow Lake Arc iGPU (Vulkan 1.4)"
       ],
@@ -762,7 +762,7 @@
       "outcome_counts": {
         "MEASURED": 1
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -770,11 +770,11 @@
     },
     {
       "bytes": 49665,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 6,
       "file": "boylenet-turing/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
       "hardware_platforms": [
         "Arrow Lake (Core Ultra 5 235T)",
         "Arrow Lake Arc iGPU (Vulkan 1.4)"
@@ -793,7 +793,7 @@
         "MEASURED": 3,
         "NEGATIVE_RESULT": 2
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -801,11 +801,11 @@
     },
     {
       "bytes": 73120,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 1,
       "file": "boylenet-turing/benchmarks/receipts/p1b_arl_sustained_batching.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_sustained_batching.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_sustained_batching.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_sustained_batching.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_sustained_batching.json",
       "hardware_platforms": [
         "Arrow Lake Arc iGPU (Vulkan 1.4)"
       ],
@@ -820,7 +820,7 @@
       "outcome_counts": {
         "MEASURED": 1
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -828,11 +828,11 @@
     },
     {
       "bytes": 15324,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 16,
       "file": "boylenet-turing/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
       "hardware_platforms": [
         "RTX 2080 Ti (sm_75)"
       ],
@@ -848,7 +848,7 @@
         "MEASURED": 10,
         "NEGATIVE_RESULT": 6
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -856,11 +856,11 @@
     },
     {
       "bytes": 159883,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 3,
       "file": "boylenet-turing/benchmarks/receipts/p1b_rdma_sync_window.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_rdma_sync_window.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_rdma_sync_window.json",
       "hardware_platforms": [
         "RoCEv2 25GbE×2 Fabric"
       ],
@@ -875,7 +875,7 @@
       "outcome_counts": {
         "MEASURED": 3
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -883,11 +883,11 @@
     },
     {
       "bytes": 69488,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 6,
       "file": "boylenet-turing/benchmarks/receipts/p1b_tcp_vs_rdma_equiv.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_tcp_vs_rdma_equiv.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_tcp_vs_rdma_equiv.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_tcp_vs_rdma_equiv.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_tcp_vs_rdma_equiv.json",
       "hardware_platforms": [
         "RoCEv2 25GbE×2 Fabric"
       ],
@@ -902,7 +902,7 @@
       "outcome_counts": {
         "MEASURED": 6
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -910,11 +910,11 @@
     },
     {
       "bytes": 23999,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 6,
       "file": "boylenet-turing/benchmarks/receipts/vllm_47549_t4_receipt.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/vllm_47549_t4_receipt.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/vllm_47549_t4_receipt.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/vllm_47549_t4_receipt.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/vllm_47549_t4_receipt.json",
       "hardware_platforms": [
         "Tesla T4 (sm_75)"
       ],
@@ -930,7 +930,7 @@
         "MEASURED": 3,
         "NEGATIVE_RESULT": 3
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",
@@ -938,11 +938,11 @@
     },
     {
       "bytes": 4513,
-      "commit_sha": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "commit_sha": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "entries_emitted": 1,
       "file": "boylenet-turing/benchmarks/receipts/ws3e_dual_pair_roce_uncontended.json",
-      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/ws3e_dual_pair_roce_uncontended.json",
-      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/ws3e_dual_pair_roce_uncontended.json",
+      "github_blob_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/ws3e_dual_pair_roce_uncontended.json",
+      "github_raw_url": "https://raw.githubusercontent.com/Boylenet-Labs/turing/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/ws3e_dual_pair_roce_uncontended.json",
       "hardware_platforms": [
         "RoCEv2 25GbE×2 Fabric"
       ],
@@ -957,7 +957,7 @@
       "outcome_counts": {
         "MEASURED": 1
       },
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "project": "turing",
       "provenance_scope": "github_pinned_main",
       "repo": "Boylenet-Labs/turing",

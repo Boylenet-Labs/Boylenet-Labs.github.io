@@ -332,7 +332,7 @@
       return {
         status: "UNMEASURED",
         codes: ["NO_MEASURED_RECEIPT", "COULD_NOT_LOOK"],
-        summary: "No measured disaggregated prefill receipt on " + target.label + " for S=" + spec.context_len + ", C=" + spec.concurrency + " (COULD NOT LOOK).",
+        summary: "No measured disaggregated prefill receipt on " + target.label + " for S=" + spec.context_len + ", C=" + spec.concurrency + " (Unmeasured / Not Instrumented).",
         receipt_ids: [],
         metric_value: null,
         metric_unit: null,
@@ -367,7 +367,7 @@
         return {
           status: "UNMEASURED",
           codes: ["UNMEASURED_ENVELOPE", "COULD_NOT_LOOK"],
-          summary: "Concurrency C=" + spec.concurrency + " is outside pinned P1-A serving sweep {1, 2, 4, 8} (COULD NOT LOOK — no interpolation).",
+          summary: "Concurrency C=" + spec.concurrency + " is outside pinned P1-A serving sweep {1, 2, 4, 8} (Unmeasured / Not Instrumented — no interpolation).",
           receipt_ids: [target.primary_receipt_id],
           metric_value: null,
           metric_unit: null,
@@ -447,11 +447,11 @@
       if (spec.max_power_w !== null && spec.max_power_w !== undefined) {
         status = worstStatus(status, "DEFER");
         codes.push("POWER_UNMEASURED_CANNOT_VERIFY_CAP");
-        notes.push("Cannot verify max_power_w=" + spec.max_power_w.toFixed(1) + " W: no power sensor in receipt (COULD NOT LOOK).");
+        notes.push("Cannot verify max_power_w=" + spec.max_power_w.toFixed(1) + " W: no power sensor in receipt (Unmeasured / Not Instrumented).");
       } else {
         status = worstStatus(status, "WARN");
         codes.push("POWER_UNMEASURED_DISCLOSED");
-        notes.push("Power telemetry uninstrumented in receipt (COULD NOT LOOK).");
+        notes.push("Power telemetry uninstrumented in receipt (Unmeasured / Not Instrumented).");
       }
       if (circuitLimitW !== null) {
         const warnW = circuitLimitW * policy.warn_fraction_of_nec_limit;
@@ -825,8 +825,8 @@
 
     let planStatus = "UNMEASURED";
     let recId = null;
-    let recLabel = "UNKNOWN / UNMEASURED (COULD NOT LOOK)";
-    let rationale = "No measured Boylenet Labs receipt covers this workload/hardware combination (fail-closed COULD NOT LOOK).";
+    let recLabel = "UNKNOWN / UNMEASURED (Not Instrumented)";
+    let rationale = "No measured Boylenet Labs receipt covers this workload/hardware combination (fail-closed: Unmeasured / Not Instrumented).";
 
     if (eligible.length > 0) {
       const winner = eligible[0];
@@ -1028,7 +1028,7 @@
           x: leftPad + 10,
           y: y + 15,
           class: "svg-value-label",
-        })).textContent = "COULD NOT LOOK (no power sensor in receipt)";
+        })).textContent = "Unmeasured / Not Instrumented (no power sensor in receipt)";
       } else {
         const startX = toX(existingW);
         const endX = toX(existingW + cand.estimated_wall_power_w);
@@ -1080,12 +1080,12 @@
     document.getElementById("hero-power").textContent = winner
       ? (winner.estimated_wall_power_w !== null
           ? winner.estimated_wall_power_w.toFixed(2) + " W est. wall (" + winner.power_provenance + ")"
-          : "Power: COULD NOT LOOK")
+          : "Power: Unmeasured / Not Instrumented")
       : "Fail-closed guard active";
     document.getElementById("hero-digest").textContent =
       "schema: " + plan.schema + " · " + plan.cited_receipts.length + " pinned receipt(s) cited";
     document.getElementById("hero-v21-badge").textContent = plan.fabric_v21_loaded
-      ? "Fabric V2.1: LOADED (" + fabricV21Bundle.regions.length + " regions)"
+      ? "Fabric V2.1: UNVERIFIED LOCAL FILE (self-declared, " + fabricV21Bundle.regions.length + " region(s))"
       : "Fabric V2.1: NOT LOADED (v2.0 synthetic-only guard active)";
 
     const matrix = document.getElementById("pipeline-matrix");
@@ -1097,7 +1097,7 @@
       tCell.appendChild(el("div", "target-sub", cand.architecture));
       const mText = cand.measured_metric_value !== null
         ? cand.measured_metric_value + " " + cand.measured_metric_unit
-        : (cand.verdict === "UNMEASURED" ? "COULD NOT LOOK" : cand.verdict);
+        : (cand.verdict === "UNMEASURED" ? "Unmeasured / Not Instrumented" : cand.verdict);
       tCell.appendChild(el("div", "target-metric", mText));
       tCell.appendChild(el("span", statusPillClass(cand.verdict), cand.verdict));
       row.appendChild(tCell);
@@ -1217,7 +1217,7 @@
         try {
           fabricV21Bundle = parseFabricV21Text(String(reader.result), false);
           statusNode.className = "v21-status mono loaded";
-          statusNode.textContent = "Loaded " + fabricV21Bundle.regions.length + " Holm-adjusted region(s) from " + file.name;
+          statusNode.textContent = "UNVERIFIED LOCAL FILE (self-declared) — loaded " + fabricV21Bundle.regions.length + " region(s) from " + file.name + " (not cryptographically verified)";
         } catch (err) {
           fabricV21Bundle = null;
           statusNode.className = "v21-status mono error";

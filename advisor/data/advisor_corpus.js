@@ -236,8 +236,8 @@
     },
     {
       "id": "unmeasured_skx_10g",
-      "label": "Skylake-SP + 10GbE (Rule 6 Demo)",
-      "description": "Intentionally unmeasured combo showing COULD NOT LOOK disclosure.",
+      "label": "Skylake-SP + 10GbE (Evidence-Coverage Policy Demo)",
+      "description": "Intentionally unmeasured combo showing Unmeasured / Not Instrumented disclosure.",
       "selection": {
         "gpus": [
           "cpu_only"
@@ -284,9 +284,9 @@
       "all_receipt_sha256": [
         "8ef6531e8145fb9ff7ddcce0cd303e22fa435d9a9ce42f3ee41cccb8394b22b1"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -300,7 +300,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json"
     },
     {
       "id": "fa_turing_t4_c8",
@@ -332,9 +332,9 @@
       "all_receipt_sha256": [
         "3503a90f95f640c6e762f0173ea906102b2fa6a6c284ef45f8eb7abb60164d0b"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -348,7 +348,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_t4.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_t4.json"
     },
     {
       "id": "freetoken_sm75_fix",
@@ -381,9 +381,9 @@
         "43a01c7bf7b5fbceaead6c70eeaa44be69d65eea4059d16a33b7b9ba0b204795",
         "66bdff8952aade754f2c57dd7431c60ad12a6a3d82b02b3ef429dc4448c3114c"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -397,7 +397,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_freetoken_serve_2080ti.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_freetoken_serve_2080ti.json"
     },
     {
       "id": "fa_turing_prefill_8k",
@@ -430,9 +430,9 @@
         "0a313756b46f64c1a862f2b4a320ca8ca12bd93cf0045561c2d0bca5bca48b97",
         "8b8cdd818f97fc19b4d14f806cb5b4aab19a95b0aeb7ad6774e8fbc6b236ebaf"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -446,7 +446,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_t4_3way.json"
     },
     {
       "id": "vllm_turing_fp16_auto",
@@ -478,9 +478,9 @@
         "bff6b7a89c86bd5d50a854ab4fa581ac5196df1db4218a643a874a829955c98c",
         "dc3e401df3c8683ae680ede2a53c208d564664da31c550da427be87958af39cf"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -494,7 +494,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_t4.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_t4.json"
     },
     {
       "id": "exl3_2080ti_narrow_gate",
@@ -523,9 +523,9 @@
       "all_receipt_sha256": [
         "393aed623ee001cab9ce811c6de9ac51b13c0550d5c4f5994da144d0b81ae6db"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -539,7 +539,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0c_2080ti_crossover.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0c_2080ti_crossover.json"
     },
     {
       "id": "npu_3720_minilm",
@@ -717,9 +717,9 @@
         "1a4ab61e63a36aea9a8d64c501d24a7e2af1df233d83dd144fc1cba8f06ea8a3",
         "37858fad91a7cd96264e820f868d1e12398348da1992395d1498dfaed4896d6f"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -734,7 +734,7 @@
         "RAPL_pkg",
         "RAPL_psys"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/m3_arc_vulkan_swarm_clean.json"
     },
     {
       "id": "arl_cpu_gemma4_moe",
@@ -765,9 +765,9 @@
       "all_receipt_sha256": [
         "7637c4ce6d606fcdaf670fe930ecc36b424c50e2cc72582572dd81b560d0b3b0"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -782,7 +782,7 @@
       "all_power_bases": [
         "RAPL_pkg"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json"
     },
     {
       "id": "onednn347_broadwell",
@@ -910,9 +910,9 @@
       "all_receipt_sha256": [
         "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19"
       ],
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "all_commits": [
-        "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        "212b5cd082d3407d3fab145c5b2c0e117887e131"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -926,7 +926,7 @@
       "all_power_bases": [
         "N/A"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_v2_fixed.json"
+      "reference_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_v2_fixed.json"
     },
     {
       "id": "boylenet_usbc_net_l3",
@@ -957,9 +957,9 @@
       "all_receipt_sha256": [
         "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19"
       ],
-      "pinned_commit": "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42",
+      "pinned_commit": "e1928276d21489fc5174c347f0bdd0270cc023f8",
       "all_commits": [
-        "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42"
+        "e1928276d21489fc5174c347f0bdd0270cc023f8"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -973,7 +973,7 @@
       "all_power_bases": [
         "N/A"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/usbc-net/commit/b12ab0f7d6eb9852b3695fa8c1e6555a23572c42"
+      "reference_url": "https://github.com/Boylenet-Labs/usbc-net/commit/e1928276d21489fc5174c347f0bdd0270cc023f8"
     },
     {
       "id": "rocev2_25g_dual_pair",
@@ -1010,9 +1010,9 @@
         "5d231f76171c5f46a9b705e183cb2ef5a4b741738fde1737207bfa7ffe8bdfa4",
         "ddbb8de405924559e39f4ea59e045838bde5dc737b4dc788bc306ff1e55ae963"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1026,7 +1026,7 @@
       "all_power_bases": [
         "N/A"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_rdma_sync_window.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_rdma_sync_window.json"
     },
     {
       "id": "kv_codec_k8v4_default",
@@ -1035,7 +1035,7 @@
       "headline_metric": "<= +1.32% ΔPPL (4 domains) · -0.07%/-0.11% WikiText",
       "summary": "K8V4 stays close to FP16 quality across all measured workloads: P1-B WikiText -0.07% ΔPPL (ctx2048) / -0.11% (ctx3584, 100% gen128 match) and Fabric v2.1 4-domain sweep chat +1.32%, summarization +1.29%, coding -0.28%, reasoning -0.22%.",
       "why_this_fits": "Shrinks 1024 MiB FP16 KV wire payloads to 448 MiB (2.29×) without the reasoning and long-context perplexity spikes measured under K4V4.",
-      "caveat": "Quality evaluated on RTX 2080 Ti (local-v2.1-staging & da38d622); verify on target model.",
+      "caveat": "Quality evaluated on RTX 2080 Ti (local-v2.1-staging & 2e941eaa); verify on target model.",
       "repo": "Boylenet-Labs/turing + fabric",
       "source_kind": "catalog_entry",
       "priority": 87,
@@ -1068,9 +1068,9 @@
         "8056894d8b0b32aa947ff1d03be23e0d3d4351a12019da1af7cd7e9a2a8ed206",
         "da7fc2f6a4013f708c2b0ae26793d1c90d26f015c77a6293851891eb7cec046b"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+        "2e941eaa478056f878f6195f306cb5d74ee7520b",
         "local-v2.1-staging"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
@@ -1086,7 +1086,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json"
     },
     {
       "id": "llamacpp_35331_rpc_fifo",
@@ -1199,7 +1199,7 @@
       "actionable_fix": "Use FA-Turing StaticCache CUDAGraph or FreeToken (patched SMEM) instead of spending weeks porting SageAttention to sm_75.",
       "repo": "Boylenet-Labs/turing",
       "upstream_ref": "eed55af (static Amdahl roofline audit in Boylenet-Labs/turing pub03)",
-      "upstream_url": "https://github.com/Boylenet-Labs/turing/commit/da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "upstream_url": "https://github.com/Boylenet-Labs/turing/commit/2e941eaa478056f878f6195f306cb5d74ee7520b",
       "source_kind": "publication_roofline",
       "priority": 100,
       "match": {
@@ -1216,9 +1216,9 @@
       "all_receipt_sha256": [
         "8b8cdd818f97fc19b4d14f806cb5b4aab19a95b0aeb7ad6774e8fbc6b236ebaf"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Evidence-Verifiable",
       "all_repro_tiers": [
@@ -1261,9 +1261,9 @@
         "159da9a4875774da2cdf3273f4271798b1706bc381b18d137055a3f1d945d4ce",
         "393aed623ee001cab9ce811c6de9ac51b13c0550d5c4f5994da144d0b81ae6db"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1277,7 +1277,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0c_t4_crossover.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0c_t4_crossover.json"
     },
     {
       "id": "nogo_16k_vram_spill_sm75",
@@ -1288,7 +1288,7 @@
       "actionable_fix": "Do not run S=16384 SDPA MATH on a single 11–16 GiB Turing card. Enable FlashAttention / memory-efficient SDPA or cap context length below the spill guard.",
       "repo": "Boylenet-Labs/turing",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_t4_3way.json",
       "source_kind": "catalog_entry",
       "priority": 97,
       "match": {
@@ -1308,9 +1308,9 @@
         "0a313756b46f64c1a862f2b4a320ca8ca12bd93cf0045561c2d0bca5bca48b97",
         "8b8cdd818f97fc19b4d14f806cb5b4aab19a95b0aeb7ad6774e8fbc6b236ebaf"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1324,7 +1324,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p0a_t4_3way.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_t4_3way.json"
     },
     {
       "id": "nogo_vllm_fp8_sm75",
@@ -1335,7 +1335,7 @@
       "actionable_fix": "Stay on FP16 KV (or validated K8V4 codec for transport) on sm_75.",
       "repo": "Boylenet-Labs/turing",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_t4.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_t4.json",
       "source_kind": "catalog_entry",
       "priority": 93,
       "match": {
@@ -1355,9 +1355,9 @@
         "5058ed595807f2d0de7a1281af83c4c784483b111140245f13f721df67e90416",
         "bff6b7a89c86bd5d50a854ab4fa581ac5196df1db4218a643a874a829955c98c"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1372,7 +1372,7 @@
         "N/A",
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_vllm_serve_t4.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_vllm_serve_t4.json"
     },
     {
       "id": "trap_staticcache_cudagraph",
@@ -1383,7 +1383,7 @@
       "actionable_fix": "Pre-allocate StaticCache and capture CUDAGraphs before chasing micro-kernel attention forks on sm_75 decode serving.",
       "repo": "Boylenet-Labs/turing",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json",
       "source_kind": "catalog_entry",
       "priority": 85,
       "match": {
@@ -1402,9 +1402,9 @@
         "3503a90f95f640c6e762f0173ea906102b2fa6a6c284ef45f8eb7abb60164d0b",
         "8ef6531e8145fb9ff7ddcce0cd303e22fa435d9a9ce42f3ee41cccb8394b22b1"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1418,7 +1418,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_fa_turing_serve_2080ti.json"
     },
     {
       "id": "nogo_openvino_40411_npu",
@@ -1568,7 +1568,7 @@
       "actionable_fix": "Benchmark CPU-only first for sparse MoE models on Arrow Lake DDR5.",
       "repo": "Boylenet-Labs/turing",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json",
       "source_kind": "catalog_entry",
       "priority": 82,
       "match": {
@@ -1588,9 +1588,9 @@
       "all_receipt_sha256": [
         "7637c4ce6d606fcdaf670fe930ecc36b424c50e2cc72582572dd81b560d0b3b0"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1605,7 +1605,7 @@
       "all_power_bases": [
         "RAPL_pkg"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_arl_cpu_vs_vulkan.json"
     },
     {
       "id": "nogo_mptcp_close_wait_stall",
@@ -1616,7 +1616,7 @@
       "actionable_fix": "Always set SO_RCVBUF >= 4 MiB on asymmetric USB-C + Ethernet MPTCP sockets (eliminated stalls in 24/24 v2 physical runs) and deploy v2 BTF-verified builds.",
       "repo": "Boylenet-Labs/multipath",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_active_active.json",
       "source_kind": "catalog_entry",
       "priority": 99,
       "match": {
@@ -1635,9 +1635,9 @@
         "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
         "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19"
       ],
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "all_commits": [
-        "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        "212b5cd082d3407d3fab145c5b2c0e117887e131"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1652,7 +1652,7 @@
       "all_power_bases": [
         "N/A"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/physical_usbc_blest_active_active.json"
+      "reference_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_active_active.json"
     },
     {
       "id": "trap_usbc_bugzilla_222348_mtu",
@@ -1680,9 +1680,9 @@
       "all_receipt_sha256": [
         "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388"
       ],
-      "pinned_commit": "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42",
+      "pinned_commit": "e1928276d21489fc5174c347f0bdd0270cc023f8",
       "all_commits": [
-        "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42"
+        "e1928276d21489fc5174c347f0bdd0270cc023f8"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
       "all_repro_tiers": [
@@ -1756,7 +1756,7 @@
       "actionable_fix": "Use K8V4 as the default candidate codec (<= +1.32% ΔPPL across all 4 Fabric v2.1 domains; -0.07% / -0.11% on P1-B WikiText) or FP16 when bandwidth allows.",
       "repo": "Boylenet-Labs/turing + fabric",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json",
       "source_kind": "catalog_entry",
       "priority": 94,
       "match": {
@@ -1786,9 +1786,9 @@
         "8056894d8b0b32aa947ff1d03be23e0d3d4351a12019da1af7cd7e9a2a8ed206",
         "da7fc2f6a4013f708c2b0ae26793d1c90d26f015c77a6293851891eb7cec046b"
       ],
-      "pinned_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+      "pinned_commit": "2e941eaa478056f878f6195f306cb5d74ee7520b",
       "all_commits": [
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+        "2e941eaa478056f878f6195f306cb5d74ee7520b",
         "local-v2.1-staging"
       ],
       "repro_tier": "Partial / Hardware-Dependent",
@@ -1805,7 +1805,7 @@
       "all_power_bases": [
         "NVML"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/da38d6222c5765f6c509d1daa2ede67fd46c9c7e/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json"
+      "reference_url": "https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1b_kv_codec_ppl_2080ti.json"
     },
     {
       "id": "caveat_rapl_not_wall",
@@ -1837,7 +1837,7 @@
       "pinned_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f",
       "all_commits": [
         "31c281e490c632c8ba0216be8ab9b6e07a77e59f",
-        "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+        "2e941eaa478056f878f6195f306cb5d74ee7520b"
       ],
       "repro_tier": "Evidence-Verifiable",
       "all_repro_tiers": [
@@ -1864,7 +1864,7 @@
       "actionable_fix": "Base physical deployment expectations on physical_usbc_blest_v2_fixed.json (4.322 Gbps, 5–6 s windows, n=1/cell).",
       "repo": "Boylenet-Labs/multipath",
       "upstream_ref": "",
-      "upstream_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/netns_asym_v2_receipt.json",
+      "upstream_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/netns_asym_v2_receipt.json",
       "source_kind": "catalog_entry",
       "priority": 74,
       "match": {
@@ -1882,9 +1882,9 @@
         "38d80def574f430ff99c20aed489467320a508f5bb7219e7c81476f75cd011bd",
         "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19"
       ],
-      "pinned_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "pinned_commit": "212b5cd082d3407d3fab145c5b2c0e117887e131",
       "all_commits": [
-        "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+        "212b5cd082d3407d3fab145c5b2c0e117887e131"
       ],
       "repro_tier": "Evidence-Verifiable",
       "all_repro_tiers": [
@@ -1900,7 +1900,7 @@
       "all_power_bases": [
         "N/A"
       ],
-      "reference_url": "https://github.com/Boylenet-Labs/multipath/blob/9191eb05ee91747ef1234a475f3efaf2a2afd009/benchmarks/receipts/netns_asym_v2_receipt.json"
+      "reference_url": "https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/netns_asym_v2_receipt.json"
     }
   ],
   "measured_coverage": {
@@ -2094,7 +2094,7 @@
     "Independently Reproduced count in validated_catalog.json is 0 — all items carry their exact Evidence-Verifiable or Partial / Hardware-Dependent tier.",
     "RAPL_pkg, RAPL_psys, and NVML readings are on-board silicon/board sensors, never external AC wall-outlet meters.",
     "Fabric V2.0 disaggregation arms and MPTCP netns sweeps are tagged SYNTHETIC_TRANSPORT; wait for Fabric V2.1 real-transport crossover receipts.",
-    "Rule 6: Hardware combinations absent from the measured lab corpus report COULD NOT LOOK — Outside Measured Lab Corpus instead of extrapolated estimates."
+    "Evidence-Coverage Policy: Hardware combinations absent from the measured lab corpus report Unmeasured / Not Instrumented — Outside Measured Lab Corpus instead of extrapolated estimates."
   ]
 };
   root.BOYLENET_ADVISOR_DATA = DATA;

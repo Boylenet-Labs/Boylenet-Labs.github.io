@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Boylenet Labs — What Can My Hardware Run? Advisor</title>
   <meta property="og:title" content="Boylenet Labs — Hardware Advisor">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
@@ -48,9 +48,9 @@
   <main class="app-shell">
     <section class="honest-banner" aria-label="Scientific honesty disclosure">
       <div class="banner-copy">
-        <p class="banner-title">Honest Hardware Guidance — Proven Wins, Preserved NO-GO Traps &amp; Rule 6 Coverage Limits</p>
+        <p class="banner-title">Honest Hardware Guidance — Proven Wins, Preserved NO-GO Traps &amp; Evidence Coverage Limits</p>
         <p class="banner-sub">
-          Every recommendation and warning cites a pinned repository commit, receipt SHA-256, and reproducibility tier from <code>validated_catalog.json</code> or pinned <code>Boylenet-Labs/*</code> publications. Combinations outside our lab corpus report <strong>COULD NOT LOOK</strong> — never extrapolated guesses. RAPL/NVML MSRs are never labeled AC wall power.
+          Every recommendation and warning cites a pinned repository commit, receipt SHA-256, and reproducibility tier from <code>validated_catalog.json</code> or pinned <code>Boylenet-Labs/*</code> publications. Combinations outside our lab corpus report <strong>Unmeasured / Not Instrumented</strong> — never extrapolated guesses. RAPL/NVML MSRs are never labeled AC wall power.
         </p>
       </div>
       <div class="banner-badges">
@@ -63,7 +63,7 @@
       <div id="kpi-coverage-card" class="kpi-card kpi-mint">
         <span class="kpi-label">Coverage Verdict</span>
         <strong id="kpi-coverage" class="kpi-value kpi-value-sm">—</strong>
-        <span id="kpi-coverage-sub" class="kpi-sub">Rule 6 lab corpus check</span>
+        <span id="kpi-coverage-sub" class="kpi-sub">Lab corpus coverage check</span>
       </div>
       <div class="kpi-card kpi-mint">
         <span class="kpi-label">Proven Wins</span>
@@ -168,7 +168,7 @@
           <div class="panel-header">
             <div>
               <h2 id="matrix-heading">Lab Corpus Coverage Matrix</h2>
-              <p class="panel-sub">What Boylenet Labs has physically measured versus explicitly left as <code>COULD NOT LOOK</code>.</p>
+              <p class="panel-sub">What Boylenet Labs has physically measured versus explicitly left as <code>Unmeasured / Not Instrumented</code>.</p>
             </div>
           </div>
           <div class="table-wrap">

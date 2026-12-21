@@ -6,7 +6,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
   "schema": "boylenet.dispatch.catalog.v1",
   "version": "0.1.0",
   "disclaimer": "SIMULATION ONLY \u2014 NO PRODUCTION DISPATCH",
-  "honesty_statement": "Every throughput, latency, negative-result, quality, and silicon power figure is pinned verbatim to verified local Boylenet Labs receipts. Unmeasured workload/hardware combinations fail closed to UNKNOWN / UNMEASURED (COULD NOT LOOK). Silicon MSR readings (NVML board / Intel RAPL pkg & psys) are NOT external AC wall-outlet meters; Grid conservative safety factors apply for NEC 80% continuous branch admission.",
+  "honesty_statement": "Every throughput, latency, negative-result, quality, and silicon power figure is pinned verbatim to verified local Boylenet Labs receipts. Unmeasured workload/hardware combinations fail closed to UNKNOWN / UNMEASURED (Not Instrumented). Silicon MSR readings (NVML board / Intel RAPL pkg & psys) are NOT external AC wall-outlet meters; Grid conservative safety factors apply for NEC 80% continuous branch admission.",
   "grid_policy": {
     "nec_continuous_fraction": 0.8,
     "warn_fraction_of_nec_limit": 0.9,
@@ -132,7 +132,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "source": "wave2_research/broadwell_onednn347/broadwell_onednn347_consolidated.json",
       "sha256": "998091e46c515e9b8ffb3e00eb60e604c88a0d9d4d73a50b5d13c12c9fbe60dd",
       "status_tag": "MEASURED",
-      "power_basis": "COULD NOT LOOK (not instrumented in receipt)",
+      "power_basis": "Unmeasured / Not Instrumented (not instrumented in receipt)",
       "note": "Xeon E5-2690 v4 8T AVX2 oneDNN#347 ic8192 (mb64ic8192oc4096, 1500ms steady-state): 58.6377 ms -> 12.2375 ms (4.7916x, 353.17 GFLOPS, 81.72 calls/s). No power sensor in receipt."
     },
     "sageattention_sm75_nogo": {
@@ -140,7 +140,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "sha256": "fb3ddef6d3aeb537e5bad3f6fe494ad9795b8939a369e8ae78999ebb30b4f55e",
       "status_tag": "NEGATIVE_RESULT",
       "power_basis": "N/A",
-      "note": "Static Amdahl roofline audit of thu-ml/SageAttention@eed55af (INT8 QK + FP16 PV) on sm_75 caps at 1.29x kernel / 1.05x-1.14x LLM prefill; COULD NOT LOOK (no port built). VERDICT: NO-GO."
+      "note": "Static Amdahl roofline audit of thu-ml/SageAttention@eed55af (INT8 QK + FP16 PV) on sm_75 caps at 1.29x kernel / 1.05x-1.14x LLM prefill; Unmeasured / Not Instrumented (no port built). VERDICT: NO-GO."
     },
     "vllm_47549_t4": {
       "source": "boylenet-turing/benchmarks/receipts/vllm_47549_t4_receipt.json",
@@ -159,7 +159,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "vram_gib": 14.7413,
       "free_vram_guard_mib": 11638.2,
       "power_provenance": "nvml_board_w",
-      "power_basis_label": "NVML board sensor (1.25x Grid factor; NOT AC wall meter)",
+      "power_basis_label": "NVML board sensor (1.25x modeled provisional PSU multiplier; NOT calibrated AC wall meter)",
       "idle_power_w": 10.98,
       "avg_power_w": 58.73,
       "peak_power_w": 64.77,
@@ -248,7 +248,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "vram_gib": 10.9996,
       "free_vram_guard_mib": 6745.0,
       "power_provenance": "nvml_board_w",
-      "power_basis_label": "NVML board sensor (1.25x Grid factor; NOT AC wall meter)",
+      "power_basis_label": "NVML board sensor (1.25x modeled provisional PSU multiplier; NOT calibrated AC wall meter)",
       "idle_power_w": 20.24,
       "avg_power_w": 215.72,
       "peak_power_w": 270.69,
@@ -333,7 +333,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "vram_gib": null,
       "free_vram_guard_mib": null,
       "power_provenance": "rapl_psys_w",
-      "power_basis_label": "Intel RAPL psys MSR (1.15x Grid factor; NOT AC wall meter)",
+      "power_basis_label": "Intel RAPL psys MSR (1.15x modeled provisional PSU multiplier; NOT calibrated AC wall meter)",
       "idle_power_w": 34.46,
       "avg_power_w": 44.14,
       "peak_power_w": 44.14,
@@ -361,7 +361,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "vram_gib": 22.6,
       "free_vram_guard_mib": 20787.2,
       "power_provenance": "rapl_psys_w",
-      "power_basis_label": "Combined 3-node Intel RAPL psys MSR (1.15x Grid factor; NOT AC wall meter)",
+      "power_basis_label": "Combined 3-node Intel RAPL psys MSR (1.15x modeled provisional PSU multiplier; NOT calibrated AC wall meter)",
       "idle_power_w": 95.22,
       "avg_power_w": 313.65,
       "peak_power_w": 313.65,
@@ -392,12 +392,12 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "vram_gib": null,
       "free_vram_guard_mib": null,
       "power_provenance": "unmeasured",
-      "power_basis_label": "COULD NOT LOOK (no RAPL/IPMI/wall meter in receipt)",
+      "power_basis_label": "Unmeasured / Not Instrumented (no RAPL/IPMI/wall meter in receipt)",
       "idle_power_w": null,
       "avg_power_w": null,
       "peak_power_w": null,
       "peak_temp_c": null,
-      "thermal_note": "No thermal or power sensor recorded in broadwell_onednn347_consolidated.json (COULD NOT LOOK).",
+      "thermal_note": "No thermal or power sensor recorded in broadwell_onednn347_consolidated.json (Unmeasured / Not Instrumented).",
       "primary_receipt_id": "broadwell_onednn347",
       "power_receipt_id": "broadwell_onednn347",
       "sdpa_math_spill_min_s": null,
@@ -423,7 +423,7 @@ globalThis.BOYLENET_DISPATCH_CATALOG = {
       "receipt_ids": [
         "sageattention_sm75_nogo"
       ],
-      "summary": "SageAttention INT8-QK/FP16-PV on sm_75 caps at 1.29x kernel / 1.05x-1.14x LLM prefill (Amdahl ceiling; no port built \u2014 COULD NOT LOOK)."
+      "summary": "SageAttention INT8-QK/FP16-PV on sm_75 caps at 1.29x kernel / 1.05x-1.14x LLM prefill (Amdahl ceiling; no port built \u2014 Unmeasured / Not Instrumented)."
     },
     {
       "id": "REGRESSION_EXLLAMAV3_GT_M128",

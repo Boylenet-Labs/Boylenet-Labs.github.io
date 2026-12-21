@@ -277,7 +277,7 @@
       "title": "vmware/govmomi#4235 \u2014 govc: support attaching existing RDM mapping VMDK in vm.rdm.attach",
       "summary": "Fixes #3577 \u2014 adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.",
       "href": "https://github.com/vmware/govmomi/pull/4235",
-      "badge": "Open PR (Wave 3)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "vmware/govmomi pr"
     },
@@ -317,7 +317,7 @@
       "title": "multipath-tcp/mptcpd#342 \u2014 network_monitor: prefer IFA_LOCAL over IFA_ADDRESS",
       "summary": "Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.",
       "href": "https://github.com/multipath-tcp/mptcpd/pull/342",
-      "badge": "Open PR (Wave 3)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "multipath-tcp/mptcpd pr"
     },
@@ -327,7 +327,7 @@
       "title": "multipath-tcp/mptcpd#343 \u2014 netmon: emit delete_address before link removal",
       "summary": "Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.",
       "href": "https://github.com/multipath-tcp/mptcpd/pull/343",
-      "badge": "Open PR (Wave 3)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "multipath-tcp/mptcpd pr"
     },
@@ -347,7 +347,7 @@
       "title": "uxlfoundation/oneDNN#6900 \u2014 ze: detect interop command list ordering and fail closed to out-of-order",
       "summary": "Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).",
       "href": "https://github.com/uxlfoundation/oneDNN/pull/6900",
-      "badge": "Open PR (Wave 2)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "uxlfoundation/oneDNN pr"
     },
@@ -357,7 +357,7 @@
       "title": "ggml-org/llama.cpp#35331 \u2014 rpc : cut subgraph boundary recursion and use lockstep FIFO cache",
       "summary": "Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9\u00d7\u2013140.7\u00d7 serialized RPC tensor traffic reduction).",
       "href": "https://github.com/ggml-org/llama.cpp/pull/35331",
-      "badge": "Open PR (Wave 2)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "ggml-org/llama.cpp pr"
     },
@@ -367,7 +367,7 @@
       "title": "herumi/xbyak#282 \u2014 xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs",
       "summary": "Fixes Xbyak::util::Cpu::setCacheHierarchy() coresSharingDataCache_ misreporting on Intel Arrow Lake-S (Core Ultra 5 235T, CPUID 0x000C0662).",
       "href": "https://github.com/herumi/xbyak/pull/282",
-      "badge": "Open PR (Wave 2)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "herumi/xbyak pr"
     },
@@ -377,7 +377,7 @@
       "title": "turboderp-org/exllamav3#824 \u2014 Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard",
       "summary": "72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) & Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config<64,true>.",
       "href": "https://github.com/turboderp-org/exllamav3/pull/824",
-      "badge": "Open PR (Wave 2)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "turboderp-org/exllamav3 pr"
     },
@@ -387,7 +387,7 @@
       "title": "FRRouting/frr#24995 \u2014 bfdd: stop periodic TX when RemoteMinRxInterval is zero",
       "summary": "RFC 5880 \u00a76.8.1 TX suppression restored; 9/13 RED \u2192 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).",
       "href": "https://github.com/FRRouting/frr/pull/24995",
-      "badge": "Open PR (Wave 1)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "FRRouting/frr pr"
     },
@@ -397,7 +397,7 @@
       "title": "tracel-ai/cubecl#2570 \u2014 fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen",
       "summary": "142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).",
       "href": "https://github.com/tracel-ai/cubecl/pull/2570",
-      "badge": "Open PR (Wave 1)",
+      "badge": "Open PR",
       "featured": false,
       "keywords": "tracel-ai/cubecl pr"
     },

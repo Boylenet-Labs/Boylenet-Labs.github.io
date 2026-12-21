@@ -9,7 +9,7 @@
   var AXES = ["gpus", "cpus", "interconnects", "goals"];
   var HW_AXES = ["gpus", "cpus", "interconnects"];
   var SEVERITY_RANK = { "NO-GO": 0, "TRAP": 1, "CAVEAT": 2 };
-  var COULD_NOT_LOOK_LABEL = "COULD NOT LOOK \u2014 Outside Measured Lab Corpus";
+  var COULD_NOT_LOOK_LABEL = "Unmeasured / Not Instrumented \u2014 Outside Measured Lab Corpus";
 
   function asciiCompare(a, b) {
     if (a < b) return -1;
@@ -544,7 +544,7 @@
           el(
             "span",
             row.status === "MEASURED" ? "pill pill-mint" : "pill pill-danger",
-            row.status === "COULD_NOT_LOOK" ? "COULD NOT LOOK" : row.status
+            row.status === "COULD_NOT_LOOK" ? "Unmeasured / Not Instrumented" : row.status
           )
         );
         tr.appendChild(stTd);
@@ -645,7 +645,7 @@
         pill.textContent = "PARTIAL";
       } else if (res.coverage_verdict === "COULD_NOT_LOOK") {
         pill.className = "pill pill-danger";
-        pill.textContent = "COULD NOT LOOK";
+        pill.textContent = "Unmeasured / Not Instrumented";
       } else {
         pill.className = "pill pill-purple";
         pill.textContent = "AWAITING INPUT";
@@ -697,7 +697,7 @@
           String(res.summary.unmeasured_pair_count) + " unmeasured pair(s)";
       } else if (res.coverage_verdict === "COULD_NOT_LOOK") {
         kpiCovCard.className = "kpi-card kpi-danger";
-        kpiCov.textContent = "COULD NOT LOOK";
+        kpiCov.textContent = "Unmeasured / Not Instrumented";
         kpiCovSub.textContent = "Outside lab corpus";
       } else {
         kpiCovCard.className = "kpi-card kpi-purple";

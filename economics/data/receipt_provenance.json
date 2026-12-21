@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Boylenet Labs Pinned Receipt Provenance — Hardware Economics Calculator",
-  "honesty_statement": "Measured silicon telemetry (NVML board sensors / Intel RAPL pkg & psys MSRs) is strictly separated from AC wall-outlet power assumptions and user-editable economic inputs. Uninstrumented receipts are explicitly marked COULD NOT LOOK.",
+  "honesty_statement": "Measured silicon telemetry (NVML board sensors / Intel RAPL pkg & psys MSRs) is strictly separated from AC wall-outlet power assumptions and user-editable economic inputs. Uninstrumented receipts are explicitly marked Unmeasured / Not Instrumented.",
   "receipts": [
     {
       "id": "t4_fa_turing",
@@ -167,7 +167,7 @@
         "base_calls_per_s": 17.053875066723285,
         "pr347_calls_per_s": 81.71603677221655
       },
-      "power_basis": "COULD NOT LOOK (not instrumented in receipt — user-editable chassis TDP assumption only)",
+      "power_basis": "Unmeasured / Not Instrumented (not instrumented in receipt — user-editable chassis TDP assumption only)",
       "caveat": "No RAPL, IPMI, or wall-meter telemetry exists in this receipt. Absolute $/1M and J/op depend entirely on the user-editable chassis wattage assumption; only the 4.79x latency speedup ratio is measured. DRAFT ONLY upstream note."
     }
   ]

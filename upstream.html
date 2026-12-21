@@ -56,10 +56,10 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Upstream Contributions Tracker</h1>
-      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-20T22:05:00Z</code>): <strong>9</strong> submitted external PRs, <strong>0</strong> merged external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
+      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-20T22:05:00Z</code>): <strong>9</strong> open external PRs, <strong>0</strong> merged external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
         <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (29)</button>
-        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Submitted (18)</button>
+        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Open / Posted (18)</button>
         <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (2)</button>
         <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (9)</button>
       </div>
@@ -67,109 +67,109 @@
     <section class="section"><div class="container">
       <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Status</th><th scope="col">Repository / Item</th><th scope="col">Type</th><th scope="col">Summary &amp; Evidence</th></tr></thead><tbody>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer">vmware/govmomi#4235 ↗</a></td>
-                <td>Open PR (Wave 3)</td>
+                <td>Open PR</td>
                 <td><strong>govc: support attaching existing RDM mapping VMDK in vm.rdm.attach</strong><br><span class="row-sub">Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788" target="_blank" rel="noopener noreferrer">vllm-project/vllm#55380 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Independent dual-Turing (SM75) FP16 + FP8 KV-cache validation</strong><br><span class="row-sub">Tested with flashinfer-python==0.7.7 across dual Turing (sm_75) GPUs.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055" target="_blank" rel="noopener noreferrer">vllm-project/vllm#43577 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Status verification against current main (stale prevention)</strong><br><span class="row-sub">Verified PR status against current vLLM main (dd32042a) to keep fix active.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">qdrant/qdrant#11838 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</strong><br><span class="row-sub">Identified inter-workgroup buffer barrier gap at run_insert_vector.comp:117 alongside the PR&#x27;s existing barrier race analysis.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#342 ↗</a></td>
-                <td>Open PR (Wave 3)</td>
+                <td>Open PR</td>
                 <td><strong>network_monitor: prefer IFA_LOCAL over IFA_ADDRESS</strong><br><span class="row-sub">Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#343 ↗</a></td>
-                <td>Open PR (Wave 3)</td>
+                <td>Open PR</td>
                 <td><strong>netmon: emit delete_address before link removal</strong><br><span class="row-sub">Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Issue Open</span></td>
                 <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#41354 ↗</a></td>
                 <td>Open Issue (Reproducer)</td>
                 <td><strong>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</strong><br><span class="row-sub">Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504).</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">uxlfoundation/oneDNN#6900 ↗</a></td>
-                <td>Open PR (Wave 2)</td>
+                <td>Open PR</td>
                 <td><strong>ze: detect interop command list ordering and fail closed to out-of-order</strong><br><span class="row-sub">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer">ggml-org/llama.cpp#35331 ↗</a></td>
-                <td>Open PR (Wave 2)</td>
+                <td>Open PR</td>
                 <td><strong>rpc : cut subgraph boundary recursion and use lockstep FIFO cache</strong><br><span class="row-sub">Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer">herumi/xbyak#282 ↗</a></td>
-                <td>Open PR (Wave 2)</td>
+                <td>Open PR</td>
                 <td><strong>xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs</strong><br><span class="row-sub">Fixes Xbyak::util::Cpu::setCacheHierarchy() coresSharingDataCache_ misreporting on Intel Arrow Lake-S (Core Ultra 5 235T, CPUID 0x000C0662).</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">turboderp-org/exllamav3#824 ↗</a></td>
-                <td>Open PR (Wave 2)</td>
+                <td>Open PR</td>
                 <td><strong>Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard</strong><br><span class="row-sub">72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) &amp; Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config&lt;64,true&gt;.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer">FRRouting/frr#24995 ↗</a></td>
-                <td>Open PR (Wave 1)</td>
+                <td>Open PR</td>
                 <td><strong>bfdd: stop periodic TX when RemoteMinRxInterval is zero</strong><br><span class="row-sub">RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer">tracel-ai/cubecl#2570 ↗</a></td>
-                <td>Open PR (Wave 1)</td>
+                <td>Open PR</td>
                 <td><strong>fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</strong><br><span class="row-sub">142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#779 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Arrow Lake-S Mesa Vulkan 1.4 matrix &amp; pNext/ABI findings</strong><br><span class="row-sub">8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; patches offered cleanly to maintainer first.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">influxdata/telegraf#19954 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Redfish ThermalSubsystem / PowerSubsystem fallback evidence</strong><br><span class="row-sub">Sanitized Redfish fixtures, fallback analysis, and go test -race PASS.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#40411 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Linux Arrow Lake-S NPU 3720 compiler 524293 repro &amp; odd(b) law</strong><br><span class="row-sub">Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">openvinotoolkit/oneDNN#347 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Skylake-SP 2.59× forced AVX2, ARL E/P-core 2.08×/2.38× &amp; CPUID 0x4.0</strong><br><span class="row-sub">Zero AVX-512 regression verified on Skylake-SP; Xbyak CPUID 0x4.0 L1d discovery note.</span></td>
               </tr>
               <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Submitted (Awaiting Maintainer Review)</span></td>
+                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/restic/restic/issues/4371#issuecomment-7892081303" target="_blank" rel="noopener noreferrer">restic/restic#4371 ↗</a></td>
                 <td>Technical Comment</td>
                 <td><strong>Empirical 16–512 MiB pack-size sweep with warm-cache caveat</strong><br><span class="row-sub">3.0× fewer packs, 1.99 GiB peak temp, +26% volume / +44% time prune cost disclosed.</span></td>

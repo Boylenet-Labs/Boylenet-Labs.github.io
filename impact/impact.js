@@ -175,7 +175,7 @@
       k.unique_upstream_projects + " projects (oneDNN under 2 org slugs)"
     );
     setText("kpi-org-repos", k.published_org_repos);
-    setText("kpi-board-papers", k.opus_board_papers + " Opus BOARD papers");
+    setText("kpi-board-papers", k.audited_preprints + " audited preprints");
     setText("kpi-benchmarks", k.validated_benchmark_entries);
     setText("kpi-datasets", k.source_datasets + " source datasets");
     setText("kpi-opsec-findings", k.opsec_findings);

@@ -269,7 +269,7 @@
       throughput_per_s: 1000.0 / 12.2375,
       baseline_throughput_per_s: 1000.0 / 58.6377,
       power_instrumented: false,
-      power_basis_short: "COULD NOT LOOK (not instrumented in receipt — chassis TDP assumption only)",
+      power_basis_short: "Unmeasured / Not Instrumented (not instrumented in receipt — chassis TDP assumption only)",
       power_modes: {
         tdp_assumption_1sock: {
           label: "Assumed 1-Socket Active TDP (135 W — NOT MEASURED)",
@@ -290,7 +290,7 @@
       active_silicon_w: 135.0,
       idle_silicon_w: 45.0,
       idle_measured: false,
-      idle_source_note: "COULD NOT LOOK — uninstrumented user-editable assumption only",
+      idle_source_note: "Unmeasured / Not Instrumented — user-editable assumption only",
       rated_tdp_w: 135.0,
       host_overhead_w: 100.0,
       psu_efficiency: 0.88,
@@ -304,7 +304,7 @@
       receipt_file: "wave2_research/broadwell_onednn347/broadwell_onednn347_consolidated.json",
       receipt_sha256: "998091e46c515e9b8ffb3e00eb60e604c88a0d9d4d73a50b5d13c12c9fbe60dd",
       context_note:
-        "Measured 1500 ms steady-state latency: PR#347 12.2375 ms (81.72 calls/s, 353.17 GFLOPS) vs base 58.6377 ms (17.05 calls/s, 73.33 GFLOPS) = 4.7916x speedup. Power: COULD NOT LOOK (no RAPL/IPMI/wall meter in receipt).",
+        "Measured 1500 ms steady-state latency: PR#347 12.2375 ms (81.72 calls/s, 353.17 GFLOPS) vs base 58.6377 ms (17.05 calls/s, 73.33 GFLOPS) = 4.7916x speedup. Power: Unmeasured / Not Instrumented (no RAPL/IPMI/wall meter in receipt).",
       secondary_workload_note:
         "Warning: E5-2690 v4 power is NOT measured in the receipt. Only the 4.7916x latency speedup is receipt-grounded; absolute $/1M and J/op depend entirely on your editable chassis TDP assumption.",
     },
@@ -360,7 +360,7 @@
       preset_id: "broadwell_onednn347",
       label: "Broadwell E5-2690 v4",
       file: "wave2_research/broadwell_onednn347/broadwell_onednn347_consolidated.json",
-      basis: "COULD NOT LOOK (uninstrumented)",
+      basis: "Unmeasured / Not Instrumented (uninstrumented)",
       sha256: "998091e46c515e9b8ffb3e00eb60e604c88a0d9d4d73a50b5d13c12c9fbe60dd",
       figures: "12.2375 vs 58.6377 ms (4.7916x speedup, 353.17 vs 73.33 GFLOPS) · power NOT measured",
       warn: true,
@@ -1153,7 +1153,7 @@
     // Banner & Context
     el("power-basis-pill").textContent = preset.power_instrumented
       ? preset.power_basis_short.replace(" (NOT AC wall meter)", "")
-      : "POWER: COULD NOT LOOK";
+      : "POWER: UNMEASURED / NOT INSTRUMENTED";
     el("power-basis-pill").setAttribute(
       "class",
       preset.power_instrumented ? "pill pill-accent" : "pill pill-orange"
@@ -1196,7 +1196,7 @@
     const meterNote = el("meter-status-note");
     if (!preset.power_instrumented) {
       meterNote.textContent =
-        "COULD NOT LOOK — no RAPL/IPMI/wall telemetry in receipt. Values above are user-editable TDP assumptions ONLY.";
+        "Unmeasured / Not Instrumented — no RAPL/IPMI/wall telemetry in receipt. Values above are user-editable TDP assumptions ONLY.";
       meterNote.setAttribute("class", "meter-note uninstrumented");
       el("active-w-label").textContent = "Assumed TDP (W)";
       el("idle-w-label").textContent = "Assumed Idle (W)";
