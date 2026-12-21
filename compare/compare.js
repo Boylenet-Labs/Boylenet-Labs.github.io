@@ -790,8 +790,8 @@
       let statusTxt = row.classification.toUpperCase();
       if (row.synthetic) statusTxt += " `[SYNTHETIC]`";
       const shaDisp = row.receipt_sha256 ? `\`${row.receipt_sha256.slice(0, 16)}…\`` : "`N/A`";
-      const safeTitle = row.title.replace(/\|/g, "\\|");
-      const safeCfg = row.hardware_software_config.replace(/\|/g, "\\|");
+      const safeTitle = row.title.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+      const safeCfg = row.hardware_software_config.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
       lines.push(
         `| ${safeTitle} [^${n}] | ${statusTxt} | \`${row.value_display}\` | ${row.delta_display} | ${row.power_label} | ${safeCfg} | ${shaDisp} |`
       );
