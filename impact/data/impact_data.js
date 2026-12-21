@@ -31,38 +31,38 @@ window.BOYLENET_IMPACT_DATA = {
   ],
   "domain_breakdown": [
     {
-      "comments": 3,
       "domain": "Intel / OpenVINO",
-      "issues": 1,
       "prs": 2,
+      "issues": 1,
+      "comments": 3,
       "total": 6
     },
     {
-      "comments": 1,
       "domain": "GPU/CUDA",
-      "issues": 0,
       "prs": 2,
+      "issues": 0,
+      "comments": 1,
       "total": 3
     },
     {
-      "comments": 2,
       "domain": "Distributed Inference",
-      "issues": 0,
       "prs": 1,
-      "total": 3
-    },
-    {
-      "comments": 0,
-      "domain": "Linux Kernel & Networking",
       "issues": 0,
-      "prs": 3,
-      "total": 3
-    },
-    {
       "comments": 2,
-      "domain": "Observability & Virtualization",
+      "total": 3
+    },
+    {
+      "domain": "Linux Kernel & Networking",
+      "prs": 5,
       "issues": 0,
+      "comments": 0,
+      "total": 5
+    },
+    {
+      "domain": "Observability & Virtualization",
       "prs": 1,
+      "issues": 0,
+      "comments": 2,
       "total": 3
     }
   ],
@@ -74,6 +74,38 @@ window.BOYLENET_IMPACT_DATA = {
     "Observability & Virtualization"
   ],
   "external_contributions": [
+    {
+      "domain": "Linux Kernel & Networking",
+      "evidence": "Merged to open-mpi/hwloc master on 2026-12-21T16:15:51Z at commit c5a2f5a8 (fullmask 0xff for HWLOC_MEMBIND_MIGRATE).",
+      "ext_repo": "open-mpi/hwloc",
+      "item_class": "pr",
+      "kind": "Merged PR",
+      "merge_commit": "c5a2f5a816ecfdee44fff7e28321d275252a0bcb",
+      "merged_at": "2026-12-21T16:15:51Z",
+      "repo": "open-mpi/hwloc#887",
+      "scope": "external",
+      "state": "merged",
+      "state_label": "Merged Upstream (2026-12-21T16:15Z)",
+      "title": "linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE",
+      "upstream_state": "merged",
+      "url": "https://github.com/open-mpi/hwloc/pull/887"
+    },
+    {
+      "domain": "Linux Kernel & Networking",
+      "evidence": "Merged to open-mpi/hwloc master on 2026-12-21T16:15:21Z at commit a4b01ddb (hwloc_flsl() rounding for AMD >=0x17 L3 nbapics_sharing).",
+      "ext_repo": "open-mpi/hwloc",
+      "item_class": "pr",
+      "kind": "Merged PR",
+      "merge_commit": "a4b01ddb50654f2a3de228547046352789465e36",
+      "merged_at": "2026-12-21T16:15:21Z",
+      "repo": "open-mpi/hwloc#888",
+      "scope": "external",
+      "state": "merged",
+      "state_label": "Merged Upstream (2026-12-21T16:15Z)",
+      "title": "x86: use hwloc_flsl() to round up AMD >=0x17 L3 nbapics_sharing",
+      "upstream_state": "merged",
+      "url": "https://github.com/open-mpi/hwloc/pull/888"
+    },
     {
       "domain": "Observability & Virtualization",
       "evidence": "Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.",
@@ -331,9 +363,9 @@ window.BOYLENET_IMPACT_DATA = {
     "binary_gib_entries_checked": 213,
     "external_comments": 8,
     "external_issues": 1,
-    "external_prs_merged": 0,
+    "external_prs_merged": 2,
     "external_prs_submitted": 9,
-    "external_total": 18,
+    "external_total": 20,
     "independently_reproduced": 0,
     "local_pending_total": 2,
     "opsec_findings": 0,
@@ -347,7 +379,7 @@ window.BOYLENET_IMPACT_DATA = {
     "unique_upstream_projects": 14,
     "validated_benchmark_entries": 590
   },
-  "last_synced_utc": "2026-12-20T22:05:00Z",
+  "last_synced_utc": "2026-12-21T16:15:51Z",
   "non_external_contributions": [
     {
       "domain": "Distributed Inference",
@@ -735,7 +767,7 @@ window.BOYLENET_IMPACT_DATA = {
   "schema": "boylenet.labs.impact_timeline.v1",
   "source_provenance": {
     "contributions_catalog_file": "data/contributions_catalog.json",
-    "contributions_catalog_sha256": "d40e5bef326b0337a73761b411974516e5fbf150962434dda57e2f5123277657",
+    "contributions_catalog_sha256": "49e07150d6595e8238320636adb8b875271dd202b8911b1e1c14de6c85d9c0b1",
     "validated_catalog_file": "data/validated_catalog.json",
     "validated_catalog_sha256": "ecef4c9b32e2f966d06d875e7d6a6d88cd6108cd57e4922cac078fc3c2931c55",
     "zero_fabricated_metrics": true
@@ -967,17 +999,17 @@ window.BOYLENET_IMPACT_DATA = {
       "url": "https://github.com/Boylenet-Labs/bench"
     },
     {
-      "caveat": "Honest status: 0 external PRs merged so far — all 18 await maintainer review. Internal org merges (9) and local verified drafts (2) are tracked separately.",
-      "headline_metric": "9 PRs · 1 Issue · 8 Comments · 0 Merged External",
+      "caveat": "Honest status: 2 external PRs merged upstream (open-mpi/hwloc#887 at c5a2f5a8, open-mpi/hwloc#888 at a4b01ddb on 2026-12-21T16:15Z); 9 open PRs, 1 issue, and 8 comments await maintainer review. Internal org merges (9) and local verified drafts (2) remain tracked separately.",
+      "headline_metric": "2 Merged · 9 Open PRs · 1 Issue · 8 Comments",
       "id": "ms-upstream-wave3",
       "outcome": "release",
       "outcome_label": "OPEN SOURCE",
       "phase": "Phase IV · Open Science",
-      "pinned_ref": "2026-12-20T22:05:00Z",
+      "pinned_ref": "2026-12-21T16:15:51Z",
       "ref_label": "Boylenet-Labs/publications",
       "stage": "2026-12-20 · External Contributions",
-      "summary": "Published 3 independently audited engineering articles with SHA256SUMS bundles and opened 18 live external contributions across 15 GitHub repo slugs (FRR, CubeCL, ExLlamaV3, llama.cpp, oneDNN, xbyak, OpenVINO, mptcpd, govmomi, vLLM, Qdrant, hwloc, Telegraf, restic).",
-      "title": "3 Independently Audited Preprints & 18 Live External Upstream Contributions",
+      "summary": "Published 3 independently audited engineering articles with SHA256SUMS bundles and tracked 20 live external contributions across 15 GitHub repo slugs — including 2 merged PRs in open-mpi/hwloc (#887, #888) alongside FRR, CubeCL, ExLlamaV3, llama.cpp, oneDNN, xbyak, OpenVINO, mptcpd, govmomi, vLLM, Qdrant, Telegraf, and restic.",
+      "title": "3 Independently Audited Preprints & 20 Live External Upstream Contributions (2 Merged)",
       "track": "Verification & Open Source",
       "url": "https://github.com/Boylenet-Labs/publications"
     }

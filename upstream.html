@@ -56,9 +56,10 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Upstream Contributions Tracker</h1>
-      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-20T22:05:00Z</code>): <strong>9</strong> open external PRs, <strong>0</strong> merged external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
+      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-21T16:15:51Z</code>): <strong>2</strong> merged external PRs (<code>hwloc#887</code>, <code>#888</code>), <strong>9</strong> open external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
-        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (29)</button>
+        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (31)</button>
+        <button class="filter-pill" type="button" data-state="merged" aria-pressed="false">Merged Upstream (2)</button>
         <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Open / Posted (18)</button>
         <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (2)</button>
         <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (9)</button>
@@ -66,6 +67,18 @@
     </div></section>
     <section class="section"><div class="container">
       <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Status</th><th scope="col">Repository / Item</th><th scope="col">Type</th><th scope="col">Summary &amp; Evidence</th></tr></thead><tbody>
+              <tr data-up-state="merged">
+                <td><span class="tag tag-accent">Merged Upstream (2026-12-21T16:15Z)</span></td>
+                <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/887" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#887 ↗</a></td>
+                <td>Merged PR</td>
+                <td><strong>linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE</strong><br><span class="row-sub">Merged to open-mpi/hwloc master on 2026-12-21T16:15:51Z at commit c5a2f5a8 (fullmask 0xff for HWLOC_MEMBIND_MIGRATE).</span></td>
+              </tr>
+              <tr data-up-state="merged">
+                <td><span class="tag tag-accent">Merged Upstream (2026-12-21T16:15Z)</span></td>
+                <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/888" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#888 ↗</a></td>
+                <td>Merged PR</td>
+                <td><strong>x86: use hwloc_flsl() to round up AMD &gt;=0x17 L3 nbapics_sharing</strong><br><span class="row-sub">Merged to open-mpi/hwloc master on 2026-12-21T16:15:21Z at commit a4b01ddb (hwloc_flsl() rounding for AMD &gt;=0x17 L3 nbapics_sharing).</span></td>
+              </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
                 <td class="mono-cell"><a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer">vmware/govmomi#4235 ↗</a></td>

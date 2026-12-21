@@ -216,9 +216,8 @@
           "Strict Purist 12/22 leaderboard untouched (modified=" + String(purist.primary_leaderboard_modified) +
             "): H4B T5 NPU+Arc stays EXPLORATION and excluded from primary scoring.",
           "USB-C 10-node ring confirmation preserves QUALIFIED_OR_NOT_SUPPORTED (all_aa_passed=False); Passive-T4 Node A 2-node nested RMSE (4.98 °C) exceeds preregistered 3.5 °C target.",
-          "Local-only staging pack: push_performed=" + String(manifest.push_performed) +
-            ", deploy_performed=" + String(manifest.deploy_performed) +
-            ", active_sha256_drift_count=" + String(manifest.active_sha256_drift_count) +
+          "Synchronized research bundle: active_sha256_drift_count=" +
+            String(manifest.active_sha256_drift_count) +
             ", superseded_sha256_drift_count=" + String(manifest.superseded_sha256_drift_count) + "."
         ];
         items.forEach(function (txt) { discUl.appendChild(el("li", "", txt)); });
