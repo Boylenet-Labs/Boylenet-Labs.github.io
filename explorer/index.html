@@ -9,6 +9,7 @@
   <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
   <link rel="stylesheet" href="explorer.css">
   <link rel="stylesheet" href="../assets/evidence-drawer.css">
+  <link rel="stylesheet" href="../orchestra_v25.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/explorer/">
@@ -73,10 +74,25 @@
       <span id="load-error-detail">Serve this directory over HTTP to view live interactive benchmarks.</span>
     </section>
 
+    <div class="source-tabs" role="tablist" aria-label="Benchmark catalog source">
+      <div class="source-tabs-group">
+        <button id="tab-src-baseline" class="source-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="baseline-explorer-panel">
+          <span>Baseline Catalog</span>
+          <span class="source-tab-count" id="tab-baseline-count">590</span>
+        </button>
+        <button id="tab-src-orchestra" class="source-tab" type="button" role="tab" aria-selected="false" aria-controls="orch-explorer-panel">
+          <span>Orchestra Campaign Supplement</span>
+          <span class="source-tab-count" id="tab-orch-count">…</span>
+        </button>
+      </div>
+      <span class="pill-muted" id="src-total-pill">590 baseline + Orchestra supplement</span>
+    </div>
+
+    <div id="baseline-explorer-panel" role="tabpanel" aria-labelledby="tab-src-baseline">
     <section class="quick-bar" aria-label="Search and hardware quick filters">
       <div class="search-row">
         <label class="sr-only" for="filter-search">Search benchmarks</label>
-        <input id="filter-search" class="search-input" type="search" placeholder="Search title, codec, caveats, or source (e.g. triad, 709.51, k8v4, oneDNN)..." autocomplete="off">
+        <input id="filter-search" class="search-input" type="search" placeholder="Search results, codecs, or sources..." autocomplete="off">
         <label class="group-select-wrap" for="filter-group">
           <span class="group-label">Compatible group</span>
           <select id="filter-group" aria-label="Compatible benchmark group"></select>
@@ -262,6 +278,111 @@
         <button id="page-next" class="btn btn-ghost" type="button">Next →</button>
       </div>
     </section>
+    </div>
+
+    <section id="orch-explorer-panel" role="tabpanel" aria-labelledby="tab-src-orchestra" hidden>
+      <div class="orch-disclosure-box">
+        <h3>Separate Supplement — Zero Mixing With Baseline Charts</h3>
+        <ul class="orch-disclosure-list">
+          <li>Orchestra 2026 campaign entries are browsed independently from the 590-entry baseline catalog so comparable-workload chart groups remain strictly homogeneous.</li>
+          <li id="orch-exp-manifest-note">Loading Orchestra campaign supplement…</li>
+        </ul>
+      </div>
+
+      <div class="orch-kpi-strip" aria-label="Orchestra supplement summary counts">
+        <div class="orch-kpi-card">
+          <span class="orch-kpi-label">Supplement Total</span>
+          <strong class="orch-kpi-value" id="orch-exp-total">0</strong>
+          <span class="orch-kpi-sub" id="orch-exp-schema">orchestra supplement</span>
+        </div>
+        <div class="orch-kpi-card">
+          <span class="orch-kpi-label">Live Measured</span>
+          <strong class="orch-kpi-value" id="orch-exp-live">0</strong>
+          <span class="orch-kpi-sub">real hardware / logs</span>
+        </div>
+        <div class="orch-kpi-card is-purple">
+          <span class="orch-kpi-label">Confirmation</span>
+          <strong class="orch-kpi-value" id="orch-exp-confirm">0</strong>
+          <span class="orch-kpi-sub" id="orch-exp-explore-sub">0 exploration</span>
+        </div>
+        <div class="orch-kpi-card is-amber">
+          <span class="orch-kpi-label">Model / Roofline</span>
+          <strong class="orch-kpi-value" id="orch-exp-model">0</strong>
+          <span class="orch-kpi-sub">non-live estimates</span>
+        </div>
+      </div>
+
+      <div class="quick-bar" aria-label="Filter Orchestra supplement">
+        <div class="search-row">
+          <label class="sr-only" for="orch-search">Search Orchestra entries</label>
+          <input id="orch-search" class="search-input" type="search" placeholder="Search Orchestra title, id, or caveat..." autocomplete="off">
+          <label class="group-select-wrap" for="orch-filter-division">
+            <span class="group-label">Division</span>
+            <select id="orch-filter-division"><option value="">All Divisions</option></select>
+          </label>
+        </div>
+        <div class="quick-controls-row">
+          <div class="hw-chips" id="orch-mode-chips" role="group" aria-label="Filter by evidence mode or phase">
+            <button class="chip is-active" type="button" data-orch-chip="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-orch-chip="LIVE_MEASURED" aria-pressed="false">Live Measured</button>
+            <button class="chip" type="button" data-orch-chip="EXPLORATION" aria-pressed="false">Exploration</button>
+            <button class="chip" type="button" data-orch-chip="CONFIRMATION" aria-pressed="false">Confirmation</button>
+            <button class="chip" type="button" data-orch-chip="MODEL_SIMULATED" aria-pressed="false">Model Simulated</button>
+            <button class="chip" type="button" data-orch-chip="CALIBRATED_ROOFLINE" aria-pressed="false">Calibrated Roofline</button>
+          </div>
+          <button id="orch-reset" class="btn btn-ghost btn-sm" type="button">Reset supplement filters</button>
+        </div>
+      </div>
+
+      <section class="panel table-panel" aria-label="Orchestra supplement entries table">
+        <div class="panel-header">
+          <div>
+            <h2>Orchestra 2026 Entries</h2>
+            <p id="orch-table-caption" class="panel-sub">Showing 0 rows — click any row to inspect SHA-256 provenance and caveats.</p>
+          </div>
+          <label class="group-select-wrap" for="orch-filter-sha">
+            <span class="group-label">SHA-256 Verification</span>
+            <select id="orch-filter-sha">
+              <option value="">All States</option>
+              <option value="VERIFIED_LOCAL_MATCH">Verified Local Match</option>
+              <option value="VERIFIED_MANIFEST">Verified Manifest</option>
+              <option value="SHA256_DRIFT">SHA-256 Drift (Disclosed)</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table id="orch-table">
+            <thead>
+              <tr>
+                <th>Title / ID</th>
+                <th>Div</th>
+                <th>Evidence Mode</th>
+                <th>Study Phase</th>
+                <th>Status</th>
+                <th>SHA-256 Check</th>
+              </tr>
+            </thead>
+            <tbody id="orch-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <button id="orch-prev" class="btn btn-ghost" type="button">← Prev</button>
+          <span id="orch-page-info" class="panel-sub">Page 1 of 1</span>
+          <button id="orch-next" class="btn btn-ghost" type="button">Next →</button>
+        </div>
+      </section>
+    </section>
+
+    <div id="orch-detail-backdrop" class="cmp-backdrop hidden"></div>
+    <aside id="orch-detail-modal" class="cmp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="orch-detail-title">
+      <div class="cmp-head">
+        <h2 id="orch-detail-title">Orchestra Entry Provenance</h2>
+        <div class="cmp-head-actions">
+          <button id="orch-detail-close" class="btn btn-ghost" type="button">Close ✕</button>
+        </div>
+      </div>
+      <div id="orch-detail-body" class="cmp-body"></div>
+    </aside>
   </main>
 
   <footer class="footer">
@@ -285,5 +406,6 @@
 
   <script src="../assets/evidence-drawer.js"></script>
   <script src="explorer.js"></script>
+  <script src="orchestra_explorer.js"></script>
 </body>
 </html>

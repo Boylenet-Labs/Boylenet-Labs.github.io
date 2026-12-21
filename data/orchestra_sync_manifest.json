@@ -1,0 +1,1484 @@
+{
+  "schema": "boylenet.labs.orchestra_sync_manifest.v1",
+  "generated_utc": "2026-12-21T15:29:19Z",
+  "dry_run": false,
+  "local_only": false,
+  "screenshots_taken": false,
+  "push_performed": false,
+  "deploy_performed": false,
+  "inputs": [
+    {
+      "source_ref": "charts/monograph_compiled_data.json",
+      "bytes": 608564,
+      "sha256": "296a7bc62d2444b2faf3c174b2ca4f2141b559e01627a6b65d46feaf0e28aada",
+      "sha256_audit_status": "DRIFT_DETECTED",
+      "sha256_audit_ok": 501,
+      "sha256_audit_drift": 134
+    },
+    {
+      "source_ref": "registry/research_registry.jsonl",
+      "bytes": 799999,
+      "sha256": "2d94561fb33648cb6c34275f6f27e61cd90b0c445541930024cbb3e776bc4c13",
+      "rows": 191
+    },
+    {
+      "source_ref": "registry/hardware_opt_registry.jsonl",
+      "bytes": 69935,
+      "sha256": "b609fe91b68b4c06c6e85e49ed3bfd1834dc7b1ec807ef1d00606c9503d333b5",
+      "rows": 46
+    },
+    {
+      "source_ref": "div6_planner_thermal/gen0_whole_system_energy_ledger.json",
+      "bytes": 280787,
+      "sha256": "4d29a7a73cb155304e059a1086b0c9ff020d1de8fdc4e2b55f3390b66429a59e",
+      "entries": 135
+    },
+    {
+      "source_ref": "div15_discovery_meta/five_challenges_scoreboard.json",
+      "bytes": 101733,
+      "sha256": "5aa712217ac6b99f797868b493941e7612b184aa645d0f542cafa8fb2274c5b6",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div15_discovery_meta/f59_cross_node_replication_ledger_20261221.json",
+      "bytes": 10895,
+      "sha256": "7f1b023d3d1d8b2ca1786c92403990bd13e80408a9b86a688e15c074e38a9a75",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div15_discovery_meta/tournament_exploratory_sensitivity_20261221.json",
+      "bytes": 89351,
+      "sha256": "3490ac834e061f49af2466452d6ebc4133d83dab60e18ca5d2fabcc198c6d76d",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div2_fabric/m2a_1p2d_2080ti_2xt4_combined_summary.json",
+      "bytes": 23096,
+      "sha256": "a06b593fb91a7cff6c3de7d7f1ea0efa96c6edcbf5495dbbcbdd0ad09159d9f4",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div8_foundry_gen3/div8_gen3_t4_dot228_live_receipt.json",
+      "bytes": 469752,
+      "sha256": "d1021609891d36b1a0b1c9ed617cf272756ed2f4914db47b77bdf574128e8a6e",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div12_expert_gen2/f41_live_sweep_20261221.json",
+      "bytes": 21000,
+      "sha256": "7eb715da1a3b21bc9b0b9049b35201ec2678a75e14ae997b7ac4e8ffb742251b",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div5_triad_usbc/receipts/exploration/moonshot_a_live_t5_exp_n2_20261221.json",
+      "bytes": 152568,
+      "sha256": "ea11a428f8ee2e2163d2ca2ba07421ba050ca218549edf00750c77a18512febe",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div2_fabric/fabric_v22_gen3_f02_prefix0_n3_20261221.json",
+      "bytes": 66703,
+      "sha256": "9146b517ced1466cdf465ee48e837915826f1457c06fe99e8c6480960122acdd",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div6_planner_thermal/astra_thermal_study_live_r4_20261221.json",
+      "bytes": 175220,
+      "sha256": "82b54729ea3cd0bfbc208e3cc0d9cd32a27814019f7d33985907f5cc93401c13",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div6_planner_thermal/astra_thermal_study_live_r4_matched_20261221.json",
+      "bytes": 62609,
+      "sha256": "e92f7fe58dc24cf2907d2e66a2207a1955c419ba4bd5be61bc43014dfab2229f",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div6_planner_thermal/astra_thermal_ode_eval_live_r4_20261221.json",
+      "bytes": 1188,
+      "sha256": "16fa7410d8feca02f7e28b06043db7189fc4c3913a02e8520202ed70cb463095",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div4_foundry_spec/m2b_live_spec_swarm_receipt_20261221.json",
+      "bytes": 2484,
+      "sha256": "ef021b29228b0b6a6caa8bca982e08f1ad85a25e175e6d77df764b5834d7a009",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div4_foundry_spec/m2b_live_spec_swarm_postmove_20261221.json",
+      "bytes": 3838,
+      "sha256": "24f6b5f470c0d16e228dcd1af54d0a0163fbb78a7267c178138ad38bd7708c2f",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div4_foundry_spec/m2b_rpc_compat_check_20261221.json",
+      "bytes": 1053,
+      "sha256": "b759f06c41a93f7bbebd37fc5202752d5802d5c02b1573b312e68b0c5898a346",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div16_grand_challenge/f60_live_grand_challenge_20261221.json",
+      "bytes": 107304,
+      "sha256": "4dfb746bd88f69753cd44f4f0989e89f383006c7758318939790d5536e5acb94",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "div16_grand_challenge/f60_live_grand_challenge_20261221_audit_addendum.json",
+      "bytes": 5420,
+      "sha256": "e34fb367459c4e82b2eab634d9f768685599118a8f7693ec1c0d3585ace6318e",
+      "sidecar_status": "SIDECAR_OK"
+    },
+    {
+      "source_ref": "scheduler/final_fleet_restoration_proof_20261221.json",
+      "bytes": 16992,
+      "sha256": "a54edd77b58b85e2a29cc5e480f79e40abb816c4a1b5537600581a5d7d7e214b",
+      "sidecar_status": "SIDECAR_OK"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "orchestra_catalog_supplement.json",
+      "bytes": 791886,
+      "sha256": "c7904bf6bb2c4e4d96d1b8da5d41a9c9745436068424bc58ce1affe0f19eb913",
+      "custom_opsec_hits": 0,
+      "bench_opsec_hits": 0,
+      "quarantine_hits": 0,
+      "written": true
+    },
+    {
+      "file": "orchestra_replay_pack.json",
+      "bytes": 42585,
+      "sha256": "e93a244abedea1971e1b13fa630dd400fd5b4fab452b1b53e0a3ee7236143eeb",
+      "custom_opsec_hits": 0,
+      "bench_opsec_hits": 0,
+      "quarantine_hits": 0,
+      "written": true
+    },
+    {
+      "file": "orchestra_architecture_cards.json",
+      "bytes": 12720,
+      "sha256": "760c8b954ced544cface3814075275215bcb094d3999646e5e880e15a47ca5a3",
+      "custom_opsec_hits": 0,
+      "bench_opsec_hits": 0,
+      "quarantine_hits": 0,
+      "written": true
+    }
+  ],
+  "strict_purist_12of22_integrity": {
+    "primary_n_scored": 12,
+    "primary_leaderboard_modified": false,
+    "h4b_t5_excluded_from_primary": true,
+    "separated": true
+  },
+  "live_h5_board50_disclosure": {
+    "r2_audit_verdict": "AUDIT #50",
+    "parent_audit_verdict": "BOUNCE (1 blocking P1 on mid-batch thermal guard lag + disclosure; integrity/arithmetic/lease PASS)",
+    "live_measurement_eligible": false,
+    "system_a_uncontaminated": false,
+    "instantaneous_abort_claimed": false,
+    "c_oracle_relative_pct": null,
+    "c_vs_a_qualified_speedup_x": null,
+    "mid_batch_lag_disclosure": "at least ~82 s after first >85C snapshot reading (86C P0)"
+  },
+  "finale_artifacts_loaded": 17,
+  "finale_artifacts_total": 17,
+  "opsec_gate": {
+    "passed": true,
+    "custom_rules_fired": 33,
+    "custom_rules_total": 33,
+    "negative_control_hits": 0,
+    "boylenet_bench_available": true,
+    "boylenet_bench_rules_fired": 12,
+    "boylenet_bench_rules_total": 12,
+    "total_output_hits": 0
+  },
+  "quarantine_gate": {
+    "passed": true,
+    "checked_nav_files": 6,
+    "forbidden_dirs_present": [],
+    "route_hits": []
+  },
+  "sha256_drift_items": [
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6A_SHADOW_PLANNER_HELD_OUT",
+      "source_ref": "orchestra/div6_planner_thermal/div6a_summary.json",
+      "expected_sha256": "06446736ca889dbdd185d5581d176addf200580d0b719da7a4233ffca4cc8282",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6A_SHADOW_PLANNER_HELD_OUT_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6A_SHADOW_PLANNER_HELD_OUT",
+      "source_ref": "orchestra/div6_planner_thermal/shadow_planner_oracle_eval.json",
+      "expected_sha256": "5e0288d3b1adda4b3bb478c97099b53015d814ed08bc244ccc017f628df315b0",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6A_SHADOW_PLANNER_HELD_OUT_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6A_THERMAL_ODE_LORO_CV",
+      "source_ref": "orchestra/div6_planner_thermal/t4_thermal_ode_results.json",
+      "expected_sha256": "29dee1195df9544cc7e0fbcfb49e3b20c78b1a088ff56e0624c2be060249e5c6",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6A_THERMAL_ODE_LORO_CV_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6A_GEN0_BOTTLENECK_MAP",
+      "source_ref": "orchestra/div6_planner_thermal/gen0_bottleneck_map.json",
+      "expected_sha256": "1fc51a347fa31902918de9e942dd4b034d2ebfca337f3898d655ca1defc3f36f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6A_GEN0_BOTTLENECK_MAP_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div1_f07_fleet_ceiling_atlas_gen0",
+      "source_ref": "orchestra/div1_atlas/ceiling_atlas.json",
+      "expected_sha256": "05b64f4699ffb94c57fc30fa74d98ebce0f32a2f3fbd054fab80a2732467cb8d",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div1_f07_fleet_ceiling_atlas_gen0_r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/xbyak_dev_235t_proof.json",
+      "expected_sha256": "bc8332b64d15e9a7b055fa0e818d96cabe907a351563c29361441d1b4df3a3ce",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/govmomi_4235_proof.json",
+      "expected_sha256": "5283bc227d53ba6f0c401ce3f671ce9d6b829c0be88926cf3d0b45a3e4fc4c28",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/govmomi_4235_proof.md",
+      "expected_sha256": "97144019797da93e3fdaf5eeb7f96cfe8b8ce9013b97af63a995223a0ef8aae3",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/onednn_6900_proof.json",
+      "expected_sha256": "b6ab2b07a457144a29780038beee6ebb9b6638c59058ce57ebfc5847d71b69ce",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/onednn_6900_proof.md",
+      "expected_sha256": "315bb99c24e88390709de6778fd066b0e7a6732b57efce8d52c161f564b3e8b1",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/llamacpp_35331_proof.json",
+      "expected_sha256": "0b95799361d575a6f50fcbaeb155bc1217812a9de96f010108154df4e5f214ca",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/llamacpp_35331_proof.md",
+      "expected_sha256": "eeb007e33255c7903c189dcf417394a23fdf5a578c46a77b34d278151e99874d",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/SHA256SUMS.txt",
+      "expected_sha256": "1793339166a5279549a8ffbe5c0889ecaf0dca7c775961c1f353bb1e21444fa1",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-div7-upstream-proof-pack-20261221",
+      "source_ref": "orchestra/div7_upstream_proofs/div7_manifest.json",
+      "expected_sha256": "ea63885832800fba3c2ab208a9d6beecf9e0bcba0a148045e6941e5c82a0c5c8",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "div7-upstream-proof-pack-20261221-r2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0",
+      "source_ref": "orchestra/div6_planner_thermal/gen0_whole_system_energy_ledger.json",
+      "expected_sha256": "4913b67512ddc572286abc26cbd030439729b0633428873e36a4ee52d5c87198",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R2B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_AUTO_CHARACTERIZER_F21_F40",
+      "source_ref": "orchestra/div15_discovery_meta/fleet_hw_fingerprints_and_min_cal.json",
+      "expected_sha256": "0aa792c926e3d1080e5a4f72fc5391919fe5b880af591821f5a9acc7e7b40f2e",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_AUTO_CHARACTERIZER_F21_F40_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_AUTO_CHARACTERIZER_F21_F40",
+      "source_ref": "orchestra/div15_discovery_meta/auto_hw_characterizer.py",
+      "expected_sha256": "c6c765b195ac837ac5feb0719c9bb14e843145e96a0a883ef0d99d5a083f3e20",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_AUTO_CHARACTERIZER_F21_F40_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_AUTO_CHARACTERIZER_F21_F40",
+      "source_ref": "orchestra/div15_discovery_meta/test_auto_hw_characterizer.py",
+      "expected_sha256": "e379e8a630fe2dcfd896f17d934665647435020d5ec8eb313e2551894c6cf52a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_AUTO_CHARACTERIZER_F21_F40_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_TRANSPORT_COLLECTIVES_F24_F25",
+      "source_ref": "orchestra/div14_net_precision/transport_decision_matrix.json",
+      "expected_sha256": "24ef66a3bad627b056ac9be03b421a7d971dd05c58b771e51552afe55affa7e2",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_TRANSPORT_COLLECTIVES_F24_F25_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_TRANSPORT_COLLECTIVES_F24_F25",
+      "source_ref": "orchestra/div14_net_precision/transport_collectives_and_selector.py",
+      "expected_sha256": "d397f34ad705a0e442960f18be01684f2ff74a9cbf40c869e5c2245b342bdc96",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_TRANSPORT_COLLECTIVES_F24_F25_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_TRANSPORT_COLLECTIVES_F24_F25",
+      "source_ref": "orchestra/div14_net_precision/test_transport_collectives_and_selector.py",
+      "expected_sha256": "d03afa8cb8a69bbede0fb939c428505e25111e6836219ef0660c82c570aba0df",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_TRANSPORT_COLLECTIVES_F24_F25_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_META_ORCHESTRATION_T1",
+      "source_ref": "orchestra/div15_discovery_meta/meta_orchestration_snapshot.json",
+      "expected_sha256": "e857d02d20e8acb5603793cd8fa058119815fe62c05c79dc079bbf42e6cf78ee",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_META_ORCHESTRATION_T1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5C_TRIAD_INTERFERENCE_MODEL",
+      "source_ref": "orchestra/div5_triad_usbc/triad_power_budget_model.json",
+      "expected_sha256": "7d139902f4c7bb20735ec9311417655b5984d10fe55785be8ed17090a56a7acb",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5C_TRIAD_INTERFERENCE_MODEL_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_CROSSGEN_TRANSFER",
+      "source_ref": "orchestra/div9_transfer_twin/cross_gen_transfer_results.json",
+      "expected_sha256": "5774d810682a9d5f46a272bfbc103a73cf5e4f870095ed74f2c347794292d2ae",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_CROSSGEN_TRANSFER_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_INTERACTIONS_F39",
+      "source_ref": "orchestra/div15_discovery_meta/cross_division_interactions_results.json",
+      "expected_sha256": "2a70b4320954860bc57271442b0443e05b7cdfd9d326338103f0e5db0858ed9f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_INTERACTIONS_F39_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMORY_GEN2_F15",
+      "source_ref": "orchestra/div11_memory_gen2/neural_memory_gen2_results.json",
+      "expected_sha256": "80e0fa7a50d12b54defbcb3c78a310f947d48d98f409076378ced8eb57750093",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMORY_GEN2_F15_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMORY_GEN2_F15",
+      "source_ref": "orchestra/div11_memory_gen2/neural_memory_gen2.py",
+      "expected_sha256": "e88360297cf37aaa97bb8d411d05f375392f3c10061072a8a68332e1c85cb35c",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMORY_GEN2_F15_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMORY_GEN2_F15",
+      "source_ref": "orchestra/div11_memory_gen2/test_neural_memory_gen2.py",
+      "expected_sha256": "ea18dff4e9e4aff470910df1d4f1e83c444b543b03ad827204c0d92d5c237b1c",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMORY_GEN2_F15_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D10_PRECISION_PARETO_F37",
+      "source_ref": "orchestra/div14_net_precision/adaptive_precision_pareto.py",
+      "expected_sha256": "84ad85ab240c656ea6e7dd282041bf484c96342c83ea8bd54c746dd2837a1d22",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D10_PRECISION_PARETO_F37_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D10_PRECISION_PARETO_F37",
+      "source_ref": "orchestra/div14_net_precision/test_adaptive_precision_pareto.py",
+      "expected_sha256": "7ff4a1ca82e8d907d1ab2a3e93d1d30f657a547a10c4f833fae8987fa14601ae",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D10_PRECISION_PARETO_F37_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D8_FOUNDRY_GEN3_CPU_PARITY",
+      "source_ref": "orchestra/div8_foundry_gen3/div8_gen3_cpu_parity_receipt.json",
+      "expected_sha256": "6874bb32db795e1fa2e2b7a14c3a1f48565ced6ec59fb98ecf2995f856693773",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D8_FOUNDRY_GEN3_CPU_PARITY_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_DIGITAL_TWIN_F34",
+      "source_ref": "orchestra/div9_transfer_twin/digital_twin_validation_and_counterfactuals.json",
+      "expected_sha256": "33232934f35825949b05c3f7691cdafd044c6b4b5d20d3af852d410640f7a967",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_DIGITAL_TWIN_F34_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_DIGITAL_TWIN_F34",
+      "source_ref": "orchestra/div9_transfer_twin/fleet_digital_twin.py",
+      "expected_sha256": "9c45bd74aae1f4adc9c0b2c862936e75f6706991d50f3f122f4540d6547d807b",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_DIGITAL_TWIN_F34_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_DIGITAL_TWIN_F34",
+      "source_ref": "orchestra/div9_transfer_twin/test_fleet_digital_twin.py",
+      "expected_sha256": "1855ddb0e913cee690b4ce0360a141aad27d1ddd53fe47959f1fd8880d51cc68",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_DIGITAL_TWIN_F34_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D10_EXEC_GRAPH_OPT",
+      "source_ref": "orchestra/div10_exec_graph/exec_graph_pareto_plans.json",
+      "expected_sha256": "a09b246279e4778c6487e8fe0e51e936a7a3246fbeccb8a38b42a8abdf97a368",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D10_EXEC_GRAPH_OPT_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D10_EXEC_GRAPH_OPT",
+      "source_ref": "orchestra/div10_exec_graph/exec_graph_optimizer.py",
+      "expected_sha256": "f4c5a58fdbbe1793047225374422f3eaff8dbc9143738a202ab26c525d5a37f3",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D10_EXEC_GRAPH_OPT_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D10_EXEC_GRAPH_OPT",
+      "source_ref": "orchestra/div10_exec_graph/test_exec_graph_optimizer.py",
+      "expected_sha256": "e02bf5e865bf71d0176fd473a2c394cb4e1d86cfc8be331c17bdefa2c45934de",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D10_EXEC_GRAPH_OPT_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP",
+      "source_ref": "orchestra/div3_expert_memory/run_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "082f7df9010ccda019b798d13809fa72f48d454356410af508fb87c408e86e1f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP",
+      "source_ref": "orchestra/div3_expert_memory/test_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "b3ca7845748528cb2824ae025489d37d1fda70c05bc63f002d7161a20424ac98",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D13_SPEC_GEN2_ADAPTIVE",
+      "source_ref": "orchestra/div13_spec_gen2/spec_swarm_gen2_results.json",
+      "expected_sha256": "39229073386b315765da5363b7ef2c79afaf6ead0884a9e3a56639b84f9821cf",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D13_SPEC_GEN2_ADAPTIVE_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0_R2",
+      "source_ref": "orchestra/div6_planner_thermal/gen0_whole_system_energy_ledger.json",
+      "expected_sha256": "72c6a0f72433b62c2b66454900db06534c86dc389773d520eabd25ef9455f5e3",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R3B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0_R2",
+      "source_ref": "orchestra/div6_planner_thermal/energy_ledger_f05.py",
+      "expected_sha256": "2a8ff0fcb3b141859f482ddaae0fbfe6bd7cea65dbf5e2ffe56561a5445306c8",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R3B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0_R2",
+      "source_ref": "orchestra/div6_planner_thermal/test_energy_ledger_f05.py",
+      "expected_sha256": "85c94babc28cdb7a4a1de0e4772a7d45f9582c2b73eef50bf901ec49a7615d93",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R3B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0_R2B",
+      "source_ref": "orchestra/div6_planner_thermal/gen0_whole_system_energy_ledger.json",
+      "expected_sha256": "72c6a0f72433b62c2b66454900db06534c86dc389773d520eabd25ef9455f5e3",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0_R2B",
+      "source_ref": "orchestra/div6_planner_thermal/energy_ledger_f05.py",
+      "expected_sha256": "2a8ff0fcb3b141859f482ddaae0fbfe6bd7cea65dbf5e2ffe56561a5445306c8",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6C_ENERGY_LEDGER_GEN0_R2B",
+      "source_ref": "orchestra/div6_planner_thermal/test_energy_ledger_f05.py",
+      "expected_sha256": "85c94babc28cdb7a4a1de0e4772a7d45f9582c2b73eef50bf901ec49a7615d93",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6C_ENERGY_LEDGER_GEN0_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V1",
+      "source_ref": "orchestra/div15_discovery_meta/build_mission_control_dashboard.py",
+      "expected_sha256": "e577c8c1739a4f6029609e1d376650f53f8d3c643b9fe919a49237a6ff31e4f4",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V1",
+      "source_ref": "orchestra/div15_discovery_meta/test_mission_control_dashboard.py",
+      "expected_sha256": "9622d93e8024af00cbbe49f81b8d248dc1c50082e627870e0aee6d0ed314442c",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP",
+      "source_ref": "orchestra/div5_triad_usbc/run_moonshot_a_npu_arc_unthrottle.py",
+      "expected_sha256": "664840b79c0d8bfbd9d55d62dc2fc8d4cba100a34166299ec551d8dbb42c7de9",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP",
+      "source_ref": "orchestra/div5_triad_usbc/test_moonshot_a_npu_arc_unthrottle.py",
+      "expected_sha256": "743f272874813c611880d4a1816d824f7943a00d22bf87fd37f9d54109a9d6e5",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_EXPERT_GEN2_ARC_PREFETCH",
+      "source_ref": "orchestra/div12_expert_gen2/expert_fabric_gen2_results.json",
+      "expected_sha256": "41a6125093a07d5ecb84419ace3d88c4d2aa223bb8a6a0047a46b8d91260fa58",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_EXPERT_GEN2_ARC_PREFETCH_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_EXPERT_GEN2_ARC_PREFETCH",
+      "source_ref": "orchestra/div12_expert_gen2/expert_fabric_gen2.py",
+      "expected_sha256": "0bc7e400adf9da9c21af040cd0e79bea1c9c4e95a39fb0546d97a8eedde7b1fe",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_EXPERT_GEN2_ARC_PREFETCH_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_EXPERT_GEN2_ARC_PREFETCH",
+      "source_ref": "orchestra/div12_expert_gen2/test_expert_fabric_gen2.py",
+      "expected_sha256": "e83c4b15ee12c54af10d96566a1c5d81f4c40bb3f8de4daa17f415ff623e2c31",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_EXPERT_GEN2_ARC_PREFETCH_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D16_THERMAL_GEN2_HYBRID",
+      "source_ref": "orchestra/div6_planner_thermal/thermal_intel_gen2_results.json",
+      "expected_sha256": "3267043e02a58d61e267af0f64d643d72570257012aee1d0c74161f770b89714",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D16_THERMAL_GEN2_HYBRID_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D16_THERMAL_GEN2_HYBRID",
+      "source_ref": "orchestra/div6_planner_thermal/thermal_intel_gen2.py",
+      "expected_sha256": "aeac56233a69a773441e9f6ce0d7b13e6b704c3647e99cc9fdaca608235bcda0",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D16_THERMAL_GEN2_HYBRID_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D16_THERMAL_GEN2_HYBRID",
+      "source_ref": "orchestra/div6_planner_thermal/test_thermal_intel_gen2.py",
+      "expected_sha256": "11560e0b844c5eeedb7e9478ecafc1ef8e70bd5f565e0c68cdc268d036f36509",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D16_THERMAL_GEN2_HYBRID_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D2_70B_PD_F02_OPUS55_R2",
+      "source_ref": "orchestra/div2_fabric/run_transport_ablation_f08.py",
+      "expected_sha256": "4d92b3af7d6bb91e1eee1aa9ac008eb4ede6bcb27786c3bc010c7e918acd2129",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D2_70B_PD_F02_OPUS55_R2_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R2",
+      "source_ref": "orchestra/div6_planner_thermal/run_astra_thermal_study.py",
+      "expected_sha256": "a7f173c82f00f4f62daecc67a5d1d280101c95c17d554ba7a334f6e71ee2001c",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R4_SYNC"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R2",
+      "source_ref": "orchestra/div6_planner_thermal/test_astra_thermal_study.py",
+      "expected_sha256": "926b528c0ad275a293f45b532a03908c15a3bd0e0a594dc4888474188b2f4e45",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R4_SYNC"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMBW_VIRT_F46_F50",
+      "source_ref": "orchestra/div11_memory_gen2/membw_virt_portability_f46_f50_results.json",
+      "expected_sha256": "2e660967a5bfe3b852b854573424a6d71a7857e00ece242b4d6230abdecd4549",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMBW_VIRT_F46_F50_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMBW_VIRT_F46_F50",
+      "source_ref": "orchestra/div11_memory_gen2/membw_virt_portability_f46_f50_results.json.sha256",
+      "expected_sha256": "22e7ab07079392598334c05fa91ee3a753d46442d9f3ad20e75d200b6c8c4c18",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMBW_VIRT_F46_F50_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMBW_VIRT_F46_F50",
+      "source_ref": "orchestra/div11_memory_gen2/membw_virt_portability_f46_f50.py",
+      "expected_sha256": "dab0e1103d7044c5ea9a494b3e927dd3f8e0a7897a4e962e67fc8ddfb6832853",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMBW_VIRT_F46_F50_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_MEMBW_VIRT_F46_F50",
+      "source_ref": "orchestra/div11_memory_gen2/test_membw_virt_portability_f46_f50.py",
+      "expected_sha256": "f3b6c1bf20d50f65b748df6c46b0cd70d42c4da4274d6a78ba8005afb8226169",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_MEMBW_VIRT_F46_F50_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_ISA_AUTOTUNER_F41_F49",
+      "source_ref": "orchestra/div12_expert_gen2/isa_compiler_autotuner_f41_f49.py",
+      "expected_sha256": "f313ca3e1e03333d2fc158e113da934331aeb0fa6d6bc162b2a0fd1c93aff103",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_ISA_AUTOTUNER_F41_F49_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_ISA_AUTOTUNER_F41_F49",
+      "source_ref": "orchestra/div12_expert_gen2/test_isa_compiler_autotuner_f41_f49.py",
+      "expected_sha256": "62020b30888eb0f7faa274084c0a7a48a0e4fa7df49815bc29c50f2c209f73b6",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_ISA_AUTOTUNER_F41_F49_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_ISA_AUTOTUNER_F41_F49",
+      "source_ref": "orchestra/div12_expert_gen2/isa_autotuner_f41_f49_results.json",
+      "expected_sha256": "e7d304c3f96af77fcef2c2b5b3803183ea0c4bfc3566e65e8e4106167ab4bfdb",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_ISA_AUTOTUNER_F41_F49_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_ISA_AUTOTUNER_F41_F49",
+      "source_ref": "orchestra/div12_expert_gen2/isa_autotuner_f41_f49_results.json.sha256",
+      "expected_sha256": "c56cafacd4520827cfb8f2dbe633d4ef9a17649666d8db8dfb7973a3a0695c72",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_ISA_AUTOTUNER_F41_F49_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_CROSSGEN_TRANSFER_R2",
+      "source_ref": "orchestra/div9_transfer_twin/cross_gen_transfer_results.json",
+      "expected_sha256": "a14bd37232c80661247e316e1b27cabd48d3ea200a73a7ac79a3757de5fe6910",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_CROSSGEN_TRANSFER_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_CROSSGEN_TRANSFER_R2",
+      "source_ref": "orchestra/div9_transfer_twin/cross_gen_transfer.py",
+      "expected_sha256": "7d8427d02af5947f8836a7c939fdfc80206605daad5697228e667fa8735aad8e",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_CROSSGEN_TRANSFER_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_CROSSGEN_TRANSFER_R2",
+      "source_ref": "orchestra/div9_transfer_twin/test_cross_gen_transfer.py",
+      "expected_sha256": "b44d3c64fb4e19464c4b614b68f928bb1a889e9d8a061dd0c5b8f65fe6d163b6",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_CROSSGEN_TRANSFER_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_DIGITAL_TWIN_F34_R2",
+      "source_ref": "orchestra/div9_transfer_twin/digital_twin_validation_and_counterfactuals.json",
+      "expected_sha256": "a0d6c313d3678d9490f4c27cc18a6e7dd1c5013d5050a0fcc0a9cac90edf1200",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_DIGITAL_TWIN_F34_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_DIGITAL_TWIN_F34_R2",
+      "source_ref": "orchestra/div9_transfer_twin/fleet_digital_twin.py",
+      "expected_sha256": "317847b51c2439f4e1665bc9aa8daae8cb70244156d4f37d807bc07b6344c493",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_DIGITAL_TWIN_F34_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D9_DIGITAL_TWIN_F34_R2",
+      "source_ref": "orchestra/div9_transfer_twin/test_fleet_digital_twin.py",
+      "expected_sha256": "c3896be8eddd870bafce03138de010a073357ee835b3f5e2fdd6d3ba98cd9c72",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D9_DIGITAL_TWIN_F34_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_CLIFF_RESILIENCE_F54_F55_F57",
+      "source_ref": "orchestra/div15_discovery_meta/cliff_atlas_resilience_f54_f55_f57.json",
+      "expected_sha256": "ee89ef447cd09917ffc0042dcab09e86c4f51f309af7637543bb4f2e52c6813c",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_CLIFF_RESILIENCE_F54_F55_F57_R2B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51",
+      "source_ref": "orchestra/div14_net_precision/quality_goodput_f48_f51_results.json",
+      "expected_sha256": "da6ca00d4007d19d0f7b7369e7d456f5ac4af03f790d48de44c82906e7a85a7a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51",
+      "source_ref": "orchestra/div14_net_precision/quality_goodput_f48_f51.py",
+      "expected_sha256": "5090643424e8c65b00e7efa1ca889f4235d0a78b92556f495722dde565d1442f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51",
+      "source_ref": "orchestra/div14_net_precision/test_quality_goodput_f48_f51.py",
+      "expected_sha256": "71b9b365637da9c53f6fbb589bdfdc8d8e32fdac1ae90310e4fad7c3c3a6bfed",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6_CONT_BATCH_STAGING_F47_F52",
+      "source_ref": "orchestra/div6_planner_thermal/continuous_batching_staging_f47_f52.json",
+      "expected_sha256": "074ae9823d19f997f0a34b0093cf386fb3120c34731df6baef49bacfc3f6610d",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6_CONT_BATCH_STAGING_F47_F52_R2B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D16_GRAND_CHALLENGE_F60_REPLAY",
+      "source_ref": "orchestra/div16_grand_challenge/grand_challenge_f60_replay_results.json",
+      "expected_sha256": "95087a949e9df9f91f1159d2b21e864fc8c57c073fe224d260e75080c638f596",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D16_GRAND_CHALLENGE_F60_REPLAY_R2B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D16_GRAND_CHALLENGE_F60_REPLAY",
+      "source_ref": "orchestra/div16_grand_challenge/orchestra_grand_challenge_f60.py",
+      "expected_sha256": "bf2bd27545348da50e06428002e7c6fdddd02fff64fefe9a59d42670cefa2a57",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D16_GRAND_CHALLENGE_F60_REPLAY_R2B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D16_GRAND_CHALLENGE_F60_REPLAY",
+      "source_ref": "orchestra/div16_grand_challenge/test_orchestra_grand_challenge_f60.py",
+      "expected_sha256": "92abade20c24b7ddc62574830022897ed67680d243fdcc44b8dc7f05aa5a4b9c",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D16_GRAND_CHALLENGE_F60_REPLAY_R2B"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/div15_discovery_meta/build_mission_control_dashboard.py",
+      "expected_sha256": "86d9a6e077b48e0c0f0b0bc2e9f915cbe3d6a52d6923ab900cceac451dae4917",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/div15_discovery_meta/test_mission_control_dashboard.py",
+      "expected_sha256": "3f7fb33f5f97a5d56aeab96cacd1330827f5fe3846112ed64d06ddeb783b529d",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/div15_discovery_meta/morning_mission_control_v2_smoke.html",
+      "expected_sha256": "cef1407e8788205a89df04000db23c2150392d55130320ff388e4703518b0f99",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/charts/compile_monograph_tables.py",
+      "expected_sha256": "e10540139f33b9a0097d1baaf6141480f91bc4c3c8530f106b36f1dece407526",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/charts/monograph_compiled_data.json",
+      "expected_sha256": "b61d38b28bb28512183b6b042ded654ffe69c64606d5a911291635334f547b6e",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/charts/monograph_tables.md",
+      "expected_sha256": "66781b8dace78ca885cd2fa3af758cac3c8fa41554ad0489d8013fe64153cb8f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2",
+      "source_ref": "orchestra/charts/monograph_tables_40sec.md",
+      "expected_sha256": "66781b8dace78ca885cd2fa3af758cac3c8fa41554ad0489d8013fe64153cb8f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R3",
+      "source_ref": "orchestra/div6_planner_thermal/run_astra_thermal_study.py",
+      "expected_sha256": "cb71c8c39f01abb9da891eab4ea77df05a76d622a1b8424ff044bb1d0beee35a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R4_SYNC"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R3",
+      "source_ref": "orchestra/div6_planner_thermal/test_astra_thermal_study.py",
+      "expected_sha256": "a3ed4457b30ca185c81d78b16874301ca3f94a50c50da2048d4e7146248e2b43",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D6BD_SAFETY_THERMAL_REMEDIATION_R4_SYNC"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP",
+      "source_ref": "orchestra/div15_discovery_meta/run_moonshot_c_blind_onboarding.py",
+      "expected_sha256": "72821c401a13c069233ad94bfd4871b7507cfccc72a28d6226558726db9d8ead",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP",
+      "source_ref": "orchestra/div15_discovery_meta/test_moonshot_c_blind_onboarding.py",
+      "expected_sha256": "dc8e1255ed1621cad71715521eae7bb8b47dde0e4a42d048c415b83d21187c8a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1",
+      "source_ref": "orchestra/scheduler/dependency_graph_ctl.py",
+      "expected_sha256": "49a5507658edcb6b5573da1e8baec90e00eef9e5fe9004dd2d6ad4b55e1e0340",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1",
+      "source_ref": "orchestra/scheduler/test_dependency_graph_ctl.py",
+      "expected_sha256": "5c8cf2d6d350b418e7eed94cbe68e0de31a4b2c97372199e58013a6499420432",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1",
+      "source_ref": "orchestra/registry/research_dependency_dag.json",
+      "expected_sha256": "21e46fc31301dacc1f3107a346b2b977b3e01b4746ca04f1bf1d15facc4fe02a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1",
+      "source_ref": "orchestra/registry/evidence_classification_ledger.json",
+      "expected_sha256": "1d3e1a24901abffe2f7260ea79dfc221a8acc9805fa1430ebd2f7f230b202933",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D11_INTERACTIONS_F39_R2",
+      "source_ref": "orchestra/div15_discovery_meta/cross_division_interactions_results.json",
+      "expected_sha256": "1c965a8781c3cb4409f5e9e057b49566b3a36d5b944353936301228f2fd55860",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D11_INTERACTIONS_F39_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1",
+      "source_ref": "orchestra/div15_discovery_meta/prediction_tournament.py",
+      "expected_sha256": "425fd41fa31a253574e727f7cd0e00ec565af87260428d072cbe205e4a96c960",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1_SYNC_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1",
+      "source_ref": "orchestra/div15_discovery_meta/test_prediction_tournament.py",
+      "expected_sha256": "e1ed728745015ea900a84e00690cb47c5c2850c9198220770863edd37cfebc9a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1_SYNC_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1",
+      "source_ref": "orchestra/div15_discovery_meta/prediction_observation_ledger.json",
+      "expected_sha256": "0c2aca5a9322bbbcd98fe6f7fb1b0b155266bbd4714cd60357e1d6923972ec59",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1_SYNC_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json",
+      "expected_sha256": "526cb082ab0b6d55c9859e6c94b76364363231379fa6e04ebb176cadcac23cc7",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1",
+      "source_ref": "orchestra/div15_discovery_meta/challenges_bc_synthesis.py",
+      "expected_sha256": "3d82bba9109780cdca480f087adde1c7a608395b7440cbd5d2b5120111a5cae3",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1",
+      "source_ref": "orchestra/div15_discovery_meta/test_challenges_bc_synthesis.py",
+      "expected_sha256": "aab59d49b1fd18faca1ff63047e44e0668a776e6144c7fadc190c22a75fadfce",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_R2",
+      "source_ref": "orchestra/div3_expert_memory/run_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "2d8db9e49da0dcdc216b8d5d8dbaa77d4a8ab8015428fa0163c994c642cd62aa",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_R2",
+      "source_ref": "orchestra/div3_expert_memory/test_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "24f0ee92d5b3fee44b50b045790e6fb884056ef352d84865d82bd45e3f99d9eb",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_ISA_AUTOTUNER_F41_F49_R2",
+      "source_ref": "orchestra/div12_expert_gen2/isa_compiler_autotuner_f41_f49.py",
+      "expected_sha256": "801a9a74aca203f9c55777d50fefd3d9e9605585093ba9754347aa68aa490215",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_ISA_AUTOTUNER_F41_F49_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D12_ISA_AUTOTUNER_F41_F49_R2",
+      "source_ref": "orchestra/div12_expert_gen2/test_isa_compiler_autotuner_f41_f49.py",
+      "expected_sha256": "2fc6f3420a41591f3785c41db769d4528093eeeb2714aee07b4d887a7bf1dae1",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D12_ISA_AUTOTUNER_F41_F49_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_R2",
+      "source_ref": "orchestra/div5_triad_usbc/run_moonshot_a_npu_arc_unthrottle.py",
+      "expected_sha256": "58dee7325580b174c81e1fdd52295ea8e72703e41381dedc190ff143df040ca7",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_R2",
+      "source_ref": "orchestra/div5_triad_usbc/test_moonshot_a_npu_arc_unthrottle.py",
+      "expected_sha256": "fb16dd24174c274786b1938edb3ce243a7e2a297446994ed2f00ce623f1b39ae",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_R2",
+      "source_ref": "orchestra/div15_discovery_meta/run_moonshot_c_blind_onboarding.py",
+      "expected_sha256": "baf755ef5665292b74dbd04fed91eb304003c0114515255e3528dca89ca32efa",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_R2",
+      "source_ref": "orchestra/div15_discovery_meta/test_moonshot_c_blind_onboarding.py",
+      "expected_sha256": "3ceee030e05f0e84ffa24749afb33088e840a382bcfec48c6227f710808306d9",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_R3",
+      "source_ref": "orchestra/div3_expert_memory/run_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "b5b29b713bc60661d304d728ddab7e26c50387d33b4576820a958cabb9642fc7",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_R3",
+      "source_ref": "orchestra/div3_expert_memory/test_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "469a7f312d6008bc113b78d8cc170ddbd2d23a3561b275d231f7a6e2f73ac841",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_R2B",
+      "source_ref": "orchestra/div5_triad_usbc/run_moonshot_a_npu_arc_unthrottle.py",
+      "expected_sha256": "58dee7325580b174c81e1fdd52295ea8e72703e41381dedc190ff143df040ca7",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_R2B",
+      "source_ref": "orchestra/div5_triad_usbc/test_moonshot_a_npu_arc_unthrottle.py",
+      "expected_sha256": "fb16dd24174c274786b1938edb3ce243a7e2a297446994ed2f00ce623f1b39ae",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D5_MOONSHOT_A_NPU_ARC_UNTHROTTLE_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_R2B",
+      "source_ref": "orchestra/div15_discovery_meta/run_moonshot_c_blind_onboarding.py",
+      "expected_sha256": "baf755ef5665292b74dbd04fed91eb304003c0114515255e3528dca89ca32efa",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_R2B",
+      "source_ref": "orchestra/div15_discovery_meta/test_moonshot_c_blind_onboarding.py",
+      "expected_sha256": "3ceee030e05f0e84ffa24749afb33088e840a382bcfec48c6227f710808306d9",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MOONSHOT_C_BLIND_ONBOARDING_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51_R2",
+      "source_ref": "orchestra/div14_net_precision/quality_goodput_f48_f51_results.json",
+      "expected_sha256": "59308e0759da5f825ec62031e6eea4483f9e585c498476e75eaf96fc49d71b4b",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51_R2",
+      "source_ref": "orchestra/div14_net_precision/quality_goodput_f48_f51.py",
+      "expected_sha256": "0046ed99346e07652400c7da6d19d227466580447ab8f709806d77feee244aab",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51_R2B",
+      "source_ref": "orchestra/div14_net_precision/quality_goodput_f48_f51_results.json",
+      "expected_sha256": "59308e0759da5f825ec62031e6eea4483f9e585c498476e75eaf96fc49d71b4b",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D14_QUALITY_GOODPUT_F48_F51_R2B",
+      "source_ref": "orchestra/div14_net_precision/quality_goodput_f48_f51.py",
+      "expected_sha256": "0046ed99346e07652400c7da6d19d227466580447ab8f709806d77feee244aab",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D14_QUALITY_GOODPUT_F48_F51_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_R4",
+      "source_ref": "div3_expert_memory/run_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "80fad1dd830acbe64d2e0e5304b6a9b05d3c40032eb2d9376e5f94439c202e0a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_R4",
+      "source_ref": "div3_expert_memory/test_moonshot_b_hybrid_moe_t4.py",
+      "expected_sha256": "401db6a365112da3f49fcf1b457cad374954b65d0a0df24e1e78a18d0024897f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2_R2",
+      "source_ref": "orchestra/div15_discovery_meta/build_mission_control_dashboard.py",
+      "expected_sha256": "ed620da8c34c53c48721b23fd3556068b010ed8c9617816fcc1e1eb41d489402",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2_R2",
+      "source_ref": "orchestra/div15_discovery_meta/test_mission_control_dashboard.py",
+      "expected_sha256": "71ee5ed948adfacf1819886f67c116940176c08575aaa605f57243c974991d73",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2_R2",
+      "source_ref": "orchestra/div15_discovery_meta/morning_mission_control_v2_smoke.html",
+      "expected_sha256": "2b654aaf58f863b877d6081e05d3375fe8ab71ddf937739b221e5d85418ea2ba",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_R2",
+      "source_ref": "orchestra/registry/research_dependency_dag.json",
+      "expected_sha256": "791bbb3be4fe3f93b3cc376e6aa92f321a04157ad5a02cc4bafa4a68010981db",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_R2",
+      "source_ref": "orchestra/registry/evidence_classification_ledger.json",
+      "expected_sha256": "9dc08d206a37c9be9b4425bb95e067938d59bbb28b9cea778e0c11629608758e",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_R2",
+      "source_ref": "orchestra/div15_discovery_meta/challenges_bc_synthesis.py",
+      "expected_sha256": "fbe913e8664e0fd48b4b52b86a0501022f084122973bbd1cc9ec20d9c3da916f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_R2",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json",
+      "expected_sha256": "8ef1252adcc4db783d4b6a96561438079d7b7ffefae29d086d72fb5eb30204d1",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_R2",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json.sha256",
+      "expected_sha256": "b6fb765682ccc316be310be760c7540d22d56276b314cd5a62ea8d37114940e5",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R2",
+      "source_ref": "orchestra/div15_discovery_meta/build_mission_control_dashboard.py",
+      "expected_sha256": "0b312c1bc99c974f5d1a58cd03679f76bd1ce84912da7981155c5c5246d8fe2e",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R2",
+      "source_ref": "orchestra/div15_discovery_meta/morning_mission_control_v2_smoke.html",
+      "expected_sha256": "ccbc1c1a66b86565af05f36a3d44f03a84461bf3c3aa7c60235382bfd17022c2",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_MISSION_CONTROL_DASHBOARD_V2_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R2",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json",
+      "expected_sha256": "53ca8da2e662e1a8ccb546a42983a6be33a67886f324ecbe239ef5ad70ef92ac",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R2",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json.sha256",
+      "expected_sha256": "82c82e821cfee4bde6c50b0cf94434defc149f00c35eb53d0713e5df49d5349a",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R2",
+      "source_ref": "orchestra/div15_discovery_meta/challenges_bc_synthesis.py",
+      "expected_sha256": "fbe913e8664e0fd48b4b52b86a0501022f084122973bbd1cc9ec20d9c3da916f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1_SYNC_R2",
+      "source_ref": "orchestra/div15_discovery_meta/prediction_observation_ledger.json",
+      "expected_sha256": "59031c48b7985826d9d02eb736e31279f8b0379b48d9b9f81d43d854a1b97a75",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_PREDICTION_TOURNAMENT_FROZEN_V1_SYNC_R3"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R2",
+      "source_ref": "orchestra/registry/research_dependency_dag.json",
+      "expected_sha256": "c0743ee1da52de3454d81c0aeb8815164beced9dc6e93a938509dfce04a17583",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R2",
+      "source_ref": "orchestra/registry/evidence_classification_ledger.json",
+      "expected_sha256": "0010ef51d189385b08c3a66a9b1327cfc6d4ff0ff534aac179fc672f41485394",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_DEPENDENCY_DAG_EVIDENCE_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R3",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json",
+      "expected_sha256": "b099cda23ed141a6de1b14284451f36230ba8e4bd1efca2e81d03882fcf63f13",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R3",
+      "source_ref": "orchestra/div15_discovery_meta/five_challenges_scoreboard.json.sha256",
+      "expected_sha256": "9c83fa3ea1e0eddb7765963c5ef4c1d875dbd69e329359a6e68cdbedb29adcd9",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R3",
+      "source_ref": "orchestra/div15_discovery_meta/challenges_bc_synthesis.py",
+      "expected_sha256": "23bde6760949ef690a2514dcf55ec447bf27f82f3777fb1b5f1a5885f6b133cd",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_D15_FIVE_CHALLENGES_SCOREBOARD_V1_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221",
+      "source_ref": "orchestra/scheduler/final_fleet_restoration_proof_20261221.json",
+      "expected_sha256": "045d887d97495c8713e0f07b00500643c27f952f184c6f2918968cf33aa0e8ff",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221",
+      "source_ref": "orchestra/scheduler/final_fleet_restoration_proof_20261221.json.sha256",
+      "expected_sha256": "b61ef3b136aa495703158960f5c70993f310d154eff0b18d055d1b6dd5fdad8f",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221",
+      "source_ref": "orchestra/scheduler/reservation_ledger.json",
+      "expected_sha256": "2914ca00c419c3203df694fae9fbcc0ddcd91eea869a46fadbd967ea1b728be7",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221",
+      "source_ref": "orchestra/div2_fabric/run_live_1p2d_2080ti_2xt4.py",
+      "expected_sha256": "313c01c9801d35bfed38a9582314525687d8a7a8f45bca7f3c9996b8abd6dae6",
+      "status": "SHA256_DRIFT",
+      "superseded_by": "EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221_SYNC_R4"
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221_SYNC_R4",
+      "source_ref": "orchestra/scheduler/reservation_ledger.json",
+      "expected_sha256": "0b07cc299e49a4982f7979b44e35264416f710fea20c18c6ea014b45733cc9b8",
+      "status": "SHA256_DRIFT",
+      "superseded_by": null
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_ORCHESTRA_FINALE_FLEET_RESTORATION_PROOF_20261221_SYNC_R4",
+      "source_ref": "orchestra/div2_fabric/run_live_1p2d_2080ti_2xt4.py",
+      "expected_sha256": "313c01c9801d35bfed38a9582314525687d8a7a8f45bca7f3c9996b8abd6dae6",
+      "status": "SHA256_DRIFT",
+      "superseded_by": null
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_WEBSITE_V25_LOCAL_SYNC_FINAL_20261221",
+      "source_ref": "<staging-ramdisk>/dist/data/orchestra_sync_manifest.json",
+      "expected_sha256": "51d911ba5bdafbc15c9bffd0fd7000403bb53ca67678a109ca3bd1975f0498c2",
+      "status": "SHA256_DRIFT",
+      "superseded_by": null
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_WEBSITE_V25_LOCAL_SYNC_FINAL_20261221",
+      "source_ref": "orchestra/website_v25_sync/sync_orchestra_to_site.py",
+      "expected_sha256": "c71a743a2149a77918b1a9ea38ece13f444132daa87a18be4eb41472bcabc3f1",
+      "status": "SHA256_DRIFT",
+      "superseded_by": null
+    },
+    {
+      "source_table": "research_registry",
+      "entry_id": "orch-exp-EXP_D15_WEBSITE_V25_LOCAL_SYNC_FINAL_20261221",
+      "source_ref": "orchestra/website_v25_sync/test_website_v25_sync.py",
+      "expected_sha256": "43d3a3704acf4550eac5f3df4fff2b0a79a2a4541fc001af8c7a882579df7197",
+      "status": "SHA256_DRIFT",
+      "superseded_by": null
+    }
+  ],
+  "active_sha256_drift_count": 5,
+  "superseded_sha256_drift_count": 146,
+  "catalog_summary": {
+    "total_entries": 414,
+    "by_evidence_mode": {
+      "CALIBRATED_ROOFLINE": 34,
+      "LIVE_MEASURED": 358,
+      "MODEL_SIMULATED": 22
+    },
+    "by_study_phase": {
+      "CONFIRMATION": 100,
+      "EXPLORATION": 314
+    },
+    "by_sha256_verification": {
+      "SHA256_DRIFT": 63,
+      "VERIFIED_LOCAL_MATCH": 222,
+      "VERIFIED_MANIFEST": 129
+    },
+    "by_division": {
+      "D1": 25,
+      "D10": 4,
+      "D11": 14,
+      "D12": 9,
+      "D13": 3,
+      "D14": 6,
+      "D15": 42,
+      "D16": 9,
+      "D2": 35,
+      "D3": 12,
+      "D4": 64,
+      "D5": 15,
+      "D6": 156,
+      "D7": 4,
+      "D8": 7,
+      "D9": 6,
+      "INFRA": 3
+    },
+    "by_source_table": {
+      "div2_live_receipts": 1,
+      "div2_models": 1,
+      "div5_live_receipts": 1,
+      "energy_ledger_f05": 135,
+      "f59_replication_ledger": 4,
+      "five_challenges_scoreboard": 1,
+      "hardware_opt_registry": 46,
+      "live_finale_synthesis_20261221": 10,
+      "monograph_ceiling_atlas": 23,
+      "research_registry": 191,
+      "tournament_sensitivity": 1
+    },
+    "by_power_boundary": {
+      "B1_GPU_BOARD": 87,
+      "B2_SOC_RAPL": 43,
+      "B3_HOST_AC_BMC": 3,
+      "B4_UPS_CIRCUIT_AC": 5
+    },
+    "sha256_drift_count": 151
+  },
+  "replay_summary": {
+    "track_count": 5,
+    "total_steps": 40,
+    "by_evidence_mode": {
+      "CALIBRATED_ROOFLINE": 12,
+      "LIVE_MEASURED": 14,
+      "MODEL_SIMULATED": 14
+    },
+    "by_study_phase": {
+      "CONFIRMATION": 9,
+      "EXPLORATION": 31
+    }
+  },
+  "architecture_card_count": 10
+}

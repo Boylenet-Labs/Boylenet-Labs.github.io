@@ -11,6 +11,7 @@
   <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/evidence-drawer.css">
+  <link rel="stylesheet" href="./orchestra_v25.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/">
@@ -85,6 +86,9 @@
             <a class="hero-stat hero-stat-neg" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=1&amp;skip=0&amp;inc=0"><strong>48</strong> negative</a>
             <a class="hero-stat hero-stat-inc" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=0&amp;skip=0&amp;inc=1"><strong>22</strong> inconclusive</a>
           </div>
+            <div class="orch-hero-strip" id="orch-hero-strip">
+              <a class="orch-hero-pill" id="orch-hero-pill" href="#orchestra-2026">Orchestra 2026 Campaign · Loading live sync… ↓</a>
+            </div>
           </div>
 
           <div class="hero-topo-col" aria-label="Interactive sanitized hardware testbed architecture diagram">
@@ -389,6 +393,65 @@
         <p class="strip-footnote">
           No cross-class conflation: kernel microbenchmarks, synthetic slabs, pretrained LLMs, and Intel RAPL on-package/platform sensors are never pooled into a single undifferentiated claim.
         </p>
+      </div>
+    </section>
+
+    <!-- Orchestra 2026 Autonomous Campaign (Live-hydrated from orchestra_*.json) -->
+    <section class="section orch-section" id="orchestra-2026" aria-labelledby="orch-home-heading">
+      <div class="container">
+        <div class="orch-banner-head">
+          <div>
+            <span class="section-kicker">Orchestra 2026 Autonomous Campaign · Local-Only Staging Sync</span>
+            <h2 id="orch-home-heading">Orchestra 2026 Autonomous Campaign</h2>
+            <p class="section-lead" id="orch-home-status">
+              Live metrics loaded directly from <code class="mono">data/orchestra_sync_manifest.json</code>, <code class="mono">data/orchestra_architecture_cards.json</code>, and <code class="mono">data/orchestra_replay_pack.json</code> alongside the 590-entry baseline catalog.
+            </p>
+          </div>
+          <div class="orch-actions-row">
+            <a class="btn btn-primary" id="orch-home-explorer-btn" href="./explorer/index.html?source=orchestra">Browse Orchestra Supplement →</a>
+            <a class="btn btn-secondary" href="./architecture.html#orchestra-replay">Open 5-Track Replay →</a>
+          </div>
+        </div>
+
+        <div class="orch-kpi-strip" aria-label="Orchestra 2026 campaign summary metrics">
+          <div class="orch-kpi-card">
+            <span class="orch-kpi-label">Orchestra Entries</span>
+            <strong class="orch-kpi-value" id="orch-kpi-total">—</strong>
+            <span class="orch-kpi-sub" id="orch-kpi-total-sub">Synced alongside 590 baseline</span>
+          </div>
+          <div class="orch-kpi-card is-purple">
+            <span class="orch-kpi-label">Live Measured</span>
+            <strong class="orch-kpi-value" id="orch-kpi-live">—</strong>
+            <span class="orch-kpi-sub" id="orch-kpi-live-sub">Confirmation vs exploration</span>
+          </div>
+          <div class="orch-kpi-card">
+            <span class="orch-kpi-label">Replay Tracks / Steps</span>
+            <strong class="orch-kpi-value" id="orch-kpi-tracks">—</strong>
+            <span class="orch-kpi-sub" id="orch-kpi-tracks-sub">10 panel cards · 51 audits</span>
+          </div>
+          <div class="orch-kpi-card is-amber">
+            <span class="orch-kpi-label">OPSEC Output Hits</span>
+            <strong class="orch-kpi-value" id="orch-kpi-opsec">—</strong>
+            <span class="orch-kpi-sub" id="orch-kpi-opsec-sub">Custom + 12-class gate</span>
+          </div>
+        </div>
+
+        <div class="orch-highlight-grid" id="orch-highlight-grid" aria-label="Orchestra 2026 live finale highlights"></div>
+
+        <div class="orch-disclosure-box" role="region" aria-label="Negative results and exploration disclosures">
+          <h3>Explicit Negative, Qualified &amp; Exploration Disclosures</h3>
+          <ul class="orch-disclosure-list" id="orch-disclosure-list">
+            <li>Loading verified disclosures from Orchestra sync manifest…</li>
+          </ul>
+        </div>
+
+        <details class="orch-details-wrap">
+          <summary>
+            <span>Architecture Panel Cards (Orchestra Sync)</span>
+            <span class="orch-badge is-live" id="orch-home-cards-count">10 panel cards</span>
+          </summary>
+          <div class="orch-cards-grid" id="orch-home-cards-grid"></div>
+        </details>
       </div>
     </section>
 
@@ -1066,5 +1129,6 @@
 
   <script src="./assets/evidence-drawer.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./orchestra_v25.js" defer></script>
 </body>
 </html>
