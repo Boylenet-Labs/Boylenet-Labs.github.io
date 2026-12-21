@@ -1,0 +1,1370 @@
+{
+  "schema": "boylenet.labs.orchestra_replay_pack.v1",
+  "generated_utc": "2026-12-21T15:29:19Z",
+  "zero_fabricated_telemetry": true,
+  "summary": {
+    "track_count": 5,
+    "total_steps": 40,
+    "by_evidence_mode": {
+      "CALIBRATED_ROOFLINE": 12,
+      "LIVE_MEASURED": 14,
+      "MODEL_SIMULATED": 14
+    },
+    "by_study_phase": {
+      "CONFIRMATION": 9,
+      "EXPLORATION": 31
+    }
+  },
+  "experiments": [
+    {
+      "id": "fabric-v21-v22-overlap",
+      "title": "Fabric V2.1/V2.2 — Interconnect Calibration & Transport Readiness",
+      "short_title": "Fabric V2.1/V2.2",
+      "division": "D2",
+      "disclaimer": "Calibrated interconnects + offline P/D model explicitly tagged; no synthetic arm claimed as live RDMA.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Interconnect 1: Local GPU HBM/GDDR (zero network)",
+          "short_label": "local_vram",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "228.23 GB/s",
+              "raw": 228.23
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "320.0 GB/s",
+              "raw": 320.0
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "71.3%",
+              "raw": 71.3
+            }
+          ],
+          "note": "humming_fork4_t4_full.json",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 2,
+          "label": "Interconnect 2: 1GbE Ethernet TCP (I219-LM / DA310)",
+          "short_label": "gbe_1g",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "0.115 GB/s",
+              "raw": 0.115
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "0.125 GB/s",
+              "raw": 0.125
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "92.0%",
+              "raw": 92.0
+            }
+          ],
+          "note": "Live ethtool correction in p0b_physical_fixed.json (enp128s31f6 = 1000Mb/s MTU 9000, NOT 2.5GbE!)",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 3,
+          "label": "Interconnect 3: 10GbE vmxnet3 TCP (isolated-lab-net, MTU 9000)",
+          "short_label": "vmxnet3_10g_tc",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "0.9 GB/s",
+              "raw": 0.9
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "1.25 GB/s",
+              "raw": 1.25
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "72.0%",
+              "raw": 72.0
+            }
+          ],
+          "note": "phase0_live_baseline.json + m2_roce_kv_tcp_fp16.json (0.600 Gbps single-stream baseline)",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 4,
+          "label": "Interconnect 4: 10G USB-C xhci_dbc (Arrow Lake PCH -> DA310)",
+          "short_label": "usbc_xhci_dbc_",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "0.428 GB/s",
+              "raw": 0.428
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "1.25 GB/s",
+              "raw": 1.25
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "34.2%",
+              "raw": 34.2
+            }
+          ],
+          "note": "wave4_design/publication_02_usbc_multipath_preview.md + p0b_physical_fixed.json",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 5,
+          "label": "Interconnect 5: MPTCP usbc_blest_v2 (USB-C xhci_dbc + 1GbE)",
+          "short_label": "mptcp_usbc_eth",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "0.54 GB/s",
+              "raw": 0.54
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "1.375 GB/s",
+              "raw": 1.375
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "39.3%",
+              "raw": 39.3
+            }
+          ],
+          "note": "marathon_v2/p0b/p0b_physical_fixed.json (24/24 zero-stall runs, SO_RCVBUF=4 MiB)",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 6,
+          "label": "Interconnect 6: 25GbE mlx5 TCP (single-stream baseline)",
+          "short_label": "mlx5_25g_tcp",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "0.075 GB/s",
+              "raw": 0.075
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "3.125 GB/s",
+              "raw": 3.125
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "2.4%",
+              "raw": 2.4
+            }
+          ],
+          "note": "turing_receipts/m2_roce_kv_tcp_fp16.json (0.600 Gbps median)",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 7,
+          "label": "Interconnect 7: 25GbE mlx5 RoCEv2 (single-QP baseline)",
+          "short_label": "mlx5_25g_rocev",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "0.759 GB/s",
+              "raw": 0.759
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "3.125 GB/s",
+              "raw": 3.125
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "24.3%",
+              "raw": 24.3
+            }
+          ],
+          "note": "turing_receipts/m2_roce_kv_fp16_fast.json (6.074 Gbps), k8v4 (6.202 Gbps), k4v4 (6.213 Gbps)",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 8,
+          "label": "Interconnect 8: 25GbE mlx5 RoCEv2 (v6 sharded4 t8 CRC32C)",
+          "short_label": "mlx5_25g_rocev",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "3.036 GB/s",
+              "raw": 3.036
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "3.125 GB/s",
+              "raw": 3.125
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "97.2%",
+              "raw": 97.2
+            }
+          ],
+          "note": "roce_v6_live_bench_receipt.json + ws3e_fabric_records_results.json",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 9,
+          "label": "Interconnect 9: PCIe Gen3 x16 (host <-> GPU)",
+          "short_label": "pcie_gen3_x16",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "12.89 GB/s",
+              "raw": 12.89
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "15.753846153846155 GB/s",
+              "raw": 15.753846153846155
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "81.8%",
+              "raw": 81.8
+            }
+          ],
+          "note": "PCIe 3.0 spec (128b/130b) + fabric_v21_2080ti_quality_and_codec.json (S=8192 fp16)",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 10,
+          "label": "Interconnect 10: PCIe Gen3 x8 (LIVE on t4-node-a!)",
+          "short_label": "pcie_gen3_x8",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CALIBRATED INTERCONNECT",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "fabric",
+            "rocev2",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Effective BW",
+              "v": "6.45 GB/s",
+              "raw": 6.45
+            },
+            {
+              "k": "Theoretical BW",
+              "v": "7.876923076923077 GB/s",
+              "raw": 7.876923076923077
+            },
+            {
+              "k": "Line Efficiency",
+              "v": "81.9%",
+              "raw": 81.9
+            }
+          ],
+          "note": "Live nvidia-smi -q on t4-node-a: Link Width Current 8x / Max 16x",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 11,
+          "label": "F08 Live Readiness Diagnostic (Zero GPU Touch)",
+          "short_label": "F08 Diag",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "READY_SHARDED_MR_ONLY",
+          "status_kind": "verified",
+          "active_panels": [
+            "fabric",
+            "rocev2"
+          ],
+          "metrics": [
+            {
+              "k": "RoCE Runnable",
+              "v": "True",
+              "raw": 1
+            }
+          ],
+          "note": "228:LARGE_MR_EXPECTED_FAIL_OR_BLOCKED:FAILED_RLIMIT_MEMLOCK; 125:LARGE_MR_EXPECTED_FAIL_OR_BLOCKED:FAILED_RLIMIT_MEMLOCK",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "7b247df50815c6a70cd06676e4a5018c5639ccfb4105a73b983a17d8c87f475e"
+        },
+        {
+          "step": 12,
+          "label": "Asymmetric P/D & Quad-T4 70B Analytical Model",
+          "short_label": "Quad70B Mod",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "FEASIBLE_CONDITIONALLY_BLOCKED_ON_PROD_AND_THERMAL_GATE",
+          "status_kind": "simulated",
+          "active_panels": [
+            "fabric",
+            "hw-turing"
+          ],
+          "metrics": [
+            {
+              "k": "4K Cap Util",
+              "v": "69.3%",
+              "raw": 69.3
+            },
+            {
+              "k": "Max Ctx Fit",
+              "v": "60668",
+              "raw": 60668
+            }
+          ],
+          "note": "mode=CPU_OFFLINE_ONLY; quad_launch_allowed_now=False",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "7ad1535ed02bffeab13db30d4ba37a11b9ce20f1443dcb780d16e0101002821a"
+        }
+      ]
+    },
+    {
+      "id": "triad-24engine-scaling",
+      "title": "Arrow Lake Triad — 3-to-24 Engine Scaling & 10-Node USB-C Ring",
+      "short_title": "Triad + USB-C",
+      "division": "D5",
+      "disclaimer": "1N/3N LIVE_MEASURED; 6N/8N CALIBRATED_ROOFLINE projections until live JSON receipts land. RAPL != AC wall.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "1 Node(s) / 3 Engines (1 CPU + 1 Arc 48EU + 1 NPU 3720)",
+          "short_label": "1N-3E",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "LIVE MEASURED",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake"
+          ],
+          "metrics": [
+            {
+              "k": "Embed sent/s",
+              "v": "236.5 sent/s",
+              "raw": 236.5
+            },
+            {
+              "k": "Peak DDR5 BW",
+              "v": "89.6 GB/s",
+              "raw": 89.6
+            },
+            {
+              "k": "Est PL1 Pkg W",
+              "v": "59.6 W",
+              "raw": 59.6
+            }
+          ],
+          "note": "Verified on Arrow Lake hardware.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 2,
+          "label": "3 Node(s) / 9 Engines (3 CPU + 3 Arc 48EU + 3 NPU 3720)",
+          "short_label": "3N-9E",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "LIVE MEASURED",
+          "status_kind": "verified",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake"
+          ],
+          "metrics": [
+            {
+              "k": "Embed sent/s",
+              "v": "709.5 sent/s",
+              "raw": 709.5
+            },
+            {
+              "k": "Peak DDR5 BW",
+              "v": "268.8 GB/s",
+              "raw": 268.8
+            },
+            {
+              "k": "Est PL1 Pkg W",
+              "v": "178.9 W",
+              "raw": 178.9
+            }
+          ],
+          "note": "Verified on Arrow Lake hardware.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 3,
+          "label": "6 Node(s) / 18 Engines (6 CPU + 6 Arc 48EU + 6 NPU 3720)",
+          "short_label": "6N-18E",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "PROJECTED ROOFLINE",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake"
+          ],
+          "metrics": [
+            {
+              "k": "Embed sent/s",
+              "v": "1419.0 sent/s",
+              "raw": 1419.0
+            },
+            {
+              "k": "Peak DDR5 BW",
+              "v": "537.6 GB/s",
+              "raw": 537.6
+            },
+            {
+              "k": "Est PL1 Pkg W",
+              "v": "357.8 W",
+              "raw": 357.8
+            }
+          ],
+          "note": "On-package RAPL estimate (NOT AC wall meter).",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 4,
+          "label": "8 Node(s) / 24 Engines (8 CPU + 8 Arc 48EU + 8 NPU 3720)",
+          "short_label": "8N-24E",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION",
+          "status_tag": "PROJECTED ROOFLINE",
+          "status_kind": "calibrated",
+          "active_panels": [
+            "triad",
+            "hw-arrow-lake"
+          ],
+          "metrics": [
+            {
+              "k": "Embed sent/s",
+              "v": "1892.0 sent/s",
+              "raw": 1892.0
+            },
+            {
+              "k": "Peak DDR5 BW",
+              "v": "716.8 GB/s",
+              "raw": 716.8
+            },
+            {
+              "k": "Est PL1 Pkg W",
+              "v": "477.1 W",
+              "raw": 477.1
+            }
+          ],
+          "note": "On-package RAPL estimate (NOT AC wall meter).",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 5,
+          "label": "10-Node USB-C xhci_dbc Ring & Live KV Transfer Confirmation",
+          "short_label": "USBC 10N",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "QUALIFIED_OR_NOT_SUPPORTED",
+          "status_kind": "warning",
+          "active_panels": [
+            "triad",
+            "usbc-net",
+            "multipath"
+          ],
+          "metrics": [
+            {
+              "k": "Fwd Median",
+              "v": "3.4228 Gbps",
+              "raw": 3.4228
+            },
+            {
+              "k": "Rev Median",
+              "v": "2.2193 Gbps",
+              "raw": 2.2193
+            },
+            {
+              "k": "KV vs 1GbE",
+              "v": "3.45x",
+              "raw": 3.45
+            }
+          ],
+          "note": "10/10 links closed; 0 retransmits; honest verdict=QUALIFIED_OR_NOT_SUPPORTED (all_aa_passed=False).",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "ede8dcc76510403adf42725e92f5340d16b326de537b5aea5cc9678a7ca45e11"
+        }
+      ]
+    },
+    {
+      "id": "moe-expert-locality",
+      "title": "MoE F04 — 1.07M-Access Locality, Cache Policies & Storage Tiering",
+      "short_title": "MoE Locality",
+      "division": "D3",
+      "disclaimer": "Real captured routing trace + offline cache-policy simulation vs Belady optimal bound (0 violations).",
+      "steps": [
+        {
+          "step": 1,
+          "label": "MoE Trace Locality Profile (1.07M Real Expert Accesses)",
+          "short_label": "Locality",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "CAPTURED TRACE",
+          "status_kind": "verified",
+          "active_panels": [
+            "hw-xeon",
+            "atlas"
+          ],
+          "metrics": [
+            {
+              "k": "Total Accesses",
+              "v": "1,073,280",
+              "raw": 1073280
+            },
+            {
+              "k": "Layer Gini",
+              "v": "0.5565",
+              "raw": 0.5565
+            },
+            {
+              "k": "Top-25% Mass",
+              "v": "65.4%",
+              "raw": 0.654
+            },
+            {
+              "k": "Consec Reuse",
+              "v": "46.2%",
+              "raw": 0.4624
+            }
+          ],
+          "note": "Belady oracle violations: 0.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 2,
+          "label": "Cache Policy Replay: Static_LODO",
+          "short_label": "Static_LODO",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "50.81%",
+              "raw": 0.5081
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "51.9 ms",
+              "raw": 51.9
+            },
+            {
+              "k": "Hit @50%",
+              "v": "74.63%",
+              "raw": 0.7463
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 3,
+          "label": "Cache Policy Replay: Static_InSample_Ref",
+          "short_label": "Static_InSam",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "80.32%",
+              "raw": 0.8032
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "26.0 ms",
+              "raw": 26.0
+            },
+            {
+              "k": "Hit @50%",
+              "v": "95.92%",
+              "raw": 0.9592
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 4,
+          "label": "Cache Policy Replay: LRU",
+          "short_label": "LRU",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "79.33%",
+              "raw": 0.7933
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "26.87 ms",
+              "raw": 26.87
+            },
+            {
+              "k": "Hit @50%",
+              "v": "94.24%",
+              "raw": 0.9424
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 5,
+          "label": "Cache Policy Replay: LFU",
+          "short_label": "LFU",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "78.96%",
+              "raw": 0.7896
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "27.19 ms",
+              "raw": 27.19
+            },
+            {
+              "k": "Hit @50%",
+              "v": "94.24%",
+              "raw": 0.9424
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 6,
+          "label": "Cache Policy Replay: LFU_Aged",
+          "short_label": "LFU_Aged",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "80.54%",
+              "raw": 0.8054
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "25.81 ms",
+              "raw": 25.81
+            },
+            {
+              "k": "Hit @50%",
+              "v": "94.69%",
+              "raw": 0.9469
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 7,
+          "label": "Cache Policy Replay: Predictive_NoPF",
+          "short_label": "Predictive_N",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "80.63%",
+              "raw": 0.8063
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "25.73 ms",
+              "raw": 25.73
+            },
+            {
+              "k": "Hit @50%",
+              "v": "94.0%",
+              "raw": 0.94
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 8,
+          "label": "Cache Policy Replay: Predictive_PF2",
+          "short_label": "Predictive_P",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "81.79%",
+              "raw": 0.8179
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "42.13 ms",
+              "raw": 42.13
+            },
+            {
+              "k": "Hit @50%",
+              "v": "94.16%",
+              "raw": 0.9416
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 9,
+          "label": "Cache Policy Replay: Adaptive",
+          "short_label": "Adaptive",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "79.74%",
+              "raw": 0.7974
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "9.83 ms",
+              "raw": 9.83
+            },
+            {
+              "k": "Hit @50%",
+              "v": "94.39%",
+              "raw": 0.9439
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 10,
+          "label": "Cache Policy Replay: Retrospective_Oracle",
+          "short_label": "Retrospectiv",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "TRACE POLICY REPLAY",
+          "status_kind": "simulated",
+          "active_panels": [
+            "hw-xeon",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Hit @25%",
+              "v": "89.79%",
+              "raw": 0.8979
+            },
+            {
+              "k": "PCIe ms/tok @25%",
+              "v": "17.68 ms",
+              "raw": 17.68
+            },
+            {
+              "k": "Hit @50%",
+              "v": "96.7%",
+              "raw": 0.967
+            }
+          ],
+          "note": "Trace-driven offline policy simulation against Belady optimal bound.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 11,
+          "label": "Storage Tier Load: tier1_ddr4_tmpfs",
+          "short_label": "tier1_ddr4_t",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "LIVE TIER BENCH",
+          "status_kind": "verified",
+          "active_panels": [
+            "hw-xeon"
+          ],
+          "metrics": [
+            {
+              "k": "Cold GB/s",
+              "v": "5.4359 GB/s",
+              "raw": 5.4359
+            },
+            {
+              "k": "Warm GB/s",
+              "v": "5.4956 GB/s",
+              "raw": 5.4956
+            }
+          ],
+          "note": "4B hierarchical storage tiering measurement.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 12,
+          "label": "Storage Tier Load: tier2_local_ext4",
+          "short_label": "tier2_local_",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "LIVE TIER BENCH",
+          "status_kind": "verified",
+          "active_panels": [
+            "hw-xeon"
+          ],
+          "metrics": [
+            {
+              "k": "Cold GB/s",
+              "v": "0.869 GB/s",
+              "raw": 0.869
+            },
+            {
+              "k": "Warm GB/s",
+              "v": "6.5298 GB/s",
+              "raw": 6.5298
+            }
+          ],
+          "note": "4B hierarchical storage tiering measurement.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        },
+        {
+          "step": 13,
+          "label": "Storage Tier Load: tier3_nfsv42_ro",
+          "short_label": "tier3_nfsv42",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "LIVE TIER BENCH",
+          "status_kind": "verified",
+          "active_panels": [
+            "hw-xeon"
+          ],
+          "metrics": [
+            {
+              "k": "Cold GB/s",
+              "v": "0.8429 GB/s",
+              "raw": 0.8429
+            },
+            {
+              "k": "Warm GB/s",
+              "v": "6.6171 GB/s",
+              "raw": 6.6171
+            }
+          ],
+          "note": "4B hierarchical storage tiering measurement.",
+          "sha256_verification": "LOCAL_HASH_ONLY",
+          "receipt_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "thermal-ode-shadow-planner",
+      "title": "Passive-T4 Thermal Asymmetry ODE & Shadow Planner Oracle Regret",
+      "short_title": "Thermal ODE",
+      "division": "D6",
+      "disclaimer": "ODE simulation & held-out CV; Node A 2-node RMSE > 3.5 C preserved honestly.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "Passive Tesla T4 Thermal Resistance Asymmetry (Node A vs Node B)",
+          "short_label": "R_th Asym",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "ODE FIT · HELD-OUT",
+          "status_kind": "warning",
+          "active_panels": [
+            "hw-turing",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Node A R_th",
+              "v": "1.6149 K/W",
+              "raw": 1.6149
+            },
+            {
+              "k": "Node B R_th",
+              "v": "1.0562 K/W",
+              "raw": 1.0562
+            },
+            {
+              "k": "Excess R_th",
+              "v": "+52.9%",
+              "raw": 52.9
+            }
+          ],
+          "note": "Passive Tesla T4 on Node A exhibits substantially higher effective die-to-ambient thermal resistance than Node B (reaching 88 C steady state at ~41.5 W vs Node B 83-84 C at ~56.5-59 W), driving early SW throttling and 90 C emergency abort under sustained load.",
+          "sha256_verification": "SHA256_DRIFT",
+          "receipt_sha256": null
+        },
+        {
+          "step": 2,
+          "label": "Preregistered H_D6_3 Held-Out RMSE Check (Target <= 3.5 C)",
+          "short_label": "H_D6_3 CV",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "EXCEEDS_PREREG_3.5C",
+          "status_kind": "warning",
+          "active_panels": [
+            "hw-turing",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "Node A 2-node RMSE",
+              "v": "4.98 C",
+              "raw": 4.98
+            },
+            {
+              "k": "Node B 2-node RMSE",
+              "v": "1.337 C",
+              "raw": 1.337
+            },
+            {
+              "k": "Target",
+              "v": "<= 3.5 C",
+              "raw": 3.5
+            }
+          ],
+          "note": "Honest mixed result preserved: Node B meets <=3.5 C; Node A 2-node nested RMSE exceeds 3.5 C.",
+          "sha256_verification": "SHA256_DRIFT",
+          "receipt_sha256": null
+        },
+        {
+          "step": 3,
+          "label": "Outer-Fold Thermal-Safe Dispatch Policy Replay (360 Epochs)",
+          "short_label": "360E Policy",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "0 REJECTIONS · SIMULATED",
+          "status_kind": "verified",
+          "active_panels": [
+            "hw-turing",
+            "fabric"
+          ],
+          "metrics": [
+            {
+              "k": "Thermal Rejects",
+              "v": "0",
+              "raw": 0
+            },
+            {
+              "k": "Deferred Epochs",
+              "v": "55.83%",
+              "raw": 55.83
+            },
+            {
+              "k": "Node A Peak",
+              "v": "75.3 C",
+              "raw": 75.3
+            }
+          ],
+          "note": "Simulated outer-fold dispatch against passive T4 90 C emergency limit.",
+          "sha256_verification": "SHA256_DRIFT",
+          "receipt_sha256": null
+        },
+        {
+          "step": 4,
+          "label": "Shadow Planner Oracle Regret Evaluation (F09)",
+          "short_label": "Shadow Plan",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "REGRET <= 5% MET",
+          "status_kind": "verified",
+          "active_panels": [
+            "atlas",
+            "bench-replay"
+          ],
+          "metrics": [
+            {
+              "k": "% of Oracle tok/s",
+              "v": "99.856%",
+              "raw": 99.856
+            },
+            {
+              "k": "% of Oracle J/tok",
+              "v": "95.406%",
+              "raw": 95.406
+            },
+            {
+              "k": "Planner p50",
+              "v": "24.22 us",
+              "raw": 24.22
+            }
+          ],
+          "note": "n=41 scored protocol cases; max regret=0.0524.",
+          "sha256_verification": "SHA256_DRIFT",
+          "receipt_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "live-finale-f59-f60-20261221",
+      "title": "Finale Live Campaign (2026-12-21) — F59 Replications, Honest Aborts & Live-H5",
+      "short_title": "Finale Live 12/21",
+      "division": "D15",
+      "disclaimer": "Strict Purist 12/22 primary leaderboard untouched; Live-H5 ineligible (R2 AUDIT #50 P1 mid-batch thermal lag disclosure); H2A/H4B remain EXPLORATION.",
+      "steps": [
+        {
+          "step": 1,
+          "label": "H3A 1P:2D Disaggregated Serving (AUDIT #46, req1 vs all-req TTFT)",
+          "short_label": "H3A 1P:2D",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "AUDIT #46",
+          "status_kind": "verified",
+          "active_panels": [
+            "fabric",
+            "hw-turing"
+          ],
+          "metrics": [
+            {
+              "k": "C=2 Agg",
+              "v": "22.70 tok/s",
+              "raw": 22.702523
+            },
+            {
+              "k": "C=4 Agg",
+              "v": "23.48 tok/s",
+              "raw": 23.479087
+            },
+            {
+              "k": "C=4 All-Req p50",
+              "v": "5192.3 vs 10672.5 ms",
+              "raw": 5192.3
+            }
+          ],
+          "note": "req1_ttft_ms mean (2280.8 vs 1731.8 ms) differs from all-request p50 (5192.3 vs 10672.5 ms); 2xT4 omits queue wait.",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "a06b593fb91a7cff6c3de7d7f1ea0efa96c6edcbf5495dbbcbdd0ad09159d9f4"
+        },
+        {
+          "step": 2,
+          "label": "H4C-Gen4 4-Node Blind Onboarding (F59, dev vs unseen hosts)",
+          "short_label": "H4C F59",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION",
+          "status_tag": "3/4 OVERALL · 1/2 UNSEEN",
+          "status_kind": "warning",
+          "active_panels": [
+            "hw-arrow-lake",
+            "atlas"
+          ],
+          "metrics": [
+            {
+              "k": "Overall PASS",
+              "v": "3/4 (7.44% mean)",
+              "raw": 7.4382
+            },
+            {
+              "k": "Unseen PASS",
+              "v": "1/2 (Nodes 2 & 3)",
+              "raw": 0.5
+            },
+            {
+              "k": "Node 4 v1->v4",
+              "v": "75.44x cut",
+              "raw": 75.44
+            }
+          ],
+          "note": "Nodes 1 & 4 are dev hosts (Node 1: Gen 2 11.92% FAIL, Gen 3 10.73% PARTIAL, Gen 4 7.06% PASS).",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "7f1b023d3d1d8b2ca1786c92403990bd13e80408a9b86a688e15c074e38a9a75"
+        },
+        {
+          "step": 3,
+          "label": "H3C Div 8 Gen 3 Cross-Die sm_75 (TU102 vs TU104, GDDR6)",
+          "short_label": "H3C sm_75",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "AUDIT #37 · 20/20 0-SPILL",
+          "status_kind": "verified",
+          "active_panels": [
+            "turing",
+            "hw-turing"
+          ],
+          "metrics": [
+            {
+              "k": "Zero-Spill",
+              "v": "20/20 kernels",
+              "raw": 20
+            },
+            {
+              "k": "T4 Strict Parity",
+              "v": "153/160 cells",
+              "raw": 153
+            },
+            {
+              "k": "DRAM Ratio",
+              "v": "0.4635 vs 0.5195",
+              "raw": 0.4635
+            }
+          ],
+          "note": "T4 GDDR6 (not HBM); fast_mul drift confirms div_rn default; MoE negative regime replicated.",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "d1021609891d36b1a0b1c9ed617cf272756ed2f4914db47b77bdf574128e8a6e"
+        },
+        {
+          "step": 4,
+          "label": "H4A F41 ISA Sweep (Skylake-SP 8164) & H4B T5 Moonshot A (EXPLORATION)",
+          "short_label": "H4A / H4B",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "EXPLORATION · UNSCORED",
+          "status_kind": "warning",
+          "active_panels": [
+            "hw-xeon",
+            "hw-arrow-lake"
+          ],
+          "metrics": [
+            {
+              "k": "F41 tg128 Gain",
+              "v": "+7.28% (n=2)",
+              "raw": 7.2845
+            },
+            {
+              "k": "H4B LLM Ratio",
+              "v": "4.63x",
+              "raw": 4.6286
+            },
+            {
+              "k": "H4B Embed Ratio",
+              "v": "1.04x (miss)",
+              "raw": 1.0448
+            }
+          ],
+          "note": "H4B T5 excluded from frozen 12/22 primary leaderboard; RAPL psys -9.86% (NOT AC wall).",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "7eb715da1a3b21bc9b0b9049b35201ec2678a75e14ae997b7ac4e8ffb742251b"
+        },
+        {
+          "step": 5,
+          "label": "H2A Partials (persistent_workers=false), F02, H2B & H3B Guard Aborts",
+          "short_label": "H2A/F02/B",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "EXPLORATION · HONEST GATES",
+          "status_kind": "warning",
+          "active_panels": [
+            "fabric",
+            "hw-fabric-power",
+            "hw-turing"
+          ],
+          "metrics": [
+            {
+              "k": "H2A OP4 n=24",
+              "v": "40.7875 tok/s",
+              "raw": 40.7875
+            },
+            {
+              "k": "F02 p0 AB",
+              "v": "21.6901 tok/s",
+              "raw": 21.6901
+            },
+            {
+              "k": "H3B Postmove",
+              "v": "UPS 88%>85% abort",
+              "raw": 88.0
+            }
+          ],
+          "note": "H2A unpooled (persistent_workers=false); F02 caught 4096B cap; H2B INSUFFICIENT_COHORTS; H3B RPC_COMPAT_OK.",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "9146b517ced1466cdf465ee48e837915826f1457c06fe99e8c6480960122acdd"
+        },
+        {
+          "step": 6,
+          "label": "Live-H5 F60 Grand Challenge (R2 AUDIT #50 Disclosure, Ineligible)",
+          "short_label": "Live-H5",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION",
+          "status_tag": "R2 AUDIT #50 · INELIGIBLE",
+          "status_kind": "warning",
+          "active_panels": [
+            "bench-replay",
+            "hw-turing",
+            "hw-fabric-power"
+          ],
+          "metrics": [
+            {
+              "k": "Sys A / B / C",
+              "v": "16 / 0 / 0 reqs",
+              "raw": 16
+            },
+            {
+              "k": "Thermal Lag",
+              "v": "at least ~82 s",
+              "raw": 82
+            },
+            {
+              "k": "C/A & Oracle %",
+              "v": "null / N/A",
+              "raw": null
+            }
+          ],
+          "note": "Rows A#12-A#14 heat-affected (80C->86C P0->88C P0 snapshot); NOT uncontaminated; 2.92x mixes prompt/model + heat.",
+          "sha256_verification": "VERIFIED_LOCAL_MATCH",
+          "receipt_sha256": "e34fb367459c4e82b2eab634d9f768685599118a8f7693ec1c0d3585ace6318e"
+        }
+      ]
+    }
+  ]
+}

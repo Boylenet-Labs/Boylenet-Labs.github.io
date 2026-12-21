@@ -1,0 +1,387 @@
+{
+  "schema": "boylenet.labs.orchestra_architecture_cards.v1",
+  "generated_utc": "2026-12-21T15:29:19Z",
+  "zero_fabricated_telemetry": true,
+  "cards": [
+    {
+      "panel_id": "atlas",
+      "division": "D1",
+      "card_title": "Fleet Ceiling Atlas & Shadow Planner (Orchestra Sync)",
+      "evidence_mode": "CALIBRATED_ROOFLINE",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "SHA256_DRIFT",
+      "headline_metrics": [
+        {
+          "label": "Ceiling Evaluations",
+          "value": 23,
+          "unit": "receipts",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Shadow Planner Oracle",
+          "value": 99.856,
+          "unit": "% tok/s",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "Planner p50 Latency",
+          "value": 24.22,
+          "unit": "us",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION"
+        }
+      ],
+      "caveats": [
+        "Atlas ceilings are calibrated theoretical bounds; monograph reports SHA-256 drift on 5 refreshed receipts pending registry update."
+      ],
+      "source_receipt_sha256s": [],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "fabric",
+      "division": "D2",
+      "card_title": "Fabric V2.1/V2.2 Interconnect Ladder & P/D Model",
+      "evidence_mode": "CALIBRATED_ROOFLINE",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "VERIFIED_LOCAL_MATCH",
+      "headline_metrics": [
+        {
+          "label": "Calibrated Transports",
+          "value": 10,
+          "unit": "links",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Div 2 Live JSONs (monograph)",
+          "value": 46,
+          "unit": "files",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Quad-T4 70B 4K Util",
+          "value": 69.3,
+          "unit": "% VRAM",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION"
+        }
+      ],
+      "caveats": [
+        "Status remains GEN0_BASELINE_ONLY_PENDING_V22 in monograph until live V2.2 GPU transport runs complete."
+      ],
+      "source_receipt_sha256s": [
+        "7b247df50815c6a70cd06676e4a5018c5639ccfb4105a73b983a17d8c87f475e",
+        "7ad1535ed02bffeab13db30d4ba37a11b9ce20f1443dcb780d16e0101002821a"
+      ],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "hw-xeon",
+      "division": "D3",
+      "card_title": "MoE F04 Locality & 4B Storage Tiering",
+      "evidence_mode": "LIVE_MEASURED",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "LOCAL_HASH_ONLY",
+      "headline_metrics": [
+        {
+          "label": "Expert Accesses",
+          "value": 1073280,
+          "unit": "events",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Top-25% Expert Mass",
+          "value": 0.654,
+          "unit": "fraction",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Belady Violations",
+          "value": 0,
+          "unit": "count",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "EXPLORATION"
+        }
+      ],
+      "caveats": [
+        "Policy hit-rates derive from offline trace replay over captured routing logs."
+      ],
+      "source_receipt_sha256s": [],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "turing",
+      "division": "D4",
+      "card_title": "Turing Kernel Foundry (sm_75) & E2E Validated Opts",
+      "evidence_mode": "LIVE_MEASURED",
+      "study_phase": "CONFIRMATION",
+      "sha256_verification": "VERIFIED_LOCAL_MATCH",
+      "headline_metrics": [
+        {
+          "label": "Registry Kernels",
+          "value": 46,
+          "unit": "entries",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "E2E Validated",
+          "value": 10,
+          "unit": "entries",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "Verified Kernel Rows",
+          "value": 7,
+          "unit": "highlights",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        }
+      ],
+      "caveats": [
+        "Microbenchmark-only kernels stay explicitly separated from E2E-validated serving paths."
+      ],
+      "source_receipt_sha256s": [
+        "82a2d3c414b5471f412113469765c434de5bceccb142ae5b7d334fcd6f5dc77a",
+        "b11cd12f6787b511e3532d3dc79bf693bfc3272573506d8e3c9c2939beefa3d7",
+        "b11cd12f6787b511e3532d3dc79bf693bfc3272573506d8e3c9c2939beefa3d7",
+        "c46cf7959a1f7c49c5e53344eb7afc502eb6f1d8117103944d17fbcf0ad6ca4e",
+        "50ce54d8a520ce300161d28f8cecab2e6010155388d111abdfea118636d8e740",
+        "82a2d3c414b5471f412113469765c434de5bceccb142ae5b7d334fcd6f5dc77a"
+      ],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "triad",
+      "division": "D5",
+      "card_title": "Triad Scaling Ladder (3N Live -> 24E Projected)",
+      "evidence_mode": "CALIBRATED_ROOFLINE",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "LOCAL_HASH_ONLY",
+      "headline_metrics": [
+        {
+          "label": "3N Live Embed",
+          "value": 709.5,
+          "unit": "sent/s",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "8N/24E Projected",
+          "value": 1892.0,
+          "unit": "sent/s",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Scaling Tiers",
+          "value": 4,
+          "unit": "tiers",
+          "evidence_mode": "CALIBRATED_ROOFLINE",
+          "study_phase": "EXPLORATION"
+        }
+      ],
+      "caveats": [
+        "6-node and 8-node rows are calibrated projections pending live hardware sweep receipts; RAPL != AC wall."
+      ],
+      "source_receipt_sha256s": [],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "usbc-net",
+      "division": "D5",
+      "card_title": "10-Node USB-C xhci_dbc Ring & KV Confirmation",
+      "evidence_mode": "LIVE_MEASURED",
+      "study_phase": "CONFIRMATION",
+      "sha256_verification": "VERIFIED_LOCAL_MATCH",
+      "headline_metrics": [
+        {
+          "label": "Ring Links Closed",
+          "value": 10,
+          "unit": "links",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "Fwd Median BW",
+          "value": 3.4228,
+          "unit": "Gbps",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "KV Speedup vs 1GbE",
+          "value": 3.45,
+          "unit": "x",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        }
+      ],
+      "caveats": [
+        "Honest qualification preserved: verdict=QUALIFIED_OR_NOT_SUPPORTED, all_aa_passed=False."
+      ],
+      "source_receipt_sha256s": [
+        "ede8dcc76510403adf42725e92f5340d16b326de537b5aea5cc9678a7ca45e11"
+      ],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "hw-turing",
+      "division": "D6",
+      "card_title": "Passive-T4 Thermal ODE Asymmetry (Node A vs Node B)",
+      "evidence_mode": "MODEL_SIMULATED",
+      "study_phase": "CONFIRMATION",
+      "sha256_verification": "SHA256_DRIFT",
+      "headline_metrics": [
+        {
+          "label": "Node A R_th",
+          "value": 1.6149,
+          "unit": "K/W",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "Node B R_th",
+          "value": 1.0562,
+          "unit": "K/W",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "Node A 2N RMSE",
+          "value": 4.98,
+          "unit": "C",
+          "evidence_mode": "MODEL_SIMULATED",
+          "study_phase": "CONFIRMATION"
+        }
+      ],
+      "caveats": [
+        "Node A 2-node nested RMSE (4.98 C) exceeds preregistered 3.5 C target; ODE JSON refreshed after registry pin (SHA256_DRIFT)."
+      ],
+      "source_receipt_sha256s": [],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "hw-fabric-power",
+      "division": "D6",
+      "card_title": "Whole-System Energy Ledger (B1–B4 Boundaries)",
+      "evidence_mode": "LIVE_MEASURED",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "VERIFIED_MANIFEST",
+      "headline_metrics": [
+        {
+          "label": "Ledger Entries",
+          "value": 135,
+          "unit": "rows",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Manifest Verified Src",
+          "value": 19,
+          "unit": "files",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Missing/Mismatch",
+          "value": 0,
+          "unit": "files",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        }
+      ],
+      "caveats": [
+        "B1 GPU board DC and B2 SoC RAPL are NEVER conflated with B3/B4 external AC wall meters."
+      ],
+      "source_receipt_sha256s": [],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "bench-replay",
+      "division": "D15",
+      "card_title": "Prediction Tournament (Strict Purist 12/22) & Live-H5 R2 AUDIT #50",
+      "evidence_mode": "LIVE_MEASURED",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "VERIFIED_LOCAL_MATCH",
+      "headline_metrics": [
+        {
+          "label": "Primary Frozen (12/22)",
+          "value": 892.5476,
+          "unit": "% MAPE (M1)",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "Exploratory 18/22",
+          "value": 45.4395,
+          "unit": "% MAPE (M3)",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        },
+        {
+          "label": "Live-H5 Eligibility",
+          "value": false,
+          "unit": "bool",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        }
+      ],
+      "caveats": [
+        "Strict Purist 12/22 primary leaderboard untouched (H4B T5 EXPLORATION excluded).",
+        "Live-H5 F60: at least ~82s mid-batch thermal guard lag (A#12-A#14 heat-affected; NOT uncontaminated; C/A & Oracle ratios null/N/A; 2.92x mixes prompt/model + heat)."
+      ],
+      "source_receipt_sha256s": [
+        "3490ac834e061f49af2466452d6ebc4133d83dab60e18ca5d2fabcc198c6d76d",
+        "e34fb367459c4e82b2eab634d9f768685599118a8f7693ec1c0d3585ace6318e"
+      ],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    },
+    {
+      "panel_id": "hw-arrow-lake",
+      "division": "D15",
+      "card_title": "H4C-Gen4 4-Node F59 Onboarding & H4B T5 NPU+Arc (EXPLORATION)",
+      "evidence_mode": "LIVE_MEASURED",
+      "study_phase": "EXPLORATION",
+      "sha256_verification": "VERIFIED_LOCAL_MATCH",
+      "headline_metrics": [
+        {
+          "label": "H4C Overall / Unseen",
+          "value": "3/4 (unseen 1/2)",
+          "unit": "PASS",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "H4C Mean MAPE",
+          "value": 7.4382,
+          "unit": "%",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "CONFIRMATION"
+        },
+        {
+          "label": "H4B LLM / Embed",
+          "value": "4.63x / 1.04x",
+          "unit": "ratio",
+          "evidence_mode": "LIVE_MEASURED",
+          "study_phase": "EXPLORATION"
+        }
+      ],
+      "caveats": [
+        "H4C Nodes 1 & 4 are development hosts (Node 1: Gen 2 11.92% FAIL, Gen 3 10.73% PARTIAL, Gen 4 7.06% PASS); unseen-host replication is 1/2 beside overall 3/4 and Node 4's 75.44x cut.",
+        "H4B T5 excluded from primary 12/22 leaderboard; RAPL psys != AC wall."
+      ],
+      "source_receipt_sha256s": [
+        "7f1b023d3d1d8b2ca1786c92403990bd13e80408a9b86a688e15c074e38a9a75",
+        "ea11a428f8ee2e2163d2ca2ba07421ba050ca218549edf00750c77a18512febe"
+      ],
+      "updated_utc": "2026-12-21T15:29:19Z"
+    }
+  ]
+}
