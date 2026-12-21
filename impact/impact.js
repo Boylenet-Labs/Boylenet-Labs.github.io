@@ -161,8 +161,10 @@
     setText("kpi-external-total", k.external_total);
     setText(
       "kpi-external-breakdown",
-      k.external_prs_submitted +
-        " PRs · " +
+      k.external_prs_merged +
+        " Merged · " +
+        k.external_prs_submitted +
+        " Open PRs · " +
         k.external_issues +
         " Issue · " +
         k.external_comments +
@@ -344,7 +346,7 @@
 
     const k = DATA.kpis;
     const rows = [
-      { kind: "kicker", label: "EXTERNAL UPSTREAM (18 TOTAL)" },
+      { kind: "kicker", label: "EXTERNAL UPSTREAM (" + k.external_total + " TOTAL)" },
       { label: "Open PRs (Submitted)", val: k.external_prs_submitted, cls: "chart-bar-pr" },
       { label: "Technical Comments", val: k.external_comments, cls: "chart-bar-comment" },
       { label: "Open Issues / Repros", val: k.external_issues, cls: "chart-bar-issue" },
@@ -393,7 +395,9 @@
       class: "chart-svg",
       role: "img",
       "aria-label":
-        "Zero-origin chart comparing external upstream counts including 0 merged external PRs against separated internal counts",
+        "Zero-origin chart comparing external upstream counts including " +
+        k.external_prs_merged +
+        " merged external PRs against separated internal counts",
     });
 
     ticks.forEach((t) => {
@@ -628,7 +632,7 @@
     const k = DATA.kpis;
     const typeDefs = [
       { id: "all", label: "All Types" },
-      { id: "pr", label: "Open PR (" + k.external_prs_submitted + ")" },
+      { id: "pr", label: "PR (" + (k.external_prs_submitted + k.external_prs_merged) + ")" },
       { id: "issue", label: "Open Issue (" + k.external_issues + ")" },
       { id: "comment", label: "Comment (" + k.external_comments + ")" },
     ];

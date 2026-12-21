@@ -5,7 +5,7 @@
   <subtitle>Independent systems research, validated benchmarks, and honest negative results.</subtitle>
   <link href="https://boylenet-labs.github.io/feed.xml" rel="self"/>
   <link href="https://boylenet-labs.github.io/"/>
-  <updated>2026-12-20T22:05:00Z</updated>
+  <updated>2026-12-21T16:15:51Z</updated>
   <author><name>Boylenet Labs</name></author>
   <entry>
     <id>https://boylenet-labs.github.io/feed/v22-polish</id>
@@ -15,10 +15,17 @@
     <summary>Single contributions_catalog.json, separated Explorer trial dots, clean card prose, per-project SVG diagrams, publication library, and static reproduction template.</summary>
   </entry>
   <entry>
+    <id>https://boylenet-labs.github.io/feed/hwloc-merges-20261221</id>
+    <title>Upstream Merges: open-mpi/hwloc#887 (c5a2f5a8) &amp; #888 (a4b01ddb)</title>
+    <link href="https://github.com/open-mpi/hwloc/pull/887"/>
+    <updated>2026-12-21T16:15:51Z</updated>
+    <summary>Two external PRs merged upstream in open-mpi/hwloc: #887 (fullmask 0xff for HWLOC_MEMBIND_MIGRATE) and #888 (hwloc_flsl() rounding for AMD &gt;=0x17 L3 nbapics_sharing).</summary>
+  </entry>
+  <entry>
     <id>https://boylenet-labs.github.io/feed/wave3-upstream</id>
-    <title>Upstream Tracker: 18 live external items (9 PRs, 1 issue, 8 comments)</title>
+    <title>Upstream Tracker: 20 live external items (2 merged PRs, 9 open PRs, 1 issue, 8 comments)</title>
     <link href="https://boylenet-labs.github.io/upstream.html"/>
-    <updated>2026-12-20T22:05:00Z</updated>
+    <updated>2026-12-21T16:15:51Z</updated>
     <summary>Tracked across 15 external repositories, segregated from 9 internal org/portfolio merges.</summary>
   </entry>
   <entry>

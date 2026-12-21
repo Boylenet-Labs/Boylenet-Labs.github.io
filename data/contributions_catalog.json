@@ -2,14 +2,44 @@
   "counts": {
     "external_comments": 8,
     "external_issues": 1,
-    "external_prs_merged": 0,
+    "external_prs_merged": 2,
     "external_prs_submitted": 9,
-    "external_total": 18,
+    "external_total": 20,
     "local_pending_total": 2,
     "org_merged_total": 9,
     "unique_external_repos": 15
   },
   "items": [
+    {
+      "evidence": "Merged to open-mpi/hwloc master on 2026-12-21T16:15:51Z at commit c5a2f5a8 (fullmask 0xff for HWLOC_MEMBIND_MIGRATE).",
+      "ext_repo": "open-mpi/hwloc",
+      "item_class": "pr",
+      "kind": "Merged PR",
+      "merge_commit": "c5a2f5a816ecfdee44fff7e28321d275252a0bcb",
+      "merged_at": "2026-12-21T16:15:51Z",
+      "repo": "open-mpi/hwloc#887",
+      "scope": "external",
+      "state": "merged",
+      "state_label": "Merged Upstream (2026-12-21T16:15Z)",
+      "title": "linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE",
+      "upstream_state": "merged",
+      "url": "https://github.com/open-mpi/hwloc/pull/887"
+    },
+    {
+      "evidence": "Merged to open-mpi/hwloc master on 2026-12-21T16:15:21Z at commit a4b01ddb (hwloc_flsl() rounding for AMD >=0x17 L3 nbapics_sharing).",
+      "ext_repo": "open-mpi/hwloc",
+      "item_class": "pr",
+      "kind": "Merged PR",
+      "merge_commit": "a4b01ddb50654f2a3de228547046352789465e36",
+      "merged_at": "2026-12-21T16:15:21Z",
+      "repo": "open-mpi/hwloc#888",
+      "scope": "external",
+      "state": "merged",
+      "state_label": "Merged Upstream (2026-12-21T16:15Z)",
+      "title": "x86: use hwloc_flsl() to round up AMD >=0x17 L3 nbapics_sharing",
+      "upstream_state": "merged",
+      "url": "https://github.com/open-mpi/hwloc/pull/888"
+    },
     {
       "evidence": "Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.",
       "ext_repo": "vmware/govmomi",
@@ -388,7 +418,7 @@
       "url": "https://github.com/Boylenet-Labs/fabric/pull/1"
     }
   ],
-  "last_synced_utc": "2026-12-20T22:05:00Z",
+  "last_synced_utc": "2026-12-21T16:15:51Z",
   "refresh_automation": "scripts/refresh_contributions.py (read-only; workflow activation pending)",
   "schema": "boylenet.labs.contributions_catalog.v1"
 }
