@@ -95,11 +95,11 @@
       "type": "page",
       "type_label": "Page",
       "title": "Research Highlights",
-      "summary": "Five structured findings including ExLlamaV3 sm_75 HGEMM negative result (71/72 cuBLAS wins on T4).",
+      "summary": "Six structured findings including Tesla T4 128K–512K KV-cache compression (E39–E41) and ExLlamaV3 sm_75 HGEMM negative result (71/72 cuBLAS wins on T4).",
       "href": "./highlights.html",
-      "badge": "5 findings",
+      "badge": "6 findings",
       "featured": true,
-      "keywords": "highlights exllamav3 negative triad fabric turing multipath"
+      "keywords": "highlights exllamav3 negative triad fabric turing multipath silicon 512k k2v3 k2v2 k4v6 e39 e40 e41"
     },
     {
       "type": "page",
@@ -115,11 +115,11 @@
       "type": "page",
       "type_label": "Page",
       "title": "Releases, Changelog & Corrections",
-      "summary": "Immutable corrections log: 1000Mb/s MTU 9000, 76 rejected T4 trials, Fabric synthetic reclassification.",
+      "summary": "V2.6 Silicon 512K & ecosystem releases plus immutable corrections log: 1000Mb/s MTU 9000, 76 rejected T4 trials, Fabric synthetic reclassification.",
       "href": "./changelog.html",
-      "badge": "Log",
+      "badge": "V2.6 Log",
       "featured": false,
-      "keywords": "changelog corrections releases 1000mb mtu 9000"
+      "keywords": "changelog corrections releases v2.6 silicon 512k turing bench grid ecosystem 1000mb mtu 9000"
     },
     {
       "type": "page",
@@ -175,11 +175,11 @@
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/turing",
-      "summary": "Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.",
+      "summary": "Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, 25GbE RoCEv2 studies, and sm75_unbiased_kv_codec + 32K–1M T4 residency planner (PR #11).",
       "href": "./projects/turing.html",
       "badge": "Partial / Hardware-Dependent",
       "featured": true,
-      "keywords": "turing Apache-2.0 Tesla T4 (sm_75, 16 GiB) RTX 2080 Ti (sm_75, 11 GiB) Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric"
+      "keywords": "turing Apache-2.0 Tesla T4 (sm_75, 16 GiB) RTX 2080 Ti (sm_75, 11 GiB) Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric sm75_unbiased_kv_codec planner 32K 1M SignFWHT128"
     },
     {
       "type": "project",
@@ -210,6 +210,96 @@
       "badge": "Reproduction-Ready",
       "featured": true,
       "keywords": "security-showcase MIT GitHub-hosted ubuntu-latest CI (Python 3.12, CPU-only verification)"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/silicon-research",
+      "summary": "Thirteen OPSEC-scrubbed SM75 Tesla T4 & systems reproducibility bundles (Bundles 01–13) incl. E39 128K, E40 256K K4V6, and E41 (silicon-research/pull/7) 512K sub-3-bit K2V3/K2V2 (single-stream M=1 8.57/9.51 tok/s projected 32L (1 layer × 32, without RoPE or KV append) [9.35/10.20 tok/s live 32L synthetic-residency], M=16 shared-prefix 65.60/68.21 tok/s projected 32L (1 layer × 32) [72.49/79.84 tok/s live 32L synthetic-residency], NVML 14,786.2/12,746.2 MiB vs 15,360 MiB total; synthetic-residency runs exclude 2,004 MiB untied FP16 embeddings from measured residency).",
+      "href": "https://github.com/Boylenet-Labs/silicon-research",
+      "badge": "Bundles 01–13",
+      "featured": true,
+      "keywords": "silicon-research Apache-2.0 sm75 t4 128k 256k 512k e39 e40 e41 k4v4 k8v4 k4v6 k2v3 k2v2 signfwht128 unbiased-ip kv-cache"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/bench",
+      "summary": "Strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib llm-eval paired-stats & byte-iso gate (PR #5: wilson_ci, mcnemar_exact, paired_bootstrap_ci), binary GiB checks, and 12-class OPSEC gate.",
+      "href": "https://github.com/Boylenet-Labs/bench",
+      "badge": "PR #5 · Pure Stdlib",
+      "featured": false,
+      "keywords": "bench Apache-2.0 llm-eval wilson_ci mcnemar_exact paired_bootstrap_ci byte-iso statistics opsec rfc8259"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/grid",
+      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver, offline admission simulator, and simulation-only multi-UPS surge & Peukert runtime rebalancer (PR #5, zero live UPS/BMC writes).",
+      "href": "https://github.com/Boylenet-Labs/grid",
+      "badge": "PR #5 · Sim-Only",
+      "featured": false,
+      "keywords": "grid Apache-2.0 rebalancer peukert ups surge nec 80% voltage-sag simulation-only power"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/atlas",
+      "summary": "Canonical 5-tier SHA-256 hardware capability, topology, and virtualization-masking profiler with read-only probes.",
+      "href": "https://github.com/Boylenet-Labs/atlas",
+      "badge": "Capability Schema",
+      "featured": false,
+      "keywords": "atlas Apache-2.0 hardware capability topology cpuid virtualization schema"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/boylenet-ecosystem",
+      "summary": "Pure-stdlib Draft 2020-12 contract schemas (capability.v1, receipt.v1, bench_manifest.v1), strict RFC 8259/8785 JCS receipts, canonical power provenance, and fail-closed simulation-only safety gates.",
+      "href": "https://github.com/Boylenet-Labs/boylenet-ecosystem",
+      "badge": "MIT · Contracts",
+      "featured": false,
+      "keywords": "boylenet-ecosystem MIT contracts schemas jcs rfc8785 rfc8259 provenance simulation-only"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/flight-recorder",
+      "summary": "Pure-stdlib multi-track causal telemetry timeline reconstructor, anomaly detector, tamper-evident SHA-256 hash-chain verifier, and zero-network CSP-locked HTML incident scrubber.",
+      "href": "https://github.com/Boylenet-Labs/flight-recorder",
+      "badge": "Telemetry Replay",
+      "featured": false,
+      "keywords": "flight-recorder Apache-2.0 telemetry timeline anomaly incident replay hash-chain html scrubber"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/frontier-50",
+      "summary": "Fifty deterministic pure-stdlib OFFLINE_ANALYTICAL / SIMULATION_ONLY systems research modules across 5 suites with RFC 6962 SHA-256 Merkle provenance and zero-network HTML explorer.",
+      "href": "https://github.com/Boylenet-Labs/frontier-50",
+      "badge": "50 Analytical Modules",
+      "featured": false,
+      "keywords": "frontier-50 Apache-2.0 merkle rfc6962 offline analytical simulation-only explorer"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/showcase-kit",
+      "summary": "Zero-network interactive ecosystem showcase, SVG architecture diagram, Draft 2020-12 schema tour, pure-stdlib receipt verifier, HTML telemetry card generator, and fail-closed OPSEC gate.",
+      "href": "https://github.com/Boylenet-Labs/showcase-kit",
+      "badge": "Zero-Network Tour",
+      "featured": false,
+      "keywords": "showcase-kit Apache-2.0 svg schema tour receipt verifier opsec gate"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/thermal-digital-twin",
+      "summary": "Pure-stdlib 1-node & 2-node (CPU die + chassis heat-soak) RC thermal digital twin calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry (SIMULATED_OFFLINE_NO_LIVE_CLEARANCE; immutable 85.0 °C ceiling).",
+      "href": "https://github.com/Boylenet-Labs/thermal-digital-twin",
+      "badge": "Offline RC Twin",
+      "featured": false,
+      "keywords": "thermal-digital-twin Apache-2.0 rc lumped capacitance thermal lono simulation 85C"
     },
     {
       "type": "hardware",

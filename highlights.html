@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Research Highlights</title>
-  <meta name="description" content="Five structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta name="description" content="Six structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–512K KV-cache compression (E39–E41), and documented negative result ExLlamaV3 sm_75 HGEMM.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/highlights.html">
   <meta property="og:title" content="Boylenet Labs — Research Highlights">
-  <meta property="og:description" content="Five structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta property="og:description" content="Six structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–512K KV-cache compression (E39–E41), and documented negative result ExLlamaV3 sm_75 HGEMM.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Research Highlights">
-  <meta name="twitter:description" content="Five structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta name="twitter:description" content="Six structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–512K KV-cache compression (E39–E41), and documented negative result ExLlamaV3 sm_75 HGEMM.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="./">
@@ -56,7 +56,7 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Research Highlights</h1>
-      <p class="hero-copy">Five structured findings — four verified systems studies plus one documented negative result — answering what problem existed, what changed, what was measured, and where improvements stop working.</p>
+      <p class="hero-copy">Six structured findings — five verified systems studies plus one documented negative result — answering what problem existed, what changed, what was measured, and where improvements stop working.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="./explorer/index.html">Explore All 590 Results →</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
@@ -126,6 +126,20 @@
         <div class="hero-cta highlight-cta">
           <button class="btn btn-primary" type="button" data-metric-id="p0c-t4-m256-n4096-k4096">Inspect evidence →</button>
           <a class="btn btn-secondary" href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">Deep dive ↗</a>
+        </div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-head"><h2>6. Tesla T4 (sm_75) 128K–512K KV-Cache Compression (E39–E41)</h2><span class="tag tag-teal">Turing (sm_75) · Sub-3-Bit KV-Cache</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>Standard FP16 KV caches overflow a single 16 GB Tesla T4 (15,360 MiB NVML total / 15,095.1 MiB usable ECC VRAM) well before long contexts — analytical 29.000 GiB (FP16 KV + FP16 weights) at 128K and 67.352 GiB (64.000 GiB FP16 KV + 3.352 GiB W4 weights) at 512K for 32-layer Llama-3-8B GQA — while uniform 4-bit V quantization hits an empirically observed ~0.995 fidelity ceiling.</div>
+          <div class="highlight-box"><strong>What changed</strong>Built zero-spill sm_75 CUDA/PTX SignFWHT128-rotated KV-cache codecs and pure-stdlib offline validators in Boylenet-Labs/silicon-research Bundles 11–13 (E39 K8V4/K4V4 128K, E40 K4V6 4+2 lop3.b32 near-lossless 256K, E41 sub-3-bit unbiased-IP K2V3 84 B/kv &amp; K2V2 68 B/kv 512K), plus the reusable sm75_unbiased_kv_codec and 32K–1M residency planner in Boylenet-Labs/turing#11.</div>
+          <div class="highlight-box"><strong>What was measured</strong>On live cloud Tesla T4 with zero register spills — 46/46 PTXAS + 30/30 runtime (E39), 61/61 + 36/36 (E40), and 65/65 + 36/36 (E41): E39 K4V4 reaches projected 32L (1 layer &times; 32) 23.1–200.5 tok/s at 128K (7.602 GiB K4V4 / 9.540 GiB K8V4 projected 32L); E40 K4V6 passes strict near-lossless (cos &ge; 0.998 across 4 stress distributions, 0.998372 hard competing needles) and runs live 32L synthetic-residency 256K (14,788.2 / 15,360.0 MiB NVML, 14.71 tok/s M=1 / 124.91 tok/s M=16); E41 K2V3/K2V2 physically allocate 32 synthetic 512K layers (14,786.2 / 12,746.2 MiB NVML) at single-stream M=1 8.57 / 9.51 tok/s projected 32L (1 layer &times; 32, without RoPE or KV append) [9.35 / 10.20 tok/s live 32L synthetic-residency] and M=16 shared-prefix/speculative verification 65.60 / 68.21 tok/s projected 32L (1 layer &times; 32) [72.49 / 79.84 tok/s live 32L synthetic-residency], winning 240/240 headline cells vs. E40 K4V6 and E39 K4V4 (120 configs &times; 2 timing metrics wall_ms &amp; event_ms) and 60/60 direct K2V2-vs-K2V3 cells (30 &times; 2).</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Live 32L 256K/512K runs are synthetic-residency benchmarks — E40 256K: zero-initialized KV, random randint W4 weights, chained passes; E41 512K: zero-mean W4 weights, uniform 0x55AA55AA KV, unchained x_work.copy_(x_in); both use final-only finiteness checks and lack GPU clock telemetry — and exclude 2,004 MiB untied FP16 embed_tokens + lm_head (16,790.2 MiB K2V3 exceeds 15,360 MiB NVML total; 14,750.2 MiB K2V2 leaves 344.9 MiB vs 15,095.1 MiB usable, untested live). Unbiased-IP preserves aligned inner products (MMSE norm ratio cos(&theta;)=&rho;, squared-norm/aligned-logit ratio cos&sup2;(&theta;)=&rho;&sup2;) at a 1/&rho; RMS (1/&rho;&sup2; variance) isotropic-query scaling tradeoff; E38/E39/E40/FP16 512K OOMs are analytical; prior art includes EDEN, RaBitQ, RaBitQCache (ICML 2026), and TurboQuant.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <a class="btn btn-primary" href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Inspect Bundles 01–13 ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer">Bundle 13 (E41) ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/turing/pull/11" target="_blank" rel="noopener noreferrer">turing#11 Codec &amp; Planner ↗</a>
         </div>
       </article>
     </div></section>
