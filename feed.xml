@@ -5,8 +5,22 @@
   <subtitle>Independent systems research, validated benchmarks, and honest negative results.</subtitle>
   <link href="https://boylenet-labs.github.io/feed.xml" rel="self"/>
   <link href="https://boylenet-labs.github.io/"/>
-  <updated>2026-12-21T16:15:51Z</updated>
+  <updated>2026-12-25T21:40:00Z</updated>
   <author><name>Boylenet Labs</name></author>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/v26-silicon-512k</id>
+    <title>V2.6 Release: Tesla T4 128K–512K KV-Cache Bundles (E39–E41) &amp; turing#11 Codec/Planner</title>
+    <link href="https://github.com/Boylenet-Labs/silicon-research"/>
+    <updated>2026-12-25T21:40:00Z</updated>
+    <summary>Published Boylenet-Labs/silicon-research Bundles 01–13 (E39 128K K8V4/K4V4, E40 256K K4V6 near-lossless, E41 512K sub-3-bit K2V3/K2V2: single-stream M=1 8.57/9.51 tok/s projected 32L (1 layer × 32, without RoPE or KV append) [9.35/10.20 tok/s live 32L synthetic-residency], M=16 shared-prefix 65.60/68.21 tok/s projected 32L (1 layer × 32) [72.49/79.84 tok/s live 32L synthetic-residency], NVML 14,786.2/12,746.2 vs 15,360 MiB total; synthetic-residency runs exclude 2,004 MiB untied FP16 embed_tokens + lm_head from measured residency) plus merged turing#11 sm75_unbiased_kv_codec and 32K–1M residency planner.</summary>
+  </entry>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/v26-ecosystem-releases</id>
+    <title>V2.6 Ecosystem: bench#5 llm-eval, grid#5 Peukert Rebalancer &amp; 5 New Pure-Stdlib Public Repos</title>
+    <link href="https://boylenet-labs.github.io/changelog.html"/>
+    <updated>2026-12-25T21:30:00Z</updated>
+    <summary>Merged Boylenet-Labs/bench#5 (pure-stdlib llm-eval Wilson/McNemar/paired-bootstrap byte-iso gate) and Boylenet-Labs/grid#5 (simulation-only multi-UPS surge &amp; Peukert runtime rebalancer), alongside five newly published public repos: boylenet-ecosystem, flight-recorder, frontier-50, showcase-kit, and thermal-digital-twin.</summary>
+  </entry>
   <entry>
     <id>https://boylenet-labs.github.io/feed/v22-polish</id>
     <title>V2.2 Polish: 4-tier reproducibility, Security Showcase fix, global search &amp; RAPL calculator</title>

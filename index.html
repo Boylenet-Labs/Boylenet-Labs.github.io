@@ -603,7 +603,7 @@
             <span class="section-kicker">Open-Source Portfolio</span>
             <h2 id="repos-heading">Flagship Repositories</h2>
             <p class="section-lead">
-              Six public repositories under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> and <code class="mono">mcboyle</code> — each with CI hygiene, explicit licenses, and reproducible harnesses.
+              Six flagship benchmarked repositories under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> and <code class="mono">mcboyle</code> — part of <a href="./projects/index.html">15 public repositories</a> with CI hygiene, explicit licenses, and reproducible harnesses (see <a href="#v26-releases">V2.6 releases &amp; pure-stdlib ecosystem ↓</a>).
             </p>
           </div>
           <div class="filter-row" id="repo-filters" role="group" aria-label="Filter repositories">
@@ -716,6 +716,95 @@
             </p>
           </div>
           <a class="btn btn-primary" href="./explorer/index.html">Launch Benchmark Explorer →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2.6 Public Releases & Pure-Stdlib Ecosystem -->
+    <section class="section" id="v26-releases" aria-labelledby="v26-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">V2.6 Public Open-Source Releases · 2026-12-25</span>
+            <h2 id="v26-heading">Silicon 512K KV-Cache Bundles &amp; Pure-Stdlib Ecosystem</h2>
+            <p class="section-lead">
+              Newly published <code class="mono">Boylenet-Labs</code> repositories and merged engineering releases spanning Tesla T4 (<code class="mono">sm_75</code>) <code class="mono">128K–512K</code> KV-cache validation, pure-stdlib statistical gates, simulation-only power/thermal solvers, and zero-network telemetry replay. <a href="./changelog.html">View V2.6 changelog →</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="charter-grid">
+          <article class="charter-card proj-accent-turing">
+            <div class="charter-num">APACHE-2.0 · BUNDLES 01–13</div>
+            <h3><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research ↗</a></h3>
+            <p>
+              Thirteen OPSEC-scrubbed hardware &amp; systems bundles with offline stdlib validators: <a href="https://github.com/Boylenet-Labs/silicon-research/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">E39</code> 128K</a> (<code class="mono">K8V4</code> <code class="mono">9.540 GiB</code> / <code class="mono">K4V4</code> <code class="mono">7.602 GiB</code> projected 32L, <code class="mono">K4V4</code> <code class="mono">23.1–200.5 tok/s</code> projected 32L (1 layer &times; 32)), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">E40</code> 256K</a> (<code class="mono">K4V6</code> near-lossless <code class="mono">cos &ge; 0.998</code>, live 32L synthetic-residency <code class="mono">14.71 tok/s</code> <code class="mono">M=1</code>), and <a href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">E41</code> 512K</a> sub-3-bit <code class="mono">K2V3</code>/<code class="mono">K2V2</code> (<code class="mono">84</code>/<code class="mono">68 B/kv</code>): single-stream <code class="mono">M=1</code> <strong><code class="mono">8.57</code>/<code class="mono">9.51 tok/s</code></strong> projected 32L (1 layer &times; 32, without RoPE or KV append) [<code class="mono">9.35</code>/<code class="mono">10.20 tok/s</code> live 32L synthetic-residency], <code class="mono">M=16</code> shared-prefix <code class="mono">65.60</code>/<code class="mono">68.21 tok/s</code> projected 32L (1 layer &times; 32) [<code class="mono">72.49</code>/<code class="mono">79.84 tok/s</code> live 32L synthetic-residency], NVML <code class="mono">14,786.2</code>/<code class="mono">12,746.2</code> vs <code class="mono">15,360 MiB</code> total (<code class="mono">15,095.1 MiB</code> usable); synthetic-residency &amp; excluded <code class="mono">2,004 MiB</code> untied FP16 embeddings explicitly disclosed.
+            </p>
+          </article>
+
+          <article class="charter-card proj-accent-turing">
+            <div class="charter-num">APACHE-2.0 · MERGED PR #11</div>
+            <h3><a href="https://github.com/Boylenet-Labs/turing/pull/11" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing#11 ↗</a></h3>
+            <p>
+              Reproducible <code class="mono">sm75_unbiased_kv_codec</code> (SignFWHT128 unbiased-IP) and <code class="mono">32K–1M</code> Tesla T4 (<code class="mono">15,095.1 MiB</code> usable / <code class="mono">15,360 MiB</code> NVML total) residency planner with explicit <code class="mono">2,004 MiB</code> FP16 <code class="mono">embed_tokens</code>/<code class="mono">lm_head</code> accounting, prior-art citations (<code class="mono">EDEN</code>, <code class="mono">RaBitQ</code>, <code class="mono">RaBitQCache</code>, <code class="mono">TurboQuant</code>), and <code class="mono">177/177</code> <code class="mono">-O</code>-safe tests.
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">APACHE-2.0 · MERGED PR #5</div>
+            <h3><a href="https://github.com/Boylenet-Labs/bench/pull/5" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench#5 ↗</a></h3>
+            <p>
+              Pure-stdlib <code class="mono">boylenet-bench llm-eval</code> statistical gate: exact <code class="mono">wilson_ci</code>, log-space <code class="mono">mcnemar_exact</code>, deterministic seeded <code class="mono">paired_bootstrap_ci</code>, and fail-closed <code class="mono">evaluate_byte_iso_arms</code> (<code class="mono">NOT_BYTE_ISO</code>, <code class="mono">MIXED_TRADEOFF</code>, strict RFC 8259 JSON; <code class="mono">201/201</code> tests, <code class="mono">mypy --strict</code> clean).
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">APACHE-2.0 · MERGED PR #5 · SIM-ONLY</div>
+            <h3><a href="https://github.com/Boylenet-Labs/grid/pull/5" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid#5 ↗</a></h3>
+            <p>
+              Pure-stdlib, strictly simulation-only multi-UPS surge &amp; Peukert runtime rebalancer (<code class="mono">grid rebalance</code>) enforcing voltage-sag NEC 80% ceilings, <code class="mono">min_runtime_sec + polling_lag_sec</code> surge margins, redundant-PSU anti-affinity, and transient-safe move ordering (zero I/O or network calls; <code class="mono">289/289</code> tests).
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">MIT · PURE STDLIB CONTRACTS</div>
+            <h3><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem ↗</a></h3>
+            <p>
+              Zero-dependency Draft 2020-12 contract schemas (<code class="mono">capability.v1</code>, <code class="mono">receipt.v1</code>, <code class="mono">bench_manifest.v1</code>), strict RFC 8259/8785 JCS SHA-256 digests, canonical silicon-vs-wall power provenance, and fail-closed <code class="mono">simulation_only</code> safety gates.
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">APACHE-2.0 · TELEMETRY FORENSICS</div>
+            <h3><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder ↗</a></h3>
+            <p>
+              Pure-stdlib multi-track causal telemetry timeline reconstructor, anomaly detector (<code class="mono">MANUAL_PWM_FAN_LOCK</code>, <code class="mono">FROZEN_TELEMETRY_SENSOR</code>, <code class="mono">UPS_METER_LAG</code>, <code class="mono">KILL_SLA_BREACH</code>), tamper-evident SHA-256 hash-chain verifier, and zero-network CSP-locked HTML incident scrubber.
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">APACHE-2.0 · 50 ANALYTICAL MODULES</div>
+            <h3><a href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">Boylenet-Labs/frontier-50 ↗</a></h3>
+            <p>
+              Fifty deterministic, pure-stdlib <code class="mono">OFFLINE_ANALYTICAL</code> / <code class="mono">SIMULATION_ONLY</code> systems research modules across 5 suites with RFC 6962 SHA-256 Merkle provenance and zero-network HTML explorer (zero live hardware measurements or cluster actions).
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">APACHE-2.0 · ZERO-NETWORK SHOWCASE</div>
+            <h3><a href="https://github.com/Boylenet-Labs/showcase-kit" target="_blank" rel="noopener noreferrer">Boylenet-Labs/showcase-kit ↗</a></h3>
+            <p>
+              Interactive zero-network ecosystem tour, SVG architecture diagram, Draft 2020-12 schema inspector, pure-stdlib receipt verifier + HTML telemetry summary card generator, and fail-closed OPSEC gate.
+            </p>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">APACHE-2.0 · OFFLINE RC TWIN</div>
+            <h3><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></h3>
+            <p>
+              Pure-stdlib 1-node &amp; 2-node (CPU die + chassis heat-soak) lumped-capacitance RC thermal digital twin calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry (<code class="mono">SIMULATED_OFFLINE_NO_LIVE_CLEARANCE</code>; immutable <code class="mono">85.0 °C</code> ceiling).
+            </p>
+          </article>
         </div>
       </div>
     </section>
