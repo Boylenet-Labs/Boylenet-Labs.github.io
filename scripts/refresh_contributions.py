@@ -27,9 +27,16 @@ from typing import Any
 NOT_FOUND_HTTP_CODES = frozenset({404, 410})
 _GH_HTTP_FALLBACK_CODES = frozenset({401})
 _VALID_API_PATH_RE = re.compile(
-    r"^repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:pulls/\d+|issues/\d+|issues/comments/\d+)$"
+    r"^repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:pulls/[0-9]+|issues/[0-9]+|issues/comments/[0-9]+)$",
+    re.ASCII,
 )
-_GH_STDERR_HTTP_RE = re.compile(r"\(HTTP (\d{3})\)")
+_GH_STDERR_HTTP_RE = re.compile(r"\(HTTP ([0-9]{3})\)", re.ASCII)
+
+
+def _is_valid_api_path(api_path: str) -> bool:
+    if not _VALID_API_PATH_RE.fullmatch(api_path):
+        return False
+    return all(segment not in {".", ".."} for segment in api_path.split("/"))
 
 
 def _parse_gh_http_error(stdout: str, stderr: str) -> tuple[int, str] | None:
@@ -59,7 +66,7 @@ def _parse_gh_http_error(stdout: str, stderr: str) -> tuple[int, str] | None:
 
 def _api_get(api_path: str, *, use_gh: bool = True) -> dict[str, Any]:
     normalized = api_path.lstrip("/")
-    if not _VALID_API_PATH_RE.fullmatch(normalized):
+    if not _is_valid_api_path(normalized):
         raise ValueError(f"Unsupported GitHub API path: {api_path!r}")
     url = f"https://api.github.com/{normalized}"
 
@@ -118,7 +125,7 @@ def _github_url_to_api_path(url: str) -> str | None:
     else:
         return None
 
-    return api_path if _VALID_API_PATH_RE.fullmatch(api_path) else None
+    return api_path if _is_valid_api_path(api_path) else None
 
 
 def compute_refresh_report(
@@ -148,10 +155,12 @@ def compute_refresh_report(
             elif copy_item.get("scope") == "local_pending":
                 # Local drafts may reference an existing upstream issue/PR owned by someone else;
                 # verify reachability without overwriting our submission state.
+                copy_item["live_verified"] = True
                 copy_item["referenced_upstream_state"] = (
                     "merged" if data.get("merged_at") else str(data.get("state") or "open")
                 )
             else:
+                copy_item["live_verified"] = True
                 new_state = "merged" if data.get("merged_at") else str(data.get("state") or "open")
                 prev_state = copy_item.get("upstream_state", "open")
                 if new_state != prev_state:

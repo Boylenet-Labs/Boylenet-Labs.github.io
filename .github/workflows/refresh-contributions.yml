@@ -53,6 +53,7 @@ jobs:
             --offline-smoke
 
       - name: Read-only contributions refresh dry-run
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

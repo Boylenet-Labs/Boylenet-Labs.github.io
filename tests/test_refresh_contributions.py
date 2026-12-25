@@ -58,6 +58,7 @@ class RefreshContributionsTests(unittest.TestCase):
             "https://evil.example/github.com/open-mpi/hwloc/pull/887",
             "https://github.com/../etc/pull/1",
             "https://github.com/open-mpi/hwloc/pull/not-a-number",
+            "https://github.com/open-mpi/hwloc/pull/\u0661",
             "https://github.com/open-mpi/hwloc/tree/main#issuecomment-123",
             "https://github.com/open-mpi/hwloc/pull/887#issuecomment-abc",
         ):
@@ -124,9 +125,11 @@ class RefreshContributionsTests(unittest.TestCase):
         )
         items = report["updated_catalog"]["items"]
         self.assertEqual(items[0]["upstream_state"], "merged")
+        self.assertTrue(items[0]["live_verified"])
         self.assertTrue(items[1]["live_verified"])
         self.assertEqual(items[2]["upstream_state"], "pending")
         self.assertEqual(items[2]["referenced_upstream_state"], "open")
+        self.assertTrue(items[2]["live_verified"])
 
     def test_http_404_handled_gracefully_with_structured_warning_and_preserved_state(self) -> None:
         catalog = {
@@ -211,6 +214,83 @@ class RefreshContributionsTests(unittest.TestCase):
         self.assertEqual(report["warnings"][0]["action"], "preserved_existing")
         self.assertEqual(report["updated_catalog"]["items"][0]["upstream_state"], "open")
         self.assertFalse(report["updated_catalog"]["items"][0]["live_verified"])
+
+    def test_live_verified_recovers_to_true_after_404_when_subsequent_200_succeeds(self) -> None:
+        catalog = {
+            "schema": "boylenet.labs.contributions_catalog.v1",
+            "items": [
+                {
+                    "repo": "open-mpi/hwloc#887",
+                    "scope": "external",
+                    "upstream_state": "open",
+                    "url": "https://github.com/open-mpi/hwloc/pull/887",
+                },
+                {
+                    "repo": "openvinotoolkit/openvino#41354",
+                    "scope": "external",
+                    "upstream_state": "open",
+                    "url": "https://github.com/openvinotoolkit/openvino/issues/41354",
+                },
+                {
+                    "repo": "ggml-org/llama.cpp#30954",
+                    "scope": "local_pending",
+                    "upstream_state": "pending",
+                    "url": "https://github.com/ggml-org/llama.cpp/issues/30954",
+                },
+                {
+                    "repo": "qdrant/qdrant#11838",
+                    "scope": "external",
+                    "upstream_state": "open",
+                    "url": "https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457",
+                },
+            ],
+        }
+
+        def all_404(api_path: str) -> dict[str, object]:
+            raise _http_error(api_path, 404, "Not Found")
+
+        first = rc.compute_refresh_report(
+            catalog,
+            fetch_fn=all_404,
+            now_utc="2026-12-25T13:00:00Z",
+        )
+        self.assertEqual(first["errors"], [])
+        self.assertEqual(len(first["warnings"]), 4)
+        for item in first["updated_catalog"]["items"]:
+            self.assertFalse(item["live_verified"])
+
+        responses = {
+            "repos/open-mpi/hwloc/pulls/887": {
+                "state": "closed",
+                "merged_at": "2026-12-21T16:15:51Z",
+            },
+            "repos/openvinotoolkit/openvino/issues/41354": {
+                "state": "open",
+                "merged_at": None,
+            },
+            "repos/ggml-org/llama.cpp/issues/30954": {
+                "state": "open",
+                "merged_at": None,
+            },
+            "repos/qdrant/qdrant/issues/comments/7895376457": {
+                "html_url": "https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457",
+            },
+        }
+        second = rc.compute_refresh_report(
+            first["updated_catalog"],
+            fetch_fn=lambda api_path: responses[api_path],
+            now_utc="2026-12-26T13:00:00Z",
+        )
+        self.assertEqual(second["errors"], [])
+        self.assertEqual(second["warnings"], [])
+        recovered = second["updated_catalog"]["items"]
+        self.assertTrue(recovered[0]["live_verified"])
+        self.assertEqual(recovered[0]["upstream_state"], "merged")
+        self.assertTrue(recovered[1]["live_verified"])
+        self.assertEqual(recovered[1]["upstream_state"], "open")
+        self.assertTrue(recovered[2]["live_verified"])
+        self.assertEqual(recovered[2]["referenced_upstream_state"], "open")
+        self.assertTrue(recovered[3]["live_verified"])
 
     def test_non_404_http_and_transport_errors_still_recorded_as_errors(self) -> None:
         catalog = {
@@ -310,10 +390,17 @@ class RefreshContributionsTests(unittest.TestCase):
         self.assertEqual(result["state"], "open")
 
     def test_api_get_rejects_invalid_api_path(self) -> None:
-        with self.assertRaises(ValueError):
-            rc._api_get("--method=DELETE")
-        with self.assertRaises(ValueError):
-            rc._api_get("repos/a/../b/pulls/1")
+        for bad_path in (
+            "--method=DELETE",
+            "repos/a/../pulls/1",
+            "repos/../b/pulls/1",
+            "repos/./b/pulls/1",
+            "repos/a/./issues/1",
+            "repos/a/../b/pulls/1",
+            "repos/a/b/pulls/\u0661",
+        ):
+            with self.assertRaises(ValueError, msg=bad_path):
+                rc._api_get(bad_path)
 
     def test_cli_exit_codes_for_200_404_and_500(self) -> None:
         catalog = {
