@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Research Highlights</title>
-  <meta name="description" content="Six structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–512K KV-cache compression (E39–E41), and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta name="description" content="Seven structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–1M KV-cache compression (E39–E52), compiled sm_75 K3V2/s_cn CUDA kernels, and documented negative result ExLlamaV3 sm_75 HGEMM.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/highlights.html">
   <meta property="og:title" content="Boylenet Labs — Research Highlights">
-  <meta property="og:description" content="Six structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–512K KV-cache compression (E39–E41), and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta property="og:description" content="Seven structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–1M KV-cache compression (E39–E52), compiled sm_75 K3V2/s_cn CUDA kernels, and documented negative result ExLlamaV3 sm_75 HGEMM.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Research Highlights">
-  <meta name="twitter:description" content="Six structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–512K KV-cache compression (E39–E41), and documented negative result ExLlamaV3 sm_75 HGEMM.">
+  <meta name="twitter:description" content="Seven structured Boylenet Labs findings including Turing, Triad, Fabric, Multipath, Tesla T4 128K–1M KV-cache compression (E39–E52), compiled sm_75 K3V2/s_cn CUDA kernels, and documented negative result ExLlamaV3 sm_75 HGEMM.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="./">
@@ -56,7 +56,7 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Research Highlights</h1>
-      <p class="hero-copy">Six structured findings — five verified systems studies plus one documented negative result — answering what problem existed, what changed, what was measured, and where improvements stop working.</p>
+      <p class="hero-copy">Seven structured findings — six verified systems studies plus one documented negative result — answering what problem existed, what changed, what was measured, and where improvements stop working.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="./explorer/index.html">Explore All 590 Results →</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
@@ -137,9 +137,24 @@
           <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Live 32L 256K/512K runs are synthetic-residency benchmarks — E40 256K: zero-initialized KV, random randint W4 weights, chained passes; E41 512K: zero-mean W4 weights, uniform 0x55AA55AA KV, unchained x_work.copy_(x_in); both use final-only finiteness checks and lack GPU clock telemetry — and exclude 2,004 MiB untied FP16 embed_tokens + lm_head (16,790.2 MiB K2V3 exceeds 15,360 MiB NVML total; 14,750.2 MiB K2V2 leaves 344.9 MiB vs 15,095.1 MiB usable, untested live). Unbiased-IP preserves aligned inner products (MMSE norm ratio cos(&theta;)=&rho;, squared-norm/aligned-logit ratio cos&sup2;(&theta;)=&rho;&sup2;) at a 1/&rho; RMS (1/&rho;&sup2; variance) isotropic-query scaling tradeoff; E38/E39/E40/FP16 512K OOMs are analytical; prior art includes EDEN, RaBitQ, RaBitQCache (ICML 2026), and TurboQuant.</div>
         </div>
         <div class="hero-cta highlight-cta">
-          <a class="btn btn-primary" href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Inspect Bundles 01–13 ↗</a>
+          <a class="btn btn-primary" href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Inspect Bundles 01–20 ↗</a>
           <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer">Bundle 13 (E41) ↗</a>
           <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/turing/pull/11" target="_blank" rel="noopener noreferrer">turing#11 Codec &amp; Planner ↗</a>
+        </div>
+      </article>
+      <article class="highlight-card">
+        <div class="highlight-head"><h2>7. Compiled sm_75 K3V2 / s_cn 1-Bit 1M &amp; sigma_perp Hetero Allocation (E47–E52)</h2><span class="tag tag-teal">Turing (sm_75) · Bundles 14–20 Merged</span></div>
+        <div class="highlight-grid">
+          <div class="highlight-box"><strong>What problem</strong>Following 1M residency (Bundle 14, E42) and the 4-LLM factorial (Bundles 15–16, E43–E46), E41 K2V3 bottlenecked real-LLM key routing, raw 1-bit unbiased-IP (uip_raw) scales blew up with near-zero division (10–11&times; adversarial spread), and uniform K2V2 (68 B/kv) OOMs at 768K on a single 16 GB Tesla T4.</div>
+          <div class="highlight-box"><strong>What changed</strong>Merged Bundles 17–20 in Boylenet-Labs/silicon-research (with matching turing#12–#13 codecs): compiled sm_75 K3V2 512K (E47, #11, 84 B/kv byte-iso with K2V3), 4-LLM analytical sigma_perp law &amp; damped single-L2-norm s_cn study (E48+E49+E49b, #12), compiled sm_75 s_cn 1-bit 1M CUDA eliminating RCP (E50, #13, 36 B/kv), and zero-cal sigma_perp hetero allocation + V2-vs-V1 dissection (E51+E52, #14).</div>
+          <div class="highlight-box"><strong>What was measured</strong>E47: 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins vs K2V3 (+1.55%–+5.45%, clock-confounded +36.78 to +163.31 MHz on 13/16 cells; 13/16 mean-wall), live 32L 512K 14,784.19 MiB NVML, 480 real Qwen2.5-1.5B heads 3.72&times;/4.37&times; lower KL. E48–E49b: sigma_perp matches 97.50%–99.79%, s_cn collapses norm-ratio std 111.15&times;–111.60&times; vs alpha75, Qwen2.5-1.5B NIAH 12/60 &rarr; 19/60 (p=0.03906), Qwen2.5-3B 14/52 &rarr; 24/52 (p=0.006348). E50: 19/19 zero spills, -104 SASS insns, RCP 2&rarr;0, 29/30 K+V &amp; 30/30 K-only pack wins, live 32L 1M 13,880.19 MiB NVML post-alloc (M=1 4.74 / M=16 37.72 tok/s), 4K PPL -9.11 (1.5B) / -3.61 (3B), 8/8 windows each. E51–E52: 25/25 &amp; 30/30 zero spills; 48 B/kv top25 NIAH 44/48 vs bottom25 37/48 (p=0.0156), V1&rarr;V2 closes 41.24% NLL / 46.15% NIAH gap, 768K live 32L 13,878.19 / 14,638.19 MiB NVML.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>All live 32L 512K/768K/1M runs use synthetic weights/KV without RoPE/MLP and exclude 2,004.0 MiB untied FP16 embeddings (full FP16 exceeds 15,360.0 MiB NVML); NVML board sensors only (0.0 W fleet watt credit). E47 Suite 2b hit 85 &deg;C/616.8 MHz throttling (not for relative speed). E48 naive uip_det worsened PPL on 3/3 models &amp; D=64 1-bit NIAH stayed &le;3/60; E49b full-N=60 H4 caught N=20 inflation (48/60 vs 50/60 uip_raw, p=0.6875). E50 real-LLM eval is 2K/4K, not 1M accuracy; E51/E52 real-LLM eval is 4K only (not 768K task accuracy). E51/E52 honest falsifications: hetero PPL loses to uniform_k2v2 (0/8 in E51; 3/16 &amp; 0/16 in E52) and paired 512K latency favors uniform_k2v2 by 2.70%–9.90%.</div>
+        </div>
+        <div class="hero-cta highlight-cta">
+          <a class="btn btn-primary" href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer">Bundle 17 (E47) ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/silicon-research/pull/12" target="_blank" rel="noopener noreferrer">Bundle 18 (E48–E49b) ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/silicon-research/pull/13" target="_blank" rel="noopener noreferrer">Bundle 19 (E50) ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/silicon-research/pull/14" target="_blank" rel="noopener noreferrer">Bundle 20 (E51–E52) ↗</a>
         </div>
       </article>
     </div></section>

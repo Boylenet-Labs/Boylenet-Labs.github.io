@@ -103,18 +103,19 @@
       "y": 348,
       "w": 854,
       "h": 334,
-      "title": "Boylenet Grid v0.1",
+      "title": "Boylenet Grid (PR #6)",
       "status": "Published · Independent Audit",
       "status_kind": "verified",
       "is_staging": false,
       "sim_role": "power",
-      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver and offline admission simulator featuring 3-color DFS cycle checks on cascaded UPS/branch edges and deterministic priority-ordered shedding.",
+      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver, multi-UPS surge & Peukert rebalancer (PR #5), and strictly simulation-only RAPL PL1/PL2 transient-surge & exact 2-level nested KKT water-filling co-optimizer (PR #6, grid/rapl_envelope.py).",
       "metrics": [
-        "20A branch: 16A continuous ceiling (80% NEC)",
-        "15A branch: 12A continuous ceiling (80% NEC)",
-        "Explicit ALLOW (exit 0), DEFER (exit 75), and DENY (exit 1) admission gates"
+        "20A branch: 16A (1,920 W) / 15A branch: 12A (1,440 W) continuous NEC 80% ceilings (integer microwatts, sag-derated)",
+        "PR #6 RAPL PL1/PL2 surge audit + nested KKT cap co-optimizer (uninstrumented UPS flagged UNKNOWN fail-closed)",
+        "475/475 pytest passing (normal & python3 -B -O), 0 bare asserts, mypy --strict clean across 10 source files",
+        "Explicit ALLOW (exit 0), DEFER (exit 75), DENY (exit 1) admission gates & immutable simulation_only=True boundary"
       ],
-      "caveats": "Note: the 4K poster image still reflects Rev 1.0 ('Staging') labels from before publication; Boylenet-Labs/grid is now published publicly. Strictly offline dry-run modeling only — zero live UPS or BMC writes.",
+      "caveats": "Note: the 4K poster image still reflects Rev 1.0 ('Staging') labels from before publication; Boylenet-Labs/grid is now published publicly. Strictly offline simulation-only (live_actuator_writes == 0, live_clearance_granted is False, speculative_credit_w == 0.0) — zero sysfs/MSR/RAPL/UPS/BMC writes.",
       "links": [
         {
           "label": "Boylenet-Labs/grid ↗",
@@ -130,6 +131,11 @@
           "label": "Publication Library",
           "href": "./publications.html",
           "kind": "internal"
+        },
+        {
+          "label": "grid#6 RAPL Envelope ↗",
+          "href": "https://github.com/Boylenet-Labs/grid/pull/6",
+          "kind": "external"
         }
       ]
     },
@@ -264,6 +270,11 @@
           "label": "exllamav3#824 ↗",
           "href": "https://github.com/turboderp-org/exllamav3/pull/824",
           "kind": "external"
+        },
+        {
+          "label": "silicon-research (E39–E52) ↗",
+          "href": "https://github.com/Boylenet-Labs/silicon-research",
+          "kind": "external"
         }
       ]
     },
@@ -277,7 +288,7 @@
       "w": 856,
       "h": 428,
       "title": "Boylenet Fabric",
-      "status": "Synthetic Transport Disclosed · V2.1 In Progress",
+      "status": "Synthetic Transport Disclosed · V2.1 Merged (#3)",
       "status_kind": "synthetic",
       "is_staging": false,
       "sim_role": "network",
@@ -285,9 +296,10 @@
       "metrics": [
         "K4V4_L01 codec: 1,363× encode speedup vs CPU NumPy (synthetic 10GbE TCP surrogate)",
         "K8V4 codec: 256× encode speedup vs CPU NumPy (synthetic transport)",
-        "32/32 wire parity bit-verified"
+        "32/32 wire parity bit-verified",
+        "V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN)."
       ],
-      "caveats": "Synthetic 10GbE TCP surrogate disclosed (commit family 85e289d1). RoCEv2 arms 4–7 remain blocked pending physical RDMA wiring. V2.1 real-transport crossover is in progress.",
+      "caveats": "Note: the static 4K SVG poster image and footer labels still reflect Rev 1.0 pre-merge text from before fabric#3 merged (2026-12-21). Synthetic 10GbE TCP surrogate disclosed (commit family 85e289d1). V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN). MAGKV02 sub-3-bit encodings (#7) merged 2026-12-25. Physical RoCEv2 arms 4–7 remain pending physical RDMA wiring.",
       "links": [
         {
           "label": "Project Page",

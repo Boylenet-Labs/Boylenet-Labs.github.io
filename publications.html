@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Publication Library &amp; Immutable Sources</title>
-  <meta name="description" content="Public Boylenet Labs artifacts, immutable commit-pinned dataset metadata, pending Zenodo DOI status, and Replay regression placeholder.">
+  <meta name="description" content="Public Boylenet Labs artifacts, immutable commit-pinned dataset metadata, pending Zenodo DOI status, and reproducible archival bundles.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/publications.html">
   <meta property="og:title" content="Boylenet Labs — Publication Library &amp; Immutable Sources">
-  <meta property="og:description" content="Public Boylenet Labs artifacts, immutable commit-pinned dataset metadata, pending Zenodo DOI status, and Replay regression placeholder.">
+  <meta property="og:description" content="Public Boylenet Labs artifacts, immutable commit-pinned dataset metadata, pending Zenodo DOI status, and reproducible archival bundles.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_publications.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Publication Library &amp; Immutable Sources">
-  <meta name="twitter:description" content="Public Boylenet Labs artifacts, immutable commit-pinned dataset metadata, pending Zenodo DOI status, and Replay regression placeholder.">
+  <meta name="twitter:description" content="Public Boylenet Labs artifacts, immutable commit-pinned dataset metadata, pending Zenodo DOI status, and reproducible archival bundles.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_publications.png">
 </head>
 <body data-base-prefix="./">
@@ -56,7 +56,7 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Publication Library &amp; Immutable Sources</h1>
-      <p class="hero-copy">Three published independently audited engineering articles with full receipt, figure, and reproducer bundles inside <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">Boylenet-Labs/publications ↗</a>, plus verified public repositories and DOI-ready metadata (Zenodo minting pending — zero fabricated DOIs).</p>
+      <p class="hero-copy">Five published independently audited engineering articles with full receipt, figure, and reproducer bundles inside <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">Boylenet-Labs/publications ↗</a>, plus verified public repositories and DOI-ready metadata (Zenodo minting pending — zero fabricated DOIs).</p>
     </div></section>
     <section class="section"><div class="container">
       <div class="section-header"><div><span class="section-kicker">Published Engineering Articles · Boylenet-Labs/publications</span><h2>Articles &amp; Companion Evidence Bundles</h2></div></div>
@@ -64,6 +64,8 @@
         <article class="charter-card proj-accent-triad"><div class="charter-num">ARTICLE 01 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/01-arrow-lake-triad/ARTICLE.md" target="_blank" rel="noopener noreferrer">Arrow Lake Triad: 3-Node Scaling &amp; OpenVINO Overflow ↗</a></h3><p>Single-node CPU vs NPU 3720 vs Arc Vulkan 1.4, full-Triad power capping, 3-node NTP-aligned counterbalanced scaling (709.51 sent/s, 2.960×), Linux repro of openvino#40411, and 58-line MatMulInteger reproducer.</p></article>
         <article class="charter-card proj-accent-multipath"><div class="charter-num">ARTICLE 02 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/02-usbc-multipath/ARTICLE.md" target="_blank" rel="noopener noreferrer">USB-C xhci_dbc &amp; Asymmetric MPTCP Recovery ↗</a></h3><p>Host-to-host USB-C L3 networking, v1 CLOSE-WAIT stall negative control (0.002 Gbps) separated cleanly from healthy stock baseline (4.314 Gbps), and SO_RCVBUF=4 MiB usbc_blest_v2 recovery (4.322 Gbps).</p></article>
         <article class="charter-card proj-accent-turing"><div class="charter-num">ARTICLE 03 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/03-turing-sm75/ARTICLE.md" target="_blank" rel="noopener noreferrer">Turing (sm_75) Kernels, Attribution &amp; Negative Results ↗</a></h3><p>3-way FlashAttention-Turing attribution (6.43× vs MATH, 1.002× vs upstream ssiu), ExLlamaV3 7/72 crossover negative results, and SageAttention NO-GO evaluation on Tesla T4 and RTX 2080 Ti.</p></article>
+        <article class="charter-card proj-accent-turing"><div class="charter-num">ARTICLE 04 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/04-turing-512k-unbiased-kv/ARTICLE.md" target="_blank" rel="noopener noreferrer">Zero-Spill Sub-3-Bit KV Attention Kernels for Turing GPUs ↗</a></h3><p>512K residency, real-LLM Qwen2.5-1.5B evaluation (&le;8K), and the limits of unbiased inner-product key scaling across eight frozen live-T4 receipts (E36–E41, E43, E43b; 65/65 zero-spill PTX kernels, 450/450 negative controls rejected, 0.0 W idle-power subtraction).</p></article>
+        <article class="charter-card proj-accent-turing"><div class="charter-num">ARTICLE 05 · PUBLISHED</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/05-single-l2-norm-1bit-1m-kv/README.md" target="_blank" rel="noopener noreferrer">Single-L2-Norm 1-Bit &amp; Sub-3-Bit KV-Cache Compression (sm_75) ↗</a></h3><p>Reproducible archival bundle spanning 11 frozen live-T4 receipts (E42–E50 incl. E43b &amp; E49b): 4-LLM architectural factorial, compiled K3V2 512K &amp; s_cn 1-bit 1M CUDA kernels, offline stdlib claim verifier, and immutable SHA-256 checksums.</p></article>
       </div>
     </div></section>
     <section class="section"><div class="container">
@@ -110,7 +112,7 @@
     <section class="section"><div class="container"><div class="charter-grid">
       <article class="charter-card"><div class="charter-num">DOI &amp; ARCHIVAL STATUS</div><h3>Pending Zenodo Mint</h3><p>Authoritative catalog <code>data/validated_catalog.json</code> (590 entries / 34 datasets) and <code>data/contributions_catalog.json</code> carry SHA-256 checksums and pinned GitHub commit SHAs today. No synthetic DOIs are published prior to Zenodo archival.</p></article>
       <article class="charter-card"><div class="charter-num">HELD DRAFT · EXTERNAL REVIEW</div><h3><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/02-llamacpp-rpc-serialization/OUTLINE.md" target="_blank" rel="noopener noreferrer">llama.cpp RPC Serialization Outline ↗</a></h3><p>Held pending external maintainer review of PR <code>ggml-org/llama.cpp#35331</code> (86.9–140.7× CPU loopback wire reduction).</p></article>
-      <article class="charter-card"><div class="charter-num">TOOLING &amp; INFRASTRUCTURE</div><h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">bench</a> · <a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">atlas</a> · <a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">grid</a></h3><p>Deterministic verification primitives (<code>bench</code>), 5-tier capability masking schema (<code>atlas</code>), and dry-run NEC 80% power solver (<code>grid</code>) — now published under <code>Boylenet-Labs</code>.</p></article>
+      <article class="charter-card"><div class="charter-num">TOOLING, RESEARCH &amp; INFRASTRUCTURE</div><h3><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">silicon-research</a> · <a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">bench</a> · <a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">atlas</a> · <a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">grid</a></h3><p>20/20 merged SM75 reproducibility bundles (<code>silicon-research</code>), <code>llm-eval</code> &amp; <code>abba-audit</code> verification primitives (<code>bench#5–#6</code>), 5-tier capability &amp; thermal-power envelope schema (<code>atlas#5</code>), simulation-only NEC 80% &amp; RAPL PL1/PL2 surge co-optimizer (<code>grid#5–#6</code>), plus <code>turing#11–#13</code> and <code>fabric#3/#7</code>.</p></article>
     </div></div></section>
   </main>
   <footer class="site-footer">

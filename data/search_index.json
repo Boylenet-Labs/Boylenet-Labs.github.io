@@ -95,11 +95,11 @@
       "type": "page",
       "type_label": "Page",
       "title": "Research Highlights",
-      "summary": "Six structured findings including Tesla T4 128K–512K KV-cache compression (E39–E41) and ExLlamaV3 sm_75 HGEMM negative result (71/72 cuBLAS wins on T4).",
+      "summary": "Seven structured findings including Tesla T4 128K–1M KV-cache compression (E39–E52), compiled sm_75 K3V2 512K (E47) & s_cn 1-bit 1M (E50) CUDA kernels, sigma_perp hetero allocation & honest falsifications (E48–E52), and ExLlamaV3 sm_75 HGEMM negative result (71/72 cuBLAS wins on T4).",
       "href": "./highlights.html",
-      "badge": "6 findings",
+      "badge": "7 findings",
       "featured": true,
-      "keywords": "highlights exllamav3 negative triad fabric turing multipath silicon 512k k2v3 k2v2 k4v6 e39 e40 e41"
+      "keywords": "highlights exllamav3 negative triad fabric turing multipath silicon 512k 768k 1m e39 e40 e41 e42 e43 e44 e45 e46 e47 e48 e49 e49b e50 e51 e52 k3v2 k2v3 k2v2 k4v6 s_cn sigma_perp rapl-envelope pl1 pl2 kkt"
     },
     {
       "type": "page",
@@ -115,11 +115,11 @@
       "type": "page",
       "type_label": "Page",
       "title": "Releases, Changelog & Corrections",
-      "summary": "V2.6 Silicon 512K & ecosystem releases plus immutable corrections log: 1000Mb/s MTU 9000, 76 rejected T4 trials, Fabric synthetic reclassification.",
+      "summary": "V2.7 Silicon Bundles 14–20 merged (E42–E52 compiled sm_75 K3V2 512K, sigma_perp 1-bit Pareto, s_cn 1M CUDA & hetero 768K split verdicts), grid#6 RAPL PL1/PL2 co-optimizer, publications Articles 04–05, fabric#3/#7, plus V2.6 and immutable corrections log: 1000Mb/s MTU 9000, 76 rejected T4 trials, Fabric synthetic reclassification.",
       "href": "./changelog.html",
-      "badge": "V2.6 Log",
+      "badge": "V2.7 Log",
       "featured": false,
-      "keywords": "changelog corrections releases v2.6 silicon 512k turing bench grid ecosystem 1000mb mtu 9000"
+      "keywords": "changelog corrections releases v2.7 v2.6 silicon 512k 768k 1m e42 e43 e44 e45 e46 e47 e48 e49 e50 e51 e52 k3v2 s_cn sigma_perp grid#6 rapl-envelope publications fabric#3 fabric#7 turing bench atlas 1000mb mtu 9000"
     },
     {
       "type": "page",
@@ -145,11 +145,11 @@
       "type": "page",
       "type_label": "Page",
       "title": "Publication Library & Immutable Sources",
-      "summary": "Verified public reports, pinned datasets, DOI-ready metadata slots, and Replay status.",
+      "summary": "Five published independently audited engineering articles (01–05, incl. Turing 512K & single-L2-norm 1-bit 1M KV compression), pinned datasets, and DOI-ready metadata.",
       "href": "./publications.html",
       "badge": "Library",
       "featured": false,
-      "keywords": "publications library doi zenodo datasets replay"
+      "keywords": "publications library doi zenodo datasets articles 04 05 turing 512k 1m single-l2-norm kv"
     },
     {
       "type": "project",
@@ -165,21 +165,21 @@
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/fabric",
-      "summary": "Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.",
+      "summary": "Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with <=256 MiB CRC32C-verified MAGKV02 chunks (sub-3-bit encodings in #7; V2.1 benchmark merged in #3).",
       "href": "./projects/fabric.html",
       "badge": "Evidence-Verifiable",
       "featured": true,
-      "keywords": "fabric Apache-2.0 Dual Tesla T4 (10GbE TCP surrogate — Synthetic Transport) RTX 2080 Ti (sm_75, codec latency & PPL quality)"
+      "keywords": "fabric Apache-2.0 Dual Tesla T4 (10GbE TCP surrogate — Synthetic Transport) RTX 2080 Ti (sm_75, codec latency & PPL quality) v2.1 magkv02 k3v2 k2v3 k2v2"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/turing",
-      "summary": "Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, 25GbE RoCEv2 studies, and sm75_unbiased_kv_codec + 32K–1M T4 residency planner (PR #11).",
+      "summary": "Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, 25GbE RoCEv2 studies, and #11–#13 KV codecs (SignFWHT128, K3V2 84 B/kv, sigma_perp hetero allocator, K1V2-s_cn 52 B/kv, 32K–1M T4 planner).",
       "href": "./projects/turing.html",
       "badge": "Partial / Hardware-Dependent",
       "featured": true,
-      "keywords": "turing Apache-2.0 Tesla T4 (sm_75, 16 GiB) RTX 2080 Ti (sm_75, 11 GiB) Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric sm75_unbiased_kv_codec planner 32K 1M SignFWHT128"
+      "keywords": "turing Apache-2.0 Tesla T4 (sm_75, 16 GiB) RTX 2080 Ti (sm_75, 11 GiB) Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric sm75_unbiased_kv_codec k3v2 k1v2 s_cn sigma_perp planner 32K 512K 1M SignFWHT128"
     },
     {
       "type": "project",
@@ -215,31 +215,31 @@
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/silicon-research",
-      "summary": "Thirteen OPSEC-scrubbed SM75 Tesla T4 & systems reproducibility bundles (Bundles 01–13) incl. E39 128K, E40 256K K4V6, and E41 (silicon-research/pull/7) 512K sub-3-bit K2V3/K2V2 (single-stream M=1 8.57/9.51 tok/s projected 32L (1 layer × 32, without RoPE or KV append) [9.35/10.20 tok/s live 32L synthetic-residency], M=16 shared-prefix 65.60/68.21 tok/s projected 32L (1 layer × 32) [72.49/79.84 tok/s live 32L synthetic-residency], NVML 14,786.2/12,746.2 MiB vs 15,360 MiB total; synthetic-residency runs exclude 2,004 MiB untied FP16 embeddings from measured residency).",
+      "summary": "All 20 OPSEC-scrubbed SM75 Tesla T4 & systems reproducibility bundles merged (E39–E52): E42 1M 1-bit live 32L (13,973.0 MiB nvidia-smi / 14,420.2 MiB NVML), E43–E46 4-LLM factorial, compiled sm_75 K3V2 512K CUDA (E47: 84 B/kv, 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins (clock-confounded +36.78 to +163.31 MHz on 13/16 cells; 13/16 mean-wall wins vs K2V3), live 32L 14,784.19 MiB NVML, 3.72x/4.37x KL cut on 480 Qwen2.5-1.5B heads), sigma_perp noise law (97.50%–99.79%) & damped 1-bit Pareto (E48–E49b: uip_det falsified, full-N=60 H4 48/60 vs 50/60), compiled sm_75 1-bit 1M s_cn CUDA (E50: 36 B/kv, 19/19 zero spills, -104 SASS insns, RCP 2->0, live 32L 13,880.19 MiB NVML, 8/8 4K PPL rescue), and E51–E52 hetero sigma_perp + V2 dissection (25/25 & 30/30 zero spills, 44/48 vs 37/48 NIAH, live 32L 768K 13,878.19 / 14,638.19 MiB NVML, 4K real-LLM eval only (not 768K task accuracy); honest hetero PPL & 512K latency falsifications vs uniform K2V2). Synthetic 32L runs exclude 2,004.0 MiB untied FP16 embeddings; NVML board sensors only (0.0 W fleet watt credit).",
       "href": "https://github.com/Boylenet-Labs/silicon-research",
-      "badge": "Bundles 01–13",
+      "badge": "Bundles 01–20",
       "featured": true,
-      "keywords": "silicon-research Apache-2.0 sm75 t4 128k 256k 512k e39 e40 e41 k4v4 k8v4 k4v6 k2v3 k2v2 signfwht128 unbiased-ip kv-cache"
+      "keywords": "silicon-research Apache-2.0 sm75 t4 128k 256k 512k 768k 1m e39 e40 e41 e42 e43 e44 e45 e46 e47 e48 e49 e49b e50 e51 e52 k3v2 k2v3 k2v2 k1v2 k1v1 s_cn sigma_perp signfwht128 unbiased-ip kv-cache"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/bench",
-      "summary": "Strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib llm-eval paired-stats & byte-iso gate (PR #5: wilson_ci, mcnemar_exact, paired_bootstrap_ci), binary GiB checks, and 12-class OPSEC gate.",
+      "summary": "Strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib llm-eval paired-stats & byte-iso gate (PR #5: wilson_ci, mcnemar_exact, paired_bootstrap_ci), paired ABBA thermal & clock audit gate (PR #6: abba-audit), binary GiB checks, and 12-class OPSEC gate.",
       "href": "https://github.com/Boylenet-Labs/bench",
-      "badge": "PR #5 · Pure Stdlib",
+      "badge": "PR #6 · Pure Stdlib",
       "featured": false,
-      "keywords": "bench Apache-2.0 llm-eval wilson_ci mcnemar_exact paired_bootstrap_ci byte-iso statistics opsec rfc8259"
+      "keywords": "bench Apache-2.0 llm-eval abba-audit wilson_ci mcnemar_exact paired_bootstrap_ci byte-iso thermal clock statistics opsec rfc8259"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/grid",
-      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver, offline admission simulator, and simulation-only multi-UPS surge & Peukert runtime rebalancer (PR #5, zero live UPS/BMC writes).",
+      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver, multi-UPS surge & Peukert rebalancer (PR #5), and simulation-only RAPL PL1/PL2 transient-surge & exact 2-level nested KKT circuit-headroom co-optimizer (PR #6: grid/rapl_envelope.py, 475/475 tests, mypy --strict, zero bare asserts, zero live UPS/BMC/RAPL/MSR writes).",
       "href": "https://github.com/Boylenet-Labs/grid",
-      "badge": "PR #5 · Sim-Only",
+      "badge": "PR #6 · Sim-Only",
       "featured": false,
-      "keywords": "grid Apache-2.0 rebalancer peukert ups surge nec 80% voltage-sag simulation-only power"
+      "keywords": "grid Apache-2.0 rapl-envelope pl1 pl2 kkt water-filling thermal-knee rebalancer peukert ups surge nec 80% voltage-sag simulation-only power"
     },
     {
       "type": "project",
