@@ -603,7 +603,7 @@
             <span class="section-kicker">Open-Source Portfolio</span>
             <h2 id="repos-heading">Flagship Repositories</h2>
             <p class="section-lead">
-              Six flagship benchmarked repositories under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> and <code class="mono">mcboyle</code> — part of <a href="./projects/index.html">15 public repositories</a> with CI hygiene, explicit licenses, and reproducible harnesses (see <a href="#v26-releases">V2.6 releases &amp; pure-stdlib ecosystem ↓</a>).
+              Six flagship benchmarked repositories under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> and <code class="mono">mcboyle</code> — part of <a href="./projects/index.html">16 public research, tooling &amp; publication repositories</a> (18 total under <code class="mono">Boylenet-Labs</code> incl. <code class="mono">.github</code> &amp; site) with CI hygiene, explicit licenses, and reproducible harnesses (see <a href="#v26-releases">V2.6–V2.7 releases &amp; pure-stdlib ecosystem ↓</a>).
             </p>
           </div>
           <div class="filter-row" id="repo-filters" role="group" aria-label="Filter repositories">
@@ -720,65 +720,65 @@
       </div>
     </section>
 
-    <!-- V2.6 Public Releases & Pure-Stdlib Ecosystem -->
+    <!-- V2.6–V2.7 Public Releases & Pure-Stdlib Ecosystem -->
     <section class="section" id="v26-releases" aria-labelledby="v26-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">V2.6 Public Open-Source Releases · 2026-12-25</span>
-            <h2 id="v26-heading">Silicon 512K KV-Cache Bundles &amp; Pure-Stdlib Ecosystem</h2>
+            <span class="section-kicker">V2.6–V2.7 Public Open-Source Releases · 2026-12-25–26</span>
+            <h2 id="v26-heading">Silicon 1M KV-Cache Bundles (E39–E52) &amp; Pure-Stdlib Ecosystem</h2>
             <p class="section-lead">
-              Newly published <code class="mono">Boylenet-Labs</code> repositories and merged engineering releases spanning Tesla T4 (<code class="mono">sm_75</code>) <code class="mono">128K–512K</code> KV-cache validation, pure-stdlib statistical gates, simulation-only power/thermal solvers, and zero-network telemetry replay. <a href="./changelog.html">View V2.6 changelog →</a>
+              Published <code class="mono">Boylenet-Labs</code> repositories and merged engineering releases spanning all <code class="mono">20/20</code> merged <code class="mono">silicon-research</code> bundles (systems, quantization, and Tesla T4 <code class="mono">sm_75</code> <code class="mono">128K–1M</code> KV-cache studies), <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer"><code class="mono">publications</code> Articles 04–05</a>, <a href="https://github.com/Boylenet-Labs/fabric/pull/3" target="_blank" rel="noopener noreferrer"><code class="mono">fabric#3</code></a> (V2.1) &amp; <a href="https://github.com/Boylenet-Labs/fabric/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">#7</code></a> (<code class="mono">MAGKV02</code>), <a href="https://github.com/Boylenet-Labs/atlas/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">atlas#5</code></a>, pure-stdlib statistical/ABBA gates, simulation-only power/thermal solvers, and zero-network telemetry replay. <a href="./changelog.html">View V2.7 changelog →</a>
             </p>
           </div>
         </div>
 
         <div class="charter-grid">
           <article class="charter-card proj-accent-turing">
-            <div class="charter-num">APACHE-2.0 · BUNDLES 01–13</div>
+            <div class="charter-num">APACHE-2.0 · BUNDLES 01–20 MERGED</div>
             <h3><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research ↗</a></h3>
             <p>
-              Thirteen OPSEC-scrubbed hardware &amp; systems bundles with offline stdlib validators: <a href="https://github.com/Boylenet-Labs/silicon-research/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">E39</code> 128K</a> (<code class="mono">K8V4</code> <code class="mono">9.540 GiB</code> / <code class="mono">K4V4</code> <code class="mono">7.602 GiB</code> projected 32L, <code class="mono">K4V4</code> <code class="mono">23.1–200.5 tok/s</code> projected 32L (1 layer &times; 32)), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">E40</code> 256K</a> (<code class="mono">K4V6</code> near-lossless <code class="mono">cos &ge; 0.998</code>, live 32L synthetic-residency <code class="mono">14.71 tok/s</code> <code class="mono">M=1</code>), and <a href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">E41</code> 512K</a> sub-3-bit <code class="mono">K2V3</code>/<code class="mono">K2V2</code> (<code class="mono">84</code>/<code class="mono">68 B/kv</code>): single-stream <code class="mono">M=1</code> <strong><code class="mono">8.57</code>/<code class="mono">9.51 tok/s</code></strong> projected 32L (1 layer &times; 32, without RoPE or KV append) [<code class="mono">9.35</code>/<code class="mono">10.20 tok/s</code> live 32L synthetic-residency], <code class="mono">M=16</code> shared-prefix <code class="mono">65.60</code>/<code class="mono">68.21 tok/s</code> projected 32L (1 layer &times; 32) [<code class="mono">72.49</code>/<code class="mono">79.84 tok/s</code> live 32L synthetic-residency], NVML <code class="mono">14,786.2</code>/<code class="mono">12,746.2</code> vs <code class="mono">15,360 MiB</code> total (<code class="mono">15,095.1 MiB</code> usable); synthetic-residency &amp; excluded <code class="mono">2,004 MiB</code> untied FP16 embeddings explicitly disclosed.
+              All 20 OPSEC-scrubbed SM75 Tesla T4 &amp; systems reproducibility bundles merged with offline stdlib validators: <a href="https://github.com/Boylenet-Labs/silicon-research/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">E39</code></a>/<a href="https://github.com/Boylenet-Labs/silicon-research/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">E40</code></a>/<a href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">E41</code></a> (<code class="mono">128K–512K</code>), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/8" target="_blank" rel="noopener noreferrer"><code class="mono">E42</code></a> (<code class="mono">1M</code> 1-bit <code class="mono">36 B/kv</code>, live 32L <code class="mono">13,973.0 MiB</code> nvidia-smi / <code class="mono">14,420.2 MiB</code> NVML), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/9" target="_blank" rel="noopener noreferrer"><code class="mono">E43+E43b</code></a> &amp; <a href="https://github.com/Boylenet-Labs/silicon-research/pull/10" target="_blank" rel="noopener noreferrer"><code class="mono">E44–E46</code></a> (4-LLM mean-centering &amp; <code class="mono">D=64</code> 1-bit collapse), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer"><code class="mono">E47</code></a> (compiled <code class="mono">sm_75</code> <code class="mono">K3V2</code> <code class="mono">84 B/kv</code>: <code class="mono">50/50</code> PTXAS + <code class="mono">40/40</code> runtime zero spills, <code class="mono">16/16</code> ABBA median wins (clock-confounded <code class="mono">+36.78</code> to <code class="mono">+163.31 MHz</code> on <code class="mono">13/16</code> cells; <code class="mono">13/16</code> mean-wall wins vs <code class="mono">K2V3</code>), <code class="mono">3.72&times;</code>/<code class="mono">4.37&times;</code> lower KL on 480 <code class="mono">Qwen2.5-1.5B</code> heads), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/12" target="_blank" rel="noopener noreferrer"><code class="mono">E48–E49b</code></a> (<code class="mono">sigma_perp</code> law <code class="mono">97.50%–99.79%</code>, <code class="mono">111.15&times;–111.60&times;</code> norm-std collapse vs <code class="mono">alpha75</code>, <code class="mono">uip_det</code> falsification &amp; full-<code class="mono">N=60</code> <code class="mono">48/60</code> vs <code class="mono">50/60</code> trade-off), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/13" target="_blank" rel="noopener noreferrer"><code class="mono">E50</code></a> (compiled <code class="mono">s_cn</code> 1-bit <code class="mono">1M</code>: <code class="mono">19/19</code> zero spills, <code class="mono">-104</code> SASS insns, <code class="mono">RCP 2&rarr;0</code>, live 32L <code class="mono">13,880.19 MiB</code> NVML, 4K PPL <code class="mono">-9.11</code>/<code class="mono">-3.61</code> <code class="mono">8/8</code>), and <a href="https://github.com/Boylenet-Labs/silicon-research/pull/14" target="_blank" rel="noopener noreferrer"><code class="mono">E51+E52</code></a> (<code class="mono">sigma_perp</code> hetero NIAH <code class="mono">44/48</code> vs <code class="mono">37/48</code> &amp; <code class="mono">V1&rarr;V2</code> closes <code class="mono">41.24%</code> NLL / <code class="mono">46.15%</code> NIAH gap; <code class="mono">768K</code> live 32L <code class="mono">13,878.19</code>/<code class="mono">14,638.19 MiB</code> NVML; real-LLM eval is 4K only, not 768K task accuracy; hetero PPL &amp; 512K latency lose to <code class="mono">uniform_k2v2</code>). NVML board sensors only (<code class="mono">0.0 W</code> fleet watt credit); synthetic 32L runs exclude <code class="mono">2,004 MiB</code> untied FP16 embeddings &amp; <code class="mono">E47</code> Suite 2b hit <code class="mono">85 &deg;C</code> throttling.
             </p>
           </article>
 
           <article class="charter-card proj-accent-turing">
-            <div class="charter-num">APACHE-2.0 · MERGED PR #11</div>
-            <h3><a href="https://github.com/Boylenet-Labs/turing/pull/11" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing#11 ↗</a></h3>
+            <div class="charter-num">APACHE-2.0 · MERGED PR #11–#13</div>
+            <h3><a href="https://github.com/Boylenet-Labs/turing" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing (#11–#13) ↗</a></h3>
             <p>
-              Reproducible <code class="mono">sm75_unbiased_kv_codec</code> (SignFWHT128 unbiased-IP) and <code class="mono">32K–1M</code> Tesla T4 (<code class="mono">15,095.1 MiB</code> usable / <code class="mono">15,360 MiB</code> NVML total) residency planner with explicit <code class="mono">2,004 MiB</code> FP16 <code class="mono">embed_tokens</code>/<code class="mono">lm_head</code> accounting, prior-art citations (<code class="mono">EDEN</code>, <code class="mono">RaBitQ</code>, <code class="mono">RaBitQCache</code>, <code class="mono">TurboQuant</code>), and <code class="mono">177/177</code> <code class="mono">-O</code>-safe tests.
+              <a href="https://github.com/Boylenet-Labs/turing/pull/11" target="_blank" rel="noopener noreferrer"><code class="mono">#11</code></a> <code class="mono">sm75_unbiased_kv_codec</code> &amp; <code class="mono">32K–1M</code> T4 residency planner (<code class="mono">2,004 MiB</code> FP16 embedding accounting, prior-art citations), <a href="https://github.com/Boylenet-Labs/turing/pull/12" target="_blank" rel="noopener noreferrer"><code class="mono">#12</code></a> <code class="mono">K3V2</code> (<code class="mono">84 B/kv</code>) Rust bitplane packer &amp; bounded 1-bit scale estimators, and <a href="https://github.com/Boylenet-Labs/turing/pull/13" target="_blank" rel="noopener noreferrer"><code class="mono">#13</code></a> <code class="mono">sigma_perp</code> hetero KV allocator, <code class="mono">K1V2-s_cn</code> (<code class="mono">52 B/kv</code>) Rust parity, &amp; <code class="mono">512K–1M</code> planner.
             </p>
           </article>
 
           <article class="charter-card">
-            <div class="charter-num">APACHE-2.0 · MERGED PR #5</div>
-            <h3><a href="https://github.com/Boylenet-Labs/bench/pull/5" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench#5 ↗</a></h3>
+            <div class="charter-num">APACHE-2.0 · MERGED PR #5–#6</div>
+            <h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench (#5–#6) ↗</a></h3>
             <p>
-              Pure-stdlib <code class="mono">boylenet-bench llm-eval</code> statistical gate: exact <code class="mono">wilson_ci</code>, log-space <code class="mono">mcnemar_exact</code>, deterministic seeded <code class="mono">paired_bootstrap_ci</code>, and fail-closed <code class="mono">evaluate_byte_iso_arms</code> (<code class="mono">NOT_BYTE_ISO</code>, <code class="mono">MIXED_TRADEOFF</code>, strict RFC 8259 JSON; <code class="mono">201/201</code> tests, <code class="mono">mypy --strict</code> clean).
+              Pure-stdlib <a href="https://github.com/Boylenet-Labs/bench/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">llm-eval</code> (#5)</a> paired-stats &amp; byte-iso gate (<code class="mono">wilson_ci</code>, log-space <code class="mono">mcnemar_exact</code>, seeded <code class="mono">paired_bootstrap_ci</code>, strict RFC 8259 JSON) and <a href="https://github.com/Boylenet-Labs/bench/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">abba-audit</code> (#6)</a> pure-stdlib paired ABBA thermal and clock audit gate (<code class="mono">mypy --strict</code> clean).
             </p>
           </article>
 
           <article class="charter-card">
-            <div class="charter-num">APACHE-2.0 · MERGED PR #5 · SIM-ONLY</div>
-            <h3><a href="https://github.com/Boylenet-Labs/grid/pull/5" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid#5 ↗</a></h3>
+            <div class="charter-num">APACHE-2.0 · MERGED PR #5–#6 · SIM-ONLY</div>
+            <h3><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid (#5–#6) ↗</a></h3>
             <p>
-              Pure-stdlib, strictly simulation-only multi-UPS surge &amp; Peukert runtime rebalancer (<code class="mono">grid rebalance</code>) enforcing voltage-sag NEC 80% ceilings, <code class="mono">min_runtime_sec + polling_lag_sec</code> surge margins, redundant-PSU anti-affinity, and transient-safe move ordering (zero I/O or network calls; <code class="mono">289/289</code> tests).
+              Pure-stdlib, strictly simulation-only multi-UPS surge &amp; Peukert runtime rebalancer (<a href="https://github.com/Boylenet-Labs/grid/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">#5</code></a>) and <a href="https://github.com/Boylenet-Labs/grid/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">grid rapl-envelope</code> (#6)</a> PL1/PL2 transient-surge &amp; exact 2-level nested KKT circuit-headroom co-optimizer (<code class="mono">HostRaplSpec</code> thermal knee, NEC 80% sag-derated ceilings, <code class="mono">UNKNOWN</code> on uninstrumented UPS banks, immutable <code class="mono">simulation_only=True</code>, zero sysfs/MSR/RAPL/UPS/BMC writes; <code class="mono">475/475</code> tests in normal &amp; <code class="mono">-B -O</code>, <code class="mono">mypy --strict</code> across 10 files).
             </p>
           </article>
 
           <article class="charter-card">
-            <div class="charter-num">MIT · PURE STDLIB CONTRACTS</div>
+            <div class="charter-num">MIT · PURE STDLIB CONTRACTS · PR #3</div>
             <h3><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem ↗</a></h3>
             <p>
-              Zero-dependency Draft 2020-12 contract schemas (<code class="mono">capability.v1</code>, <code class="mono">receipt.v1</code>, <code class="mono">bench_manifest.v1</code>), strict RFC 8259/8785 JCS SHA-256 digests, canonical silicon-vs-wall power provenance, and fail-closed <code class="mono">simulation_only</code> safety gates.
+              Zero-dependency Draft 2020-12 contract schemas (<code class="mono">capability.v1</code>, <code class="mono">receipt.v1</code>, <code class="mono">bench_manifest.v1</code>), strict RFC 8259/8785 JCS SHA-256 digests, canonical silicon-vs-wall power provenance, fail-closed <code class="mono">simulation_only</code> gates, and optional Turing KV, Fabric <code class="mono">MAGKV02</code>, &amp; UPS-thermal adapters (<a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/pull/3" target="_blank" rel="noopener noreferrer"><code class="mono">#3</code></a>).
             </p>
           </article>
 
           <article class="charter-card">
-            <div class="charter-num">APACHE-2.0 · TELEMETRY FORENSICS</div>
+            <div class="charter-num">APACHE-2.0 · TELEMETRY FORENSICS · PR #5</div>
             <h3><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder ↗</a></h3>
             <p>
-              Pure-stdlib multi-track causal telemetry timeline reconstructor, anomaly detector (<code class="mono">MANUAL_PWM_FAN_LOCK</code>, <code class="mono">FROZEN_TELEMETRY_SENSOR</code>, <code class="mono">UPS_METER_LAG</code>, <code class="mono">KILL_SLA_BREACH</code>), tamper-evident SHA-256 hash-chain verifier, and zero-network CSP-locked HTML incident scrubber.
+              Pure-stdlib multi-track causal telemetry timeline reconstructor, anomaly detector (incl. RAPL uncapped-burst thermal &amp; UPS <code class="mono">OL LB</code>/aged-battery detectors in <a href="https://github.com/Boylenet-Labs/flight-recorder/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">#5</code></a>), tamper-evident SHA-256 hash-chain verifier, and zero-network CSP-locked HTML incident scrubber.
             </p>
           </article>
 
@@ -925,9 +925,9 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Synced From contributions_catalog.json · 2026-12-21T16:15:51Z</span>
+            <span class="section-kicker">Synced From contributions_catalog.json · 2026-12-26T14:45:00Z</span>
             <h2 id="upstream-heading">Open-Source Upstream Contributions</h2>
-            <p class="section-lead"><strong>20</strong> live external items across <strong>15</strong> repositories: <strong>2</strong> merged external PRs (<code>open-mpi/hwloc#887</code>, <code>#888</code>), <strong>9</strong> open PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments (9 internal org/portfolio merges tracked separately). <a href="./upstream.html">Open full filterable tracker →</a></p>
+            <p class="section-lead"><strong>20</strong> live external items across <strong>15</strong> repositories: <strong>2</strong> merged external PRs (<code>open-mpi/hwloc#887</code>, <code>#888</code>), <strong>9</strong> open PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments (25 internal org/portfolio merges tracked separately). <a href="./upstream.html">Open full filterable tracker →</a></p>
           </div>
         </div>
         <div class="upstream-block">

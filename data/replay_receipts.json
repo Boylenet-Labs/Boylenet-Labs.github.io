@@ -419,10 +419,10 @@
       "id": "fabric-codec",
       "title": "Boylenet Fabric — CPU Bottleneck vs Fused Triton sm_75 GPU Codec",
       "short_title": "Fabric Codec (Synthetic)",
-      "disclaimer": "SYNTHETIC TRANSPORT DISCLOSED (10GbE TCP surrogate, 85e289d1) · Slot reserved for Fabric V2.1 1 Hz 30-min sustained telemetry (pending PR #3 merge)",
+      "disclaimer": "SYNTHETIC TRANSPORT DISCLOSED (10GbE TCP surrogate, 85e289d1) · fabric#3 merged 2026-12-21 — V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
       "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
       "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26",
-      "pending_slot": "Fabric V2.1 — 1 Hz 30-minute sustained telemetry (pending PR #3 merge)",
+      "pending_slot": "Fabric V2.1 (fabric#3, merged 2026-12-21) — V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
       "steps": [
         {
           "step": 1,
@@ -572,7 +572,7 @@
               "raw": 64
             }
           ],
-          "note": "66.30 ms GPU encode (256.07× faster), 64/64 greedy parity. Slot reserved for Fabric V2.1 1 Hz 30-min telemetry once PR #3 merges.",
+          "note": "66.30 ms GPU encode (256.07× faster), 64/64 greedy parity. fabric#3 merged 2026-12-21: V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
           "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
           "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
           "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",

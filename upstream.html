@@ -56,13 +56,13 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Upstream Contributions Tracker</h1>
-      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-21T16:15:51Z</code>): <strong>2</strong> merged external PRs (<code>hwloc#887</code>, <code>#888</code>), <strong>9</strong> open external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
+      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-26T14:45:00Z</code>): <strong>2</strong> merged external PRs (<code>hwloc#887</code>, <code>#888</code>), <strong>9</strong> open external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
-        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (31)</button>
+        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (47)</button>
         <button class="filter-pill" type="button" data-state="merged" aria-pressed="false">Merged Upstream (2)</button>
         <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Open / Posted (18)</button>
         <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (2)</button>
-        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (9)</button>
+        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (25)</button>
       </div>
     </div></section>
     <section class="section"><div class="container">
@@ -252,6 +252,102 @@
                 <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/pull/1" target="_blank" rel="noopener noreferrer">Boylenet-Labs/fabric#1 ↗</a></td>
                 <td>Org PR Merged</td>
                 <td><strong>docs: add the Boylenet Fabric tagline</strong><br><span class="row-sub">Internal Boylenet-Labs organization PR merged to main.</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/14" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#14 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>Add Bundle 20: Cloud Tesla T4 (sm_75) SILICON E51 + E52 Heterogeneous sigma_perp &amp; V2 Dissection Study</strong><br><span class="row-sub">Merged to main at 153dbbec3f54 (Bundle 20: E51+E52 hetero sigma_perp &amp; V2 dissection, 25/25 &amp; 30/30 zero spills, 4K real-LLM eval only (not 768K task accuracy), honest PPL/latency falsifications vs uniform K2V2).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/13" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#13 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>Add Bundle 19: Cloud Tesla T4 (sm_75) SILICON E50 1-Bit 1M Compiled CUDA Kernel Study</strong><br><span class="row-sub">Merged to main at 1291a70bcee1 (Bundle 19: E50 compiled sm_75 s_cn 1-bit 1M CUDA, 19/19 zero spills, -104 SASS insns, RCP 2-&gt;0, live 32L 13,880.19 MiB NVML).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/12" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#12 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(bundle-18): add SILICON E48 + E49 + E49b sigma_perp and damped 1-bit Pareto bundle, zero-assert validator, and adversarial tests</strong><br><span class="row-sub">Merged to main at 0f5c43191803 (Bundle 18: E48+E49+E49b sigma_perp law 97.50%-99.79%, 111.15x-111.60x norm-std collapse vs alpha75, uip_det falsified, full-N=60 H4 48/60 vs 50/60).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#11 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(bundle-17): add SILICON E47 compiled sm_75 K3V2 512K CUDA bundle, zero-assert validator, and adversarial tests</strong><br><span class="row-sub">Merged to main at 5f8c1e0d95eb (Bundle 17: E47 compiled sm_75 K3V2 512K, 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins (clock-confounded +36.78 to +163.31 MHz on 13/16 cells); 13/16 mean-wall vs K2V3).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/grid/pull/6" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid#6 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(rapl-envelope): add simulation-only RAPL PL1/PL2 transient-surge &amp; circuit-headroom co-optimizer</strong><br><span class="row-sub">Merged to main at b07ea52f3551 (simulation-only RAPL PL1/PL2 transient-surge &amp; nested KKT co-optimizer, 475/475 tests normal &amp; -B -O, mypy --strict 10 files).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/pull/13" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing#13 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(sm75): add sigma_perp hetero KV allocator, K1V2-s_cn (52 B/kv) codec/Rust parity, and 512K-1M T4 planner</strong><br><span class="row-sub">Merged to main at 1fc6e9a0a7b2 (sigma_perp hetero KV allocator, K1V2-s_cn 52 B/kv codec/Rust parity, and 512K-1M T4 planner).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/10" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#10 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(bundle-16): add SILICON E44 + E45 + E46 multi-family real-LLM KV bundle, zero-assert validator, and adversarial tests</strong><br><span class="row-sub">Merged to main at 8edc70a160f0 (Bundle 16: E44+E45+E46 multi-family real-LLM KV bundle completing 4-model 2x2 factorial).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/flight-recorder/pull/5" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder#5 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(anomalies): RAPL uncapped-burst thermal &amp; UPS OL LB / aged-battery detectors</strong><br><span class="row-sub">Merged to main at f2424519a272 (RAPL uncapped-burst thermal &amp; UPS OL LB / aged-battery anomaly detectors).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/bench/pull/6" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench#6 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(abba-audit): add pure-stdlib paired ABBA thermal and clock audit gate</strong><br><span class="row-sub">Merged to main at 1a05a25858ea (pure-stdlib paired ABBA thermal and clock audit gate).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/atlas/pull/5" target="_blank" rel="noopener noreferrer">Boylenet-Labs/atlas#5 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(envelope): add sanitized hardware thermal-power envelope profiles &amp; RAPL/GPU validator</strong><br><span class="row-sub">Merged to main at 9b7d1e157ee5 (sanitized hardware thermal-power envelope profiles &amp; RAPL/GPU validator).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/9" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#9 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(bundle-15): add SILICON E43 + E43b real-LLM Qwen2.5-1.5B KV bundle, zero-assert validator, and adversarial tests</strong><br><span class="row-sub">Merged to main at 51e30aaa0dce (Bundle 15: E43+E43b real-LLM Qwen2.5-1.5B KV bundle).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/pull/3" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem#3 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(v2.6): add optional Turing KV, Fabric MAGKV02, and UPS-thermal safety adapters</strong><br><span class="row-sub">Merged to main at 0aa25ff09008 (optional Turing KV, Fabric MAGKV02, and UPS-thermal safety adapters).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research/pull/8" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research#8 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(bundle-14): add E42 1M-token 1-bit unbiased-IP KV-cache live T4 bundle &amp; offline validator</strong><br><span class="row-sub">Merged to main at 5bb5f298637c (Bundle 14: E42 1M-token 1-bit unbiased-IP live T4 residency 13,973.0 MiB nvidia-smi / 14,420.2 MiB NVML).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/pull/12" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing#12 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(sm75): add K3V2 (84 B/kv) codec/Rust bitplane packer &amp; bounded 1-bit scale estimators</strong><br><span class="row-sub">Merged to main at 908c5f92e278 (K3V2 84 B/kv codec/Rust bitplane packer &amp; bounded 1-bit scale estimators).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/pull/7" target="_blank" rel="noopener noreferrer">Boylenet-Labs/fabric#7 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(codec): add MAGKV02 unbiased-IP sub-3-bit encodings (K3V2/K2V3/K2V2) with wire FP16 key mean-centering</strong><br><span class="row-sub">Merged to main at 30bfaeb05dd5 (MAGKV02 unbiased-IP sub-3-bit encodings K3V2/K2V3/K2V2 with wire FP16 key mean-centering).</span></td>
+              </tr>
+              <tr data-up-state="merged_org">
+                <td><span class="tag tag-accent">Merged (Boylenet-Labs Org)</span></td>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/pull/3" target="_blank" rel="noopener noreferrer">Boylenet-Labs/fabric#3 ↗</a></td>
+                <td>Org PR Merged</td>
+                <td><strong>feat(bench): Fabric V2.1 NL quality, staged crossover, fresh N=10 CIs &amp; 15+15m sustained load</strong><br><span class="row-sub">Merged to main at 7eb652b486dd (Fabric V2.1 NL quality, staged crossover, fresh N=10 CIs &amp; 15+15m sustained load).</span></td>
               </tr>
 </tbody></table></div>
       <p class="strip-footnote">Scheduled refresh workflow (<code>refresh_contributions.py</code>) is implemented read-only and tested locally with <code>--dry-run</code>; GitHub workflow activation remains pending.</p>

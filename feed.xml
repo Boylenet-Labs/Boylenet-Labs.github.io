@@ -5,8 +5,29 @@
   <subtitle>Independent systems research, validated benchmarks, and honest negative results.</subtitle>
   <link href="https://boylenet-labs.github.io/feed.xml" rel="self"/>
   <link href="https://boylenet-labs.github.io/"/>
-  <updated>2026-12-25T21:40:00Z</updated>
+  <updated>2026-12-26T14:45:00Z</updated>
   <author><name>Boylenet Labs</name></author>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/v27-silicon-bundles-14-20</id>
+    <title>V2.7 Release: All 20/20 Silicon Bundles Merged (E42–E52 Compiled sm_75 K3V2, s_cn 1M &amp; Hetero sigma_perp)</title>
+    <link href="https://github.com/Boylenet-Labs/silicon-research"/>
+    <updated>2026-12-26T14:45:00Z</updated>
+    <summary>All 20/20 bundles in Boylenet-Labs/silicon-research are now merged: #8 Bundle 14 (E42 1M 1-bit 36 B/kv live 32L 13,973.0 MiB nvidia-smi / 14,420.2 MiB NVML), #9 Bundle 15 (E43+E43b Qwen2.5-1.5B), #10 Bundle 16 (E44–E46 4-LLM factorial incl. D=64 1-bit collapse), #11 Bundle 17 (E47 compiled sm_75 K3V2 512K: 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins (clock-confounded +36.78 to +163.31 MHz on 13/16 cells; 13/16 mean-wall wins vs K2V3), 3.72x/4.37x lower KL; Suite 2b 85 C throttle disclosed), #12 Bundle 18 (E48–E49b sigma_perp 97.50%–99.79%, 111.15x–111.60x norm-std collapse vs alpha75, uip_det falsified, full-N=60 H4 48/60 vs 50/60), #13 Bundle 19 (E50 compiled sm_75 s_cn 1-bit 1M: 19/19 zero spills, -104 SASS insns, RCP 2-&gt;0, live 32L 13,880.19 MiB NVML, 4K PPL -9.11/-3.61 8/8 each), and #14 Bundle 20 (E51+E52 hetero sigma_perp NIAH 44/48 vs 37/48 &amp; V1-&gt;V2 closes 41.24% NLL / 46.15% NIAH gap; 768K live 32L 13,878.19/14,638.19 MiB NVML; 4K real-LLM eval only, not 768K task accuracy; honest PPL &amp; 512K latency falsifications vs uniform_k2v2). Synthetic 32L runs exclude 2,004 MiB untied FP16 embeddings (NVML board sensors only, 0.0 W fleet watt credit).</summary>
+  </entry>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/v27-grid-rapl-envelope</id>
+    <title>V2.7 Release: grid#6 Simulation-Only RAPL PL1/PL2 Transient-Surge &amp; Nested KKT Co-Optimizer</title>
+    <link href="https://github.com/Boylenet-Labs/grid/pull/6"/>
+    <updated>2026-12-26T04:14:51Z</updated>
+    <summary>Merged Boylenet-Labs/grid#6 (b07ea52f): pure-stdlib, zero-assert, strictly simulation-only RAPL PL1/PL2 surge auditor and exact 2-level nested KKT water-filling co-optimizer (grid/rapl_envelope.py, NEC 80% sag-derated ceilings, UNKNOWN on uninstrumented UPS banks, immutable simulation_only=True, 475/475 tests normal &amp; -B -O, mypy --strict across 10 files, zero sysfs/MSR/RAPL/UPS/BMC writes).</summary>
+  </entry>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/v27-publications-04-05</id>
+    <title>V2.7 Publications &amp; Ecosystem: Articles 04–05, fabric#3/#7, turing#12–#13, bench#6 &amp; atlas#5</title>
+    <link href="https://github.com/Boylenet-Labs/publications"/>
+    <updated>2026-12-26T03:24:20Z</updated>
+    <summary>Boylenet-Labs/publications now carries five audited articles including 04-turing-512k-unbiased-kv (8 receipts) and 05-single-l2-norm-1bit-1m-kv (11 receipts), alongside merged fabric#3 (V2.1, merged 2026-12-21), fabric#7 (MAGKV02 sub-3-bit), turing#12–#13, bench#6 (abba-audit), atlas#5 (thermal-power envelope), flight-recorder#5, and boylenet-ecosystem#3.</summary>
+  </entry>
   <entry>
     <id>https://boylenet-labs.github.io/feed/v26-silicon-512k</id>
     <title>V2.6 Release: Tesla T4 128K–512K KV-Cache Bundles (E39–E41) &amp; turing#11 Codec/Planner</title>
