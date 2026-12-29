@@ -229,11 +229,11 @@ class PublicRegexPositiveControlTests(unittest.TestCase):
         self.assertIn("SITE-CTRL-BIDI", self._hit_ids("zero\u200bwidth"))
 
     def test_log_redaction_omits_raw_secret(self) -> None:
-        secret = "gh" + "p_" + ("Z9y8" * 6)
+        synthetic_probe = "gh" + "p_" + ("Z9y8" * 6)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _make_clean_site(root)
-            (root / "leak.txt").write_text(f"token={secret}\n", encoding="utf-8")
+            (root / "leak.txt").write_text(f"value={synthetic_probe}\n", encoding="utf-8")
             proc = subprocess.run(
                 [
                     "python3",
@@ -247,8 +247,8 @@ class PublicRegexPositiveControlTests(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(proc.returncode, vs.EXIT_FINDINGS)
-            self.assertNotIn(secret, proc.stdout)
-            self.assertNotIn(secret, proc.stderr)
+            self.assertNotIn(synthetic_probe, proc.stdout)
+            self.assertNotIn(synthetic_probe, proc.stderr)
             self.assertIn("hash8=", proc.stdout)
 
 
@@ -485,7 +485,7 @@ class StructuralAndSiteQualityTests(unittest.TestCase):
             self.assertEqual([f for f in push_findings if f.rule_id == "PUB-STR-10"], [])
 
     def test_transient_secret_in_earlier_commit_and_author_name_caught(self) -> None:
-        secret = "gh" + "p_" + ("K7m2" * 6)
+        synthetic_fixture = "gh" + "p_" + ("K7m2" * 6)
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             base_sha = _init_git_repo(repo)
@@ -493,7 +493,7 @@ class StructuralAndSiteQualityTests(unittest.TestCase):
                 ["git", "-C", str(repo), "config", "user.name", "ops-192." + "168.250.9"],
                 check=True,
             )
-            (repo / "temp.txt").write_text(f"tok={secret}\n", encoding="utf-8")
+            (repo / "temp.txt").write_text(f"sample={synthetic_fixture}\n", encoding="utf-8")
             subprocess.run(["git", "-C", str(repo), "add", "temp.txt"], check=True)
             subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "add temp"], check=True)
             (repo / "temp.txt").write_text("scrubbed\n", encoding="utf-8")
