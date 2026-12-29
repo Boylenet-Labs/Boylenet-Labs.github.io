@@ -42,7 +42,7 @@
         <a href="./about.html">About</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span><span class="pf-sr"> theme</span></button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
         <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
     </div>
@@ -69,15 +69,15 @@
           <div class="pf-key"><span>14-core CPU</span><span>Neural processor (NPU)</span></div>
           <div class="pf-measure">
             <h2>Throughput <span>sentences / second</span></h2>
-            <div><span class="pf-bar pf-cpu-rate"></span><span><b class="pf-sr">CPU </b>153.28</span></div>
-            <div><span class="pf-bar pf-npu-rate"></span><span><b class="pf-sr">NPU </b>158.38</span></div>
+            <div><span class="pf-bar-label">CPU</span><span class="pf-bar-track"><span class="pf-bar pf-cpu-rate"></span></span><span>153.28</span></div>
+            <div><span class="pf-bar-label">NPU</span><span class="pf-bar-track"><span class="pf-bar pf-npu-rate"></span></span><span>158.38</span></div>
           </div>
           <div class="pf-measure">
             <h2>Package power <span>watts</span></h2>
-            <div><span class="pf-bar pf-cpu-watts"></span><span><b class="pf-sr">CPU </b>74.75</span></div>
-            <div><span class="pf-bar pf-npu-watts"></span><span><b class="pf-sr">NPU </b>17.20</span></div>
+            <div><span class="pf-bar-label">CPU</span><span class="pf-bar-track"><span class="pf-bar pf-cpu-watts"></span></span><span>74.75</span></div>
+            <div><span class="pf-bar-label">NPU</span><span class="pf-bar-track"><span class="pf-bar pf-npu-watts"></span></span><span>17.20</span></div>
           </div>
-          <p class="pf-note">The NPU processed slightly more sentences at <strong>77% lower package power</strong>. Intel RAPL measures the processor package only. Both scales start at zero.</p>
+          <p class="pf-note">The NPU processed slightly more sentences at <strong>77% lower package power</strong>. CPU batch 6, NPU batch 1; 12-second average. Intel RAPL measures the processor package only. Both scales start at zero.</p>
           <a href="https://github.com/Boylenet-Labs/triad/blob/main/benchmarks/receipts/arrow_lake_triad_benchmark.json">Inspect the benchmark data <span aria-hidden="true">↗</span></a>
         </figure>
       </div>
@@ -96,8 +96,8 @@
         <article class="pf-case">
           <div><p class="pf-tag">Linux · Networking</p><h3>A USB-C link that stalled at the same byte</h3></div>
           <div>
-            <p>Slowing the transfer down didn’t help. The Linux USB debug link still stopped at exactly 260,096 bytes. I isolated the failure to the transfer ring and reported it upstream. Linux maintainer Mathias Nyman authored the fix.</p>
-            <p>In a separate test, a kernel network driver with packet batching raised one-way throughput from <strong>925 Mbps to 2.223 Gbps</strong> on Arrow Lake with a Dell DA310 dock. Both runs used four streams over one hop.</p>
+            <p>Slowing the transfer down didn’t help. The Linux USB debug link still stopped at exactly 260,096 bytes. I isolated the failure to the transfer ring and reported it upstream (Linux Bugzilla #222348). Linux maintainer Mathias Nyman authored the fix (<code>07c25043b233</code>), merged into <code>torvalds/linux</code> master on December 28, 2026 via <code>usb-7.5-rc1</code>.</p>
+            <p>In a separate test on Arrow Lake with a Dell DA310 dock, a kernel network driver with packet batching raised throughput from a <strong>925 Mbps userspace serial baseline to 2.223 Gbps host-to-target</strong> (four streams, one hop; target-to-host 2.80–3.33 to 3.424 Gbps).</p>
             <div class="pf-sources">
               <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md">Root cause and credit</a>
               <a href="https://github.com/Boylenet-Labs/usbc-net">USB-C driver and tests</a>
@@ -108,7 +108,7 @@
         <article class="pf-case">
           <div><p class="pf-tag">GPU · Distributed inference</p><h3>Can two processors read the same cache?</h3></div>
           <div>
-            <p>To share a model’s attention cache between machines, I checked a GPU encoder against a CPU reference. The two produced <strong>identical bytes in 32 of 32 checks</strong> across four encodings.</p>
+            <p>To share a model’s attention cache between machines, I checked a GPU encoder against a CPU reference across 32 checks over four encodings. The tests verify <strong>byte-identical wire frames for <code>DENSE_FP16</code></strong>, plus matching wire length (rotated formats), exact layer 0–1 key equality for <code>L01_FP16</code>, &le;&nbsp;1 FP16 LSB max error on checked tensors, and relative L2 &lt;&nbsp;1e-3 on rotated keys.</p>
             <p>That test establishes format compatibility. Model accuracy and end-to-end transfer speed each need a separate experiment.</p>
             <div class="pf-sources">
               <a href="https://github.com/Boylenet-Labs/fabric">Fabric codec and transport</a>
@@ -120,7 +120,7 @@
           <div><p class="pf-tag">Security · Delivery</p><h3>Did the required tests actually run?</h3></div>
           <div>
             <p>A successful workflow can skip the step that matters. I built a verifier that checks which code was tested, which steps ran and whether the resulting file tree matches the proposed merge. The release policy comes from the verifier, so a report cannot excuse its own missing tests.</p>
-            <p>The public verifier runs offline on synthetic records. One test rejects a green job that skipped a required step.</p>
+            <p>The public verifier runs offline on synthetic records. Unit tests reject a green job that omits executed test steps or records a failed step.</p>
             <div class="pf-sources">
               <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py">Verifier source</a>
               <a href="https://github.com/Boylenet-Labs/security-showcase">Security showcase</a>
@@ -137,7 +137,7 @@
       <section class="pf-section" id="integration" aria-labelledby="pf-map">
         <p class="pf-label">02 / Integration map</p>
         <h2 id="pf-map">From hardware inventory to a test plan</h2>
-        <p class="pf-copy">How would you place a workload before turning on a single device? This offline benchmark passes versioned data between five stages. It uses sample inputs or exported project data without contacting the fleet.</p>
+        <p class="pf-copy">How would you place a workload before turning on a single device? This offline benchmark passes versioned data between five stages. It uses sample inputs or exported project data without contacting any live machines.</p>
         <ol class="pf-pipeline">
           <li><h3>Inventory</h3><p>Describe the devices, available memory and circuit limits.</p><a href="https://github.com/Boylenet-Labs/atlas">Atlas</a></li>
           <li><h3>Admission</h3><p>Check each candidate against power and thermal limits.</p><a href="https://github.com/Boylenet-Labs/grid">Grid</a></li>
