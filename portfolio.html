@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matthew Boyle — Systems Engineering Portfolio | Boylenet Labs</title>
+  <meta name="description" content="Matthew Boyle’s engineering portfolio covers Linux networking, AI inference, infrastructure, security and distributed systems, with measured results and working examples.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/portfolio.html">
+  <link rel="icon" type="image/png" href="./assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/portfolio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/portfolio.html">
+  <meta property="og:title" content="Matthew Boyle — Systems Engineering Portfolio | Boylenet Labs">
+  <meta property="og:description" content="Matthew Boyle’s engineering portfolio covers Linux networking, AI inference, infrastructure, security and distributed systems, with measured results and working examples.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Matthew Boyle — Systems Engineering Portfolio | Boylenet Labs">
+  <meta name="twitter:description" content="Matthew Boyle’s engineering portfolio covers Linux networking, AI inference, infrastructure, security and distributed systems, with measured results and working examples.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body class="pf" data-base-prefix="./">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="./assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="./portfolio.html" aria-current="page">Portfolio</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="./explorer/index.html">Benchmarks</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./upstream.html">Upstream</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="pf-intro" aria-labelledby="pf-name">
+      <div class="container pf-wrap">
+        <div>
+          <p class="pf-label">Founder &amp; systems engineer</p>
+          <h1 id="pf-name">Matthew Boyle</h1>
+          <p class="pf-lede">I build distributed systems and test where they break, from a USB-C network driver to the software that decides where an AI workload runs.</p>
+          <div class="pf-actions">
+            <a class="pf-primary" href="#cases">Explore the work <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/mcboyle">GitHub</a>
+            <a href="https://www.linkedin.com/in/matthewboyle21/">LinkedIn</a>
+          </div>
+        </div>
+        <figure class="pf-figure" aria-labelledby="pf-fig">
+          <figcaption id="pf-fig">
+            <span class="pf-label">Measured · Triad</span>
+            <strong>Where should embeddings run?</strong>
+          </figcaption>
+          <p>MiniLM FP32 on an Intel Core Ultra 5 235T</p>
+          <div class="pf-key"><span>14-core CPU</span><span>Neural processor (NPU)</span></div>
+          <div class="pf-measure">
+            <h2>Throughput <span>sentences / second</span></h2>
+            <div><span class="pf-bar-label">CPU</span><span class="pf-bar-track"><span class="pf-bar pf-cpu-rate"></span></span><span>153.28</span></div>
+            <div><span class="pf-bar-label">NPU</span><span class="pf-bar-track"><span class="pf-bar pf-npu-rate"></span></span><span>158.38</span></div>
+          </div>
+          <div class="pf-measure">
+            <h2>Package power <span>watts</span></h2>
+            <div><span class="pf-bar-label">CPU</span><span class="pf-bar-track"><span class="pf-bar pf-cpu-watts"></span></span><span>74.75</span></div>
+            <div><span class="pf-bar-label">NPU</span><span class="pf-bar-track"><span class="pf-bar pf-npu-watts"></span></span><span>17.20</span></div>
+          </div>
+          <p class="pf-note">The NPU processed slightly more sentences at <strong>77% lower package power</strong>. CPU batch 6, NPU batch 1; 12-second average. Intel RAPL measures the processor package only. Both scales start at zero.</p>
+          <a href="https://github.com/Boylenet-Labs/triad/blob/main/benchmarks/receipts/arrow_lake_triad_benchmark.json">Inspect the benchmark data <span aria-hidden="true">↗</span></a>
+        </figure>
+      </div>
+    </section>
+    <div class="container">
+      <nav class="pf-contents" aria-label="On this page">
+        <a href="#cases">Case studies</a>
+        <a href="#integration">Integration map</a>
+        <a href="#replay">Handoff demo</a>
+        <a href="#library">Research library</a>
+        <button class="print-summary-btn" type="button">Print portfolio</button>
+      </nav>
+      <section class="pf-section" id="cases" aria-labelledby="pf-cases">
+        <p class="pf-label">01 / Selected work</p>
+        <h2 id="pf-cases">Engineering decisions in the lab</h2>
+        <article class="pf-case">
+          <div><p class="pf-tag">Linux · Networking</p><h3>A USB-C link that stalled at the same byte</h3></div>
+          <div>
+            <p>Slowing the transfer down didn’t help. The Linux USB debug link still stopped at exactly 260,096 bytes. I isolated the failure to the transfer ring and reported it upstream (Linux Bugzilla #222348). Linux maintainer Mathias Nyman authored the fix (<code>07c25043b233</code>), merged into <code>torvalds/linux</code> master on December 28, 2026 via <code>usb-7.5-rc1</code>.</p>
+            <p>In a separate test on Arrow Lake with a Dell DA310 dock, a kernel network driver with packet batching raised throughput from a <strong>925 Mbps userspace serial baseline to 2.223 Gbps host-to-target</strong> (four streams, one hop; target-to-host 2.80–3.33 to 3.424 Gbps).</p>
+            <div class="pf-sources">
+              <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md">Root cause and credit</a>
+              <a href="https://github.com/Boylenet-Labs/usbc-net">USB-C driver and tests</a>
+              <a href="./upstream.html">Upstream work</a>
+            </div>
+          </div>
+        </article>
+        <article class="pf-case">
+          <div><p class="pf-tag">GPU · Distributed inference</p><h3>Can two processors read the same cache?</h3></div>
+          <div>
+            <p>To share a model’s attention cache between machines, I checked a GPU encoder against a CPU reference across 32 checks over four encodings. The tests verify <strong>byte-identical wire frames for <code>DENSE_FP16</code></strong>, plus matching wire length (rotated formats), exact layer 0–1 key equality for <code>L01_FP16</code>, &le;&nbsp;1 FP16 LSB max error on checked tensors, and relative L2 &lt;&nbsp;1e-3 on rotated keys.</p>
+            <p>That test establishes format compatibility. Model accuracy and end-to-end transfer speed each need a separate experiment.</p>
+            <div class="pf-sources">
+              <a href="https://github.com/Boylenet-Labs/fabric">Fabric codec and transport</a>
+              <a href="https://github.com/Boylenet-Labs/silicon-research">Silicon experiments</a>
+            </div>
+          </div>
+        </article>
+        <article class="pf-case">
+          <div><p class="pf-tag">Security · Delivery</p><h3>Did the required tests actually run?</h3></div>
+          <div>
+            <p>A successful workflow can skip the step that matters. I built a verifier that checks which code was tested, which steps ran and whether the resulting file tree matches the proposed merge. The release policy comes from the verifier, so a report cannot excuse its own missing tests.</p>
+            <p>The public verifier runs offline on synthetic records. Unit tests reject a green job that omits executed test steps or records a failed step.</p>
+            <div class="pf-sources">
+              <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py">Verifier source</a>
+              <a href="https://github.com/Boylenet-Labs/security-showcase">Security showcase</a>
+            </div>
+          </div>
+        </article>
+        <article class="pf-case">
+          <div><p class="pf-tag">Applications · Private project</p><h3>When a deployment leaves the UI behind</h3></div>
+          <div>
+            <p>In a batch processing app, updating the Flask backend could leave a stale React and TypeScript bundle on disk. I separated source updates from release checks. The deployment checklist covers the built UI, regenerated application data and service restart. CI selects suites by changed files and splits the longer tests across workers.</p>
+          </div>
+        </article>
+      </section>
+      <section class="pf-section" id="integration" aria-labelledby="pf-map">
+        <p class="pf-label">02 / Integration map</p>
+        <h2 id="pf-map">From hardware inventory to a test plan</h2>
+        <p class="pf-copy">How would you place a workload before turning on a single device? This offline benchmark passes versioned data between five stages. It uses sample inputs or exported project data without contacting any live machines.</p>
+        <ol class="pf-pipeline">
+          <li><h3>Inventory</h3><p>Describe the devices, available memory and circuit limits.</p><a href="https://github.com/Boylenet-Labs/atlas">Atlas</a></li>
+          <li><h3>Admission</h3><p>Check each candidate against power and thermal limits.</p><a href="https://github.com/Boylenet-Labs/grid">Grid</a></li>
+          <li><h3>Compute</h3><p>Estimate the cost of a GPU kernel on each device.</p><a href="https://github.com/Boylenet-Labs/turing">Turing</a></li>
+          <li><h3>Placement</h3><p>Compare execution and transport by time and energy.</p><div><a href="https://github.com/Boylenet-Labs/triad">Triad</a> · <a href="https://github.com/Boylenet-Labs/fabric">Fabric</a> · <a href="https://github.com/Boylenet-Labs/multipath">Multipath</a></div></li>
+          <li><h3>Reproduction</h3><p>Generate a seeded workload plan and record the result.</p><a href="https://github.com/Boylenet-Labs/bench">Bench</a></li>
+        </ol>
+        <div class="pf-sources">
+          <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/blob/main/docs/INTEGRATION_BENCH.md">Run the five-stage benchmark <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem">Ecosystem source</a>
+        </div>
+      </section>
+      <section class="pf-section" id="replay" aria-labelledby="pf-handoff">
+        <p class="pf-label">03 / Private engineering · Sanitized examples</p>
+        <h2 id="pf-handoff">When two workers think they’re in charge</h2>
+        <div class="pf-demo">
+          <div>
+            <p>In a distributed job controller, a worker can lose its role while a result is still in transit. I tested a handoff that changes the owner and advances a generation number together. An old worker’s lease can still be valid when its result becomes stale.</p>
+            <p>A related problem arises when a reader restarts. If recording delivery fails, the reader keeps its old position so it can retry. A saved record lets the reader skip a duplicate.</p>
+            <p class="pf-note">These examples recreate test cases with fictional data. The outcomes are illustrative and use no live services.</p>
+          </div>
+          <fieldset class="pf-lab">
+            <legend>Replay a handoff</legend>
+            <p>Worker B replaces A at generation 8. Select the next event.</p>
+            <input type="radio" name="pf-event" id="pf-old" checked>
+            <label for="pf-old">A submits a result from generation 7</label>
+            <input type="radio" name="pf-event" id="pf-current">
+            <label for="pf-current">B submits a valid result from generation 8</label>
+            <input type="radio" name="pf-event" id="pf-retry">
+            <label for="pf-retry">The reader fails to record delivery</label>
+            <input type="radio" name="pf-event" id="pf-copy">
+            <label for="pf-copy">An already delivered record returns</label>
+            <div class="pf-result" aria-live="polite" aria-atomic="true">
+              <p><strong>Reject</strong> A’s result belongs to an earlier generation, even if its lease has time left.</p>
+              <p><strong>Accept</strong> B owns the current generation and the result passes validation.</p>
+              <p><strong>Retry</strong> The reader keeps its previous position. A restart can pick up the pending record.</p>
+              <p><strong>Skip</strong> The reader recognizes the saved delivery and avoids showing the same record twice.</p>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+      <section class="pf-section" id="library" aria-labelledby="pf-library">
+        <p class="pf-label">04 / Research library</p>
+        <h2 id="pf-library">Follow the evidence</h2>
+        <dl class="pf-list">
+          <dt>Observe</dt>
+          <dd>Reconstruct an incident from time-aligned telemetry in <a href="https://github.com/Boylenet-Labs/flight-recorder">Flight Recorder</a>. Explore heat buildup and cooldown separately in the offline <a href="https://github.com/Boylenet-Labs/thermal-digital-twin">thermal model</a>.</dd>
+          <dt>Reproduce</dt>
+          <dd>Try a self-contained <a href="https://github.com/Boylenet-Labs/showcase-kit">Showcase Kit</a> walkthrough or explore 50 analytical simulations in <a href="https://github.com/Boylenet-Labs/frontier-50">Frontier</a>.</dd>
+          <dt>Read</dt>
+          <dd>Browse the <a href="https://github.com/Boylenet-Labs/publications">research articles</a>, compare <a href="./explorer/index.html">benchmark results</a> and check the <a href="./methodology.html">measurement methods</a>.</dd>
+          <dt>Explore</dt>
+          <dd>Start with the <a href="https://github.com/Boylenet-Labs/.github/blob/main/profile/README.md">lab overview</a> or inspect the <a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io">website source</a>.</dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="pf-footer">
+    <div class="container">
+      <div><strong>Matthew Boyle</strong> · Boylenet Labs
+        <p>I direct the research and use AI tools to assist with implementation, testing and documentation.</p>
+      </div>
+      <div class="pf-sources">
+        <a href="./about.html">About</a>
+        <a href="https://github.com/mcboyle">GitHub</a>
+        <a href="https://www.linkedin.com/in/matthewboyle21/">LinkedIn</a>
+        <a href="#main">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./pages.js" defer></script>
+</body>
+</html>
