@@ -33,7 +33,7 @@
         <span>Boylenet Labs</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="./index.html#research">Research</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html" aria-current="page">Highlights</a>
         <a href="./architecture.html">Architecture</a>
@@ -41,7 +41,7 @@
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./tools/index.html">Tools</a>
         <a href="./methodology.html">Methodology</a>
-        <a href="./publications.html">Library</a>
+        <a href="./publications.html">Publications</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html">About</a>
         <a href="./search.html">Search</a>
@@ -61,6 +61,7 @@
         <a class="btn btn-primary" href="./explorer/index.html">Explore All 590 Results →</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
       </div>
+      <p class="strip-footnote"><strong>Status as of 2026-12-29:</strong> 18 public <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs</a> repos (123 merged internal PRs) · 20/20 merged <a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">silicon-research</a> bundles (no pytest CI workflow) · 580 <a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase</a> tests passing (<a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">run 50845569839</a>) · 4 merged / 12 open external PRs (2 drafts), <a href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer"><code>xbyak#282</code></a> closed, not merged (separate fix <a href="https://github.com/herumi/xbyak/commit/663c9f084bf7f3d8953c76d476dab3b5e91ba29e" target="_blank" rel="noopener noreferrer"><code>663c9f084bf7</code></a>) · Linux kernel <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><code>07c25043b233</code></a> merged 2026-12-28 (credited report; not in <code>v7.4</code> or audited <code>7.2.y</code>–<code>7.4.y</code> stable trees; Bugzilla <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">#222348</a> still <code>NEW</code>).</p>
     </div></section>
     <section class="section"><div class="container">
       <article class="highlight-card">
@@ -121,7 +122,7 @@
           <div class="highlight-box"><strong>What problem</strong>A proposed Turing (sm_75) half-accumulation GEMM path (Config&lt;64,true&gt; and Config&lt;128,true&gt;) claimed potential speedups across decode and prefill shapes.</div>
           <div class="highlight-box"><strong>What changed</strong>Executed a full 72-shape M=1..4096 crossover sweep on both Tesla T4 (40 SMs) and RTX 2080 Ti (68 SMs) vs cuBLAS FP32/FP16 acc and ext_hgemm.</div>
           <div class="highlight-box"><strong>What was measured</strong>Tesla T4: Config&lt;64,true&gt; beats cuBLAS on only 1/72 shapes (M=4096, N=11008, K=4096) and loses on 71/72 shapes (cuBLAS/ext_hgemm wins 71/72; Config&lt;128&gt; wins 1/72). RTX 2080 Ti: Config&lt;64,true&gt; wins 7/72 (M=1 and 96≤M≤128) and 0/32 at M≥256.</div>
-          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Default dispatch is rejected. Opt-in PR turboderp-org/exllamav3#824 gates EXL3_HGEMM_F16ACC=1 strictly to the narrow [96,128] single-wave band and rejects Config&lt;128&gt; on RTX 2080 Ti.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>Default dispatch is rejected. Opt-in PR turboderp-org/exllamav3#824 gates EXL3_HGEMM_F16ACC=1 strictly to the narrow [96,128] single-wave band and rejects Config&lt;128&gt; on RTX 2080 Ti (open PR with merge conflict against base branch as of 2026-12-29).</div>
         </div>
         <div class="hero-cta highlight-cta">
           <button class="btn btn-primary" type="button" data-metric-id="p0c-t4-m256-n4096-k4096">Inspect evidence →</button>
@@ -148,7 +149,7 @@
           <div class="highlight-box"><strong>What problem</strong>Following 1M residency (Bundle 14, E42) and the 4-LLM factorial (Bundles 15–16, E43–E46), E41 K2V3 bottlenecked real-LLM key routing, raw 1-bit unbiased-IP (uip_raw) scales blew up with near-zero division (10–11&times; adversarial spread), and uniform K2V2 (68 B/kv) OOMs at 768K on a single 16 GB Tesla T4.</div>
           <div class="highlight-box"><strong>What changed</strong>Merged Bundles 17–20 in Boylenet-Labs/silicon-research (with matching turing#12–#13 codecs): compiled sm_75 K3V2 512K (E47, #11, 84 B/kv byte-iso with K2V3), 4-LLM analytical sigma_perp law &amp; damped single-L2-norm s_cn study (E48+E49+E49b, #12), compiled sm_75 s_cn 1-bit 1M CUDA eliminating RCP (E50, #13, 36 B/kv), and zero-cal sigma_perp hetero allocation + V2-vs-V1 dissection (E51+E52, #14).</div>
           <div class="highlight-box"><strong>What was measured</strong>E47: 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins vs K2V3 (+1.55%–+5.45%, clock-confounded +36.78 to +163.31 MHz on 13/16 cells; 13/16 mean-wall), live 32L 512K 14,784.19 MiB NVML, 480 real Qwen2.5-1.5B heads 3.72&times;/4.37&times; lower KL. E48–E49b: sigma_perp matches 97.50%–99.79%, s_cn collapses norm-ratio std 111.15&times;–111.60&times; vs alpha75, Qwen2.5-1.5B NIAH 12/60 &rarr; 19/60 (p=0.03906), Qwen2.5-3B 14/52 &rarr; 24/52 (p=0.006348). E50: 19/19 zero spills, -104 SASS insns, RCP 2&rarr;0, 29/30 K+V &amp; 30/30 K-only pack wins, live 32L 1M 13,880.19 MiB NVML post-alloc (M=1 4.74 / M=16 37.72 tok/s), 4K PPL -9.11 (1.5B) / -3.61 (3B), 8/8 windows each. E51–E52: 25/25 &amp; 30/30 zero spills; 48 B/kv top25 NIAH 44/48 vs bottom25 37/48 (p=0.0156), V1&rarr;V2 closes 41.24% NLL / 46.15% NIAH gap, 768K live 32L 13,878.19 / 14,638.19 MiB NVML.</div>
-          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>All live 32L 512K/768K/1M runs use synthetic weights/KV without RoPE/MLP and exclude 2,004.0 MiB untied FP16 embeddings (full FP16 exceeds 15,360.0 MiB NVML); NVML board sensors only (0.0 W fleet watt credit). E47 Suite 2b hit 85 &deg;C/616.8 MHz throttling (not for relative speed). E48 naive uip_det worsened PPL on 3/3 models &amp; D=64 1-bit NIAH stayed &le;3/60; E49b full-N=60 H4 caught N=20 inflation (48/60 vs 50/60 uip_raw, p=0.6875). E50 real-LLM eval is 2K/4K, not 1M accuracy; E51/E52 real-LLM eval is 4K only (not 768K task accuracy). E51/E52 honest falsifications: hetero PPL loses to uniform_k2v2 (0/8 in E51; 3/16 &amp; 0/16 in E52) and paired 512K latency favors uniform_k2v2 by 2.70%–9.90%.</div>
+          <div class="highlight-box is-limit"><strong>Where the improvement stops working</strong>All live 32L 512K/768K/1M runs use synthetic weights/KV without RoPE/MLP and exclude 2,004.0 MiB untied FP16 embeddings (full FP16 exceeds 15,360.0 MiB NVML); NVML board sensors only (0.0 W fleet watt credit). <code>silicon-research</code> (20/20 merged bundles) includes 15 test files on disk with no pytest workflow in CI. E47 Suite 2b hit 85 &deg;C/616.8 MHz throttling (not for relative speed). E48 naive uip_det worsened PPL on 3/3 models &amp; D=64 1-bit NIAH stayed &le;3/60; E49b full-N=60 H4 caught N=20 inflation (48/60 vs 50/60 uip_raw, p=0.6875). E50 real-LLM eval is 2K/4K, not 1M accuracy; E51/E52 real-LLM eval is 4K only (not 768K task accuracy). E51/E52 honest falsifications: hetero PPL loses to uniform_k2v2 (0/8 in E51; 3/16 &amp; 0/16 in E52) and paired 512K latency favors uniform_k2v2 by 2.70%–9.90%.</div>
         </div>
         <div class="hero-cta highlight-cta">
           <a class="btn btn-primary" href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer">Bundle 17 (E47) ↗</a>

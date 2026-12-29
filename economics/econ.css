@@ -1272,3 +1272,244 @@ input[type="range"] {
     font-size: 16.5px;
   }
 }
+
+/* Skip Link (WCAG 2.4.1) */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--mint, #74e7c7);
+  color: var(--on-mint, #050814);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: var(--radius-sm, 6px);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Defensive Mobile Overflow & Wrap (375px / 768px) */
+p, li, h1, h2, h3, h4, code, pre, .banner-title, .banner-sub, .panel-sub,
+.field-note, .meter-note, td, th {
+  overflow-wrap: anywhere;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-sitenav {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .tool-sitenav a {
+    white-space: normal;
+  }
+
+  .preset-strip {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-block {
+    min-width: 0;
+  }
+
+  .btn,
+  .preset-btn,
+  .mini-btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .field-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell-file,
+  .cell-hash {
+    min-width: 0;
+  }
+}
+
+/* High-Contrast Print Layout (dark-mode safe) */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  :root,
+  html,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    color-scheme: light !important;
+    --bg: #ffffff;
+    --bg-elev: #f5f5f5;
+    --bg-panel: #ffffff;
+    --bg-hover: #ffffff;
+    --bg-input: #ffffff;
+    --bg-header: #ffffff;
+    --grid-line: transparent;
+    --ink: #000000;
+    --ink-muted: #222222;
+    --ink-subtle: #333333;
+    --border: #999999;
+    --border-strong: #666666;
+    --mint: #000000;
+    --mint-soft: #f2f2f2;
+    --purple: #000000;
+    --purple-soft: #f2f2f2;
+    --orange: #000000;
+    --orange-soft: #f2f2f2;
+    --banner-bg: #f7f7f7;
+    --banner-border: #666666;
+    --banner-ink: #000000;
+    --shadow: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    max-width: none !important;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .skip-link,
+  .tool-sitenav,
+  .topbar-actions,
+  .preset-strip,
+  .ctrl-col,
+  .header-controls,
+  .btn,
+  .mini-btn {
+    display: none !important;
+  }
+
+  .topbar {
+    position: static !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #666666 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .topbar-inner,
+  .app-shell,
+  .site-footer {
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .workspace {
+    display: block !important;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+  }
+
+  .panel,
+  .kpi-card,
+  .honest-banner,
+  .compare-card,
+  .breakdown-card,
+  .meter-note,
+  .details-box,
+  .site-footer,
+  tr {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .panel {
+    padding: 8pt 10pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    font-size: 8.5pt !important;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  th,
+  td {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .cell-file,
+  .cell-hash {
+    min-width: 0 !important;
+  }
+
+  .chip-info,
+  code,
+  pre {
+    background: #f5f5f5 !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+  }
+
+  h1, h2, h3, h4 {
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+}

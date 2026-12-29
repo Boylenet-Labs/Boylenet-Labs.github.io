@@ -560,3 +560,90 @@
     transition: none !important;
   }
 }
+
+/* Skip Link (WCAG 2.4.1 fallback when loaded standalone) */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--mint, #74e7c7);
+  color: var(--on-primary, #050814);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: var(--radius-sm, 5px);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Defensive Mobile Overflow & Wrap (375px / 768px) */
+.ev-title,
+.ev-subtitle,
+.ev-limitation-box,
+.ev-acc-body,
+.ev-trial-meta,
+.ev-hero-power,
+.ev-kpi-val,
+.ev-drawer td,
+.ev-drawer th {
+  overflow-wrap: anywhere;
+}
+
+.ev-drawer table {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .ev-drawer {
+    width: min(720px, 100vw);
+  }
+
+  .ev-body {
+    overflow-x: hidden;
+  }
+
+  .ev-body .table-wrap,
+  .ev-body .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 400px) {
+  .ev-kpi-grid,
+  .ev-kpi-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ev-action-btn,
+  .ev-close-btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* High-Contrast Print Layout */
+@media print {
+  .ev-backdrop,
+  .ev-drawer,
+  .skip-link {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -159,18 +159,28 @@
     );
 
     setText("kpi-external-total", k.external_total);
-    setText(
-      "kpi-external-breakdown",
-      k.external_prs_merged +
-        " Merged · " +
-        k.external_prs_submitted +
-        " Open PRs · " +
-        k.external_issues +
-        " Issue · " +
-        k.external_comments +
-        " Comments"
+    const closedPrs = k.external_prs_closed_unmerged || 0;
+    const extBreakdownParts = [
+      k.external_prs_merged + " merged",
+      k.external_prs_submitted + " open",
+    ];
+    if (closedPrs > 0) {
+      extBreakdownParts.push(closedPrs + " closed/unmerged");
+    }
+    extBreakdownParts.push(
+      k.external_issues + (k.external_issues === 1 ? " issue" : " issues")
     );
+    extBreakdownParts.push(
+      k.external_comments + (k.external_comments === 1 ? " comment" : " comments")
+    );
+    setText("kpi-external-breakdown", extBreakdownParts.join(" · "));
     setText("kpi-external-merged", k.external_prs_merged);
+    setText(
+      "kpi-external-merged-note",
+      k.external_prs_submitted +
+        " open PRs await review" +
+        (closedPrs > 0 ? " · " + closedPrs + " closed/unmerged" : "")
+    );
     setText("kpi-external-repos", k.unique_external_repo_slugs);
     setText(
       "kpi-external-repos-note",
@@ -345,11 +355,15 @@
     clearNode(wrap);
 
     const k = DATA.kpis;
+    const closedPrs = k.external_prs_closed_unmerged || 0;
     const rows = [
       { kind: "kicker", label: "EXTERNAL UPSTREAM (" + k.external_total + " TOTAL)" },
       { label: "Open PRs (Submitted)", val: k.external_prs_submitted, cls: "chart-bar-pr" },
       { label: "Technical Comments", val: k.external_comments, cls: "chart-bar-comment" },
       { label: "Open Issues / Repros", val: k.external_issues, cls: "chart-bar-issue" },
+      ...(closedPrs > 0
+        ? [{ label: "Closed PRs (Unmerged)", val: closedPrs, cls: "chart-bar-danger" }]
+        : []),
       { label: "Merged External PRs", val: k.external_prs_merged, cls: "zero" },
       { kind: "divider" },
       { kind: "kicker", label: "SEPARATED (NEVER POOLED)" },
@@ -630,9 +644,16 @@
     const typeWrap = document.getElementById("type-filters");
     clearNode(typeWrap);
     const k = DATA.kpis;
+    const closedPrs = k.external_prs_closed_unmerged || 0;
     const typeDefs = [
       { id: "all", label: "All Types" },
-      { id: "pr", label: "PR (" + (k.external_prs_submitted + k.external_prs_merged) + ")" },
+      {
+        id: "pr",
+        label:
+          "PR (" +
+          (k.external_prs_submitted + k.external_prs_merged + closedPrs) +
+          ")",
+      },
       { id: "issue", label: "Open Issue (" + k.external_issues + ")" },
       { id: "comment", label: "Comment (" + k.external_comments + ")" },
     ];

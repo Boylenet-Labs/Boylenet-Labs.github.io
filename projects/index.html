@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boylenet Labs — Projects Index</title>
-  <meta name="description" content="Directory of public Boylenet Labs repositories covering Turing GPU kernels, 128K–1M KV-cache bundles, heterogeneous compute, interconnects, verification, and pure-stdlib ecosystem tools.">
+  <title>Boylenet Labs — Projects Index (18 Public Repositories)</title>
+  <meta name="description" content="Complete catalog of all 18 public Boylenet-Labs repositories as of 2026-12-29, grouped by engineering pillar: systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/projects/">
-  <meta property="og:title" content="Boylenet Labs — Projects Index">
-  <meta property="og:description" content="Directory of public Boylenet Labs repositories covering Turing GPU kernels, 128K–1M KV-cache bundles, heterogeneous compute, interconnects, verification, and pure-stdlib ecosystem tools.">
+  <meta property="og:title" content="Boylenet Labs — Projects Index (18 Public Repositories)">
+  <meta property="og:description" content="Complete catalog of all 18 public Boylenet-Labs repositories as of 2026-12-29, grouped by engineering pillar: systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Boylenet Labs — Projects Index">
-  <meta name="twitter:description" content="Directory of public Boylenet Labs repositories covering Turing GPU kernels, 128K–1M KV-cache bundles, heterogeneous compute, interconnects, verification, and pure-stdlib ecosystem tools.">
+  <meta name="twitter:title" content="Boylenet Labs — Projects Index (18 Public Repositories)">
+  <meta name="twitter:description" content="Complete catalog of all 18 public Boylenet-Labs repositories as of 2026-12-29, grouped by engineering pillar: systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="../">
@@ -33,7 +33,7 @@
         <span>Boylenet Labs</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="../index.html#research">Research</a>
+        <a href="../portfolio.html">Portfolio</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
         <a href="../architecture.html">Architecture</a>
@@ -41,7 +41,7 @@
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../tools/index.html">Tools</a>
         <a href="../methodology.html">Methodology</a>
-        <a href="../publications.html">Library</a>
+        <a href="../publications.html">Publications</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
         <a href="../search.html">Search</a>
@@ -56,63 +56,200 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Boylenet Labs Projects</h1>
-      <p class="hero-copy">Six flagship benchmarked repositories plus ten public tooling, research-bundle, publication, and pure-stdlib ecosystem repositories (18 total public Boylenet-Labs repositories incl. .github and site) spanning Turing GPU kernels, 128K–1M KV-cache studies, Arrow Lake heterogeneous compute, USB-C kernel networking, multipath scheduling, and offline verification gates.</p>
+      <p class="hero-copy">18 public repositories as of December 29, 2026: six with project pages, nine for research and tooling, and three for publications, this site, and the organization profile. Organized by engineering pillar across systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications (123 merged internal pull requests total; DOI minting pending).</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../portfolio.html">View Matthew's portfolio →</a>
+        <a class="btn btn-secondary" href="../explorer/index.html">Explore benchmarks →</a>
+      </div>
+      <nav class="hero-meta" aria-label="Jump to engineering pillar">
+        <a href="#systems-orchestration">Systems &amp; Orchestration (3)</a>
+        <a href="#ai-inference">AI Inference (2)</a>
+        <a href="#silicon-gpu-kernel">Silicon, GPU &amp; Kernel (2)</a>
+        <a href="#networking">Networking (2)</a>
+        <a href="#power-observability">Thermal, Power &amp; Observability (3)</a>
+        <a href="#testing-security">Testing &amp; Security (2)</a>
+        <a href="#publications-portal">Publications, Site &amp; Org (4)</a>
+      </nav>
     </div></section>
-    <section class="section"><div class="container"><div class="charter-grid">
-          <article class="charter-card proj-accent-triad">
-            <div class="charter-num">Apache-2.0 · Partial / Hardware-Dependent</div>
-            <h3><a href="./triad.html">Boylenet-Labs/triad →</a></h3>
-            <p>Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.</p>
-            <p><a class="btn-text-link" href="../explorer/index.html?group=triad-3node-scaling">Explorer view →</a></p>
-          </article>
-          <article class="charter-card proj-accent-fabric">
-            <div class="charter-num">Apache-2.0 · Evidence-Verifiable</div>
-            <h3><a href="./fabric.html">Boylenet-Labs/fabric →</a></h3>
-            <p>Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with ≤256 MiB CRC32C-verified MAGKV02 chunks.</p>
-            <p><a class="btn-text-link" href="../explorer/index.html?group=fabric-gpu-codec-e2e">Explorer view →</a></p>
-          </article>
-          <article class="charter-card proj-accent-turing">
-            <div class="charter-num">Apache-2.0 · Partial / Hardware-Dependent</div>
-            <h3><a href="./turing.html">Boylenet-Labs/turing →</a></h3>
-            <p>Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, and 25GbE RoCEv2 studies.</p>
-            <p><a class="btn-text-link" href="../explorer/index.html?group=fa-turing-t4-s8192">Explorer view →</a></p>
-          </article>
-          <article class="charter-card proj-accent-usbc-net">
-            <div class="charter-num">GPL-2.0-only · Partial / Hardware-Dependent</div>
-            <h3><a href="./usbc-net.html">Boylenet-Labs/usbc-net →</a></h3>
-            <p>In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.</p>
-            <p><a class="btn-text-link" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Explorer view →</a></p>
-          </article>
-          <article class="charter-card proj-accent-multipath">
-            <div class="charter-num">GPL-2.0-only · Partial / Hardware-Dependent</div>
-            <h3><a href="./multipath.html">Boylenet-Labs/multipath →</a></h3>
-            <p>Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates.</p>
-            <p><a class="btn-text-link" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Explorer view →</a></p>
-          </article>
-          <article class="charter-card proj-accent-security-showcase">
-            <div class="charter-num">MIT · Reproduction-Ready</div>
-            <h3><a href="./security-showcase.html">Boylenet-Labs/security-showcase →</a></h3>
-            <p>Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.</p>
-            <p><a class="btn-text-link" href="../methodology.html">Explorer view →</a></p>
-          </article>
-    </div></div></section>
-    <section class="section"><div class="container">
-      <div class="section-header"><div><span class="section-kicker">Core Infrastructure &amp; Verification Repos · Boylenet-Labs Org</span><h2>Tooling &amp; Infrastructure</h2></div></div>
+
+    <section class="section" id="systems-orchestration"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 01 · Systems &amp; Orchestration</span>
+        <h2>Systems &amp; Orchestration</h2>
+        <p class="section-lead">Hardware capability schemas, cross-stage contract interfaces, and offline analytical systems prototypes. None of these repositories modify live hardware or systems.</p>
+      </div></div>
       <div class="charter-grid">
-        <article class="charter-card"><img class="og-thumb" src="../assets/og/og_atlas.png" alt="Boylenet Atlas blueprint social card" loading="lazy"><div class="charter-num">CAPABILITY SCHEMA · PR #5</div><h3><a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">Boylenet-Labs/atlas ↗</a></h3><p>Canonical 5-tier SHA-256 hardware capability and virtualization-masking schema with read-only probes and sanitized thermal-power envelope profiles (<a href="https://github.com/Boylenet-Labs/atlas/pull/5" target="_blank" rel="noopener noreferrer">atlas#5 ↗</a>).</p></article>
-        <article class="charter-card"><img class="og-thumb" src="../assets/og/og_grid.png" alt="Boylenet Grid blueprint social card" loading="lazy"><div class="charter-num">ELECTRICAL SOLVER · PR #5–#6</div><h3><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid ↗</a></h3><p>Dry-run NEC 80% 15A/20A electrical-graph solver, multi-UPS surge &amp; Peukert rebalancer (<a href="https://github.com/Boylenet-Labs/grid/pull/5" target="_blank" rel="noopener noreferrer">grid#5 ↗</a>), and simulation-only RAPL PL1/PL2 transient-surge &amp; nested KKT co-optimizer (<a href="https://github.com/Boylenet-Labs/grid/pull/6" target="_blank" rel="noopener noreferrer">grid#6 ↗</a>; 475/475 tests, zero live writes).</p></article>
-        <article class="charter-card"><img class="og-thumb" src="../assets/og/og_bench.png" alt="Boylenet Bench blueprint social card" loading="lazy"><div class="charter-num">REPRODUCIBILITY PRIMITIVES · PR #5–#6</div><h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench ↗</a></h3><p>Strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib <code>llm-eval</code> paired-stats &amp; byte-iso gate (<a href="https://github.com/Boylenet-Labs/bench/pull/5" target="_blank" rel="noopener noreferrer">bench#5 ↗</a>), paired <code>abba-audit</code> thermal/clock gate (<a href="https://github.com/Boylenet-Labs/bench/pull/6" target="_blank" rel="noopener noreferrer">bench#6 ↗</a>), binary GiB checks, and 12-class OPSEC gate.</p></article>
+        <article class="charter-card">
+          <img class="og-thumb" src="../assets/og/og_atlas.png" alt="Boylenet Atlas blueprint social card" loading="lazy">
+          <div class="charter-num">Apache-2.0 · v0.1.0 · Implemented, offline</div>
+          <h3><a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">Boylenet-Labs/atlas ↗</a></h3>
+          <p>Canonical 5-tier SHA-256 hardware capability and virtualization-masking profiler (<code>atlas.v1</code>) with read-only offline parsers and advisory thermal-power envelope profiles (zero live hardware writes).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/atlas/actions/runs/51874272920" target="_blank" rel="noopener noreferrer">227 passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">MIT · Integrated, synthetic data</div>
+          <h3><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem ↗</a></h3>
+          <p>Pure-stdlib Draft 2020-12 contract schemas (<code>capability.v1</code>, <code>receipt.v1</code>, <code>bench_manifest.v1</code>), strict RFC 8259/8785 JCS receipts, simulation safety firewall, and optional adapters linking inventory, admission, compute, placement, and test stages. Five-stage benchmark uses synthetic data; 9 test files exist on disk with no pytest CI workflow yet (CodeQL only).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/boylenet-ecosystem/blob/main/docs/INTEGRATION_BENCH.md" target="_blank" rel="noopener noreferrer">Five-stage benchmark ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 · Simulation only</div>
+          <h3><a href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">Boylenet-Labs/frontier-50 ↗</a></h3>
+          <p>Fifty deterministic pure-stdlib offline analytical systems research modules with RFC 6962 SHA-256 Merkle provenance and a zero-network HTML explorer. Synthetic fixtures only; 9 test files exist on disk with no pytest CI workflow yet (CodeQL only).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">Repository on GitHub ↗</a></p>
+        </article>
       </div>
     </div></section>
-    <section class="section"><div class="container">
-      <div class="section-header"><div><span class="section-kicker">V2.6–V2.7 Public Releases · Boylenet-Labs Org</span><h2>Silicon Research Bundles &amp; Pure-Stdlib Ecosystem</h2></div></div>
+
+    <section class="section" id="ai-inference"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 02 · AI Inference</span>
+        <h2>AI Inference</h2>
+        <p class="section-lead">Heterogeneous model execution and disaggregated KV-cache serving, with explicit hardware and power-measurement boundaries.</p>
+      </div></div>
+      <div class="pr-grid">
+        <article class="charter-card proj-accent-triad">
+          <div class="charter-num">Apache-2.0 · v1.0.0 · Measured · Project Page</div>
+          <h3><a href="./triad.html">Boylenet-Labs/triad →</a></h3>
+          <p>Concurrent CPU, Arc iGPU (Vulkan 1.4), and NPU 3720 (AI Boost) execution on Intel Arrow Lake-S with OpenVINO workaround guards and wrap-safe RAPL tracking. Power measurements cover on-package Intel RAPL only, not external wall-meter watts.</p>
+          <p><a class="btn-text-link" href="../explorer/index.html?group=triad-3node-scaling">Explorer view →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/triad/actions/runs/51798789113" target="_blank" rel="noopener noreferrer">40 passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card proj-accent-fabric">
+          <div class="charter-num">Apache-2.0 · v1.0.0 · Measured · Project Page</div>
+          <h3><a href="./fabric.html">Boylenet-Labs/fabric →</a></h3>
+          <p>Disaggregated LLM serving pipeline pairing fused Triton <code>sm_75</code> KV codecs with ≤256 MiB CRC32C-verified <code>MAGKV02</code> chunks over TCP. Native 25GbE RoCEv2 Arms 4–7 remain blocked and unverified, with no silent TCP fallback.</p>
+          <p><a class="btn-text-link" href="../explorer/index.html?group=fabric-gpu-codec-e2e">Explorer view →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/fabric/actions/runs/51862755342" target="_blank" rel="noopener noreferrer">200 passed, 29 skipped, CI run ↗</a></p>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="section" id="silicon-gpu-kernel"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 03 · Silicon, GPU &amp; Kernel</span>
+        <h2>Silicon, GPU &amp; Kernel</h2>
+        <p class="section-lead">Turing GPU kernels, hardware limits, and reproducibility bundles retaining negative results and throttled or disconfirmed trials.</p>
+      </div></div>
+      <div class="pr-grid">
+        <article class="charter-card proj-accent-turing">
+          <div class="charter-num">Apache-2.0 · v1.0.1 · Measured · Project Page</div>
+          <h3><a href="./turing.html">Boylenet-Labs/turing →</a></h3>
+          <p>Turing (<code>sm_75</code>) CUDA, Triton, and PTX kernels, Rust <code>mag_roce_kv</code> slab codec, ExLlamaV3 crossovers, and 3-way FlashAttention-Turing attribution crediting upstream <code>ssiu</code> (3.58× upstream; +0.77% fork delta in the cited RTX 2080 Ti test). Preserves NO-GO and throttled-trial proofs.</p>
+          <p><a class="btn-text-link" href="../explorer/index.html?group=fa-turing-t4-s8192">Explorer view →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/turing/actions/runs/51890034656" target="_blank" rel="noopener noreferrer">11 pytest + 19 Rust passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card proj-accent-turing">
+          <div class="charter-num">Apache-2.0 · 20/20 bundles merged · Measured</div>
+          <h3><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research ↗</a></h3>
+          <p>20/20 OPSEC-scrubbed hardware and <code>sm_75</code> Tesla T4 KV-cache reproducibility bundles merged (PRs #1–#14), spanning Arrow Lake characterization, E39–E52 (128K–1M synthetic-residency runs excluding 2,004 MiB FP16 embeddings; board-level NVML power only), and preserved disconfirmations including Bundle 04 soak30 and E51–E52 4K-only real-LLM evals. 15 test files exist on disk with no pytest CI workflow yet (CodeQL only).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/silicon-research/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener noreferrer">20/20 bundles (PRs #1–#14) ↗</a></p>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="section" id="networking"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 04 · Networking &amp; Interconnects</span>
+        <h2>Networking &amp; Interconnects</h2>
+        <p class="section-lead">Host-to-host Linux networking over USB-C debug ports and asymmetric multipath scheduling with preserved stall receipts.</p>
+      </div></div>
+      <div class="pr-grid">
+        <article class="charter-card proj-accent-usbc-net">
+          <div class="charter-num">GPL-2.0-only (micro-bench MIT) · v1.0.0 · Measured · Project Page</div>
+          <h3><a href="./usbc-net.html">Boylenet-Labs/usbc-net →</a></h3>
+          <p>In-kernel Linux L3 <code>net_device</code> networking over xHCI Debug Capability (<code>xhci_dbc</code>) with v5 CRC32C superframes, TSO, and native XDP forwarding. Raised host-to-target throughput from 925 Mbps (earlier serial and userspace bridge) to 2.223 Gbps (3.424 Gbps T→H, 4.379 Gbps bidirectional) on one Arrow Lake PCH + Dell DA310 hub; target baseline builds on upstream Intel/Lu Baolu code.</p>
+          <p><a class="btn-text-link" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">USB-C + Ethernet multipath results →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/usbc-net/actions/runs/51880627989" target="_blank" rel="noopener noreferrer">408 passed, 11 skipped, CI run ↗</a></p>
+        </article>
+        <article class="charter-card proj-accent-multipath">
+          <div class="charter-num">GPL-2.0-only · v1.0.0 · Measured · Project Page</div>
+          <h3><a href="./multipath.html">Boylenet-Labs/multipath →</a></h3>
+          <p>Asymmetric USB-C + Ethernet <code>usbc_blest</code> MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates. Reached 4.322 Gbps combined active-active (0.19% above healthy stock MPTCP); preserves the 0.002 Gbps <code>CLOSE-WAIT</code> stall negative control. Out-of-tree scheduler requires kernel patch 0003 on stock kernels.</p>
+          <p><a class="btn-text-link" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Explorer view →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/multipath/actions/runs/51803623538" target="_blank" rel="noopener noreferrer">254 passed + compile checks, CI run ↗</a></p>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="section" id="power-observability"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 05 · Thermal, Power &amp; Observability</span>
+        <h2>Thermal, Power &amp; Observability</h2>
+        <p class="section-lead">Offline electrical-circuit admission solvers, thermal modeling, and causal incident timeline reconstruction. Simulation and analysis only—zero live actuation.</p>
+      </div></div>
       <div class="charter-grid">
-        <article class="charter-card proj-accent-turing"><div class="charter-num">APACHE-2.0 · BUNDLES 01–20 MERGED</div><h3><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research ↗</a></h3><p>All 20 OPSEC-scrubbed systems, quantization &amp; SM75 Tesla T4 KV-cache reproducibility bundles merged: E39–E41 (128K–512K), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/8" target="_blank" rel="noopener noreferrer">E42–E46 (#8–#10)</a> (1M 1-bit live 32L &amp; 4-LLM factorial), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer">E47 (#11)</a> (compiled K3V2 512K, 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins clock-confounded +36.78 to +163.31 MHz on 13/16 cells / 13/16 mean-wall, 3.72&times;/4.37&times; lower KL), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/12" target="_blank" rel="noopener noreferrer">E48–E49b (#12)</a> (sigma_perp law &amp; damped s_cn 111.15&times;–111.60&times; norm-std collapse vs alpha75), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/13" target="_blank" rel="noopener noreferrer">E50 (#13)</a> (compiled s_cn 1-bit 1M, 19/19 zero spills, -104 SASS insns, 13,880.19 MiB NVML), and <a href="https://github.com/Boylenet-Labs/silicon-research/pull/14" target="_blank" rel="noopener noreferrer">E51–E52 (#14)</a> (hetero sigma_perp 768K &amp; V2 dissection; 4K real-LLM eval only, not 768K task accuracy; honest PPL/latency falsifications vs uniform_k2v2). Excludes 2,004 MiB FP16 embeddings (NVML board sensors only, 0.0 W fleet credit).</p></article>
-        <article class="charter-card"><div class="charter-num">MIT · CONTRACTS &amp; ADAPTERS · PR #3</div><h3><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem ↗</a></h3><p>Pure-stdlib Draft 2020-12 contract schemas, strict RFC 8259/8785 JCS receipts, canonical silicon-vs-wall power provenance, fail-closed simulation-only gates, and optional Turing KV, Fabric MAGKV02 &amp; UPS-thermal adapters (<a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/pull/3" target="_blank" rel="noopener noreferrer">#3 ↗</a>).</p></article>
-        <article class="charter-card"><div class="charter-num">APACHE-2.0 · CAUSAL TELEMETRY · PR #5</div><h3><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder ↗</a></h3><p>Pure-stdlib multi-track causal timeline reconstructor, anomaly detector (incl. RAPL burst &amp; UPS LB/aged-battery detectors in <a href="https://github.com/Boylenet-Labs/flight-recorder/pull/5" target="_blank" rel="noopener noreferrer">#5 ↗</a>), tamper-evident SHA-256 hash-chain verifier, and zero-network CSP-locked HTML incident scrubber.</p></article>
-        <article class="charter-card"><div class="charter-num">APACHE-2.0 · 50 ANALYTICAL MODULES</div><h3><a href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">Boylenet-Labs/frontier-50 ↗</a></h3><p>Fifty deterministic pure-stdlib offline analytical and simulation-only systems research modules with RFC 6962 SHA-256 Merkle provenance and zero-network HTML explorer.</p></article>
-        <article class="charter-card"><div class="charter-num">APACHE-2.0 · ZERO-NETWORK TOUR</div><h3><a href="https://github.com/Boylenet-Labs/showcase-kit" target="_blank" rel="noopener noreferrer">Boylenet-Labs/showcase-kit ↗</a></h3><p>Interactive ecosystem showcase, SVG architecture diagram, Draft 2020-12 schema tour, pure-stdlib receipt verifier, zero-network HTML summary cards, and OPSEC gate.</p></article>
-        <article class="charter-card"><div class="charter-num">APACHE-2.0 · OFFLINE RC TWIN</div><h3><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></h3><p>Pure-stdlib 2-node (die + chassis heat-soak) RC thermal digital twin calibrated via leak-free 8-fold LONO on pseudonymized telemetry (SIMULATED_OFFLINE_NO_LIVE_CLEARANCE; immutable 85.0 °C ceiling).</p></article>
+        <article class="charter-card">
+          <img class="og-thumb" src="../assets/og/og_grid.png" alt="Boylenet Grid blueprint social card" loading="lazy">
+          <div class="charter-num">Apache-2.0 · v0.1.0 · Simulation only</div>
+          <h3><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid ↗</a></h3>
+          <p>Offline electrical-graph constraint solver enforcing NEC 80% branch-circuit limits (15A/20A and higher), multi-UPS DAG roll-ups, fail-closed telemetry provenance, and RAPL PL1/PL2 transient-surge nested KKT co-optimization (zero live writes).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/grid/actions/runs/51895335669" target="_blank" rel="noopener noreferrer">521 passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 · Simulation only</div>
+          <h3><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></h3>
+          <p>Pure-stdlib 1-node and 2-node (die + chassis heat-soak) RC thermal digital twin calibrated via leak-free 8-fold LONO cross-validation on pseudonymized telemetry. Simulation only with no live clearance and an immutable 85.0 °C ceiling.</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/thermal-digital-twin/actions/runs/51866402334" target="_blank" rel="noopener noreferrer">177 passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 · Implemented, offline</div>
+          <h3><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder ↗</a></h3>
+          <p>Pure-stdlib multi-track causal timeline reconstructor aligning irregular thermal, power, UPS, and runner telemetry with strict provenance labeling—missing data stays marked missing rather than zero-filled—plus anomaly detection, SHA-256 hash-chain verification, and zero-network CSP-locked HTML replay.</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/flight-recorder/actions/runs/51880122956" target="_blank" rel="noopener noreferrer">172 passed, CI run ↗</a></p>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="section" id="testing-security"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 06 · Testing, Benchmarking &amp; Security</span>
+        <h2>Testing, Benchmarking &amp; Security</h2>
+        <p class="section-lead">Statistical regression gating and defensive software controls as equal peers in the engineering stack.</p>
+      </div></div>
+      <div class="pr-grid">
+        <article class="charter-card">
+          <img class="og-thumb" src="../assets/og/og_bench.png" alt="Boylenet Bench blueprint social card" loading="lazy">
+          <div class="charter-num">Apache-2.0 · v0.1.0 · Implemented</div>
+          <h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench ↗</a></h3>
+          <p>Zero-dependency reproducibility primitives: strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib <code>llm-eval</code> and <code>abba-audit</code> thermal/clock balance gates, binary GiB checks, and 12-class OPSEC scanning.</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/bench/actions/runs/51875074838" target="_blank" rel="noopener noreferrer">286 passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card proj-accent-security-showcase">
+          <div class="charter-num">MIT · v1.0.1 · Implemented, synthetic tests · DOI pending · Project Page</div>
+          <h3><a href="./security-showcase.html">Boylenet-Labs/security-showcase →</a></h3>
+          <p>Linear-time secret DLP redactor, AppArmor/bubblewrap containment policy auditor, SHA-bound CI promotion receipts (rejecting passing jobs whose receipts show no executed test step), and Linux <code>xhci_dbc</code> 260,096-byte transfer-ring stall root-cause analysis (Bugzilla #222348; credited report for mainline commit <code>07c25043b233</code>, authored by Mathias Nyman).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Kernel root-cause analysis ↗</a> · <a class="btn-text-link" href="../methodology.html">How results are measured →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 passed, CI run ↗</a></p>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="section" id="publications-portal"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Pillar 07 · Publications, Site &amp; Organization</span>
+        <h2>Publications, Site &amp; Organization Profile</h2>
+        <p class="section-lead">Published research articles, interactive schema walkthroughs, this static portal, and organization-level methodology and AI-assistance policies. Upstream patch forks are tracked separately on <a href="../upstream.html">Upstream →</a>.</p>
+      </div></div>
+      <div class="pr-grid">
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 (Article 02 GPL-2.0-only) · v1.0.0 · DOI pending</div>
+          <h3><a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">Boylenet-Labs/publications ↗</a></h3>
+          <p>Five reproducible systems research articles (Arrow Lake Triad, USB-C/MPTCP, Turing <code>sm_75</code>, Turing 512K sub-3-bit KV, and single-L2-norm 1-bit 1M KV) bundling methods, SHA-256 manifests, citation metadata, negative results, and pytest verifiers. Automated CI currently covers Articles 01–04 only; Article 05 is not yet executed in CI.</p>
+          <p><a class="btn-text-link" href="../publications.html">Publications page →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/publications/actions/runs/51873696078" target="_blank" rel="noopener noreferrer">29 passed, 4 skipped (01–04), CI run ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 · Implemented, synthetic fixtures</div>
+          <h3><a href="https://github.com/Boylenet-Labs/showcase-kit" target="_blank" rel="noopener noreferrer">Boylenet-Labs/showcase-kit ↗</a></h3>
+          <p>Zero-dependency interactive ecosystem showcase, dark/light SVG architecture diagram, Draft 2020-12 schema walkthrough, pure-stdlib receipt verifier, telemetry summary card generator, and OPSEC gate built on synthetic fixtures only.</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/showcase-kit/actions/runs/51813816557" target="_blank" rel="noopener noreferrer">180 passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 · Static portal &amp; site source</div>
+          <h3><a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io" target="_blank" rel="noopener noreferrer">Boylenet-Labs/Boylenet-Labs.github.io ↗</a></h3>
+          <p>Source for this static GitHub Pages research portal, Interactive Benchmark Explorer (590 validated entries including 73 preserved non-positive outcomes), analysis tools, and Matthew Boyle's portfolio. Zero backend, CDN, or telemetry. Scheduled CI runs 11 unit tests for <code>scripts/refresh_contributions.py</code> only.</p>
+          <p><a class="btn-text-link" href="../portfolio.html">Portfolio →</a> · <a class="btn-text-link" href="../explorer/index.html">Benchmark Explorer →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io/actions/runs/52607882899" target="_blank" rel="noopener noreferrer">11 unittest passed, CI run ↗</a></p>
+        </article>
+        <article class="charter-card">
+          <div class="charter-num">Apache-2.0 · Organization profile &amp; policy</div>
+          <h3><a href="https://github.com/Boylenet-Labs/.github" target="_blank" rel="noopener noreferrer">Boylenet-Labs/.github ↗</a></h3>
+          <p>Boylenet Labs organization profile README, benchmark methodology charter, AI-assisted development disclosure policy, security policy, and shared community-health templates. Contains 0 unit-test files; CI runs metadata and OPSEC verification checks only.</p>
+          <p><a class="btn-text-link" href="../methodology.html">Methodology →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/.github/actions/runs/51858727276" target="_blank" rel="noopener noreferrer">Metadata/OPSEC verify run ↗</a></p>
+        </article>
       </div>
     </div></section>
   </main>
@@ -129,12 +266,13 @@
         <div>
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
+            <li><a href="../portfolio.html">Portfolio</a></li>
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="../sim/index.html">Roofline Simulator</a></li>
             <li><a href="../tools/index.html">Research Tools Hub</a></li>
             <li><a href="../search.html">Global Search</a></li>
-            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../publications.html">Publications</a></li>
             <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
             <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>

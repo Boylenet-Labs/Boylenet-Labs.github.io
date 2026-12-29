@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boylenet Labs — Independent Systems &amp; Compute Research</title>
-  <meta name="description" content="How much useful computation can we extract from hardware people already own? Reproducible GPU kernels, disaggregated KV-cache serving, Arrow Lake NPU/iGPU studies, USB-C kernel networking, and honest negative results.">
+  <title>Boylenet Labs — Matthew Boyle · Systems Engineering &amp; Research Portfolio</title>
+  <meta name="description" content="Matthew Boyle’s multi-domain engineering portfolio at Boylenet Labs: distributed systems, Linux kernel and USB-C networking, GPU and Arrow Lake silicon, observability, testing, security, and AI inference — with reproducible benchmarks and preserved negative results.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,14 +15,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/">
-  <meta property="og:title" content="Boylenet Labs — Independent Systems &amp; Compute Research">
-  <meta property="og:description" content="How much useful computation can we extract from hardware people already own? Reproducible AI inference, heterogeneous computing, high-speed networking, and energy efficiency.">
+  <meta property="og:title" content="Boylenet Labs — Matthew Boyle · Systems Engineering &amp; Research Portfolio">
+  <meta property="og:description" content="Matthew Boyle’s multi-domain engineering portfolio at Boylenet Labs: distributed systems, Linux kernel and USB-C networking, GPU and Arrow Lake silicon, observability, testing, security, and AI inference — with reproducible benchmarks and preserved negative results.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Boylenet Labs — Independent Systems &amp; Compute Research">
-  <meta name="twitter:description" content="How much useful computation can we extract from hardware people already own? Reproducible AI inference, heterogeneous computing, high-speed networking, and energy efficiency.">
+  <meta name="twitter:title" content="Boylenet Labs — Matthew Boyle · Systems Engineering &amp; Research Portfolio">
+  <meta name="twitter:description" content="Matthew Boyle’s multi-domain engineering portfolio at Boylenet Labs: distributed systems, Linux kernel and USB-C networking, GPU and Arrow Lake silicon, observability, testing, security, and AI inference — with reproducible benchmarks and preserved negative results.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body>
@@ -36,7 +36,7 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="#research">Research</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
         <a href="./architecture.html">Architecture</a>
@@ -44,7 +44,7 @@
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./tools/index.html">Tools</a>
         <a href="./methodology.html">Methodology</a>
-        <a href="./publications.html">Library</a>
+        <a href="./publications.html">Publications</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html">About</a>
         <a href="./search.html" aria-label="Global search">Search</a>
@@ -74,20 +74,21 @@
             </h1>
             <p class="mission">“How much useful computation can we extract from hardware people already own?”</p>
             <p class="hero-copy">
-              Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.
+              Matthew Boyle is a systems engineer who builds distributed systems and tests where they break. Boylenet Labs spans systems, silicon/GPU/kernel, networking, observability, testing, security, and AI inference — keeping negative results beside every win.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="./explorer/index.html">Explore Benchmarks</a>
+              <a class="btn btn-primary" href="./portfolio.html">Engineering Portfolio</a>
+              <a class="btn btn-secondary" href="./explorer/index.html">Explore Benchmarks</a>
               <a class="btn-text-link" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
             </div>
-          <div class="hero-stat-strip" id="hero-stat-strip">
-            <a class="hero-stat" href="./explorer/index.html?group=all"><strong>590</strong> results</a>
-            <a class="hero-stat" href="./methodology.html#source-datasets"><strong>34</strong> source datasets</a>
-            <a class="hero-stat hero-stat-neg" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=1&amp;skip=0&amp;inc=0"><strong>48</strong> negative</a>
-            <a class="hero-stat hero-stat-inc" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=0&amp;skip=0&amp;inc=1"><strong>22</strong> inconclusive</a>
-          </div>
-            <div class="orch-hero-strip" id="orch-hero-strip">
-              <a class="orch-hero-pill" id="orch-hero-pill" href="#orchestra-2026">Orchestra 2026 Campaign · Loading live sync… ↓</a>
+            <div class="hero-stat-strip" id="hero-stat-strip">
+              <a class="hero-stat" href="#projects"><strong>18</strong> public repos</a>
+              <a class="hero-stat" href="#upstream"><strong>123</strong> org merged PRs</a>
+              <a class="hero-stat" href="#upstream"><strong>4</strong> merged / <strong>12</strong> open external PRs</a>
+              <a class="hero-stat" href="./explorer/index.html?group=all"><strong>590</strong> results</a>
+              <a class="hero-stat" href="./methodology.html#source-datasets"><strong>34</strong> source datasets</a>
+              <a class="hero-stat hero-stat-neg" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=1&amp;skip=0&amp;inc=0"><strong>48</strong> negative</a>
+              <a class="hero-stat hero-stat-inc" href="./explorer/index.html?group=all&amp;m=0&amp;syn=0&amp;neg=0&amp;skip=0&amp;inc=1"><strong>22</strong> inconclusive</a>
             </div>
           </div>
 
@@ -147,7 +148,7 @@
                   <rect x="54" y="220" width="352" height="54" rx="10"/>
                   <circle cx="74" cy="247" r="5" class="topo-led-orange"/>
                   <text x="90" y="243" class="topo-title">Broadwell &amp; Skylake-SP Xeons</text>
-                  <text x="90" y="260" class="topo-sub">E5-2690/2699 v4 · Platinum 8164 · oneDNN#347 AVX2</text>
+                  <text x="90" y="260" class="topo-sub">E5-2690/2699 v4 · Platinum 8164 · oneDNN#347 bench</text>
                 </g>
               </a>
             </svg>
@@ -172,11 +173,11 @@
               <svg class="mini-svg" data-chart-type="bar" data-axis-min="0" data-axis-max="5" data-direction="higher-is-better" viewBox="0 0 264 58" aria-hidden="true"><text x="4" y="16" class="mini-lbl">Stock</text><rect x="52" y="7" width="120.79" height="12" rx="2" fill="var(--purple)" data-bar-value="4.314" data-bar-role="baseline"/><text x="176.8" y="16" class="mini-lbl">4.314</text><text x="4" y="34" class="mini-lbl">v2_agg</text><rect x="52" y="25" width="121.02" height="12" rx="2" fill="var(--mint)" data-bar-value="4.322" data-bar-role="primary"/><text x="177.0" y="34" class="mini-lbl">4.322</text><line x1="52" y1="4" x2="52" y2="42" stroke="var(--ink-subtle)" stroke-width="1"/><text x="52" y="53" class="mini-lbl">0</text><text x="122" y="53" text-anchor="middle" class="mini-lbl">2.5</text><text x="192" y="53" text-anchor="middle" class="mini-lbl">5.0</text><text x="260" y="53" text-anchor="end" class="mini-lbl">↑ higher</text></svg>
               <span class="flagship-cta">Inspect evidence →</span>
             </button>
-            <button class="flagship-card" type="button" data-metric-id="onednn347-bdw2690v4-ic8192" aria-label="Open evidence for Broadwell Xeon AVX2 4.79x speedup">
-              <div class="flagship-head"><span class="f-tag f-tag-orange">Broadwell Xeon</span><span class="f-kind">Derived · Local</span></div>
-              <div class="flagship-headline">Accelerating legacy Xeon inference with AVX2</div>
+            <button class="flagship-card" type="button" data-metric-id="onednn347-bdw2690v4-ic8192" aria-label="Open evidence for contributor PR oneDNN#347 AVX2 benchmark on Broadwell Xeon E5-2690 v4">
+              <div class="flagship-head"><span class="f-tag f-tag-orange">Broadwell Xeon</span><span class="f-kind">Contrib. PR · Local</span></div>
+              <div class="flagship-headline">Testing a contributor’s AVX2 fix on an older Xeon</div>
               <div class="flagship-val">4.79× <span>faster</span></div>
-              <p class="flagship-sub">E5-2690 v4 inner-product: 58.6 → 12.2 ms (A/A drift 0.789 disclosed).</p>
+              <p class="flagship-sub"><strong>Open PR oneDNN#347 (by Aadrit555)</strong> · E5-2690 v4: 58.6 → 12.2 ms (local receipt, no CI; A/A drift 0.789).</p>
               <svg class="mini-svg" data-chart-type="bar" data-axis-min="0" data-axis-max="60" data-direction="lower-is-better" viewBox="0 0 264 58" aria-hidden="true"><text x="4" y="16" class="mini-lbl">Before</text><rect x="52" y="7" width="136.82" height="12" rx="2" fill="var(--purple)" data-bar-value="58.64" data-bar-role="baseline"/><text x="192.8" y="16" class="mini-lbl">58.6 ms</text><text x="4" y="34" class="mini-lbl">PR#347</text><rect x="52" y="25" width="28.55" height="12" rx="2" fill="var(--mint)" data-bar-value="12.24" data-bar-role="primary"/><text x="84.6" y="34" class="mini-lbl">12.2 ms</text><line x1="52" y1="4" x2="52" y2="42" stroke="var(--ink-subtle)" stroke-width="1"/><text x="52" y="53" class="mini-lbl">0</text><text x="122" y="53" text-anchor="middle" class="mini-lbl">30</text><text x="192" y="53" text-anchor="middle" class="mini-lbl">60</text><text x="260" y="53" text-anchor="end" class="mini-lbl">↓ lower</text></svg>
               <span class="flagship-cta">Inspect evidence →</span>
             </button>
@@ -187,6 +188,86 @@
     <!-- Research / Complete Headline Findings -->
     <section class="section" id="research" aria-labelledby="metrics-heading">
       <div class="container">
+        <div class="section-header" id="portfolio-overview">
+          <div>
+            <span class="section-kicker">Matthew Boyle · Multi-Domain Engineering Portfolio (As of 2026-12-29)</span>
+            <h2 id="portfolio-overview-heading">Distributed Systems, Kernel Work, Silicon &amp; Evidence</h2>
+            <p class="section-lead">
+              <strong>Matthew Boyle is a systems engineer who builds distributed systems and tests where they break.</strong> He runs Boylenet Labs, an independent research lab. Security is one pillar alongside systems, silicon/GPU/kernel, networking, observability, testing, and AI inference. Matthew directs the research, reviews the work, and is responsible for the results; AI tools assist with implementation, testing, and documentation.
+            </p>
+            <ul class="contact-list">
+              <li><strong>Linux kernel:</strong> Traced a USB debug link that stopped after exactly 260,096 bytes. Linux maintainer Mathias Nyman wrote the final fix (<a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><code class="mono">07c25043b233</code> ↗</a>), merged into <code class="mono">torvalds/linux</code> master on <code class="mono">2026-12-28</code> via <code class="mono">usb-7.5-rc1</code> (<code class="mono">Reported-by: Matthew Boyle</code>; <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla #222348 ↗</a> remains <code class="mono">NEW</code>; not yet in <code class="mono">v7.4</code> or audited 7.2–7.4 stable branches).</li>
+              <li><strong>Open source:</strong> <strong>4</strong> merged external PRs (two in <code class="mono">hwloc</code>, two in <code class="mono">numactl</code>), <strong>12</strong> open external PRs (two drafts), and <strong>1</strong> closed unmerged PR (<code class="mono">herumi/xbyak#282</code>). Separately, <strong>123</strong> merged PRs across Boylenet Labs’ <strong>18</strong> public repositories.</li>
+              <li><strong>AI hardware:</strong> In one MiniLM embedding test on Arrow Lake, an Intel NPU ran about 3% faster than the CPU (<code class="mono">158.38</code> vs <code class="mono">153.28</code> sent/s) at 77% lower package power (<code class="mono">17.20</code> vs <code class="mono">74.75</code> W; CPU batch 6, NPU batch 1, RAPL package power only).</li>
+              <li><strong>Networking:</strong> The USB-C network driver raised host-to-target throughput from <code class="mono">925 Mbps</code> (earlier serial and userspace bridge) to <code class="mono">2.223 Gbps</code> in lab tests (four streams, one hop, one controller and dock).</li>
+              <li><strong>Published work:</strong> <strong>18</strong> public repositories, <strong>20/20</strong> merged <code class="mono">silicon-research</code> bundles (offline validators; tests not run in CI), and five research articles (no DOI minted yet), including experiments that failed.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="charter-grid" aria-label="Eleven engineering portfolio pillars">
+          <article class="charter-card">
+            <div class="charter-num">SYSTEMS · IMPLEMENTED (FRONTIER-50 SIM-ONLY)</div>
+            <h3>Systems</h3>
+            <p>Describes what a machine can do before work is placed on it. <a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">atlas ↗</a> · <a href="https://github.com/Boylenet-Labs/atlas/actions/runs/51874272920" target="_blank" rel="noopener noreferrer">227 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">frontier-50 ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">AI INFERENCE · MEASURED</div>
+            <h3>AI Inference</h3>
+            <p>Splits model serving across machines and measures the cost. <a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a> · <a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a> · <a href="https://github.com/Boylenet-Labs/triad/blob/main/benchmarks/receipts/arrow_lake_triad_benchmark.json" target="_blank" rel="noopener noreferrer">CPU/NPU receipt ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">SILICON, GPU &amp; KERNEL · CREDITED REPORT; MEASURED</div>
+            <h3>Silicon, GPU &amp; Kernel</h3>
+            <p>Finds hardware and kernel limits, then works around or reports them. <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Kernel root cause ↗</a> · <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer">07c25043b233 ↗</a> · <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla 222348 ↗</a> · <a href="https://github.com/Boylenet-Labs/turing" target="_blank" rel="noopener noreferrer">turing ↗</a> · <a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">silicon-research (20/20) ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">NETWORKING · MEASURED</div>
+            <h3>Networking</h3>
+            <p>Turns a USB-C debug port into a network link. <a href="https://github.com/Boylenet-Labs/usbc-net" target="_blank" rel="noopener noreferrer">usbc-net ↗</a> · <a href="https://github.com/Boylenet-Labs/usbc-net/actions/runs/51880627989" target="_blank" rel="noopener noreferrer">408 passed, 11 skipped (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/multipath" target="_blank" rel="noopener noreferrer">multipath ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">ORCHESTRATION · INTEGRATED, SYNTHETIC DATA</div>
+            <h3>Orchestration</h3>
+            <p>Defines the data passed between inventory, admission, compute, placement, and test stages (tests not in CI). <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">boylenet-ecosystem ↗</a> · <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/blob/main/docs/INTEGRATION_BENCH.md" target="_blank" rel="noopener noreferrer">Five-stage benchmark ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">RELIABILITY · MEASURED</div>
+            <h3>Reliability</h3>
+            <p>Diagnosed a multipath stall at 0.002 Gbps and kept the failed run as evidence. <a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/02-usbc-multipath/ARTICLE.md" target="_blank" rel="noopener noreferrer">Article 02 ↗</a> · <a href="https://github.com/Boylenet-Labs/multipath/tree/main/benchmarks/receipts" target="_blank" rel="noopener noreferrer">multipath receipts ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">THERMAL &amp; POWER · SIMULATION ONLY</div>
+            <h3>Thermal &amp; Power</h3>
+            <p>Checks a job against circuit and heat limits before it starts. <a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">grid ↗</a> · <a href="https://github.com/Boylenet-Labs/grid/actions/runs/51895335669" target="_blank" rel="noopener noreferrer">521 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">thermal-digital-twin ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">OBSERVABILITY · IMPLEMENTED, OFFLINE</div>
+            <h3>Observability</h3>
+            <p>Rebuilds an incident timeline and marks missing data as missing. <a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">flight-recorder ↗</a> · <a href="https://github.com/Boylenet-Labs/flight-recorder/actions/runs/51880122956" target="_blank" rel="noopener noreferrer">172 tests (CI) ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">TESTING · IMPLEMENTED</div>
+            <h3>Testing</h3>
+            <p>Rejects benchmark results that do not hold up statistically. <a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">bench ↗</a> · <a href="https://github.com/Boylenet-Labs/bench/actions/runs/51875074838" target="_blank" rel="noopener noreferrer">286 tests (CI) ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">SECURITY · IMPLEMENTED, SYNTHETIC TESTS</div>
+            <h3>Security</h3>
+            <p>Checks that required tests ran and keeps secrets out of logs. <a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">receipt verifier ↗</a></p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">RESEARCH &amp; PUBLICATIONS · IMPLEMENTED (NO DOI MINTED)</div>
+            <h3>Research &amp; Publications</h3>
+            <p>Publishes methods, data, and negative results together. <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">publications ↗</a> · <a href="./methodology.html">Methods →</a> · <a href="https://github.com/Boylenet-Labs/showcase-kit" target="_blank" rel="noopener noreferrer">showcase-kit ↗</a> · <a href="https://github.com/Boylenet-Labs/.github" target="_blank" rel="noopener noreferrer">lab profile ↗</a> · <a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io" target="_blank" rel="noopener noreferrer">site source ↗</a></p>
+          </article>
+        </div>
+        <p class="strip-footnote">Counts as of 2026-12-29 · Security is one of eleven equal pillars.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="./portfolio.html">View Engineering Portfolio →</a>
+          <a class="btn btn-secondary" href="./projects/index.html">Browse 18 Public Repos</a>
+        </div>
+
         <div class="section-header">
           <div>
             <span class="section-kicker">Single Authoritative Catalog · Click Any Finding To Inspect</span>
@@ -276,14 +357,14 @@
           </button>
           <button class="metric-card" type="button" data-metric="broadwell_avx2" data-metric-id="onednn347-bdw2699v4-ic8192" data-sha256="b7ee73536400855ed4948a7f87c9d9ee9d87d6fd6bafe5d1ed84b7571a3dd278" data-commit="local-validation" aria-expanded="false" aria-controls="ev-drawer">
             <div class="metric-top">
-              <span class="tag tag-accent">DERIVED · AVX2</span>
+              <span class="tag tag-accent">CONTRIB PR · AVX2</span>
               <span class="tag">LOCAL RECEIPT</span>
             </div>
             <div class="metric-value">4.384×–4.792×</div>
-            <div class="metric-title">Broadwell oneDNN#347 AVX2</div>
-            <p class="metric-brief">Native brgemm:avx2 ic8192 (1500 ms): E5-2699 v4 39.54→9.02 ms; E5-2690 v4 58.64→12.24 ms.</p>
+            <div class="metric-title">Testing oneDNN#347 AVX2 (Aadrit555)</div>
+            <p class="metric-brief">Open PR by Aadrit555 (benchmarked locally, no CI; A/A drift 0.789): E5-2699 v4 39.54→9.02 ms; E5-2690 v4 58.64→12.24 ms.</p>
             <div class="metric-foot">
-              <span class="mono">oneDNN#347 (local receipt) · b7ee73536400 · DERIVED</span>
+              <span class="mono">oneDNN#347 (by Aadrit555 · local receipt) · b7ee73536400 · DERIVED</span>
               <span class="metric-caret">Trace →</span>
             </div>
           </button>
@@ -377,7 +458,7 @@
               <tr><td class="mono-cell">fab-gpu-arm3c_disagg_tcp_k4v4_l01-k4v4_l01-s4096</td><td>Triton KV Encode Acceleration</td><td><span class="tag">Synthetic Transport (derived)</span></td><td class="mono-cell">1,362.73×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json" rel="noopener noreferrer">db8bd5ed32d1</a></td></tr>
               <tr><td class="mono-cell">triad-solo-npu-3720-minilm</td><td>Arrow Lake NPU 3720 Efficiency</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">2.99× / 9.97×</td><td class="mono-cell">RAPL_pkg</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad/blob/31c281e490c632c8ba0216be8ab9b6e07a77e59f/benchmarks/receipts/arrow_lake_triad_benchmark.json" rel="noopener noreferrer">6de66529bcc7</a></td></tr>
               <tr><td class="mono-cell">p0a-e2e-pf-t4-s8192-c_patched</td><td>FA-Turing Prefill vs SDPA MATH</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">6.43×</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_t4_3way.json" rel="noopener noreferrer">8b8cdd818f97</a></td></tr>
-              <tr><td class="mono-cell">onednn347-bdw2699v4-ic8192</td><td>Broadwell oneDNN#347 AVX2</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">4.384×–4.792×</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" rel="noopener noreferrer">b7ee73536400</a></td></tr>
+              <tr><td class="mono-cell">onednn347-bdw2699v4-ic8192</td><td>Broadwell oneDNN#347 AVX2 (contrib. PR by Aadrit555)</td><td><span class="tag">Measured (derived)</span></td><td class="mono-cell">4.384×–4.792×</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347" rel="noopener noreferrer">b7ee73536400</a></td></tr>
               <tr><td class="mono-cell">mp-phys-aa-3-usbc_blest</td><td>MPTCP Active-Active usbc_blest (active_active_node-b_to_node-a_usbc2.2G_plus_eth2.5G)</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">0.002 Gbps</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/multipath/blob/212b5cd082d3407d3fab145c5b2c0e117887e131/benchmarks/receipts/physical_usbc_blest_active_active.json" rel="noopener noreferrer">852c52839d1f</a></td></tr>
               <tr><td class="mono-cell">p1a-ft-2080ti-fork5_c1574b3_tc0</td><td>P1-A FreeToken Serve fork5_c1574b3_tc0</td><td><span class="tag tag-amber">Negative Result</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">N/A</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p1a_freetoken_serve_2080ti.json" rel="noopener noreferrer">43a01c7bf7b5</a></td></tr>
               <tr><td class="mono-cell">p0a-e2e-pf-2080ti-s16384-a_sdpa</td><td>P0-A Qwen3-1.7B Prefill S=16384 (A_sdpa)</td><td><span class="tag tag-amber">Skipped (VRAM Guard)</span></td><td class="mono-cell">— (tok/s)</td><td class="mono-cell">NVML</td><td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing/blob/2e941eaa478056f878f6195f306cb5d74ee7520b/benchmarks/receipts/p0a_2080ti_3way.json" rel="noopener noreferrer">0a313756b46f</a></td></tr>
@@ -603,7 +684,7 @@
             <span class="section-kicker">Open-Source Portfolio</span>
             <h2 id="repos-heading">Flagship Repositories</h2>
             <p class="section-lead">
-              Six flagship benchmarked repositories under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> and <code class="mono">mcboyle</code> — part of <a href="./projects/index.html">16 public research, tooling &amp; publication repositories</a> (18 total under <code class="mono">Boylenet-Labs</code> incl. <code class="mono">.github</code> &amp; site) with CI hygiene, explicit licenses, and reproducible harnesses (see <a href="#v26-releases">V2.6–V2.7 releases &amp; pure-stdlib ecosystem ↓</a>).
+              Six featured project pages under <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer"><code class="mono">Boylenet-Labs</code></a> — part of <a href="./projects/index.html">18 public repositories</a> (6 with project pages, 9 for research and tooling, and 3 for publications, this site, and the organization profile) with <strong>123 merged PRs</strong> across the organization as of 2026-12-29. Separate forks under <code class="mono">mcboyle</code> are used only to prepare upstream patches (see <a href="#v26-releases">V2.6–V2.7 releases &amp; pure-stdlib ecosystem ↓</a>).
             </p>
           </div>
           <div class="filter-row" id="repo-filters" role="group" aria-label="Filter repositories">
@@ -682,7 +763,7 @@
               <span class="tag">GPL-2.0-only</span>
             </div>
             <p class="repo-desc">
-              In-kernel Linux L3 <code class="mono">net_device</code> networking over xHCI Debug Capability (<code class="mono">xhci_dbc</code>) with v5 CRC32C superframes + TSO, native XDP <code class="mono">DEVMAP_HASH</code> cut-through forwarding, and <code class="mono">Bugzilla #222348</code> 254-TRB wedge fix.
+              In-kernel Linux L3 <code class="mono">net_device</code> networking over xHCI Debug Capability (<code class="mono">xhci_dbc</code>) with v5 CRC32C superframes + TSO, native XDP <code class="mono">DEVMAP_HASH</code> cut-through forwarding, and <code class="mono">Bugzilla #222348</code> root-cause analysis (credited report; maintainer fix <code class="mono">07c25043b233</code> merged <code class="mono">2026-12-28</code>).
             </p>
             <div class="repo-stats">
               <span class="tag">2.223 / 3.424 Gbps</span>
@@ -697,12 +778,12 @@
               <span class="tag tag-accent">MIT</span>
             </div>
             <p class="repo-desc">
-              Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC hygiene verification scanners, and upstream Linux <code class="mono">xhci_dbc</code> root-cause analysis (<code class="mono">Bugzilla #222348</code>).
+              Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, sanitization checks, and upstream Linux <code class="mono">xhci_dbc</code> root-cause analysis (<code class="mono">Bugzilla #222348</code>). 580 synthetic tests passing in CI; DOI pending.
             </p>
             <div class="repo-stats">
-              <span class="tag">Runtime DLP</span>
+              <a class="tag" href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 tests (CI) ↗</a>
               <span class="tag">SHA-Bound CI</span>
-              <span class="tag">OPSEC Gate</span>
+              <span class="tag">Synthetic Tests</span>
             </div>
           </article>
         </div>
@@ -728,7 +809,7 @@
             <span class="section-kicker">V2.6–V2.7 Public Open-Source Releases · 2026-12-25–26</span>
             <h2 id="v26-heading">Silicon 1M KV-Cache Bundles (E39–E52) &amp; Pure-Stdlib Ecosystem</h2>
             <p class="section-lead">
-              Published <code class="mono">Boylenet-Labs</code> repositories and merged engineering releases spanning all <code class="mono">20/20</code> merged <code class="mono">silicon-research</code> bundles (systems, quantization, and Tesla T4 <code class="mono">sm_75</code> <code class="mono">128K–1M</code> KV-cache studies), <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer"><code class="mono">publications</code> Articles 04–05</a>, <a href="https://github.com/Boylenet-Labs/fabric/pull/3" target="_blank" rel="noopener noreferrer"><code class="mono">fabric#3</code></a> (V2.1) &amp; <a href="https://github.com/Boylenet-Labs/fabric/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">#7</code></a> (<code class="mono">MAGKV02</code>), <a href="https://github.com/Boylenet-Labs/atlas/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">atlas#5</code></a>, pure-stdlib statistical/ABBA gates, simulation-only power/thermal solvers, and zero-network telemetry replay. <a href="./changelog.html">View V2.7 changelog →</a>
+              Published <code class="mono">Boylenet-Labs</code> repositories and merged engineering releases spanning all <code class="mono">20/20</code> merged <code class="mono">silicon-research</code> bundles (systems, quantization, and Tesla T4 <code class="mono">sm_75</code> <code class="mono">128K–1M</code> KV-cache studies; offline validators, tests not run in CI), <a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer"><code class="mono">publications</code> Articles 04–05</a> (CI covers Articles 01–04 only; DOI pending), <a href="https://github.com/Boylenet-Labs/fabric/pull/3" target="_blank" rel="noopener noreferrer"><code class="mono">fabric#3</code></a> (V2.1) &amp; <a href="https://github.com/Boylenet-Labs/fabric/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">#7</code></a> (<code class="mono">MAGKV02</code>), <a href="https://github.com/Boylenet-Labs/atlas/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">atlas#5</code></a>, pure-stdlib statistical/ABBA gates, simulation-only power/thermal solvers, and offline telemetry replay. <a href="./changelog.html">View V2.7 changelog →</a>
             </p>
           </div>
         </div>
@@ -738,7 +819,7 @@
             <div class="charter-num">APACHE-2.0 · BUNDLES 01–20 MERGED</div>
             <h3><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research ↗</a></h3>
             <p>
-              All 20 OPSEC-scrubbed SM75 Tesla T4 &amp; systems reproducibility bundles merged with offline stdlib validators: <a href="https://github.com/Boylenet-Labs/silicon-research/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">E39</code></a>/<a href="https://github.com/Boylenet-Labs/silicon-research/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">E40</code></a>/<a href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">E41</code></a> (<code class="mono">128K–512K</code>), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/8" target="_blank" rel="noopener noreferrer"><code class="mono">E42</code></a> (<code class="mono">1M</code> 1-bit <code class="mono">36 B/kv</code>, live 32L <code class="mono">13,973.0 MiB</code> nvidia-smi / <code class="mono">14,420.2 MiB</code> NVML), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/9" target="_blank" rel="noopener noreferrer"><code class="mono">E43+E43b</code></a> &amp; <a href="https://github.com/Boylenet-Labs/silicon-research/pull/10" target="_blank" rel="noopener noreferrer"><code class="mono">E44–E46</code></a> (4-LLM mean-centering &amp; <code class="mono">D=64</code> 1-bit collapse), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer"><code class="mono">E47</code></a> (compiled <code class="mono">sm_75</code> <code class="mono">K3V2</code> <code class="mono">84 B/kv</code>: <code class="mono">50/50</code> PTXAS + <code class="mono">40/40</code> runtime zero spills, <code class="mono">16/16</code> ABBA median wins (clock-confounded <code class="mono">+36.78</code> to <code class="mono">+163.31 MHz</code> on <code class="mono">13/16</code> cells; <code class="mono">13/16</code> mean-wall wins vs <code class="mono">K2V3</code>), <code class="mono">3.72&times;</code>/<code class="mono">4.37&times;</code> lower KL on 480 <code class="mono">Qwen2.5-1.5B</code> heads), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/12" target="_blank" rel="noopener noreferrer"><code class="mono">E48–E49b</code></a> (<code class="mono">sigma_perp</code> law <code class="mono">97.50%–99.79%</code>, <code class="mono">111.15&times;–111.60&times;</code> norm-std collapse vs <code class="mono">alpha75</code>, <code class="mono">uip_det</code> falsification &amp; full-<code class="mono">N=60</code> <code class="mono">48/60</code> vs <code class="mono">50/60</code> trade-off), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/13" target="_blank" rel="noopener noreferrer"><code class="mono">E50</code></a> (compiled <code class="mono">s_cn</code> 1-bit <code class="mono">1M</code>: <code class="mono">19/19</code> zero spills, <code class="mono">-104</code> SASS insns, <code class="mono">RCP 2&rarr;0</code>, live 32L <code class="mono">13,880.19 MiB</code> NVML, 4K PPL <code class="mono">-9.11</code>/<code class="mono">-3.61</code> <code class="mono">8/8</code>), and <a href="https://github.com/Boylenet-Labs/silicon-research/pull/14" target="_blank" rel="noopener noreferrer"><code class="mono">E51+E52</code></a> (<code class="mono">sigma_perp</code> hetero NIAH <code class="mono">44/48</code> vs <code class="mono">37/48</code> &amp; <code class="mono">V1&rarr;V2</code> closes <code class="mono">41.24%</code> NLL / <code class="mono">46.15%</code> NIAH gap; <code class="mono">768K</code> live 32L <code class="mono">13,878.19</code>/<code class="mono">14,638.19 MiB</code> NVML; real-LLM eval is 4K only, not 768K task accuracy; hetero PPL &amp; 512K latency lose to <code class="mono">uniform_k2v2</code>). NVML board sensors only (<code class="mono">0.0 W</code> fleet watt credit); synthetic 32L runs exclude <code class="mono">2,004 MiB</code> untied FP16 embeddings &amp; <code class="mono">E47</code> Suite 2b hit <code class="mono">85 &deg;C</code> throttling.
+              All 20 sanitized SM75 Tesla T4 &amp; systems reproducibility bundles merged with offline stdlib validators (tests not run in CI): <a href="https://github.com/Boylenet-Labs/silicon-research/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">E39</code></a>/<a href="https://github.com/Boylenet-Labs/silicon-research/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">E40</code></a>/<a href="https://github.com/Boylenet-Labs/silicon-research/pull/7" target="_blank" rel="noopener noreferrer"><code class="mono">E41</code></a> (<code class="mono">128K–512K</code>), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/8" target="_blank" rel="noopener noreferrer"><code class="mono">E42</code></a> (<code class="mono">1M</code> 1-bit <code class="mono">36 B/kv</code>, live 32L <code class="mono">13,973.0 MiB</code> nvidia-smi / <code class="mono">14,420.2 MiB</code> NVML), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/9" target="_blank" rel="noopener noreferrer"><code class="mono">E43+E43b</code></a> &amp; <a href="https://github.com/Boylenet-Labs/silicon-research/pull/10" target="_blank" rel="noopener noreferrer"><code class="mono">E44–E46</code></a> (4-LLM mean-centering &amp; <code class="mono">D=64</code> 1-bit collapse), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/11" target="_blank" rel="noopener noreferrer"><code class="mono">E47</code></a> (compiled <code class="mono">sm_75</code> <code class="mono">K3V2</code> <code class="mono">84 B/kv</code>: <code class="mono">50/50</code> PTXAS + <code class="mono">40/40</code> runtime zero spills, <code class="mono">16/16</code> ABBA median wins (clock-confounded <code class="mono">+36.78</code> to <code class="mono">+163.31 MHz</code> on <code class="mono">13/16</code> cells; <code class="mono">13/16</code> mean-wall wins vs <code class="mono">K2V3</code>), <code class="mono">3.72&times;</code>/<code class="mono">4.37&times;</code> lower KL on 480 <code class="mono">Qwen2.5-1.5B</code> heads), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/12" target="_blank" rel="noopener noreferrer"><code class="mono">E48–E49b</code></a> (<code class="mono">sigma_perp</code> law <code class="mono">97.50%–99.79%</code>, <code class="mono">111.15&times;–111.60&times;</code> norm-std collapse vs <code class="mono">alpha75</code>, <code class="mono">uip_det</code> falsification &amp; full-<code class="mono">N=60</code> <code class="mono">48/60</code> vs <code class="mono">50/60</code> trade-off), <a href="https://github.com/Boylenet-Labs/silicon-research/pull/13" target="_blank" rel="noopener noreferrer"><code class="mono">E50</code></a> (compiled <code class="mono">s_cn</code> 1-bit <code class="mono">1M</code>: <code class="mono">19/19</code> zero spills, <code class="mono">-104</code> SASS insns, <code class="mono">RCP 2&rarr;0</code>, live 32L <code class="mono">13,880.19 MiB</code> NVML, 4K PPL <code class="mono">-9.11</code>/<code class="mono">-3.61</code> <code class="mono">8/8</code>), and <a href="https://github.com/Boylenet-Labs/silicon-research/pull/14" target="_blank" rel="noopener noreferrer"><code class="mono">E51+E52</code></a> (<code class="mono">sigma_perp</code> hetero NIAH <code class="mono">44/48</code> vs <code class="mono">37/48</code> &amp; <code class="mono">V1&rarr;V2</code> closes <code class="mono">41.24%</code> NLL / <code class="mono">46.15%</code> NIAH gap; <code class="mono">768K</code> live 32L <code class="mono">13,878.19</code>/<code class="mono">14,638.19 MiB</code> NVML; real-LLM eval is 4K only, not 768K task accuracy; hetero PPL &amp; 512K latency lose to <code class="mono">uniform_k2v2</code>). NVML board sensors only (<code class="mono">0.0 W</code> wall-power credit); synthetic 32L runs exclude <code class="mono">2,004 MiB</code> untied FP16 embeddings &amp; <code class="mono">E47</code> Suite 2b hit <code class="mono">85 &deg;C</code> throttling.
             </p>
           </article>
 
@@ -754,7 +835,7 @@
             <div class="charter-num">APACHE-2.0 · MERGED PR #5–#6</div>
             <h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench (#5–#6) ↗</a></h3>
             <p>
-              Pure-stdlib <a href="https://github.com/Boylenet-Labs/bench/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">llm-eval</code> (#5)</a> paired-stats &amp; byte-iso gate (<code class="mono">wilson_ci</code>, log-space <code class="mono">mcnemar_exact</code>, seeded <code class="mono">paired_bootstrap_ci</code>, strict RFC 8259 JSON) and <a href="https://github.com/Boylenet-Labs/bench/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">abba-audit</code> (#6)</a> pure-stdlib paired ABBA thermal and clock audit gate (<code class="mono">mypy --strict</code> clean).
+              Pure-stdlib <a href="https://github.com/Boylenet-Labs/bench/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">llm-eval</code> (#5)</a> paired-stats &amp; byte-iso gate (<code class="mono">wilson_ci</code>, log-space <code class="mono">mcnemar_exact</code>, seeded <code class="mono">paired_bootstrap_ci</code>, strict RFC 8259 JSON) and <a href="https://github.com/Boylenet-Labs/bench/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">abba-audit</code> (#6)</a> pure-stdlib paired ABBA thermal and clock audit gate (<a href="https://github.com/Boylenet-Labs/bench/actions/runs/51875074838" target="_blank" rel="noopener noreferrer">286 tests in CI ↗</a>; <code class="mono">mypy --strict</code> clean).
             </p>
           </article>
 
@@ -762,7 +843,7 @@
             <div class="charter-num">APACHE-2.0 · MERGED PR #5–#6 · SIM-ONLY</div>
             <h3><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid (#5–#6) ↗</a></h3>
             <p>
-              Pure-stdlib, strictly simulation-only multi-UPS surge &amp; Peukert runtime rebalancer (<a href="https://github.com/Boylenet-Labs/grid/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">#5</code></a>) and <a href="https://github.com/Boylenet-Labs/grid/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">grid rapl-envelope</code> (#6)</a> PL1/PL2 transient-surge &amp; exact 2-level nested KKT circuit-headroom co-optimizer (<code class="mono">HostRaplSpec</code> thermal knee, NEC 80% sag-derated ceilings, <code class="mono">UNKNOWN</code> on uninstrumented UPS banks, immutable <code class="mono">simulation_only=True</code>, zero sysfs/MSR/RAPL/UPS/BMC writes; <code class="mono">475/475</code> tests in normal &amp; <code class="mono">-B -O</code>, <code class="mono">mypy --strict</code> across 10 files).
+              Pure-stdlib, strictly simulation-only multi-UPS surge &amp; Peukert runtime rebalancer (<a href="https://github.com/Boylenet-Labs/grid/pull/5" target="_blank" rel="noopener noreferrer"><code class="mono">#5</code></a>) and <a href="https://github.com/Boylenet-Labs/grid/pull/6" target="_blank" rel="noopener noreferrer"><code class="mono">grid rapl-envelope</code> (#6)</a> PL1/PL2 transient-surge &amp; exact 2-level nested KKT circuit-headroom co-optimizer (<code class="mono">HostRaplSpec</code> thermal knee, NEC 80% sag-derated ceilings, <code class="mono">UNKNOWN</code> on uninstrumented UPS banks, immutable <code class="mono">simulation_only=True</code>, zero sysfs/MSR/RAPL/UPS/BMC writes; <a href="https://github.com/Boylenet-Labs/grid/actions/runs/51895335669" target="_blank" rel="noopener noreferrer">521 tests in CI ↗</a>).
             </p>
           </article>
 
@@ -802,7 +883,7 @@
             <div class="charter-num">APACHE-2.0 · OFFLINE RC TWIN</div>
             <h3><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></h3>
             <p>
-              Pure-stdlib 1-node &amp; 2-node (CPU die + chassis heat-soak) lumped-capacitance RC thermal digital twin calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry (<code class="mono">SIMULATED_OFFLINE_NO_LIVE_CLEARANCE</code>; immutable <code class="mono">85.0 °C</code> ceiling).
+              Pure-stdlib 1-node &amp; 2-node (CPU die + chassis heat-soak) lumped-capacitance RC thermal digital twin calibrated via leak-free 8-fold LONO on sanitized offline telemetry (<code class="mono">SIMULATED_OFFLINE_NO_LIVE_CLEARANCE</code>; immutable <code class="mono">85.0 °C</code> ceiling).
             </p>
           </article>
         </div>
@@ -867,7 +948,7 @@
             <div class="charter-num">06 · DISCLOSURE</div>
             <h3>AI-Assisted Engineering</h3>
             <p>
-              Code, harnesses, analyses, and this static site are built with AI engineering assistants under direct human operator direction, review, and live-hardware verification. Human accountability applies to every line and claim.
+              Matthew directs the research, reviews the work, and is responsible for the results. AI tools assist with implementation, testing, and documentation.
             </p>
           </div>
         </div>
@@ -880,7 +961,7 @@
               <strong>Preserved Negative Result (Before):</strong> Early dual-T4 disaggregated serving runs proved network wire time (<code class="mono">111–1,014 ms</code>) and SSE4.2 CRC32C (<code class="mono">12–85 ms</code>) were minor. CPU NumPy encode (<code class="mono">3.0–66.4 s</code>) and decode (<code class="mono">0.12–15.6 s</code>) dominated TTFT (<code class="mono">5.4–74.0 s</code>), making disaggregation <strong>1.3–18× slower</strong> than single-T4 at <code class="mono">17.3–82.0 J/tok</code>.
             </p>
             <p>
-              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>, byte-exact <code class="mono">MAGKV02</code> parity <code class="mono">32/32</code>) cut encode <strong>43×–1,363×</strong> (<code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>) and decode <strong>1.6×–438.7×</strong>. <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
+              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>; <strong>32/32 <code class="mono">MAGKV02</code> compatibility checks</strong> across four encodings — byte-identical wire frames for uncompressed FP16, and matching wire length, exact layer 0–1 keys, and tolerance bounds for the three compressed formats) cut encode <strong>43×–1,363×</strong> (<code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>) and decode <strong>1.6×–438.7×</strong>. <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
             </p>
             <p>
               <strong>Honest Trade-offs Remaining:</strong> Unbatched dual-independent still leads aggregate throughput (<code class="mono">24.72 / 14.72 tok/s</code>) and energy (<code class="mono">4.81 / 7.92 J/tok</code> vs <code class="mono">9.83–15.82 J/tok</code>). Native 25GbE <code class="mono">RoCEv2</code> Arms 4–7 fail closed as <code class="mono">BLOCKED_TOPOLOGY_AND_STUB</code>.
@@ -925,21 +1006,29 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Synced From contributions_catalog.json · 2026-12-26T14:45:00Z</span>
+            <span class="section-kicker">Synced From contributions_catalog.json · 2026-12-29T21:13:05Z</span>
             <h2 id="upstream-heading">Open-Source Upstream Contributions</h2>
-            <p class="section-lead"><strong>20</strong> live external items across <strong>15</strong> repositories: <strong>2</strong> merged external PRs (<code>open-mpi/hwloc#887</code>, <code>#888</code>), <strong>9</strong> open PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments (25 internal org/portfolio merges tracked separately). <a href="./upstream.html">Open full filterable tracker →</a></p>
+            <p class="section-lead"><strong>26</strong> external items (<strong>25</strong> on GitHub across <strong>17</strong> repositories): <strong>4</strong> merged external PRs (<code>open-mpi/hwloc#887</code>, <code>#888</code>; <code>numactl/numactl#293</code>, <code>#294</code>), <strong>12</strong> open PRs (2 drafts), <strong>1</strong> closed unmerged PR (<code>herumi/xbyak#282</code>), <strong>1</strong> open issue/reproducer, and <strong>7</strong> live technical comments — plus <strong>1</strong> credited Linux kernel report (<code>torvalds/linux</code> commit <code>07c25043b233</code>, merged <code>2026-12-28</code>, <code>Reported-by: Matthew Boyle</code>). Tracked separately from external work: <strong>123</strong> merged PRs across Boylenet Labs’ <strong>18</strong> public repositories. <a href="./upstream.html">Open full filterable tracker →</a></p>
           </div>
         </div>
         <div class="upstream-block">
-          <h3 class="upstream-subhead"><span>Recent External Pull Requests</span><span class="tag tag-accent">2 MERGED · 9 OPEN</span></h3>
+          <h3 class="upstream-subhead"><span>External Pull Requests &amp; Credited Kernel Report</span><span class="tag tag-accent">4 MERGED · 12 OPEN · 1 CREDITED · 1 CLOSED</span></h3>
           <div class="pr-grid">
+            <article class="pr-card">
+              <div class="pr-meta">
+                <a class="mono" href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><strong>torvalds/linux@07c25043b233 ↗</strong></a>
+                <span class="tag tag-accent">CREDITED REPORT</span>
+              </div>
+              <p class="pr-title">xhci: dbc: advance transfer ring dequeue pointer</p>
+              <p class="pr-desc">Merged into mainline master on <code>2026-12-28</code> via <code>usb-7.5-rc1</code> (authored by Mathias Nyman, committed by Greg Kroah-Hartman; <code>Reported-by: Matthew Boyle</code>, <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla #222348 ↗</a>). Not yet in <code>v7.4</code> or audited 7.2–7.4 stable branches; Bugzilla remains <code>NEW</code>.</p>
+            </article>
             <article class="pr-card">
               <div class="pr-meta">
                 <a class="mono" href="https://github.com/open-mpi/hwloc/pull/887" target="_blank" rel="noopener noreferrer"><strong>open-mpi/hwloc#887 ↗</strong></a>
                 <span class="tag tag-accent">MERGED</span>
               </div>
               <p class="pr-title">linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE</p>
-              <p class="pr-desc">Merged to master on 2026-12-21T16:15:51Z (commit <code>c5a2f5a8</code>).</p>
+              <p class="pr-desc">Applied to master on 2026-12-21T16:15:51Z by bgoglin (commit <code>c5a2f5a8</code>); not yet in a release tag.</p>
             </article>
             <article class="pr-card">
               <div class="pr-meta">
@@ -947,44 +1036,37 @@
                 <span class="tag tag-accent">MERGED</span>
               </div>
               <p class="pr-title">x86: use hwloc_flsl() to round up AMD &gt;=0x17 L3 nbapics_sharing</p>
-              <p class="pr-desc">Merged to master on 2026-12-21T16:15:21Z (commit <code>a4b01ddb</code>).</p>
+              <p class="pr-desc">Applied to master on 2026-12-21T16:15:21Z by bgoglin (commit <code>a4b01ddb</code>); found via code review and standalone C test, not AMD hardware.</p>
             </article>
             <article class="pr-card">
               <div class="pr-meta">
-                <a class="mono" href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer"><strong>vmware/govmomi#4235 ↗</strong></a>
-                <span class="tag tag-teal">OPEN</span>
+                <a class="mono" href="https://github.com/numactl/numactl/pull/293" target="_blank" rel="noopener noreferrer"><strong>numactl/numactl#293 ↗</strong></a>
+                <span class="tag tag-accent">MERGED</span>
               </div>
-              <p class="pr-title">govc: support attaching existing RDM mapping VMDK in vm.rdm.attach</p>
-              <p class="pr-desc">Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.</p>
+              <p class="pr-title">numactl: honor --weighted-interleave for --shm/--file mappings</p>
+              <p class="pr-desc">Applied to master on 2026-12-21T20:24:27Z by andikleen (commit <code>d8336074</code>); not yet in a release tag.</p>
             </article>
             <article class="pr-card">
               <div class="pr-meta">
-                <a class="mono" href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer"><strong>multipath-tcp/mptcpd#342 ↗</strong></a>
-                <span class="tag tag-teal">OPEN</span>
+                <a class="mono" href="https://github.com/numactl/numactl/pull/294" target="_blank" rel="noopener noreferrer"><strong>numactl/numactl#294 ↗</strong></a>
+                <span class="tag tag-accent">MERGED</span>
               </div>
-              <p class="pr-title">network_monitor: prefer IFA_LOCAL over IFA_ADDRESS</p>
-              <p class="pr-desc">Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.</p>
+              <p class="pr-title">numactl: guard NULL and free sysfs_read() buffer in show_weighted_interleave_weights()</p>
+              <p class="pr-desc">Applied to master on 2026-12-21T20:23:25Z by andikleen (commit <code>ba844ae7</code>); not yet in a release tag.</p>
             </article>
             <article class="pr-card">
               <div class="pr-meta">
-                <a class="mono" href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer"><strong>multipath-tcp/mptcpd#343 ↗</strong></a>
-                <span class="tag tag-teal">OPEN</span>
+                <a class="mono" href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer"><strong>herumi/xbyak#282 ↗</strong></a>
+                <span class="tag tag-amber">CLOSED · NOT MERGED</span>
               </div>
-              <p class="pr-title">netmon: emit delete_address before link removal</p>
-              <p class="pr-desc">Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.</p>
-            </article>
-            <article class="pr-card">
-              <div class="pr-meta">
-                <a class="mono" href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer"><strong>uxlfoundation/oneDNN#6900 ↗</strong></a>
-                <span class="tag tag-teal">OPEN</span>
-              </div>
-              <p class="pr-title">ze: detect interop command list ordering and fail closed to out-of-order</p>
-              <p class="pr-desc">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).</p>
+              <p class="pr-title">xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs</p>
+              <p class="pr-desc">Closed unmerged after maintainer testing showed the CPUID field differs across Arrow Lake chips; separate <code>getPhysicalCoreNum()</code> report fixed by maintainer in <a href="https://github.com/herumi/xbyak/commit/663c9f084bf7f3d8953c76d476dab3b5e91ba29e" target="_blank" rel="noopener noreferrer"><code>663c9f084bf7</code> ↗</a>.</p>
             </article>
           </div>
+          <p class="strip-footnote">Also open (12 total, 2 drafts): <a href="https://github.com/LMCache/LMCache/pull/7693" target="_blank" rel="noopener noreferrer"><code>LMCache#7693</code> ↗</a> (draft), <a href="https://github.com/LMCache/LMCache/pull/7694" target="_blank" rel="noopener noreferrer"><code>LMCache#7694</code> ↗</a> (draft), <a href="https://github.com/ai-dynamo/nixl/pull/3013" target="_blank" rel="noopener noreferrer"><code>nixl#3013</code> ↗</a>, <a href="https://github.com/ai-dynamo/nixl/pull/3014" target="_blank" rel="noopener noreferrer"><code>nixl#3014</code> ↗</a>, <a href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer"><code>llama.cpp#35331</code> ↗</a> (1 approval), <a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer"><code>cubecl#2570</code> ↗</a>, <a href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer"><code>exllamav3#824</code> ↗</a> (merge conflict), <a href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer"><code>frr#24995</code> ↗</a> (1 failing CI job), <a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer"><code>govmomi#4235</code> ↗</a>, <a href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer"><code>mptcpd#342</code> ↗</a>, <a href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer"><code>mptcpd#343</code> ↗</a>, and <a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer"><code>oneDNN#6900</code> ↗</a>.</p>
         </div>
         <div class="upstream-block">
-          <h3 class="upstream-subhead"><span>Recent Issues &amp; Technical Reviews</span><span class="tag">9 LIVE</span></h3>
+          <h3 class="upstream-subhead"><span>Recent Issues &amp; Technical Reviews</span><span class="tag">1 OPEN ISSUE · 7 COMMENTS</span></h3>
           <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Upstream Thread</th><th scope="col">Type</th><th scope="col">Contribution</th><th scope="col">Link</th></tr></thead><tbody>
                 <tr>
                   <td class="mono-cell">vllm-project/vllm#55380</td>
@@ -999,10 +1081,10 @@
                   <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
                 </tr>
                 <tr>
-                  <td class="mono-cell">qdrant/qdrant#11838</td>
+                  <td class="mono-cell">openvinotoolkit/oneDNN#347</td>
                   <td><span class="tag">Technical Comment</span></td>
-                  <td>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</td>
-                  <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                  <td>Independent Broadwell Xeon AVX2 benchmark on Aadrit555’s open PR (local receipt, no CI; A/A drift 0.789)</td>
+                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
                 </tr>
                 <tr>
                   <td class="mono-cell">openvinotoolkit/openvino#41354</td>
@@ -1178,7 +1260,7 @@
         </div>
       </div>
       <div class="lightbox-stage">
-        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="">
+        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Expanded benchmark chart preview">
       </div>
       <div class="lightbox-foot">
         <span id="lightbox-caption"></span>
@@ -1196,18 +1278,19 @@
             <span>Boylenet Labs</span>
           </a>
           <p class="footer-summary">
-            Independent systems research exploring AI inference, heterogeneous computing, high-speed networking, and energy efficiency on real hardware.
+            Matthew Boyle’s multi-domain engineering portfolio at Boylenet Labs: distributed systems, Linux kernel and networking, silicon/GPU, observability, testing, security, and AI inference.
           </p>
         </div>
         <div>
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
+            <li><a href="./portfolio.html">Engineering Portfolio</a></li>
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="./sim/index.html">Roofline Simulator</a></li>
             <li><a href="./tools/index.html">Research Tools Hub</a></li>
             <li><a href="./search.html">Global Search</a></li>
-            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./publications.html">Publications</a></li>
             <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
             <li><a href="./reproduce.html">Submit Reproduction</a></li>
             <li><a href="./highlights.html">Research Highlights</a></li>
@@ -1226,8 +1309,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB)</span>
-        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT). Built with transparent AI-assisted engineering under human review.</span>
+        <span>Static build · Zero backend · Zero telemetry · Binary GiB (1024 MiB) · Counts as of 2026-12-29</span>
+        <span>Per-repository licenses apply (Apache-2.0 · GPL-2.0-only · MIT). AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
       </div>
     </div>
   </footer>

@@ -525,3 +525,155 @@ html[data-theme="light"] .orch-disclosure-box {
     padding: 0.75rem 0.8rem;
   }
 }
+
+/* Skip Link (WCAG 2.4.1 fallback when loaded standalone) */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--mint, #74e7c7);
+  color: var(--on-primary, #050814);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: var(--radius-sm, 5px);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Defensive Mobile Overflow & Wrap (375px / 768px) */
+.orch-section p,
+.orch-section li,
+.orch-section td,
+.orch-section th,
+.orch-card-title,
+.orch-metric-chip .k,
+.orch-metric-chip .v,
+.orch-note,
+.orch-detail-kv .v,
+.orch-sha-text {
+  overflow-wrap: anywhere;
+}
+
+.orch-table-wrap,
+.orch-section .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .orch-banner-head {
+    align-items: flex-start;
+  }
+
+  .source-tabs {
+    gap: 0.5rem;
+  }
+
+  .orch-track-btn {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 400px) {
+  .orch-kpi-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orch-mini-btn,
+  .source-tab {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* High-Contrast Print Layout (dark-mode safe) */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  .skip-link,
+  .orch-replay-controls,
+  .orch-track-bar,
+  .orch-actions-row,
+  .orch-mini-btn,
+  .source-tabs {
+    display: none !important;
+  }
+
+  .orch-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+  }
+
+  .orch-kpi-card,
+  .orch-card,
+  .orch-disclosure-box,
+  .orch-replay-box,
+  .orch-details-wrap,
+  .orch-detail-kv .item,
+  tr {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .orch-badge,
+  .orch-hero-pill,
+  .orch-metric-chip {
+    background: #f5f5f5 !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+  }
+
+  .orch-table-wrap,
+  .orch-section .table-wrap {
+    overflow: visible !important;
+  }
+
+  .orch-section table {
+    width: 100% !important;
+    font-size: 8.5pt !important;
+    border-collapse: collapse;
+  }
+
+  .orch-section thead {
+    display: table-header-group;
+  }
+
+  .orch-section h2,
+  .orch-section h3,
+  .orch-card-title {
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .orch-section a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+}
