@@ -30,7 +30,7 @@
     "broadwell_e5_2690_v4": {
       "model": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
       "arch": "Broadwell-EP (32 KiB L1d, 256 KiB L2, 35 MiB L3/socket, native AVX2, no AVX-512)",
-      "topology": "2-socket VM guest, 16 vCPU (1 thread/core, NUMA node0=0-7, node1=8-15)",
+      "topology": "2-socket VM guest, 16 vCPU (1 thread/core, NUMA node 0=0-7, node 1=8-15)",
       "pinned_vcpus": "0-7",
       "threads": 8,
       "isa": "native (brgemm:avx2)"
@@ -38,7 +38,7 @@
     "broadwell_e5_2699_v4": {
       "model": "Intel(R) Xeon(R) CPU E5-2699 v4 @ 2.20GHz",
       "arch": "Broadwell-EP (32 KiB L1d, 256 KiB L2, 55 MiB L3/socket, native AVX2, no AVX-512)",
-      "topology": "2-socket VM guest, 24 vCPU (1 thread/core, NUMA node0=0-11, node1=12-23)",
+      "topology": "2-socket VM guest, 24 vCPU (1 thread/core, NUMA node 0=0-11, node 1=12-23)",
       "pinned_vcpus": "0-7",
       "threads": 8,
       "isa": "native (brgemm:avx2)"

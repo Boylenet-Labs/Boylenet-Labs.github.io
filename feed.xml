@@ -5,8 +5,15 @@
   <subtitle>Independent systems research, validated benchmarks, and honest negative results.</subtitle>
   <link href="https://boylenet-labs.github.io/feed.xml" rel="self"/>
   <link href="https://boylenet-labs.github.io/"/>
-  <updated>2026-12-26T14:45:00Z</updated>
+  <updated>2026-12-29T22:15:00Z</updated>
   <author><name>Boylenet Labs</name></author>
+  <entry>
+    <id>https://boylenet-labs.github.io/feed/portfolio-refresh-20261229</id>
+    <title>Portfolio Refresh 2026-12-29: New Engineering Portfolio Page and Mainline Linux Kernel Fix</title>
+    <link href="https://boylenet-labs.github.io/portfolio.html"/>
+    <updated>2026-12-29T22:15:00Z</updated>
+    <summary>As of 2026-12-29: 18 public organization repositories and a new engineering portfolio page, portfolio.html. Linux kernel commit 07c25043b233, written by maintainer Mathias Nyman, reached mainline on 2026-12-28 and credits Matthew Boyle as the reporter of the USB debug-link stall; it is not yet in a tagged release. External upstream pull requests: 4 merged, 12 open (including 2 drafts), 1 closed unmerged. security-showcase runs 580 tests on synthetic data. silicon-research: 20 of 20 bundles merged.</summary>
+  </entry>
   <entry>
     <id>https://boylenet-labs.github.io/feed/v27-silicon-bundles-14-20</id>
     <title>V2.7 Release: All 20/20 Silicon Bundles Merged (E42–E52 Compiled sm_75 K3V2, s_cn 1M &amp; Hetero sigma_perp)</title>

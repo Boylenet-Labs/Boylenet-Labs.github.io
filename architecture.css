@@ -781,3 +781,154 @@ svg [hidden] {
     text-align: center;
   }
 }
+
+/* Skip Link (WCAG 2.4.1 fallback when loaded standalone) */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--mint, #74e7c7);
+  color: var(--on-primary, #050814);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: var(--radius-sm, 5px);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Defensive Mobile Overflow & Wrap (375px / 768px) */
+p, li, h1, h2, h3, h4, code, pre, .arch-insp-summary, .arch-dir-desc,
+.arch-replay-disclaimer, .arch-replay-note, .arch-replay-sha, .arch-sim-sub {
+  overflow-wrap: anywhere;
+}
+
+.arch-table-wrap,
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .arch-viewer-container {
+    width: min(100% - 1rem, 1380px);
+  }
+
+  .arch-toolbar {
+    gap: 0.5rem;
+  }
+
+  .arch-replay-dock {
+    padding: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .arch-tb-btn,
+  .arch-replay-exp-btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .arch-dir-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* High-Contrast Print Layout (preserve dark blueprint SVG legibility) */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  .skip-link,
+  .arch-mode-bar,
+  .arch-toolbar,
+  .arch-download-bar,
+  .arch-replay-exps,
+  .arch-replay-transport,
+  .arch-sim-controls,
+  #arch-insp-close {
+    display: none !important;
+  }
+
+  .arch-workspace,
+  .arch-workspace.has-inspector {
+    display: block !important;
+  }
+
+  .arch-canvas {
+    background: #040814 !important;
+    border-color: #333333 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .arch-inspector,
+  .arch-dir-card,
+  .arch-text-alt,
+  .arch-sim-card,
+  .arch-sim-banner,
+  .arch-sim-inline-warn,
+  .arch-replay-dock,
+  tr {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #888888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .arch-inspector {
+    max-height: none !important;
+    margin-top: 8pt !important;
+  }
+
+  .arch-table-wrap,
+  .table-wrap {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    font-size: 8.5pt !important;
+    border-collapse: collapse;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  h1, h2, h3, h4, .arch-layer-heading {
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+}

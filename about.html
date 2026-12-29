@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — About Matthew Boyle</title>
-  <meta name="description" content="Independent systems research led by Matthew Boyle — biography, research interests, collaboration guide, and public contact links.">
+  <meta name="description" content="Matthew Boyle — systems engineer and founder of Boylenet Labs. Engineering pillars across 18 public repositories, portfolio, verified upstream contributions, and AI-assisted development policy.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/about.html">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
   <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
   <link rel="stylesheet" href="./styles.css">
@@ -15,13 +16,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/about.html">
   <meta property="og:title" content="Boylenet Labs — About Matthew Boyle">
-  <meta property="og:description" content="Independent systems research led by Matthew Boyle — biography, research interests, collaboration guide, and public contact links.">
+  <meta property="og:description" content="Matthew Boyle — systems engineer and founder of Boylenet Labs. Engineering pillars across 18 public repositories, portfolio, verified upstream contributions, and AI-assisted development policy.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — About Matthew Boyle">
-  <meta name="twitter:description" content="Independent systems research led by Matthew Boyle — biography, research interests, collaboration guide, and public contact links.">
+  <meta name="twitter:description" content="Matthew Boyle — systems engineer and founder of Boylenet Labs. Engineering pillars across 18 public repositories, portfolio, verified upstream contributions, and AI-assisted development policy.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="./">
@@ -33,7 +34,7 @@
         <span>Boylenet Labs</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="./index.html#research">Research</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
         <a href="./architecture.html">Architecture</a>
@@ -41,7 +42,7 @@
         <a href="./explorer/index.html">Benchmarks</a>
         <a href="./tools/index.html">Tools</a>
         <a href="./methodology.html">Methodology</a>
-        <a href="./publications.html">Library</a>
+        <a href="./publications.html">Publications</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html" aria-current="page">About</a>
         <a href="./search.html">Search</a>
@@ -54,22 +55,275 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero hero-compact"><div class="container hero-inner">
-      <h1>About Boylenet Labs</h1>
-      <p class="mission-lead">“How much useful computation can we extract from hardware people already own?”</p>
-      <p class="hero-copy">Matthew Boyle — Founder &amp; Systems Engineer. Boylenet Labs started with a simple curiosity about how much performance could still be extracted from previous-generation hardware. What began as a personal infrastructure lab grew into an independent research environment spanning distributed computing, AI inference, networking, systems security and energy efficiency. I build, measure and document these systems because I enjoy understanding how they work, where they break down, and what becomes possible when hardware is pushed beyond its conventional applications.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs GitHub ↗</a>
-        <a class="btn btn-secondary" href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">@mcboyle ↗</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <h1>About Matthew Boyle &amp; Boylenet Labs</h1>
+        <p class="mission-lead">“How much useful computation can we extract from hardware people already own?”</p>
+        <p class="hero-copy">Matthew Boyle is a systems engineer who builds distributed systems and tests where they break. He runs Boylenet Labs, an independent research lab spanning systems profiling, orchestration contracts, heterogeneous AI inference, silicon/GPU/kernel characterization, Linux networking, reliability, thermal and power modeling, observability, testing rigor, and systems security. Experiments are documented with reproducible receipts, explicit limits, and published negative results. Public snapshot as of December 29, 2026.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="./portfolio.html">View Matthew’s portfolio →</a>
+          <a class="btn btn-secondary" href="./projects/index.html">Explore 18 repositories →</a>
+          <a class="btn btn-secondary" href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">@mcboyle ↗</a>
+          <a class="btn btn-secondary" href="./upstream.html">Upstream contributions →</a>
+        </div>
+        <nav class="hero-meta" aria-label="On this page">
+          <a href="#pillars">Engineering pillars (18 repos)</a>
+          <a href="#upstream">Verified upstream work</a>
+          <a href="#collaboration">Collaboration &amp; AI policy</a>
+          <a href="#contacts">Public contacts</a>
+        </nav>
       </div>
-    </div></section>
-    <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card"><div class="charter-num">RESEARCH INTERESTS</div><h3>Focus Areas</h3><p>Disaggregated LLM inference, consumer heterogeneous compute (CPU + iGPU + NPU), commodity kernel interconnects (USB-C xHCI DbC, asymmetric MPTCP, RoCEv2), reproducibility engineering, and practical systems security.</p></article>
-      <article class="charter-card"><div class="charter-num">COLLABORATION</div><h3>Working Together</h3><p>Independent reproductions, bug reports, kernel reviews, and hardware benchmark contributions are welcome. Use the <a href="./reproduce.html">Reproduction Report Generator →</a> or open an issue directly on the target repository.</p></article>
-      <article class="charter-card"><div class="charter-num">AI TRANSPARENCY</div><h3>Human Accountability</h3><p>AI engineering tools assist with harnesses, builds, and cross-family reviews under direct human operator direction and live-hardware verification. Matthew Boyle takes final responsibility for every commit and claim.</p></article>
-      <article class="charter-card"><div class="charter-num">AUTHORIZED CONTACTS</div><h3>Public Channels Only</h3><ul class="contact-list"><li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matthewboyle21 ↗</a></li><li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">github.com/mcboyle ↗</a></li><li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li></ul></article>
-    </div></div></section>
+    </section>
+
+    <section class="section" id="pillars" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Engineering Pillars · As of 2026-12-29</span>
+            <h2 id="pillars-heading">Public Systems &amp; Research Portfolio</h2>
+            <p class="section-lead">Boylenet Labs publishes 18 public repositories across eleven engineering pillars (123 pull requests merged inside those organization repositories, kept separate from external upstream contributions). No repository has a minted DOI yet (DOI pending).</p>
+          </div>
+        </div>
+        <div class="charter-grid">
+          <article class="charter-card">
+            <div class="charter-num">SYSTEMS · IMPLEMENTED (FRONTIER-50: SIMULATION ONLY)</div>
+            <h3>Hardware Capability &amp; Prototypes</h3>
+            <p>Describes what a machine can do before work is placed on it, and models analytical systems ideas offline without live hardware control.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">atlas ↗</a> — capability, topology &amp; fingerprinting profiler (<a href="https://github.com/Boylenet-Labs/atlas/actions/runs/51874272920" target="_blank" rel="noopener noreferrer">227 tests in CI ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">frontier-50 ↗</a> — 50 offline analytical prototypes (tests on disk; not yet run in CI)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">ORCHESTRATION · INTEGRATED (SYNTHETIC DATA)</div>
+            <h3>Ecosystem Contracts</h3>
+            <p>Defines versioned data passed between inventory, admission, compute, placement, and reproduction stages without live system calls.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">boylenet-ecosystem ↗</a> — pure-stdlib schemas and <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/blob/main/docs/INTEGRATION_BENCH.md" target="_blank" rel="noopener noreferrer">5-stage synthetic benchmark ↗</a> (tests on disk; not yet run in CI)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">AI INFERENCE · MEASURED (LAB HARDWARE)</div>
+            <h3>Distributed &amp; Heterogeneous Serving</h3>
+            <p>Splits model serving across machines and compares CPU, iGPU, and NPU execution by throughput and package power. In one MiniLM FP32 test (CPU batch 6, NPU batch 1, 12 s average), the NPU ran about 3% faster (158.38 vs 153.28 sentences/s) at 77% lower RAPL package power (17.20 vs 74.75 W).</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">fabric ↗</a> — disaggregated KV-cache codec &amp; transport (25GbE RoCEv2 native path proposed; <a href="https://github.com/Boylenet-Labs/fabric/actions/runs/51862755342" target="_blank" rel="noopener noreferrer">200 passed, 29 skipped ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">triad ↗</a> — CPU/iGPU/NPU harness (<a href="https://github.com/Boylenet-Labs/triad/blob/main/benchmarks/receipts/arrow_lake_triad_benchmark.json" target="_blank" rel="noopener noreferrer">benchmark receipt ↗</a>; <a href="https://github.com/Boylenet-Labs/triad/actions/runs/51798789113" target="_blank" rel="noopener noreferrer">40 tests in CI ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">SILICON, GPU &amp; KERNEL · CREDITED REPORT / MEASURED</div>
+            <h3>Low-Level Limits &amp; Kernel RCA</h3>
+            <p>Finds hardware, CUDA/Triton, and Linux kernel limits, reports root causes upstream, and keeps disconfirmed experiments alongside positive results.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/turing" target="_blank" rel="noopener noreferrer">turing ↗</a> — sm_75 CUDA/Triton kernels &amp; Rust KV-slab codec (<a href="https://github.com/Boylenet-Labs/turing/actions/runs/51890034656" target="_blank" rel="noopener noreferrer">11 pytest + 19 Rust tests ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">silicon-research ↗</a> — 20 of 20 merged research bundles (long-context runs use synthetic data; tests on disk, not yet run in CI)</li>
+              <li><a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Kernel root-cause analysis ↗</a> · <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer">torvalds/linux@07c25043b233 ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">NETWORKING · MEASURED (SINGLE HOP)</div>
+            <h3>Kernel USB-C &amp; Multipath Links</h3>
+            <p>Turns a USB-C debug port into an L3 network link (host-to-target raised from a 925 Mbps userspace serial baseline to 2.223 Gbps on Arrow Lake with a Dell DA310 dock, four streams, one hop; target code builds on Intel/Lu Baolu’s kernel debug driver) and schedules asymmetric MPTCP (4.322 Gbps was 0.19% above healthy stock MPTCP).</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/usbc-net" target="_blank" rel="noopener noreferrer">usbc-net ↗</a> — in-kernel xHCI DbC driver (<a href="https://github.com/Boylenet-Labs/usbc-net/actions/runs/51880627989" target="_blank" rel="noopener noreferrer">408 passed, 11 skipped ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/multipath" target="_blank" rel="noopener noreferrer">multipath ↗</a> — asymmetric MPTCP scheduler (<a href="https://github.com/Boylenet-Labs/multipath/actions/runs/51803623538" target="_blank" rel="noopener noreferrer">254 tests in CI ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">RELIABILITY · MEASURED &amp; STANDARDS</div>
+            <h3>Failure Analysis &amp; Negative Results</h3>
+            <p>Diagnosed a multipath stall at 0.002 Gbps and kept the failed run as evidence, alongside shared organization methodology and policy checks.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/.github" target="_blank" rel="noopener noreferrer">Boylenet-Labs/.github ↗</a> — org profile, methodology &amp; policies (<a href="https://github.com/Boylenet-Labs/.github/actions/runs/51858727276" target="_blank" rel="noopener noreferrer">metadata/OPSEC CI ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/publications/blob/main/articles/02-usbc-multipath/ARTICLE.md" target="_blank" rel="noopener noreferrer">Article 02: USB-C &amp; multipath stall analysis ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">THERMAL &amp; POWER · SIMULATION ONLY</div>
+            <h3>Circuit &amp; Heat Envelope Models</h3>
+            <p>Checks candidate jobs against branch-circuit and thermal limits offline before work starts. Advisory simulation only; zero live hardware control.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">grid ↗</a> — offline NEC 80% circuit solver (<a href="https://github.com/Boylenet-Labs/grid/actions/runs/51895335669" target="_blank" rel="noopener noreferrer">521 tests in CI ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">thermal-digital-twin ↗</a> — two-node RC model, 85&nbsp;&deg;C limit (<a href="https://github.com/Boylenet-Labs/thermal-digital-twin/actions/runs/51866402334" target="_blank" rel="noopener noreferrer">177 tests in CI ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">OBSERVABILITY · IMPLEMENTED (OFFLINE)</div>
+            <h3>Causal Incident Timelines</h3>
+            <p>Aligns irregular thermal, fan, power, and execution telemetry into an incident timeline and marks missing data explicitly as missing.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">flight-recorder ↗</a> — pure-stdlib timeline reconstructor &amp; zero-network HTML replay (<a href="https://github.com/Boylenet-Labs/flight-recorder/actions/runs/51880122956" target="_blank" rel="noopener noreferrer">172 tests in CI ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">TESTING · IMPLEMENTED</div>
+            <h3>Statistical Reproducibility Gates</h3>
+            <p>Rejects benchmark results that fail strict receipt validation, paired non-parametric statistics, or thermal-balance drift checks.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">bench ↗</a> — RFC 8259 receipts, paired stats &amp; ABBA audit (<a href="https://github.com/Boylenet-Labs/bench/actions/runs/51875074838" target="_blank" rel="noopener noreferrer">286 tests in CI ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">SECURITY · IMPLEMENTED (SYNTHETIC TESTS)</div>
+            <h3>CI Provenance &amp; Secret Hygiene</h3>
+            <p>Verifies that required test steps actually ran against the tested commit, keeps secrets out of logs, and audits narrow sandbox policies.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> — secret redactor, AppArmor/bwrap auditor &amp; <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">receipt verifier ↗</a> (<a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 synthetic tests in CI ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">RESEARCH &amp; PUBLICATIONS · DOI PENDING</div>
+            <h3>Articles, Walkthroughs &amp; Portal</h3>
+            <p>Publishes methods, data, negative results, and this static zero-telemetry portal together. No DOI has been minted yet.</p>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">publications ↗</a> — 5 articles (<a href="https://github.com/Boylenet-Labs/publications/actions/runs/51873696078" target="_blank" rel="noopener noreferrer">CI covers Articles 01–04 only ↗</a>; Article 05 pending CI)</li>
+              <li><a href="https://github.com/Boylenet-Labs/showcase-kit" target="_blank" rel="noopener noreferrer">showcase-kit ↗</a> — offline ecosystem &amp; schema tour (<a href="https://github.com/Boylenet-Labs/showcase-kit/actions/runs/51813816557" target="_blank" rel="noopener noreferrer">180 tests in CI ↗</a>)</li>
+              <li><a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io" target="_blank" rel="noopener noreferrer">Boylenet-Labs.github.io ↗</a> — this portal’s source (<a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io/actions/runs/52607882899" target="_blank" rel="noopener noreferrer">11 refresh-script tests ↗</a>)</li>
+            </ul>
+          </article>
+
+          <article class="charter-card">
+            <div class="charter-num">START READING</div>
+            <h3>Key Site Destinations</h3>
+            <p>Choose a concise engineering résumé, the full catalog, raw benchmark filters, or measurement rules.</p>
+            <ul class="contact-list">
+              <li><a href="./portfolio.html">Engineering portfolio →</a></li>
+              <li><a href="./projects/index.html">Full 18-repository catalog →</a></li>
+              <li><a href="./explorer/index.html">Interactive benchmark explorer →</a></li>
+              <li><a href="./methodology.html">Measurement methodology →</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="upstream" aria-labelledby="upstream-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">External Open Source · As of 2026-12-29</span>
+            <h2 id="upstream-heading">Verified Upstream Contributions</h2>
+            <p class="section-lead">External upstream work is tracked separately from the 123 pull requests merged inside Boylenet Labs’ own 18 repositories. The 16 public forks on <a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">@mcboyle ↗</a> exist solely to prepare upstream patches and are not counted as organization repositories.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Project &amp; Reference</th>
+                <th scope="col">Attribution &amp; Verified Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Credited report</strong><br>(not counted as a merged PR)</td>
+                <td>
+                  <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer">torvalds/linux@07c25043b233 ↗</a><br>
+                  <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla #222348 ↗</a> ·
+                  <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">RCA writeup ↗</a>
+                </td>
+                <td>Matthew traced the USB debug link stall at 260,096 bytes, reported it, and proposed an initial patch. Linux xHCI maintainer Mathias Nyman wrote the final fix, committed by Greg Kroah-Hartman and merged into mainline on December 28, 2026 via <code>usb-7.5-rc1</code>. Mainline only as of Dec 29, 2026: not in v7.4 or audited 7.2–7.4 stable branches, <code>v7.5-rc1</code> not yet tagged, and Bugzilla still showed <code>NEW</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Merged external PRs</strong><br>(2 of 4 total)</td>
+                <td>
+                  <a href="https://github.com/open-mpi/hwloc/pull/887" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#887 ↗</a><br>
+                  <a href="https://github.com/open-mpi/hwloc/pull/888" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#888 ↗</a>
+                </td>
+                <td>Two one-line fixes authored by Matthew; reviewed and applied by Brice Goglin (<code>#887</code>: <code>0xff</code> membind mask; <code>#888</code>: AMD non-power-of-two L3 sharing rounding). On <code>master</code>, not yet in a tagged release (latest <code>hwloc-2.16.0</code>). <code>#888</code> was found through code review and a standalone C test, not physical AMD hardware.</td>
+              </tr>
+              <tr>
+                <td><strong>Merged external PRs</strong><br>(2 of 4 total)</td>
+                <td>
+                  <a href="https://github.com/numactl/numactl/pull/293" target="_blank" rel="noopener noreferrer">numactl/numactl#293 ↗</a><br>
+                  <a href="https://github.com/numactl/numactl/pull/294" target="_blank" rel="noopener noreferrer">numactl/numactl#294 ↗</a>
+                </td>
+                <td>Authored by Matthew; applied by Andi Kleen (<code>#293</code>: honor <code>--weighted-interleave</code> for <code>--shm</code>/<code>--file</code> mappings; <code>#294</code>: guard <code>NULL</code> and free <code>sysfs_read()</code> buffer). On <code>master</code>, not yet in a tagged release (latest <code>v2.0.19</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Open external PRs</strong><br>(12 total, incl. 2 drafts)</td>
+                <td>
+                  <a href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer">llama.cpp#35331 ↗</a> ·
+                  <a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer">cubecl#2570 ↗</a> ·
+                  <a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">oneDNN#6900 ↗</a> ·
+                  <a href="https://github.com/ai-dynamo/nixl/pull/3013" target="_blank" rel="noopener noreferrer">nixl#3013 ↗</a> ·
+                  <a href="https://github.com/ai-dynamo/nixl/pull/3014" target="_blank" rel="noopener noreferrer">nixl#3014 ↗</a> ·
+                  <a href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer">mptcpd#342 ↗</a> ·
+                  <a href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer">mptcpd#343 ↗</a> ·
+                  <a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer">govmomi#4235 ↗</a> ·
+                  <a href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">exllamav3#824 ↗</a> ·
+                  <a href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer">frr#24995 ↗</a> ·
+                  drafts <a href="https://github.com/LMCache/LMCache/pull/7693" target="_blank" rel="noopener noreferrer">LMCache#7693 ↗</a>,
+                  <a href="https://github.com/LMCache/LMCache/pull/7694" target="_blank" rel="noopener noreferrer">LMCache#7694 ↗</a>
+                </td>
+                <td>Proposed, not accepted or merged. <code>llama.cpp#35331</code> has one reviewer approval and <code>cubecl#2570</code> has one positive external test; <code>exllamav3#824</code> has a merge conflict and <code>frr#24995</code> has one failed CI job (unrelated OSPFv3 test).</td>
+              </tr>
+              <tr>
+                <td><strong>Closed, not merged</strong><br>(1 negative result)</td>
+                <td>
+                  <a href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer">herumi/xbyak#282 ↗</a> ·
+                  <a href="https://github.com/herumi/xbyak/commit/663c9f084bf7f3d8953c76d476dab3b5e91ba29e" target="_blank" rel="noopener noreferrer">maintainer commit 663c9f084bf7 ↗</a>
+                </td>
+                <td>Matthew closed the PR after maintainer testing on another Arrow Lake chip showed the CPUID leaf 0x1F field would undercount cores sharing L2 cache. A separate <code>getPhysicalCoreNum()</code> bug reported in the same discussion was fixed by maintainer MITSUNARI Shigeo in <code>663c9f084bf7</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Issue &amp; comments</strong><br>(1 open issue · 7 comments)</td>
+                <td>
+                  <a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">openvino#41354 ↗</a> ·
+                  <a href="./upstream.html">Full upstream ledger →</a>
+                </td>
+                <td>Open bug report on <code>f16</code> compression narrowing <code>MatMulInteger</code> accumulators (independently reproduced on macOS arm64), plus 7 live technical comments across external GitHub repositories (17 external GitHub repositories total).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collaboration" aria-labelledby="collab-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Working Together &amp; Transparency</span>
+            <h2 id="collab-heading">Research Focus, AI Assistance &amp; Public Contacts</h2>
+          </div>
+        </div>
+        <div class="charter-grid">
+          <article class="charter-card">
+            <div class="charter-num">COLLABORATION &amp; FOCUS</div>
+            <h3>Working Together</h3>
+            <p>Focus spans distributed systems, heterogeneous compute (CPU + iGPU + NPU), Linux kernel interconnects (xHCI DbC, asymmetric MPTCP), reproducibility engineering, and practical systems security. Independent reproductions, bug reports, kernel reviews, and hardware benchmark contributions are welcome via the <a href="./reproduce.html">Reproduction Report Generator →</a> or directly on the target repository’s issue tracker.</p>
+          </article>
+          <article class="charter-card">
+            <div class="charter-num">AI TRANSPARENCY &amp; ATTRIBUTION</div>
+            <h3>Human Accountability</h3>
+            <p>Matthew directs the research, reviews the work, and is responsible for the results. AI tools assist with implementation, testing, and documentation; automated test runs are kept distinct from hardware measurement and human review. External projects and contributors are credited directly. Read the <a href="https://github.com/Boylenet-Labs/.github/blob/main/AI_ASSISTED_DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">AI-Assisted Development policy ↗</a>.</p>
+          </article>
+          <article class="charter-card" id="contacts">
+            <div class="charter-num">AUTHORIZED CONTACTS</div>
+            <h3>Public Channels Only</h3>
+            <ul class="contact-list">
+              <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">github.com/Boylenet-Labs ↗</a></li>
+              <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">github.com/mcboyle ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">linkedin.com/in/matthewboyle21 ↗</a></li>
+              <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -84,12 +338,13 @@
         <div>
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
+            <li><a href="./portfolio.html">Engineering Portfolio</a></li>
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="./sim/index.html">Roofline Simulator</a></li>
             <li><a href="./tools/index.html">Research Tools Hub</a></li>
             <li><a href="./search.html">Global Search</a></li>
-            <li><a href="./publications.html">Publication Library</a></li>
+            <li><a href="./publications.html">Publications</a></li>
             <li><a href="./calculator.html">RAPL Efficiency Calculator</a></li>
             <li><a href="./reproduce.html">Submit Reproduction</a></li>
             <li><a href="./highlights.html">Research Highlights</a></li>

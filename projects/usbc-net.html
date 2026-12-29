@@ -33,7 +33,7 @@
         <span>Boylenet Labs</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="../index.html#research">Research</a>
+        <a href="../portfolio.html">Portfolio</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
         <a href="../architecture.html">Architecture</a>
@@ -41,7 +41,7 @@
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../tools/index.html">Tools</a>
         <a href="../methodology.html">Methodology</a>
-        <a href="../publications.html">Library</a>
+        <a href="../publications.html">Publications</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
         <a href="../search.html">Search</a>
@@ -55,14 +55,16 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>GPL-2.0-only · Partial / Hardware-Dependent · Accent: Blue</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>v1.0.0 · GPL-2.0-only · Measured · Credited kernel report · DOI pending</span></div>
       <h1>Boylenet-Labs/usbc-net</h1>
       <p class="hero-copy">In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">Filter in Explorer →</a>
+        <a class="btn btn-primary" href="../explorer/index.html?group=mptcp-physical-v2-nobackup">USB-C + Ethernet multipath results →</a>
+        <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/usbc-net/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0 ↗</a>
         <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/usbc-net" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
       </div>
+      <p class="hero-copy"><a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer">Linux commit 07c25043b233 ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Kernel root-cause analysis ↗</a> · <a href="../portfolio.html">View Matthew’s portfolio →</a></p>
     </div></section>
     <section class="section"><div class="container">
       <div class="proj-diagram-card proj-accent-usbc-net">
@@ -112,12 +114,22 @@
           <text x="492" y="114" class="pd-sub">4.379 Gbps · 65 µs min RTT</text>
         </svg>
       </div>
-      <p class="strip-footnote"><strong>Receipt gap disclosed:</strong> 65 µs min RTT and 1.65% CPU overhead are documented in the upstream README table, not yet represented as a standalone JSON receipt inside <code>validated_catalog.json</code>.</p>
+      <p class="strip-footnote"><strong>Baseline &amp; receipt gap disclosed:</strong> Raised host-to-target throughput from the 925 Mbps userspace serial/usbfs baseline to 2.223 Gbps (four streams, one hop; target-to-host 2.80–3.33 to 3.424 Gbps; bidirectional 4.379 Gbps). The 65 µs min RTT and 1.65% host CPU overhead figures come from the upstream README table and are not yet represented as a standalone JSON receipt inside <code>validated_catalog.json</code>.</p>
     </div></section>
-    <section class="section"><div class="container"><div class="charter-grid">
-      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Replaces slow ttyDBC0/usbfs serial bridges with coherent DMA URBs, NAPI GRO, v5 CRC32C superframes + TSO, native XDP DEVMAP_HASH L3 cut-through forwarding, and target kernel patches resolving the 254-TRB wedge (Bugzilla #222348).</p></article>
+    <section class="section"><div class="container">
+      <h2>Upstream Linux Kernel Fix (Credited Report, As of 2026-12-29)</h2>
+      <div class="charter-grid">
+        <article class="charter-card proj-accent-usbc-net"><div class="charter-num">MAINLINE MERGE (2026-12-28)</div><h3>Merged Into torvalds/linux Master</h3><p>Commit <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><code>07c25043b233</code> ↗</a> (<code>xhci: dbc: advance transfer ring dequeue pointer</code>) merged into <code>torvalds/linux</code> master on 2026-12-28 via <code>usb-7.5-rc1</code> (<a href="https://github.com/torvalds/linux/commit/8561eff870a7fdd00d8b29d410dcc2ec6ec08221" target="_blank" rel="noopener noreferrer"><code>8561eff870a7</code> ↗</a>). As of 2026-12-29 it is not yet in tag <code>v7.4</code>, audited <code>linux-7.2.y</code> / <code>7.3.y</code> / <code>7.4.y</code> branches, or <code>stable-queue.git</code>; <code>v7.5-rc1</code> is not yet tagged, and <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla #222348 ↗</a> remains <code>NEW</code>.</p></article>
+        <article class="charter-card proj-accent-usbc-net"><div class="charter-num">ATTRIBUTION</div><h3>Reported &amp; Reproduced; Maintainer Fix</h3><p>Matthew Boyle reproduced the stall at exactly 260,096 bytes (254 × 1024 B TRBs), traced it to the transfer ring, reported Bugzilla #222348, and proposed an initial patch (2026-12-02). Michał Pecio directed the report to the mailing list. Linux xHCI maintainer Mathias Nyman authored the merged fix using <code>xhci_dma_to_trb()</code>, and Greg Kroah-Hartman committed it. Target code retains the Intel/Lu Baolu notice on the upstream <code>xhci-dbgcap</code> baseline.</p></article>
+        <article class="charter-card proj-accent-usbc-net"><div class="charter-num">CI &amp; VERSIONING</div><h3>408 Passed, 11 Skipped · DOI Pending</h3><p>Main branch <a href="https://github.com/Boylenet-Labs/usbc-net/actions/runs/51880627989" target="_blank" rel="noopener noreferrer">CI run 51880627989 ↗</a> (<code>894d86f99e7c</code>, 6 merged PRs) reported <strong>408 passed, 11 skipped in 52.51s</strong>; metadata <a href="https://github.com/Boylenet-Labs/usbc-net/actions/runs/51880627945" target="_blank" rel="noopener noreferrer">verify run 51880627945 ↗</a> passed (<code>opsec=98 yaml=6 errors=0</code>). Release <a href="https://github.com/Boylenet-Labs/usbc-net/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code> ↗</a> (tag commit <code>f4147801f00b</code>, 2026-12-20); <code>CITATION.cff</code> and <code>.zenodo.json</code> declare <code>1.0.0</code> while <code>pyproject.toml</code> remains <code>0.1.0</code>. Zenodo DOI pending (<code>doi: null</code>).</p></article>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>Implementation &amp; Reproducibility</h2>
+      <div class="charter-grid">
+      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Replaces slow ttyDBC0/usbfs serial bridges with coherent DMA URBs, NAPI GRO, v5 CRC32C superframes + TSO, native XDP DEVMAP_HASH L3 cut-through forwarding, and target kernel patches resolving the 254-TRB wedge (Bugzilla #222348; interim livepatch for unpatched kernels).</p></article>
       <article class="charter-card proj-accent-usbc-net"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>Intel 800-Series (Arrow Lake) PCH xHCI (DCCTRL.bMaxBurst=0 RO)</li><li>Dell DA310 USB-C hub (516 ns wHubDelay)</li></ul></article>
-      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent</h3><p>Requires two Linux nodes connected over xHCI Debug Capability USB-C cable; README table metrics await standalone JSON schema export.</p><p>Native xhci_dbc numbers (2.223 Gbps H→T, 3.424 Gbps T→H, 4.379 Gbps bidirectional, 65 µs min RTT, 1.65% CPU) come from the pinned repository README/docs table and are NOT yet exported as a standalone JSON receipt inside validated_catalog.json. Shown strictly separate from shared MPTCP benchmarks.</p></article>
+      <article class="charter-card proj-accent-usbc-net"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent · DOI Pending</h3><p>Requires two Linux nodes connected over xHCI Debug Capability USB-C cable; README table metrics await standalone JSON schema export. One hop, host-to-target, on one controller and dock; ceiling differs on other hardware.</p><p>License split: repository and kernel drivers are <code>GPL-2.0-only</code>; <code>benchmarks/micro/crc32c_ring_bench.c</code> is <code>MIT</code>. Native xhci_dbc numbers are shown strictly separate from shared MPTCP benchmarks.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -127,7 +139,7 @@
   title = {Boylenet-Labs/usbc-net: In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.},
   year = {2026},
   howpublished = {\url{https://github.com/Boylenet-Labs/usbc-net}},
-  note = {Pinned ref e1928276d21489fc5174c347f0bdd0270cc023f8; license GPL-2.0-only; DOI pending Zenodo mint}
+  note = {Pinned receipt ref e1928276d21489fc5174c347f0bdd0270cc023f8; release v1.0.0 (tag commit f4147801f00b; pyproject.toml 0.1.0); CI run 51880627989 (408 passed, 11 skipped); license GPL-2.0-only (crc32c_ring_bench.c MIT); DOI pending (unminted)}
 }</code></pre>
       </div>
     </div></section>
@@ -145,12 +157,13 @@
         <div>
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
+            <li><a href="../portfolio.html">Portfolio</a></li>
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="../sim/index.html">Roofline Simulator</a></li>
             <li><a href="../tools/index.html">Research Tools Hub</a></li>
             <li><a href="../search.html">Global Search</a></li>
-            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../publications.html">Publications</a></li>
             <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
             <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>

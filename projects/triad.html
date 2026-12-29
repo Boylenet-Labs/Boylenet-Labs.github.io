@@ -33,7 +33,7 @@
         <span>Boylenet Labs</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="../index.html#research">Research</a>
+        <a href="../portfolio.html">Portfolio</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
         <a href="../highlights.html">Highlights</a>
         <a href="../architecture.html">Architecture</a>
@@ -41,7 +41,7 @@
         <a href="../explorer/index.html">Benchmarks</a>
         <a href="../tools/index.html">Tools</a>
         <a href="../methodology.html">Methodology</a>
-        <a href="../publications.html">Library</a>
+        <a href="../publications.html">Publications</a>
         <a href="../upstream.html">Upstream</a>
         <a href="../about.html">About</a>
         <a href="../search.html">Search</a>
@@ -55,14 +55,16 @@
   </header>
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
-      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Apache-2.0 · Partial / Hardware-Dependent · Accent: Purple</span></div>
+      <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>v1.0.0 · Apache-2.0 · Measured (hardware-dependent) · DOI pending</span></div>
       <h1>Boylenet-Labs/triad</h1>
       <p class="hero-copy">Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="../explorer/index.html?group=triad-3node-scaling">Filter in Explorer →</a>
+        <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/triad/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0 ↗</a>
         <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
       </div>
+      <p class="hero-copy"><a href="../explorer/index.html?group=triad-solo-embed">CPU vs NPU embedding results →</a> · <a href="../portfolio.html">View Matthew’s portfolio →</a></p>
     </div></section>
     <section class="section"><div class="container">
       <div class="proj-diagram-card proj-accent-triad">
@@ -104,7 +106,7 @@
             <div class="metric-top"><span class="tag tag-teal">Measured</span><span class="tag">Evidence-Verifiable</span></div>
             <div class="metric-value">158.38 sentences/s</div>
             <div class="metric-title">Triad Solo NPU 3720 MiniLM-L6-v2 (12.95x incr eff)</div>
-            <p class="metric-brief">12.95x incremental sent/s/pkg-W efficiency over CPU (31.74 vs 2.45).</p>
+            <p class="metric-brief">NPU batch=1 vs CPU batch=6 (12 s average): ~3% higher rate (158.38 vs 153.28 sent/s) at 77% lower package power (17.20 W vs 74.75 W); 12.95× incremental sent/s/pkg-W efficiency over CPU (31.74 vs 2.45). RAPL package only, not wall meter.</p>
             <div class="metric-foot"><span class="mono">6de66529bc…</span><span class="metric-caret">Inspect evidence →</span></div>
           </button>
           <button class="metric-card proj-accent-triad" type="button" data-metric-id="triad-pair-npu-plus-arc">
@@ -123,10 +125,20 @@
           </button>
       </div>
     </div></section>
-    <section class="section"><div class="container"><div class="charter-grid">
+    <section class="section"><div class="container">
+      <h2>Verification &amp; Release Status (As of 2026-12-29)</h2>
+      <div class="charter-grid">
+        <article class="charter-card proj-accent-triad"><div class="charter-num">CI TEST SUITE</div><h3>40 Passed</h3><p>Main branch <a href="https://github.com/Boylenet-Labs/triad/actions/runs/51798789113" target="_blank" rel="noopener noreferrer">CI run 51798789113 ↗</a> (<code>b3851bc992f8</code>) reported <strong>40 passed in 1.67s</strong>. Metadata <a href="https://github.com/Boylenet-Labs/triad/actions/runs/51798789114" target="_blank" rel="noopener noreferrer">verify run 51798789114 ↗</a> passed (<code>json=5 sha256=5 opsec=45 yaml=6 errors=0</code>).</p></article>
+        <article class="charter-card proj-accent-triad"><div class="charter-num">VERSIONING &amp; DOI</div><h3>Release v1.0.0 · DOI Pending</h3><p>Latest release <a href="https://github.com/Boylenet-Labs/triad/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><code>v1.0.0</code> ↗</a> (tag commit <code>a767491f8ed4</code>, 2026-12-20; 8 merged internal PRs). Version metadata drift: <code>CITATION.cff</code> (no <code>date-released</code>) and <code>.zenodo.json</code> declare <code>1.0.0</code> while <code>pyproject.toml</code> remains <code>0.1.0</code>. Zenodo DOI is pending (<code>doi: null</code>, unminted).</p></article>
+        <article class="charter-card proj-accent-triad"><div class="charter-num">MEASUREMENT CONDITIONS</div><h3>Package Power &amp; Batch Sizes</h3><p>All power numbers are on-package Intel RAPL <code>pkg</code>/<code>psys</code> MSR readings (12-second averages), not external AC wall-meter watts. Solo CPU runs used batch size 6 while solo NPU 3720 runs used batch size 1 (workaround for <code>openvino#40411</code>).</p></article>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>Implementation &amp; Reproducibility</h2>
+      <div class="charter-grid">
       <article class="charter-card proj-accent-triad"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Coordinates OpenVINO FP32 MiniLM-L6-v2 embeddings on CPU (batch=6) and NPU 3720 (static batch=1 workaround for openvino#40411) concurrently with ephemeral Ollama Qwen2.5-Coder 0.5B Q8_0 decode (25/25 tensors / 24/24 transformer layers offloaded to Vulkan0).</p></article>
       <article class="charter-card proj-accent-triad"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>3× Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP)</li><li>Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354)</li><li>Intel NPU 3720 (compiler 524293)</li></ul></article>
-      <article class="charter-card proj-accent-triad"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent</h3><p>3-node NTP orchestrator is unbundled and requires 3× Arrow Lake-S nodes; MatMulInteger 58-line reproducer is Reproduction-Ready.</p><p>3× 32.0 s NTP-aligned windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65 °C); Intel RAPL pkg/psys are NOT external AC wall meters; mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); Arc/CPU f16 MatMulInteger overflow filed as openvino#41354.</p></article>
+      <article class="charter-card proj-accent-triad"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Partial / Hardware-Dependent · DOI Pending</h3><p>3-node NTP orchestrator is unbundled and requires 3× Arrow Lake-S nodes; MatMulInteger 58-line reproducer is Reproduction-Ready.</p><p>3× 32.0 s NTP-aligned windows; PL1 active on 12/12 node-runs (PROCHOT=False, max 63–65 °C); Intel RAPL pkg/psys are NOT external AC wall meters; mixed Ollama 0.40.18 (A/B) vs 0.40.12 (C); Arc/CPU f16 MatMulInteger overflow filed as <code>openvino#41354</code>.</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -136,7 +148,7 @@
   title = {Boylenet-Labs/triad: Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.},
   year = {2026},
   howpublished = {\url{https://github.com/Boylenet-Labs/triad}},
-  note = {Pinned ref 31c281e490c632c8ba0216be8ab9b6e07a77e59f; license Apache-2.0; DOI pending Zenodo mint}
+  note = {Pinned receipt ref 31c281e490c632c8ba0216be8ab9b6e07a77e59f; release v1.0.0 (tag commit a767491f8ed4; pyproject.toml 0.1.0); CI run 51798789113 (40 passed); license Apache-2.0; DOI pending (unminted)}
 }</code></pre>
       </div>
     </div></section>
@@ -154,12 +166,13 @@
         <div>
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
+            <li><a href="../portfolio.html">Portfolio</a></li>
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="../sim/index.html">Roofline Simulator</a></li>
             <li><a href="../tools/index.html">Research Tools Hub</a></li>
             <li><a href="../search.html">Global Search</a></li>
-            <li><a href="../publications.html">Publication Library</a></li>
+            <li><a href="../publications.html">Publications</a></li>
             <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
             <li><a href="../reproduce.html">Submit Reproduction</a></li>
             <li><a href="../highlights.html">Research Highlights</a></li>

@@ -7928,7 +7928,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Mixed",
-      "hardware": "4x Tesla T4 (x16 15A, peer host x16 20A/gpu-host-a, peer host Gen3 x8 15A, peer host thermal toggle 20A/gpu-host-b), RTX 2080 Ti (15A, 10GbE), Skylake-SP (1-vNUMA, .242 2-NUMA), Broadwell-EP (peer hosts), Arrow Lake Triad (arrow-lake-235t CPU+Arc+NPU, USB-C xhci_dbc)",
+      "hardware": "4x Tesla T4 (x16 15A, peer host x16 20A/gpu-host-a, peer host Gen3 x8 15A, peer host thermal toggle 20A/gpu-host-b), RTX 2080 Ti (15A, 10GbE), Skylake-SP (1-vNUMA, peer 2-NUMA), Broadwell-EP (peer hosts), Arrow Lake Triad (arrow-lake-235t CPU+Arc+NPU, USB-C xhci_dbc)",
       "hypothesis": "F06 offline operation-level ExecutionDAG optimizer calibrated against live Gen 0, Div3A, and Div4A anchors identifies Pareto-optimal partitions across all 7 strategies and 7 target models while honoring peer host PCIe Gen3 x8, peer host thermal exclusion toggle, and 15A/20A circuit limits.",
       "metrics": [
         {
@@ -7991,7 +7991,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Mixed",
-      "hardware": "4x Tesla T4 (x16 15A, peer host x16 20A/gpu-host-a, peer host Gen3 x8 15A, peer host thermal toggle 20A/gpu-host-b), RTX 2080 Ti (15A, 10GbE), Skylake-SP (1-vNUMA, .242 2-NUMA), Broadwell-EP (peer hosts), 8x Arrow Lake Triad (triad_node_0..7 arrow-lake-235t CPU+Arc+NPU, USB-C xhci_dbc)",
+      "hardware": "4x Tesla T4 (x16 15A, peer host x16 20A/gpu-host-a, peer host Gen3 x8 15A, peer host thermal toggle 20A/gpu-host-b), RTX 2080 Ti (15A, 10GbE), Skylake-SP (1-vNUMA, peer 2-NUMA), Broadwell-EP (peer hosts), 8x Arrow Lake Triad (triad_node_0..7 arrow-lake-235t CPU+Arc+NPU, USB-C xhci_dbc)",
       "hypothesis": "independent-audit R1 remediation for Div10 F06 ExecutionDAG optimizer closes P1-2 (pipeline period max(m*max_stage, sum+hops) when stages>requests), P1-3 (distinct triad_node_0..7 IDs, usbc_xhci_dbc link, 8x power/20A aggregation), P1-4 (in-sample calibration fit MAPE 15.19% incl. 235B Broadwell reported beside 7.38% excl., Broadwell 235B tagged UNVALIDATED_BROADWELL_DEQUANT_EXTRAPOLATION), and P2s (removed dead decode_wave_ms, documented P2P_DECODE_OVERLAP_FACTOR=1.0).",
       "metrics": [
         {
@@ -11622,8 +11622,8 @@
       "title": "D16 EXP_D16_F60_GRAND_CHALLENGE_LIVE_20261221",
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "CONFIRMATION",
-      "status": "THERMAL_GUARD_ABORT_T4_228_88C",
-      "outcome_summary": "abort_reason=GUARD_BREACH [sys_B_batch_0]: T4_228_TEMP_BREACH:88.00C>=85.0C; c_oracle_relative_pct=0.0",
+      "status": "THERMAL_GUARD_ABORT_T4_NODE_A_88C",
+      "outcome_summary": "abort_reason=GUARD_BREACH [sys_B_batch_0]: T4_NODE_A_TEMP_BREACH:88.00C>=85.0C; c_oracle_relative_pct=0.0",
       "sha256_verification": "VERIFIED_LOCAL_MATCH",
       "superseded_by": "EXP_D16_F60_GRAND_CHALLENGE_LIVE_ADDENDUM_20261221",
       "receipt_sha256": "4dfb746bd88f69753cd44f4f0989e89f383006c7758318939790d5536e5acb94",
@@ -11637,7 +11637,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
-      "hardware": "4tier_isolated_bs2080ti_18460_t4_228_18461_arrow-lake-peer-1_18462_xeon223_18463_excl_dot72",
+      "hardware": "4tier_isolated_rtx2080ti_tier0_t4_node_a_tier1_arrow-lake-peer-1_tier2_xeon_host_a_tier3_excl_t4_node_b",
       "hypothesis": "Execute live MILESTONE H5 (T6b) F60 Orchestra Grand Challenge head-to-head A/B/C/Oracle D across 4 isolated tiers using unmodified Mythos 5.2 R3 AUDIT #34 runner (max 1 clean attempt).",
       "metrics": [
         {
@@ -11684,7 +11684,7 @@
       "title": "D16 EXP_D16_F60_GRAND_CHALLENGE_LIVE_ADDENDUM_20261221",
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "CONFIRMATION",
-      "status": "THERMAL_GUARD_ABORT_T4_228_88C",
+      "status": "THERMAL_GUARD_ABORT_T4_NODE_A_88C",
       "outcome_summary": "ABORTED_THERMAL_MIDBATCH_OVERSHOOT_DISCLOSED",
       "sha256_verification": "VERIFIED_LOCAL_MATCH",
       "superseded_by": null,
@@ -11698,8 +11698,8 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
-      "hardware": "4tier_isolated_bs2080ti_18460_t4_228_18461_arrow-lake-peer-1_18462_xeon223_18463_excl_dot72",
-      "hypothesis": "Immutable audit addendum remediating independent-audit R1 P1/P2 findings for Live H5 (F60): discloses ~82s mid-batch T4_228 thermal guard lag (86C at 14:00:25Z, 88C at 14:01:10Z before sys_B_batch_0 abort at 14:01:47Z), flags System A rows 12-14 as heat-affected (NOT uncontaminated), and locks per-request/1Hz NVML guard + inter-system P8<=68C cooldown as mandatory pre-retry fixes.",
+      "hardware": "4tier_isolated_rtx2080ti_tier0_t4_node_a_tier1_arrow-lake-peer-1_tier2_xeon_host_a_tier3_excl_t4_node_b",
+      "hypothesis": "Immutable audit addendum remediating independent-audit R1 P1/P2 findings for Live H5 (F60): discloses ~82s mid-batch t4-node-a thermal guard lag (86C at 14:00:25Z, 88C at 14:01:10Z before sys_B_batch_0 abort at 14:01:47Z), flags System A rows 12-14 as heat-affected (NOT uncontaminated), and locks per-request/1Hz NVML guard + inter-system P8<=68C cooldown as mandatory pre-retry fixes.",
       "metrics": [],
       "timestamp_utc": "2026-12-21T14:12:30Z",
       "caveats": []
@@ -11728,7 +11728,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Scheduling",
-      "hardware": "orchestrator-host; replays cleared heterogeneous fleet (rtx_2080ti/.137, t4_228, t4_125_x8, t4_220, arrow-lake-peer-1 NPU+Arc+CPU, xeon_223/peer host, xeon_141/peer host); t4-node-b HARD_EXCLUDED per Opus55 R2 thermal clearance.",
+      "hardware": "orchestrator-host; replays cleared heterogeneous fleet (rtx2080ti-workstation, t4-node-a, t4-node-x8, t4-node-c, arrow-lake-peer-1 NPU+Arc+CPU, xeon-host-a, xeon-host-b); t4-node-b HARD_EXCLUDED per Opus55 R2 thermal clearance.",
       "hypothesis": "F60 Boylenet Orchestra Grand Challenge (MEASURED_TRACE_REPLAY_SIMULATION): Integrated causal adaptive shadow planner (Candidate C) combining Atlas ceilings, Div6 thermal ODE fail-closed guard, F17 adaptive speculative gate, F41 AVX2/AVX-512 ISA selector, F37 precision Pareto, F25 transport selector, F04/F11 CostAware_Bypass MoE, Triad t=0 NPU+Arc routing, and F02 prefix-reuse KV avoidance outperforms static Baseline A and manually tuned Baseline B on a SHA-256-frozen 120-request 7-class unseen workload with zero Div3A/Div4A prompt overlap, <1 ms p99 scheduler overhead, and >=95% of retrospective offline Oracle D (<=5% normalized regret).",
       "metrics": [
         {
@@ -11793,7 +11793,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Scheduling",
-      "hardware": "orchestrator-host; replays cleared heterogeneous fleet (rtx_2080ti/.137, t4_228, t4_125_x8, t4_220, arrow-lake-peer-1 NPU+Arc+CPU, xeon_223/peer host, xeon_141/peer host); t4-node-b HARD_EXCLUDED per Opus55 R2 thermal clearance.",
+      "hardware": "orchestrator-host; replays cleared heterogeneous fleet (rtx2080ti-workstation, t4-node-a, t4-node-x8, t4-node-c, arrow-lake-peer-1 NPU+Arc+CPU, xeon-host-a, xeon-host-b); t4-node-b HARD_EXCLUDED per Opus55 R2 thermal clearance.",
       "hypothesis": "F60 Boylenet Orchestra Grand Challenge (MEASURED_TRACE_REPLAY_SIMULATION): Integrated causal adaptive shadow planner (Candidate C) combining Atlas ceilings, Div6 thermal ODE fail-closed guard, F17 adaptive speculative gate, F41 AVX2/AVX-512 ISA selector, F37 precision Pareto, F25 transport selector, F04/F11 CostAware_Bypass MoE, Triad t=0 NPU+Arc routing, and F02 prefix-reuse KV avoidance outperforms static Baseline A and manually tuned Baseline B on a SHA-256-frozen 120-request 7-class unseen workload with zero Div3A/Div4A prompt overlap, <1 ms p99 scheduler overhead, and >=95% of retrospective offline Oracle D (<=5% normalized regret).",
       "metrics": [
         {
@@ -11856,7 +11856,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Scheduling",
-      "hardware": "orchestrator-host; replays cleared heterogeneous fleet (rtx_2080ti/.137, t4_228, t4_125_x8, t4_220, arrow-lake-peer-1 NPU+Arc+CPU, xeon_223/peer host, xeon_141/peer host); t4-node-b HARD_EXCLUDED per Opus55 R2 thermal clearance.",
+      "hardware": "orchestrator-host; replays cleared heterogeneous fleet (rtx2080ti-workstation, t4-node-a, t4-node-x8, t4-node-c, arrow-lake-peer-1 NPU+Arc+CPU, xeon-host-a, xeon-host-b); t4-node-b HARD_EXCLUDED per Opus55 R2 thermal clearance.",
       "hypothesis": "F60 Boylenet Orchestra Grand Challenge (MEASURED_TRACE_REPLAY_SIMULATION): Integrated causal adaptive shadow planner (Candidate C) combining Atlas ceilings, Div6 thermal ODE fail-closed guard, F17 adaptive speculative gate, F41 AVX2/AVX-512 ISA selector, F37 precision Pareto, F25 transport selector, F04/F11 CostAware_Bypass MoE, Triad t=0 NPU+Arc routing, and F02 prefix-reuse KV avoidance outperforms static Baseline A and manually tuned Baseline B on a SHA-256-frozen 120-request 7-class unseen workload with zero Div3A/Div4A prompt overlap, <1 ms p99 scheduler overhead, and >=95% of retrospective offline Oracle D (<=5% normalized regret).",
       "metrics": [
         {
@@ -12436,7 +12436,7 @@
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "CONFIRMATION",
       "status": "RECORDED",
-      "outcome_summary": "dot228_broadwell_hybrid_gain=UNKNOWN_PENDING_LIVE_MOONSHOT_B; dot72_status=HARD_EXCLUDED_IN_RESERVATION_LEDGER; gpu-host-a_1vnuma_bw_status=INFERRED_WITHOUT_2VNUMA_AB; heretic_235b_cpu_atlas_status=UNMAPPED_NO_ATLAS_ROW",
+      "outcome_summary": "t4_node_a_broadwell_hybrid_gain=UNKNOWN_PENDING_LIVE_MOONSHOT_B; t4_node_b_status=HARD_EXCLUDED_IN_RESERVATION_LEDGER; gpu-host-a_1vnuma_bw_status=INFERRED_WITHOUT_2VNUMA_AB; heretic_235b_cpu_atlas_status=UNMAPPED_NO_ATLAS_ROW",
       "sha256_verification": "SHA256_DRIFT",
       "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2",
       "receipt_sha256": "3755ad963c46a0bf7ddaaac00ccc070051773aab1baaf73a252c1fa512fad195",
@@ -12483,7 +12483,7 @@
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "CONFIRMATION",
       "status": "RECORDED",
-      "outcome_summary": "allow_non_dot228_status=HARD_BLOCKED_FAIL_CLOSED; audit_source=rev_moonshots_abc_harnesses_astra63.md; circuit_15a_checks_per_n5_run=22; dry_run_receipt_untouched=True",
+      "outcome_summary": "allow_non_t4_node_a_status=HARD_BLOCKED_FAIL_CLOSED; audit_source=rev_moonshots_abc_harnesses_astra63.md; circuit_15a_checks_per_n5_run=22; dry_run_receipt_untouched=True",
       "sha256_verification": "SHA256_DRIFT",
       "superseded_by": "EXP_D3_MOONSHOT_B_HYBRID_MOE_T4_PREP_SYNC_R2",
       "receipt_sha256": "b5b29b713bc60661d304d728ddab7e26c50387d33b4576820a958cabb9642fc7",
@@ -12497,7 +12497,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Memory-BW",
       "hardware": "CPU_OFFLINE_ONLY (zero SSH, zero GPU load, zero git pushes); target remains t4-node (compute-host-2, lab-circuit-a, 0W added to gpu-host-a).",
-      "hypothesis": "R3 remediation closes all 5 Moonshot B P0/P1 safety and integrity findings from GPT-6.3-Astra pre-live Rule 17 audit (rev_moonshots_abc_harnesses_astra63.md): (1) P0 fail-closed telemetry abort on N/A, None, non-numeric, non-finite, or unreadable nvidia-smi readings, explicit local SSH + remote pkill -TERM/-KILL (PID file + MOONSHOT_B_TAG + llama-* regex) with pgrep/compute_apps confirmation on >=85C or telemetry-loss abort, and wall-clock deadline 1 Hz polling; (2) P0 strict peer host host confinement unconditionally blocking peer host, peer host, peer host, user@peer host, gpu-host-a, user@peer host, spoofed hostnames, and permanently disabling --allow-non-dot228; (3) P0 lab-circuit-a <1380W circuit guard executed before EVERY SINGLE trial (1 pre-flight + N*4 per-trial + 1 post-flight); (4) P1 hard non-overridable MAX_VRAM_BUDGET_GIB=13.5 cap rejecting >13.5 GiB (e.g. 14.5 GiB) with ValueError on CLI and VRAMBudgetExceededError in API; (5) P1 parity gate enforcing exact generated token counts, rejecting asymmetric/empty required token IDs and inconsistent token_id lengths, extracting token IDs from structured llama.cpp JSON/stderr diagnostics, and removing silent fallback to requested n_gen. P2 framing was already closed by ddab1473.",
+      "hypothesis": "R3 remediation closes all 5 Moonshot B P0/P1 safety and integrity findings from GPT-6.3-Astra pre-live Rule 17 audit (rev_moonshots_abc_harnesses_astra63.md): (1) P0 fail-closed telemetry abort on N/A, None, non-numeric, non-finite, or unreadable nvidia-smi readings, explicit local SSH + remote pkill -TERM/-KILL (PID file + MOONSHOT_B_TAG + llama-* regex) with pgrep/compute_apps confirmation on >=85C or telemetry-loss abort, and wall-clock deadline 1 Hz polling; (2) P0 strict peer host host confinement unconditionally blocking peer host, peer host, peer host, user@peer host, gpu-host-a, user@peer host, spoofed hostnames, and permanently disabling --allow-non-t4-node-a; (3) P0 lab-circuit-a <1380W circuit guard executed before EVERY SINGLE trial (1 pre-flight + N*4 per-trial + 1 post-flight); (4) P1 hard non-overridable MAX_VRAM_BUDGET_GIB=13.5 cap rejecting >13.5 GiB (e.g. 14.5 GiB) with ValueError on CLI and VRAMBudgetExceededError in API; (5) P1 parity gate enforcing exact generated token counts, rejecting asymmetric/empty required token IDs and inconsistent token_id lengths, extracting token IDs from structured llama.cpp JSON/stderr diagnostics, and removing silent fallback to requested n_gen. P2 framing was already closed by ddab1473.",
       "metrics": [
         {
           "k": "circuit_15a_checks_per_n5_run",
@@ -12681,7 +12681,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
-      "hardware": "3x Arrow Lake arrow-lake-235t (Core Ultra 5 235T, 14c + Arc Xe-LPG + NPU 3720, PL1=45W): arrow-lake-peer-1, arrow-lake-peer-2, arrow-lake-peer (.123), pure lab-circuit-b, NTP offsets -4us/-2us/+3.5us",
+      "hardware": "3x Arrow Lake arrow-lake-235t (Core Ultra 5 235T, 14c + Arc Xe-LPG + NPU 3720, PL1=45W): arrow-lake-peer-1, arrow-lake-peer-2, arrow-lake-peer-3, pure lab-circuit-b, NTP offsets -4us/-2us/+3.5us",
       "hypothesis": "H_D5_1 (FAM_D5_TRIAD_SCALING_AND_USBC): 3-node Arrow Lake Triad sustains >=2.70x aggregate embedding+LLM scaling over 30-min soak with version-pinned Ollama 0.40.18 and >=5 randomized repeats.",
       "metrics": [
         {
@@ -12744,7 +12744,7 @@
       "power_boundary": null,
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
-      "hardware": "3x Arrow Lake arrow-lake-235t (Core Ultra 5 235T, 14c + Arc Xe-LPG + NPU 3720, PL1=45W steady-state): arrow-lake-peer-1, arrow-lake-peer-2, arrow-lake-peer (.123), pure lab-circuit-b, NTP offsets -4us/-2us/+3.5us",
+      "hardware": "3x Arrow Lake arrow-lake-235t (Core Ultra 5 235T, 14c + Arc Xe-LPG + NPU 3720, PL1=45W steady-state): arrow-lake-peer-1, arrow-lake-peer-2, arrow-lake-peer-3, pure lab-circuit-b, NTP offsets -4us/-2us/+3.5us",
       "hypothesis": "H_D5_1 (FAM_D5_TRIAD_SCALING_AND_USBC, Erratum R1 superseding EXP_D5A_TRIAD_SOAK30): 3-node Arrow Lake Triad sustains >=2.70x aggregate embedding+LLM scaling over 30-min soak with version-pinned Ollama 0.40.18 and >=5 randomized repeats.",
       "metrics": [
         {
@@ -14234,7 +14234,7 @@
       "source_table": "research_registry",
       "division": "D8",
       "generation": "Gen3",
-      "title": "D8 EXP_D8_FOUNDRY_GEN3_LIVE_T4_DOT228",
+      "title": "D8 EXP_D8_FOUNDRY_GEN3_LIVE_T4_NODE_A",
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "EXPLORATION",
       "status": "REPLICATED_RMSNORM_ROPE_WIN_MOE_NEEDS_GEN4_HMMA_DIV_RN_DEFAULT_CONFIRMED",
@@ -15201,11 +15201,11 @@
       "source_table": "research_registry",
       "division": "D2",
       "generation": "Gen3",
-      "title": "D2 div2-h2a-fabric-v22-gen3-t3-op4-silenthub-aborted-att1-20261221",
+      "title": "D2 div2-h2a-fabric-v22-gen3-t3-op4-isolated-idle-hub-aborted-att1-20261221",
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "EXPLORATION",
-      "status": "ups-unit-a_OVERLOAD_UNDER_SILENT_HUB: active_trial_or_unverified_idle_ups-unit.0%>=90.0%",
-      "outcome_summary": "ABORTED_EXPLORATION_ONLY (silenthub att1, NOT pooled): pipelined_disagg_k8v4 n=4/10 tok/s=[41.3605, 41.2914, 40.4839, 40.2273] itl_p99_ms=[47.2584, 46.343, 46.3852, 49.4749] combined_j/tok=[1.7833, 1.8129, 1.7989, 1.8227].",
+      "status": "ups-unit-a_OVERLOAD_UNDER_ISOLATED_IDLE_HUB: active_trial_or_unverified_idle_ups-unit.0%>=90.0%",
+      "outcome_summary": "ABORTED_EXPLORATION_ONLY (isolated-idle-hub att1, NOT pooled): pipelined_disagg_k8v4 n=4/10 tok/s=[41.3605, 41.2914, 40.4839, 40.2273] itl_p99_ms=[47.2584, 46.343, 46.3852, 49.4749] combined_j/tok=[1.7833, 1.8129, 1.7989, 1.8227].",
       "sha256_verification": "VERIFIED_LOCAL_MATCH",
       "superseded_by": null,
       "receipt_sha256": "39548240a49071aff88365d2ef4f633838b4d0c24f84e260094d80aef79be1f5",
@@ -15218,7 +15218,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "t4-node (Tesla T4 15GB) <-> t4-node (Tesla T4 15GB); 10GbE TCP; peer hosts HARD-EXCLUDED.",
-      "hypothesis": "Silent-Hub aborted partial archive (attempt 1 of 2) of H2A T3 OP4 N=10 C=2 on peer host <-> peer host. Strictly EXPLORATION; NEVER pooled into Confirmation.",
+      "hypothesis": "Isolated-idle-hub aborted partial archive (attempt 1 of 2) of H2A T3 OP4 N=10 C=2 on peer host <-> peer host. Strictly EXPLORATION; NEVER pooled into Confirmation.",
       "metrics": [],
       "timestamp_utc": "2026-12-21T11:21:38Z",
       "caveats": []
@@ -15228,11 +15228,11 @@
       "source_table": "research_registry",
       "division": "D2",
       "generation": "Gen3",
-      "title": "D2 div2-h2a-fabric-v22-gen3-t3-op4-silenthub-aborted-att2-20261221",
+      "title": "D2 div2-h2a-fabric-v22-gen3-t3-op4-isolated-idle-hub-aborted-att2-20261221",
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "EXPLORATION",
-      "status": "ups-unit-a_OVERLOAD_UNDER_SILENT_HUB: ups-unit-a_98.0%>=97.0%",
-      "outcome_summary": "ABORTED_EXPLORATION_ONLY (silenthub att2, NOT pooled): pipelined_disagg_k8v4 n=2/10 tok/s=[40.8135, 40.3076] itl_p99_ms=[48.1072, 46.7019] combined_j/tok=[1.7915, 1.8091].",
+      "status": "ups-unit-a_OVERLOAD_UNDER_ISOLATED_IDLE_HUB: ups-unit-a_98.0%>=97.0%",
+      "outcome_summary": "ABORTED_EXPLORATION_ONLY (isolated-idle-hub att2, NOT pooled): pipelined_disagg_k8v4 n=2/10 tok/s=[40.8135, 40.3076] itl_p99_ms=[48.1072, 46.7019] combined_j/tok=[1.7915, 1.8091].",
       "sha256_verification": "VERIFIED_LOCAL_MATCH",
       "superseded_by": null,
       "receipt_sha256": "b7df5b0636c56dabb3620a1918d2f872b7bde402c91e04ab7537047739a83362",
@@ -15245,7 +15245,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "t4-node (Tesla T4 15GB) <-> t4-node (Tesla T4 15GB); 10GbE TCP; peer hosts HARD-EXCLUDED.",
-      "hypothesis": "Silent-Hub aborted partial archive (attempt 2 of 2) of H2A T3 OP4 N=10 C=2 on peer host <-> peer host. Strictly EXPLORATION; NEVER pooled into Confirmation.",
+      "hypothesis": "Isolated-idle-hub aborted partial archive (attempt 2 of 2) of H2A T3 OP4 N=10 C=2 on peer host <-> peer host. Strictly EXPLORATION; NEVER pooled into Confirmation.",
       "metrics": [],
       "timestamp_utc": "2026-12-21T11:21:38Z",
       "caveats": []
@@ -15417,7 +15417,7 @@
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "EXPLORATION",
       "status": "THERMAL_ABORT_PASSIVE_T4: decode0:temp_85.0C>=abort_85.0C (while decode1=peer host stayed at 64.0C)",
-      "outcome_summary": "ABORTED_SAFETY_EXIT_2 (NOT scored): ZERO UPS abort across 127 samples (Silent-Hub worked!), ZERO orphan WSL2 PIDs (R6 Fix 2 verified live!), cdp_9222_unchanged=true (PID 3976), service_restored=true (HTTP 200 in 0.093s). Aborted solely on decode0 reaching 85.0C.",
+      "outcome_summary": "ABORTED_SAFETY_EXIT_2 (NOT scored): ZERO UPS abort across 127 samples (isolated-idle-hub worked!), ZERO orphan WSL2 PIDs (R6 Fix 2 verified live!), cdp_9222_unchanged=true (PID 3976), service_restored=true (HTTP 200 in 0.093s). Aborted solely on decode0 reaching 85.0C.",
       "sha256_verification": "VERIFIED_LOCAL_MATCH",
       "superseded_by": null,
       "receipt_sha256": "ac0817d3c9959ab9c0c3f7a9a84515e68ea445e4cbcfbb85f34cfcc4a6673c88",
@@ -15429,7 +15429,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "rtx2080ti-workstation RTX 2080 Ti (WSL2 Ubuntu-24.04) -> outbound 10GbE TCP -> decode0=t4-node (:44200, Tesla T4 15GB) + decode1=t4-node (:44201, Tesla T4 15GB); peer hosts HARD-EXCLUDED.",
-      "hypothesis": "Aborted diagnostic archive of H3A / T4 1P:2D R6 Silent-Hub run with --codec-device cuda (GPU encode + GPU decode). Strictly EXPLORATION; NOT scored against frozen blinded forecasts.",
+      "hypothesis": "Aborted diagnostic archive of H3A / T4 1P:2D R6 isolated-idle-hub run with --codec-device cuda (GPU encode + GPU decode). Strictly EXPLORATION; NOT scored against frozen blinded forecasts.",
       "metrics": [],
       "timestamp_utc": "2026-12-21T10:05:41Z",
       "caveats": []
@@ -15443,7 +15443,7 @@
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "EXPLORATION",
       "status": "THERMAL_ABORT_PASSIVE_T4: decode1:temp_85.0C>=abort_85.0C (compute-host-2 passive T4 reaches 85C in ~5.6m continuous)",
-      "outcome_summary": "ABORTED_SAFETY_EXIT_2 (NOT scored): ALL 3 R6 fixes + Silent-Hub passed live! 162 UPS samples max_apc=88.0% (20 null-circuit scrapes cleanly debounced, max_elapsed=28.007s < 95s!), BS_ZERO_ORPHANS, cdp_9222_unchanged=true (PID 3976), service_restored=true (HTTP 200 in 0.104s). Extended run time 4m26s -> 5m36s (+70s",
+      "outcome_summary": "ABORTED_SAFETY_EXIT_2 (NOT scored): ALL 3 R6 fixes + isolated-idle-hub passed live! 162 UPS samples max_apc=88.0% (20 null-circuit scrapes cleanly debounced, max_elapsed=28.007s < 95s!), BS_ZERO_ORPHANS, cdp_9222_unchanged=true (PID 3976), service_restored=true (HTTP 200 in 0.104s). Extended run time 4m26s -> 5m36s (+70s",
       "sha256_verification": "VERIFIED_LOCAL_MATCH",
       "superseded_by": null,
       "receipt_sha256": "332b3a946dd9f9e3f5bae42d20d9bc6d24d58ed54db4dbf881f376beafaf3044",
@@ -15455,7 +15455,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "rtx2080ti-workstation RTX 2080 Ti (WSL2 Ubuntu-24.04) -> outbound 10GbE TCP -> decode0=t4-node (:44201, Tesla T4 15GB) + decode1=t4-node (:44200, Tesla T4 15GB); peer hosts HARD-EXCLUDED.",
-      "hypothesis": "Aborted diagnostic archive of H3A / T4 1P:2D R6 role-swap Silent-Hub run (decode0=peer host, decode1=peer host, --codec-device cuda). Strictly EXPLORATION; NOT scored against frozen blinded forecasts.",
+      "hypothesis": "Aborted diagnostic archive of H3A / T4 1P:2D R6 role-swap isolated-idle-hub run (decode0=peer host, decode1=peer host, --codec-device cuda). Strictly EXPLORATION; NOT scored against frozen blinded forecasts.",
       "metrics": [],
       "timestamp_utc": "2026-12-21T10:16:16Z",
       "caveats": []
@@ -15481,7 +15481,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "rtx2080ti-workstation RTX 2080 Ti (WSL2 Ubuntu-24.04) -> outbound 10GbE TCP -> decode0=t4-node (:44201, Tesla T4 15GB) + decode1=t4-node (:44200, Tesla T4 15GB); peer hosts HARD-EXCLUDED.",
-      "hypothesis": "Aborted diagnostic archive of H3A / T4 1P:2D R7 Silent-Hub role-swap run with --inter-trial-cool-target-c 70.0 --inter-trial-cool-max-s 180.0. Strictly EXPLORATION; NOT scored against frozen blinded forecasts.",
+      "hypothesis": "Aborted diagnostic archive of H3A / T4 1P:2D R7 isolated-idle-hub role-swap run with --inter-trial-cool-target-c 70.0 --inter-trial-cool-max-s 180.0. Strictly EXPLORATION; NOT scored against frozen blinded forecasts.",
       "metrics": [],
       "timestamp_utc": "2026-12-21T10:28:17Z",
       "caveats": []
@@ -15899,7 +15899,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "t4-node (Tesla T4 15095 MiB, P8 pre/post, 15A) -> ram-fabric-gpu-host-a (Skylake-SP 16 vCPU capped -t 8, 154 GiB avail, 20A). peer hosts/rtx2080ti-workstation untouched.",
-      "hypothesis": "Live Milestone H3B (M2B Cross-Silicon Speculative Swarm): peer host Tesla T4 0.5B draft (RPC0 :50153) -> peer host Skylake-SP 14B target (-t 8, :44210) using independent-audit R3 AUDIT runner (090358d9) under 100% Silent-Hub. Tests RPC wire compatibility and K=0 vs K=4,8 speculative tok/s, acceptance alpha, and exact greedy token parity.",
+      "hypothesis": "Live Milestone H3B (M2B Cross-Silicon Speculative Swarm): peer host Tesla T4 0.5B draft (RPC0 :50153) -> peer host Skylake-SP 14B target (-t 8, :44210) using independent-audit R3 AUDIT runner (090358d9) under 100% isolated-idle-hub. Tests RPC wire compatibility and K=0 vs K=4,8 speculative tok/s, acceptance alpha, and exact greedy token parity.",
       "metrics": [
         {
           "k": "k0_completed_prompts",
@@ -15944,7 +15944,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "t4-node (Tesla T4 15GB, compute-host-2 BMC Telemetry) <-> t4-node (Tesla T4 15GB, gpu-host-a BMC Telemetry); compute-host-1 excluded; peer hosts/rtx2080ti-workstation untouched.",
-      "hypothesis": "Live Astra Point #3 Dedicated Thermal Management Study (OP4 S=2048 G=128 C=2, N_pairs=2 minimum enforced by MIN_PAIRS=2, exposure_s=45) on peer host <-> peer host under 100% Silent-Hub and 5s fail-closed UPS watchdog, using unmodified R3 AUDIT run_astra_thermal_study.py.",
+      "hypothesis": "Live Astra Point #3 Dedicated Thermal Management Study (OP4 S=2048 G=128 C=2, N_pairs=2 minimum enforced by MIN_PAIRS=2, exposure_s=45) on peer host <-> peer host under 100% isolated-idle-hub and 5s fail-closed UPS watchdog, using unmodified R3 AUDIT run_astra_thermal_study.py.",
       "metrics": [
         {
           "k": "completed_pairs",
@@ -16048,7 +16048,7 @@
       "is_ac_wall": null,
       "bottleneck_class": "Thermal",
       "hardware": "t4-node (Tesla T4 15GB, compute-host-2 BMC Telemetry) <-> t4-node (Tesla T4 15GB, gpu-host-a BMC Telemetry); compute-host-1 excluded; peer hosts/rtx2080ti-workstation untouched.",
-      "hypothesis": "Live Astra Point #3 Dedicated Thermal Management Study (R4 independent-audit AUDIT 0d94120b: --bmc-timeout-s 10.0 + _pre_arm_bmc_warmup + t_active0 anchor after start_arm) on peer host <-> peer host under 100% Silent-Hub and 5s fail-closed UPS watchdog (OP4 S=2048 G=128 C=2, N_pairs=2, exposure_s=45).",
+      "hypothesis": "Live Astra Point #3 Dedicated Thermal Management Study (R4 independent-audit AUDIT 0d94120b: --bmc-timeout-s 10.0 + _pre_arm_bmc_warmup + t_active0 anchor after start_arm) on peer host <-> peer host under 100% isolated-idle-hub and 5s fail-closed UPS watchdog (OP4 S=2048 G=128 C=2, N_pairs=2, exposure_s=45).",
       "metrics": [
         {
           "k": "completed_pairs",
@@ -16189,7 +16189,7 @@
       "title": "D7 div7-upstream-proof-pack-20261221",
       "evidence_mode": "LIVE_MEASURED",
       "study_phase": "CONFIRMATION",
-      "status": "PARTIAL_TOOLCHAIN_ABSENCE (clang-format-18, icpx/oneAPI, Level Zero headers, Metal SDK absent on fleet; test3big .82 unreachable; CUDA0 runtime gated on thermal clearance)",
+      "status": "PARTIAL_TOOLCHAIN_ABSENCE (clang-format-18, icpx/oneAPI, Level Zero headers, Metal SDK absent on fleet; auxiliary build host unreachable; CUDA0 runtime gated on thermal clearance)",
       "outcome_summary": "xbyak@dev: PASS getPhysicalCoreNum 29->14 (orthogonal cache-sharing gap remains on dev); govmomi#4235: PASS -race cli/vm/rdm (2.514s) + object (33.313s) + 72/72 vml.* LUNs + live QueryConfigTarget zero drift; oneDNN#6900: PASS 6/6 CPU benchdnn + git diff --check + Peer Node libze v1.28.2 missing *GetFlags (UNAVAILABLE c",
       "sha256_verification": "SHA256_DRIFT",
       "superseded_by": "div7-upstream-proof-pack-20261221-r2",
@@ -16931,9 +16931,9 @@
         "Observed 2.92x latency spread across System A rows mixes different prompts, proxy 14B model, AND heat — it is NOT purely thermal.",
         "Parent JSON retains immutable exit_code=3 (shell exit 1) and 0.0 ratios, which are semantically null / N/A because Systems B/C ran 0/16 requests.",
         "Post-run 14:02:20Z snapshot recorded 78C P8 (0 MiB); independent D04 receipt confirms 53C idle at 14:07:32Z (intermediate 75C/66C scrapes unarchived).",
-        "Pre-existing gpu-host-a FanPercentMinimum=100 (6/6 fans 100% PWM vs gpu-host-b 41.3-44.5% PWM) NOT caused by Orchestra; escalated to Operator (zero automated fan writes).",
+        "Pre-existing gpu-host-a minimum fan floor=100% (6/6 fans 100% PWM vs gpu-host-b 41.3-44.5% PWM) NOT caused by Orchestra; escalated to Operator (zero automated fan writes).",
         "Mandatory pre-retry fixes: (1) --batch-size 1 per-request check, (2) direct 1 Hz NVML watchdog aborting within <=2s, (3) inter-system P8 <= 68.0C cooldown.",
-        "Proxy disclosures: {\"tier0_rtx2080ti\": \"Served <local-models>/qwen2.5-coder-7b-instruct-q8_0.gguf (proxy for qwen3_1.7b..14b); launched natively via WMI Win32_Process.Create to bypass Windows sshd Job Object teardown, with deadman timer + verified cleanup.\", \"tier1_t4_228\": \"Served /opt/models/old-125-baseline/qwen2.5-coder-14b-125.gguf (proxy for qwen3_1.7b..30b_a3b).\", \"tier2_arrow-lake-peer-1\": \"Pinned Ollama 0.40.18 serving bge-small:latest aliased to nomic-embed-text:latest (768-dim, unit L2 norm 1.0).\", \"tier3_xeon223\": \"Served exact workload model Qwen3-Coder-30B-A3B-Q4_K_M.gguf (-dev none -ngl 0 -t 8).\"}"
+        "Proxy disclosures: {\"tier0_rtx2080ti\": \"Served <local-models>/qwen2.5-coder-7b-instruct-q8_0.gguf (proxy for qwen3_1.7b..14b); launched natively via WMI Win32_Process.Create to bypass Windows sshd Job Object teardown, with deadman timer + verified cleanup.\", \"tier1_t4_node_a\": \"Served <local-models>/qwen2.5-coder-14b-baseline.gguf (proxy for qwen3_1.7b..30b_a3b).\", \"tier2_arrow-lake-peer-1\": \"Pinned Ollama 0.40.18 serving bge-small:latest aliased to nomic-embed-text:latest (768-dim, unit L2 norm 1.0).\", \"tier3_xeon_host_a\": \"Served exact workload model Qwen3-Coder-30B-A3B-Q4_K_M.gguf (-dev none -ngl 0 -t 8).\"}"
       ]
     },
     {

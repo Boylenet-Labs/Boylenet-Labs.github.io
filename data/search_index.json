@@ -4,6 +4,16 @@
     {
       "type": "page",
       "type_label": "Page",
+      "title": "Matthew Boyle — Systems Engineering Portfolio",
+      "summary": "Selected engineering case studies covering Linux xHCI USB-C networking (Bugzilla #222348 / commit 07c25043b233 merged in torvalds/linux), GPU KV-cache parity, CI provenance verification, 5-stage offline ecosystem integration map, and sanitized handoff replay.",
+      "href": "./portfolio.html",
+      "badge": "Portfolio",
+      "featured": true,
+      "keywords": "portfolio matthew boyle resume case studies linux xhci dbc 07c25043b233 bugzilla 222348 usb-7.5-rc1 usbc-net triad fabric silicon-research security-showcase integration map handoff replay"
+    },
+    {
+      "type": "page",
+      "type_label": "Page",
       "title": "Interactive Benchmark Explorer",
       "summary": "Filter 590 catalog results, zero-origin bar charts, separate trial dots, and side-by-side comparison.",
       "href": "./explorer/index.html",
@@ -155,151 +165,181 @@
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/triad",
-      "summary": "Concurrent CPU + Arc Vulkan 1.4 + NPU 3720 execution on consumer Intel Arrow Lake-S with wrap-safe RAPL pkg/psys power tracking.",
+      "summary": "Run AI workloads concurrently across Intel Arrow Lake-S CPU, Arc iGPU (Vulkan 1.4), and NPU 3720 with wrap-safe RAPL pkg/psys energy benchmarking (Apache-2.0, release v1.0.0, 8 merged PRs, 40 passed pytest CI run 51798789113; pyproject 0.1.0 drift noted).",
       "href": "./projects/triad.html",
-      "badge": "Partial / Hardware-Dependent",
+      "badge": "v1.0.0 · 40 tests",
       "featured": true,
-      "keywords": "triad Apache-2.0 3× Intel Core Ultra 5 235T (Arrow Lake-S, 35 W base TDP) Intel Arc iGPU (Mesa 26.2.4, Vulkan 1.4.354) Intel NPU 3720 (compiler 524293)"
+      "keywords": "triad Apache-2.0 v1.0.0 40 tests 3x Intel Core Ultra 5 235T Arrow Lake-S Arc iGPU Vulkan 1.4 NPU 3720 RAPL heterogeneous"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/fabric",
-      "summary": "Disaggregated LLM serving pipeline pairing fused Triton sm_75 KV codecs with <=256 MiB CRC32C-verified MAGKV02 chunks (sub-3-bit encodings in #7; V2.1 benchmark merged in #3).",
+      "summary": "Distributed LLM inference with GPU-accelerated KV-cache compression, fused Triton sm_75 codecs, and <=256 MiB CRC32C-verified MAGKV02 transport (Apache-2.0, release v1.0.0, 7 merged PRs, 200 passed / 29 skipped pytest CI run 51862755342; pyproject/CITATION 0.1.0 drift noted).",
       "href": "./projects/fabric.html",
-      "badge": "Evidence-Verifiable",
+      "badge": "v1.0.0 · 200 tests",
       "featured": true,
-      "keywords": "fabric Apache-2.0 Dual Tesla T4 (10GbE TCP surrogate — Synthetic Transport) RTX 2080 Ti (sm_75, codec latency & PPL quality) v2.1 magkv02 k3v2 k2v3 k2v2"
+      "keywords": "fabric Apache-2.0 v1.0.0 200 tests Dual Tesla T4 RTX 2080 Ti sm_75 magkv02 k3v2 k2v3 k2v2 disaggregated kv-cache crc32c"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/turing",
-      "summary": "Turing (sm_75) CUDA/PTX kernels, 3-way FlashAttention-Turing attribution, ExLlamaV3 crossovers, Humming ladder, 25GbE RoCEv2 studies, and #11–#13 KV codecs (SignFWHT128, K3V2 84 B/kv, sigma_perp hetero allocator, K1V2-s_cn 52 B/kv, 32K–1M T4 planner).",
+      "summary": "High-performance CUDA/Triton inference kernels and hardware benchmarks for NVIDIA Turing GPUs (Tesla T4, RTX 2080 Ti), 3-way FlashAttention-Turing attribution, 25GbE RoCEv2 studies, and Rust mag_roce_kv codec (Apache-2.0, release v1.0.1, 13 merged PRs, 11 pytest + 19 Rust cargo tests CI run 51890034656; 1 open Dependabot PR; CITATION/.zenodo 1.0.0 drift noted).",
       "href": "./projects/turing.html",
-      "badge": "Partial / Hardware-Dependent",
+      "badge": "v1.0.1 · 30 tests",
       "featured": true,
-      "keywords": "turing Apache-2.0 Tesla T4 (sm_75, 16 GiB) RTX 2080 Ti (sm_75, 11 GiB) Dual-Pair 25GbE ConnectX-4 Lx RoCEv2 Fabric sm75_unbiased_kv_codec k3v2 k1v2 s_cn sigma_perp planner 32K 512K 1M SignFWHT128"
+      "keywords": "turing Apache-2.0 v1.0.1 11 pytest 19 cargo Tesla T4 sm_75 RTX 2080 Ti 25GbE RoCEv2 mag_roce_kv k3v2 k1v2 s_cn sigma_perp SignFWHT128"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/usbc-net",
-      "summary": "In-kernel Linux L3 net_device networking over xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and XDP cut-through.",
+      "summary": "High-speed direct host-to-host Linux L3 networking over USB-C xHCI Debug Capability (xhci_dbc) with v5 CRC32C superframes, TSO, and native XDP DEVMAP_HASH forwarding (GPL-2.0, release v1.0.0, 6 merged PRs, 408 passed / 11 skipped pytest CI run 51880627989; Arrow Lake DA310 2.223 Gbps H->T / 3.424 Gbps T->H / 4.379 Gbps bidir; pyproject 0.1.0 drift noted).",
       "href": "./projects/usbc-net.html",
-      "badge": "Partial / Hardware-Dependent",
+      "badge": "v1.0.0 · 408 tests",
       "featured": true,
-      "keywords": "usbc-net GPL-2.0-only Intel 800-Series (Arrow Lake) PCH xHCI (DCCTRL.bMaxBurst=0 RO) Dell DA310 USB-C hub (516 ns wHubDelay)"
+      "keywords": "usbc-net GPL-2.0 v1.0.0 408 tests xhci_dbc usb-c Dell DA310 Arrow Lake superframes TSO XDP livepatch Bugzilla 222348"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/multipath",
-      "summary": "Asymmetric USB-C + Ethernet usbc_blest MPTCP scheduler, CO-RE eBPF TCP→MPTCP upgrader, and FRR OSPF+BFD routing templates.",
+      "summary": "Adaptive Linux MPTCP scheduling (usbc_blest) for heterogeneous USB-C + Ethernet links, CO-RE eBPF TCP->MPTCP upgrader, FRR OSPF+BFD templates, and netns failover validator (GPL-2.0, release v1.0.0, 10 merged PRs, 254 passed pytest CI run 51803623538 + compile-checks).",
       "href": "./projects/multipath.html",
-      "badge": "Partial / Hardware-Dependent",
+      "badge": "v1.0.0 · 254 tests",
       "featured": true,
-      "keywords": "multipath GPL-2.0-only Physical 2-node USB-C 10G + 1000Mb/s MTU 9000 Ethernet active-active Linux netns asymmetric emulation (Synthetic Transport)"
+      "keywords": "multipath GPL-2.0 v1.0.0 254 tests mptcp usbc_blest ebpf frr ospf bfd usb-c ethernet MTU 9000 failover"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/security-showcase",
-      "summary": "Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.",
+      "summary": "Curated security controls, linear-time DLP redactor, AppArmor/bubblewrap containment, SHA-bound CI supply-chain provenance gates, and Linux kernel xHCI DbC Bugzilla #222348 RCA (MIT, release v1.0.1, 9 merged PRs, 580 passed pytest CI run 50845569839; 1 open Dependabot PR; pyproject 1.0.0 drift noted).",
       "href": "./projects/security-showcase.html",
-      "badge": "Reproduction-Ready",
+      "badge": "v1.0.1 · 580 tests",
       "featured": true,
-      "keywords": "security-showcase MIT GitHub-hosted ubuntu-latest CI (Python 3.12, CPU-only verification)"
+      "keywords": "security-showcase MIT v1.0.1 580 tests 50845569839 dlp apparmor bubblewrap ci provenance xhci_dbc Bugzilla 222348 07c25043b233"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/silicon-research",
-      "summary": "All 20 OPSEC-scrubbed SM75 Tesla T4 & systems reproducibility bundles merged (E39–E52): E42 1M 1-bit live 32L (13,973.0 MiB nvidia-smi / 14,420.2 MiB NVML), E43–E46 4-LLM factorial, compiled sm_75 K3V2 512K CUDA (E47: 84 B/kv, 50/50 PTXAS + 40/40 runtime zero spills, 16/16 ABBA median wins (clock-confounded +36.78 to +163.31 MHz on 13/16 cells; 13/16 mean-wall wins vs K2V3), live 32L 14,784.19 MiB NVML, 3.72x/4.37x KL cut on 480 Qwen2.5-1.5B heads), sigma_perp noise law (97.50%–99.79%) & damped 1-bit Pareto (E48–E49b: uip_det falsified, full-N=60 H4 48/60 vs 50/60), compiled sm_75 1-bit 1M s_cn CUDA (E50: 36 B/kv, 19/19 zero spills, -104 SASS insns, RCP 2->0, live 32L 13,880.19 MiB NVML, 8/8 4K PPL rescue), and E51–E52 hetero sigma_perp + V2 dissection (25/25 & 30/30 zero spills, 44/48 vs 37/48 NIAH, live 32L 768K 13,878.19 / 14,638.19 MiB NVML, 4K real-LLM eval only (not 768K task accuracy); honest hetero PPL & 512K latency falsifications vs uniform K2V2). Synthetic 32L runs exclude 2,004.0 MiB untied FP16 embeddings; NVML board sensors only (0.0 W fleet watt credit).",
+      "summary": "All 20/20 merged OPSEC-scrubbed Operation SILICON research bundles (E39–E52, Apache-2.0, untagged, 14 merged PRs): Arrow Lake Triad, USB-C/MPTCP, disconfirmed soak30, and 16 Colab Tesla T4 sm_75 Triton/CUDA kernel & KV-cache studies through 1M-token residency and E51/E52 hetero allocation (15 test files on disk; CodeQL active, no pytest CI workflow yet). Synthetic 32L runs exclude 2,004.0 MiB untied FP16 embeddings; NVML board sensors only.",
       "href": "https://github.com/Boylenet-Labs/silicon-research",
-      "badge": "Bundles 01–20",
+      "badge": "20/20 bundles",
       "featured": true,
-      "keywords": "silicon-research Apache-2.0 sm75 t4 128k 256k 512k 768k 1m e39 e40 e41 e42 e43 e44 e45 e46 e47 e48 e49 e49b e50 e51 e52 k3v2 k2v3 k2v2 k1v2 k1v1 s_cn sigma_perp signfwht128 unbiased-ip kv-cache"
+      "keywords": "silicon-research Apache-2.0 20/20 bundles 14 merged PRs sm75 t4 128k 256k 512k 768k 1m e39 e40 e41 e42 e43 e44 e45 e46 e47 e48 e49 e49b e50 e51 e52 k3v2 k2v3 k2v2 k1v2 k1v1 s_cn sigma_perp signfwht128"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/publications",
+      "summary": "Reproducible systems research articles (01 Arrow Lake Triad, 02 USB-C/MPTCP, 03 Turing SM75, 04 Turing 512K Sub-3-Bit KV, 05 Single-L2-Norm 1-Bit 1M KV), SHA256SUMS, receipt manifests, and CFF/Zenodo metadata (Apache-2.0 root / GPL-2.0-only Article 02, release v1.0.0, 5 merged PRs, 29 passed / 4 skipped pytest CI run 51873696078 across Articles 01–04; Article 05 not yet in CI; Article 01 1.0.0-draft; DOI pending).",
+      "href": "https://github.com/Boylenet-Labs/publications",
+      "badge": "v1.0.0 · 5 articles",
+      "featured": true,
+      "keywords": "publications Apache-2.0 v1.0.0 5 articles sha256sums zenodo citation cff doi pending triad usbc-net multipath turing 512k 1m single-l2-norm"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/bench",
-      "summary": "Strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib llm-eval paired-stats & byte-iso gate (PR #5: wilson_ci, mcnemar_exact, paired_bootstrap_ci), paired ABBA thermal & clock audit gate (PR #6: abba-audit), binary GiB checks, and 12-class OPSEC gate.",
+      "summary": "Deterministic RFC 8259 benchmark receipt validation, paired non-parametric statistics (bootstrap/Wilcoxon/Holm/McNemar/Wilson), ABBA thermal/clock audit gate, OPSEC scanning, and Replay regression gating (Apache-2.0, release v0.1.0, 6 merged PRs, 286 passed pytest Py 3.12/3.13 CI run 51875074838).",
       "href": "https://github.com/Boylenet-Labs/bench",
-      "badge": "PR #6 · Pure Stdlib",
+      "badge": "v0.1.0 · 286 tests",
       "featured": false,
-      "keywords": "bench Apache-2.0 llm-eval abba-audit wilson_ci mcnemar_exact paired_bootstrap_ci byte-iso thermal clock statistics opsec rfc8259"
+      "keywords": "bench Apache-2.0 v0.1.0 286 tests llm-eval abba-audit wilson_ci mcnemar_exact paired_bootstrap_ci statistics opsec rfc8259"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/grid",
-      "summary": "Dry-run NEC 80% 15A/20A electrical-graph solver, multi-UPS surge & Peukert rebalancer (PR #5), and simulation-only RAPL PL1/PL2 transient-surge & exact 2-level nested KKT circuit-headroom co-optimizer (PR #6: grid/rapl_envelope.py, 475/475 tests, mypy --strict, zero bare asserts, zero live UPS/BMC/RAPL/MSR writes).",
+      "summary": "Simulation-only power-aware compute admission solver enforcing NEC 80% branch-circuit limits, UPS/PDU DAG roll-ups, fail-closed telemetry gates, and RAPL PL1/PL2 transient-surge KKT co-optimizer (Apache-2.0, release v0.1.0, 6 merged PRs, 521 passed pytest Py 3.12/3.13 CI run 51895335669; zero live UPS/BMC/RAPL writes).",
       "href": "https://github.com/Boylenet-Labs/grid",
-      "badge": "PR #6 · Sim-Only",
+      "badge": "v0.1.0 · 521 tests",
       "featured": false,
-      "keywords": "grid Apache-2.0 rapl-envelope pl1 pl2 kkt water-filling thermal-knee rebalancer peukert ups surge nec 80% voltage-sag simulation-only power"
+      "keywords": "grid Apache-2.0 v0.1.0 521 tests rapl-envelope pl1 pl2 kkt nec 80% ups surge simulation-only power admission"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/atlas",
-      "summary": "Canonical 5-tier SHA-256 hardware capability, topology, and virtualization-masking profiler with read-only probes.",
+      "summary": "Hardware capability, topology, and virtualization-masking profiler with 5-tier SHA-256 silicon fingerprinting and advisory thermal-power envelopes (Apache-2.0, release v0.1.0, 5 merged PRs, 227 passed pytest Py 3.12/3.13 CI run 51874272920).",
       "href": "https://github.com/Boylenet-Labs/atlas",
-      "badge": "Capability Schema",
+      "badge": "v0.1.0 · 227 tests",
       "featured": false,
-      "keywords": "atlas Apache-2.0 hardware capability topology cpuid virtualization schema"
+      "keywords": "atlas Apache-2.0 v0.1.0 227 tests hardware capability topology cpuid numa pcie virtualization fingerprinting schema"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/boylenet-ecosystem",
-      "summary": "Pure-stdlib Draft 2020-12 contract schemas (capability.v1, receipt.v1, bench_manifest.v1), strict RFC 8259/8785 JCS receipts, canonical power provenance, and fail-closed simulation-only safety gates.",
+      "summary": "One Ecosystem v1 pure-stdlib Draft 2020-12 contract schemas (capability.v1, receipt.v1, bench_manifest.v1), strict RFC 8259/8785 JCS receipts, 5-stage synthetic integration benchmark, and simulation-only safety gates (MIT, pyproject 0.1.0 untagged, 3 merged PRs, 9 test files on disk; CodeQL active, no pytest CI workflow yet).",
       "href": "https://github.com/Boylenet-Labs/boylenet-ecosystem",
-      "badge": "MIT · Contracts",
+      "badge": "MIT · 0.1.0 (untagged)",
       "featured": false,
-      "keywords": "boylenet-ecosystem MIT contracts schemas jcs rfc8785 rfc8259 provenance simulation-only"
+      "keywords": "boylenet-ecosystem MIT contracts schemas jcs rfc8785 rfc8259 provenance simulation-only 5-stage integration"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/flight-recorder",
-      "summary": "Pure-stdlib multi-track causal telemetry timeline reconstructor, anomaly detector, tamper-evident SHA-256 hash-chain verifier, and zero-network CSP-locked HTML incident scrubber.",
+      "summary": "Pure-stdlib telemetry timeline flight recorder, causal anomaly detector, and zero-network HTML incident replay engine with strict provenance labeling (Apache-2.0, pyproject 0.1.0 untagged, 5 merged PRs, 172 passed pytest Py 3.12/3.13 CI run 51880122956).",
       "href": "https://github.com/Boylenet-Labs/flight-recorder",
-      "badge": "Telemetry Replay",
+      "badge": "0.1.0 · 172 tests",
       "featured": false,
-      "keywords": "flight-recorder Apache-2.0 telemetry timeline anomaly incident replay hash-chain html scrubber"
+      "keywords": "flight-recorder Apache-2.0 172 tests telemetry timeline anomaly incident replay html scrubber provenance"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/frontier-50",
-      "summary": "Fifty deterministic pure-stdlib OFFLINE_ANALYTICAL / SIMULATION_ONLY systems research modules across 5 suites with RFC 6962 SHA-256 Merkle provenance and zero-network HTML explorer.",
+      "summary": "Boylenet Frontier 50: fifty deterministic offline-verifiable pure-stdlib systems research modules across 5 suites with RFC 6962 SHA-256 Merkle provenance and zero-network HTML explorer (Apache-2.0, pyproject 0.1.0 untagged, 1 merged PR, 9 test files on disk; CodeQL active, no pytest CI workflow yet).",
       "href": "https://github.com/Boylenet-Labs/frontier-50",
-      "badge": "50 Analytical Modules",
+      "badge": "50 modules · untagged",
       "featured": false,
-      "keywords": "frontier-50 Apache-2.0 merkle rfc6962 offline analytical simulation-only explorer"
+      "keywords": "frontier-50 Apache-2.0 50 analytical modules merkle rfc6962 offline simulation-only explorer"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/showcase-kit",
-      "summary": "Zero-network interactive ecosystem showcase, SVG architecture diagram, Draft 2020-12 schema tour, pure-stdlib receipt verifier, HTML telemetry card generator, and fail-closed OPSEC gate.",
+      "summary": "Zero-dependency interactive ecosystem showcase, dark/light SVG architecture diagram, Draft 2020-12 schema tour, pure-stdlib receipt verifier, and fail-closed OPSEC gate (Apache-2.0, pyproject 0.2.0 untagged, 3 merged PRs, 180 passed pytest Py 3.12/3.13 CI run 51813816557).",
       "href": "https://github.com/Boylenet-Labs/showcase-kit",
-      "badge": "Zero-Network Tour",
+      "badge": "0.2.0 · 180 tests",
       "featured": false,
-      "keywords": "showcase-kit Apache-2.0 svg schema tour receipt verifier opsec gate"
+      "keywords": "showcase-kit Apache-2.0 0.2.0 180 tests svg schema tour receipt verifier opsec gate zero-network"
     },
     {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/thermal-digital-twin",
-      "summary": "Pure-stdlib 1-node & 2-node (CPU die + chassis heat-soak) RC thermal digital twin calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry (SIMULATED_OFFLINE_NO_LIVE_CLEARANCE; immutable 85.0 °C ceiling).",
+      "summary": "Two-node RC thermal digital twin (die + chassis heat-soak) calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry with immutable 85.0 °C safety ceiling (Apache-2.0, pyproject 0.1.0 untagged, 4 merged PRs, 177 passed pytest Py 3.12/3.13 CI run 51866402334; SIMULATED_OFFLINE_NO_LIVE_CLEARANCE).",
       "href": "https://github.com/Boylenet-Labs/thermal-digital-twin",
-      "badge": "Offline RC Twin",
+      "badge": "0.1.0 · 177 tests",
       "featured": false,
-      "keywords": "thermal-digital-twin Apache-2.0 rc lumped capacitance thermal lono simulation 85C"
+      "keywords": "thermal-digital-twin Apache-2.0 177 tests rc lumped capacitance thermal lono simulation 85C"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/.github",
+      "summary": "Boylenet Labs organization profile, contribution guidelines, benchmark methodology, AI-assisted development policy, and shared community-health templates (Apache-2.0, untagged, 10 merged PRs, verify-benchmarks CI run 51858727276 opsec=24 unit_pairs=8 yaml=5 errors=0).",
+      "href": "https://github.com/Boylenet-Labs/.github",
+      "badge": "Org profile · untagged",
+      "featured": false,
+      "keywords": ".github Apache-2.0 organization profile benchmark methodology ai-assisted development policy community health"
+    },
+    {
+      "type": "project",
+      "type_label": "Project",
+      "title": "Boylenet-Labs/Boylenet-Labs.github.io",
+      "summary": "Static GitHub Pages research portal and Interactive Benchmark Explorer (590 validated entries, 73 preserved non-positive outcomes, 12-field evidence drawer, zero backend/CDN/telemetry) plus live Portfolio page (Apache-2.0, untagged, 8 merged PRs in baseline audit with PR #9 portfolio & PR #10 CI validator subsequently merged, refresh-contributions CI run 52607882899: 11 unittest passed).",
+      "href": "https://github.com/Boylenet-Labs/Boylenet-Labs.github.io",
+      "badge": "Portal · untagged",
+      "featured": false,
+      "keywords": "Boylenet-Labs.github.io github pages portal benchmark explorer portfolio static site 590 entries"
     },
     {
       "type": "hardware",
@@ -364,6 +404,36 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
+      "title": "torvalds/linux 07c25043b233 — xhci: dbc: advance transfer ring dequeue pointer (Bugzilla #222348)",
+      "summary": "Reported by Matthew Boyle (Bugzilla #222348, permanent stall after 254 TRBs / 260,096 B) with initial patch proposed; upstream fix authored by Mathias Nyman, committed by Greg Kroah-Hartman, and merged into torvalds/linux master on 2026-12-28 via usb-7.5-rc1 (merge commit 8561eff870a7; not yet in v7.4/stable).",
+      "href": "https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6",
+      "badge": "Merged in Linux",
+      "featured": true,
+      "keywords": "torvalds/linux linux kernel 07c25043b233 8561eff870a7 usb-7.5-rc1 xhci dbc bugzilla 222348 mathias nyman gregkh reported-by merged"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "numactl/numactl#293 — numactl: honor --weighted-interleave for --shm/--file mappings",
+      "summary": "Merged to numactl/numactl master on 2026-12-21T20:24:27Z by andikleen as commit d8336074 (+6/-3 lines in numactl.c calling numa_weighted_interleave_memory() for shmfd >= 0).",
+      "href": "https://github.com/numactl/numactl/pull/293",
+      "badge": "Merged PR",
+      "featured": true,
+      "keywords": "numactl/numactl numactl#293 pr merged d8336074 weighted-interleave shm file andikleen"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "numactl/numactl#294 — numactl: guard NULL and free sysfs_read() buffer in show_weighted_interleave_weights()",
+      "summary": "Merged to numactl/numactl master on 2026-12-21T20:23:25Z by andikleen as commit ba844ae7 (+5/-2 lines in numactl.c guarding weight != NULL before sscanf() and freeing 4 KiB buffer).",
+      "href": "https://github.com/numactl/numactl/pull/294",
+      "badge": "Merged PR",
+      "featured": true,
+      "keywords": "numactl/numactl numactl#294 pr merged ba844ae7 sysfs_read null leak andikleen"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
       "title": "open-mpi/hwloc#887 — linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE",
       "summary": "Merged to open-mpi/hwloc master on 2026-12-21T16:15:51Z at commit c5a2f5a8 (fullmask 0xff for HWLOC_MEMBIND_MIGRATE).",
       "href": "https://github.com/open-mpi/hwloc/pull/887",
@@ -384,8 +454,48 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
+      "title": "LMCache/LMCache#7694 — [Bugfix] transfer_channel: Reject non-positive sizes and enforce transfer size match",
+      "summary": "Draft PR targeting dev (+21/-5 lines across 2 files); 3/3 CI check runs green, awaiting ready-for-review and maintainer feedback.",
+      "href": "https://github.com/LMCache/LMCache/pull/7694",
+      "badge": "Draft PR",
+      "featured": false,
+      "keywords": "LMCache/LMCache lmcache#7694 draft pr transfer_channel bugfix"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "LMCache/LMCache#7693 — [Bugfix] mooncake: Validate L1 and buffer ranges without uintptr_t wrap",
+      "summary": "Draft PR targeting dev (+19/-5 lines in 1 file); 3/3 CI check runs green, awaiting ready-for-review and maintainer feedback.",
+      "href": "https://github.com/LMCache/LMCache/pull/7693",
+      "badge": "Draft PR",
+      "featured": false,
+      "keywords": "LMCache/LMCache lmcache#7693 draft pr mooncake uintptr_t wrap bugfix"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "ai-dynamo/nixl#3014 — mooncake: Reject same-base registrations larger than existing MR",
+      "summary": "Open PR targeting main (+195/-2 lines across 2 files, labels: external-contribution, size/L); 12/16 CI check runs green (4 skipped), blossom-ci pending manual trigger.",
+      "href": "https://github.com/ai-dynamo/nixl/pull/3014",
+      "badge": "Open PR",
+      "featured": false,
+      "keywords": "ai-dynamo/nixl nixl#3014 open pr mooncake rdma mr registration"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
+      "title": "ai-dynamo/nixl#3013 — gpunetio: Add port_num and opt-in gid_index=auto RoCE v2 discovery",
+      "summary": "Open PR targeting main (+204/-20 lines across 5 files, labels: external-contribution, size/L); 12/16 CI check runs green (4 skipped), blossom-ci pending manual trigger.",
+      "href": "https://github.com/ai-dynamo/nixl/pull/3013",
+      "badge": "Open PR",
+      "featured": false,
+      "keywords": "ai-dynamo/nixl nixl#3013 open pr gpunetio roce v2 gid_index"
+    },
+    {
+      "type": "upstream",
+      "type_label": "Upstream Contribution",
       "title": "vmware/govmomi#4235 — govc: support attaching existing RDM mapping VMDK in vm.rdm.attach",
-      "summary": "Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.",
+      "summary": "Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach (1/1 CI check green).",
       "href": "https://github.com/vmware/govmomi/pull/4235",
       "badge": "Open PR",
       "featured": false,
@@ -414,16 +524,6 @@
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
-      "title": "qdrant/qdrant#11838 — Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117",
-      "summary": "Identified inter-workgroup buffer barrier gap at run_insert_vector.comp:117 alongside the PR's existing barrier race analysis.",
-      "href": "https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457",
-      "badge": "Technical Comment",
-      "featured": false,
-      "keywords": "qdrant/qdrant comment"
-    },
-    {
-      "type": "upstream",
-      "type_label": "Upstream Contribution",
       "title": "multipath-tcp/mptcpd#342 — network_monitor: prefer IFA_LOCAL over IFA_ADDRESS",
       "summary": "Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.",
       "href": "https://github.com/multipath-tcp/mptcpd/pull/342",
@@ -445,7 +545,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "openvinotoolkit/openvino#41354 — f16 compression narrows MatMulInteger (int32→f32) accumulators to f16",
-      "summary": "Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504).",
+      "summary": "Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504); independently reproduced on macOS arm64 (OpenVINO 2026.4.1).",
       "href": "https://github.com/openvinotoolkit/openvino/issues/41354",
       "badge": "Open Issue (Reproducer)",
       "featured": false,
@@ -455,7 +555,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "uxlfoundation/oneDNN#6900 — ze: detect interop command list ordering and fail closed to out-of-order",
-      "summary": "Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).",
+      "summary": "Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference; 6/6 CI checks green).",
       "href": "https://github.com/uxlfoundation/oneDNN/pull/6900",
       "badge": "Open PR",
       "featured": false,
@@ -465,27 +565,27 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "ggml-org/llama.cpp#35331 — rpc : cut subgraph boundary recursion and use lockstep FIFO cache",
-      "summary": "Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).",
+      "summary": "Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction). APPROVED by arthw (Intel B60 SYCL, 2026-12-21); 2/2 CI checks green.",
       "href": "https://github.com/ggml-org/llama.cpp/pull/35331",
       "badge": "Open PR",
       "featured": false,
-      "keywords": "ggml-org/llama.cpp pr"
+      "keywords": "ggml-org/llama.cpp pr approved arthw sycl rpc fifo"
     },
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "herumi/xbyak#282 — xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs",
-      "summary": "Fixes Xbyak::util::Cpu::setCacheHierarchy() coresSharingDataCache_ misreporting on Intel Arrow Lake-S (Core Ultra 5 235T, CPUID 0x000C0662).",
+      "summary": "Closed unmerged by author (mcboyle) on 2026-12-21 after maintainer herumi tested on Intel Core Ultra 7 255H (Arrow Lake-H) and showed CPUID leaf 0x1F subleaf 1 EBX[15:0]=1 on E-cores too (regressing E-core L2 sharing from 8 to 1). Accompanying report led herumi to fix CpuTopology::getPhysicalCoreNum() on Linux in commit 663c9f08 (on master).",
       "href": "https://github.com/herumi/xbyak/pull/282",
-      "badge": "Open PR",
+      "badge": "Closed (Unmerged)",
       "featured": false,
-      "keywords": "herumi/xbyak pr"
+      "keywords": "herumi/xbyak pr closed unmerged 663c9f08 arrow lake cpuid"
     },
     {
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "turboderp-org/exllamav3#824 — Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard",
-      "summary": "72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) & Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config<64,true>.",
+      "summary": "72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) & Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config<64,true> (merge conflict / rebase needed vs master).",
       "href": "https://github.com/turboderp-org/exllamav3/pull/824",
       "badge": "Open PR",
       "featured": false,
@@ -495,7 +595,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "FRRouting/frr#24995 — bfdd: stop periodic TX when RemoteMinRxInterval is zero",
-      "summary": "RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).",
+      "summary": "RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877). 8/10 CI checks green, 1 skipped, 1 unrelated OSPFv3 ASan failure in Basic Tests (48/49 passed).",
       "href": "https://github.com/FRRouting/frr/pull/24995",
       "badge": "Open PR",
       "featured": false,
@@ -505,7 +605,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "tracel-ai/cubecl#2570 — fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen",
-      "summary": "142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).",
+      "summary": "142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305). External LGTM test comment on Radeon 780M gfx1103 RADV (2026-12-24).",
       "href": "https://github.com/tracel-ai/cubecl/pull/2570",
       "badge": "Open PR",
       "featured": false,
@@ -515,7 +615,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "open-mpi/hwloc#779 — Arrow Lake-S Mesa Vulkan 1.4 matrix & pNext/ABI findings",
-      "summary": "8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; patches offered cleanly to maintainer first.",
+      "summary": "8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; maintainer bgoglin replied inviting a new PR on rebased master (2026-12-21).",
       "href": "https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356",
       "badge": "Technical Comment",
       "featured": false,
@@ -525,7 +625,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "influxdata/telegraf#19954 — Redfish ThermalSubsystem / PowerSubsystem fallback evidence",
-      "summary": "Sanitized Redfish fixtures, fallback analysis, and go test -race PASS.",
+      "summary": "Sanitized Redfish fixtures, fallback analysis, and go test -race PASS; maintainer reply notes adding include_metrics \"sensors\" option (2026-12-21).",
       "href": "https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561",
       "badge": "Technical Comment",
       "featured": false,
@@ -535,7 +635,7 @@
       "type": "upstream",
       "type_label": "Upstream Contribution",
       "title": "openvinotoolkit/openvino#40411 — Linux Arrow Lake-S NPU 3720 compiler 524293 repro & odd(b) law",
-      "summary": "Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence.",
+      "summary": "Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence; issue author thanked for Linux repro and requested raw JSON (2026-12-24).",
       "href": "https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797",
       "badge": "Technical Comment",
       "featured": false,

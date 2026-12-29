@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boylenet Labs — Upstream Contributions Tracker</title>
-  <meta name="description" content="Single authoritative tracker for external PRs, issues, technical comments, locally verified drafts, and internal org merges.">
+  <meta name="description" content="Single authoritative tracker for external PRs, credited kernel fixes, issues, verified technical comments, locally verified drafts, and internal org merges.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
@@ -15,13 +15,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/upstream.html">
   <meta property="og:title" content="Boylenet Labs — Upstream Contributions Tracker">
-  <meta property="og:description" content="Single authoritative tracker for external PRs, issues, technical comments, locally verified drafts, and internal org merges.">
+  <meta property="og:description" content="Single authoritative tracker for external PRs, credited kernel fixes, issues, verified technical comments, locally verified drafts, and internal org merges.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boylenet Labs — Upstream Contributions Tracker">
-  <meta name="twitter:description" content="Single authoritative tracker for external PRs, issues, technical comments, locally verified drafts, and internal org merges.">
+  <meta name="twitter:description" content="Single authoritative tracker for external PRs, credited kernel fixes, issues, verified technical comments, locally verified drafts, and internal org merges.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="./">
@@ -33,7 +33,7 @@
         <span>Boylenet Labs</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="./index.html#research">Research</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="./projects/index.html">Projects</a>
         <a href="./highlights.html">Highlights</a>
         <a href="./architecture.html">Architecture</a>
@@ -56,13 +56,15 @@
   <main id="main">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Upstream Contributions Tracker</h1>
-      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-26T14:45:00Z</code>): <strong>2</strong> merged external PRs (<code>hwloc#887</code>, <code>#888</code>), <strong>9</strong> open external PRs, <strong>1</strong> open issue/reproducer, and <strong>8</strong> technical comments across <strong>15</strong> external repositories. Internal org/portfolio merges are tracked strictly separately.</p>
+      <p class="hero-copy">Single authoritative catalog (<code>data/contributions_catalog.json</code>, synced <code>2026-12-29T21:13:05Z</code>): <strong>4</strong> merged external PRs (<code>hwloc#887</code>, <code>#888</code>, <code>numactl#293</code>, <code>#294</code>), <strong>12</strong> open external PRs (2 drafts), <strong>1</strong> closed unmerged PR (<code>xbyak#282</code>, with separate upstream fix <code>663c9f084bf7</code>), <strong>1</strong> credited mainline Linux kernel fix (<code>torvalds/linux@07c25043b233</code>, separate from merged PRs), <strong>1</strong> open issue/reproducer, and <strong>7</strong> verified technical comments across <strong>17</strong> external GitHub repositories (<strong>18</strong> including <code>torvalds/linux</code>). <strong>123</strong> merged PRs across <strong>18</strong> public <code>Boylenet-Labs</code> repositories (25 recent listed below) are tracked strictly separately.</p>
       <div class="filter-row" id="upstream-filters" role="group" aria-label="Filter upstream contributions">
-        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (47)</button>
-        <button class="filter-pill" type="button" data-state="merged" aria-pressed="false">Merged Upstream (2)</button>
-        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Open / Posted (18)</button>
+        <button class="filter-pill is-active" type="button" data-state="all" aria-pressed="true">All (53)</button>
+        <button class="filter-pill" type="button" data-state="merged" aria-pressed="false">Merged PRs (4)</button>
+        <button class="filter-pill" type="button" data-state="kernel_fix" aria-pressed="false">Credited Report (1)</button>
+        <button class="filter-pill" type="button" data-state="submitted" aria-pressed="false">Open / Posted (20)</button>
+        <button class="filter-pill" type="button" data-state="closed" aria-pressed="false">Closed (1)</button>
         <button class="filter-pill" type="button" data-state="local_verified" aria-pressed="false">Locally Verified (2)</button>
-        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Merged Org PRs (25)</button>
+        <button class="filter-pill" type="button" data-state="merged_org" aria-pressed="false">Org PRs (25 of 123)</button>
       </div>
     </div></section>
     <section class="section"><div class="container">
@@ -71,19 +73,115 @@
                 <td><span class="tag tag-accent">Merged Upstream (2026-12-21T16:15Z)</span></td>
                 <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/887" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#887 ↗</a></td>
                 <td>Merged PR</td>
-                <td><strong>linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE</strong><br><span class="row-sub">Merged to open-mpi/hwloc master on 2026-12-21T16:15:51Z at commit c5a2f5a8 (fullmask 0xff for HWLOC_MEMBIND_MIGRATE).</span></td>
+                <td><strong>linux: fill fullmask with 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE</strong><br><span class="row-sub">Merged to open-mpi/hwloc master on 2026-12-21T16:15:51Z by bgoglin at commit c5a2f5a8 (1-line fix: fullmask 0xff instead of 0xf for HWLOC_MEMBIND_MIGRATE). On master; not yet in a published release tag (latest: hwloc-2.16.0).</span></td>
               </tr>
               <tr data-up-state="merged">
                 <td><span class="tag tag-accent">Merged Upstream (2026-12-21T16:15Z)</span></td>
                 <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/888" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#888 ↗</a></td>
                 <td>Merged PR</td>
-                <td><strong>x86: use hwloc_flsl() to round up AMD &gt;=0x17 L3 nbapics_sharing</strong><br><span class="row-sub">Merged to open-mpi/hwloc master on 2026-12-21T16:15:21Z at commit a4b01ddb (hwloc_flsl() rounding for AMD &gt;=0x17 L3 nbapics_sharing).</span></td>
+                <td><strong>x86: use hwloc_flsl() to round up AMD &gt;=0x17 L3 nbapics_sharing</strong><br><span class="row-sub">Merged to open-mpi/hwloc master on 2026-12-21T16:15:21Z by bgoglin at commit a4b01ddb (1-line fix: hwloc_flsl() rounding for AMD &gt;=0x17 L3 nbapics_sharing; found via code review + standalone C test). On master; not yet in a published release tag (latest: hwloc-2.16.0).</span></td>
+              </tr>
+              <tr data-up-state="merged">
+                <td><span class="tag tag-accent">Merged Upstream (2026-12-21T20:24Z)</span></td>
+                <td class="mono-cell"><a href="https://github.com/numactl/numactl/pull/293" target="_blank" rel="noopener noreferrer">numactl/numactl#293 ↗</a></td>
+                <td>Merged PR</td>
+                <td><strong>numactl: honor --weighted-interleave for --shm/--file mappings</strong><br><span class="row-sub">Merged to numactl/numactl master on 2026-12-21T20:24:27Z by andikleen at commit d8336074 (+6/-3 lines in numactl.c: honor --weighted-interleave for --shm/--file mappings). On master; not yet in a published release tag (latest: v2.0.19).</span></td>
+              </tr>
+              <tr data-up-state="merged">
+                <td><span class="tag tag-accent">Merged Upstream (2026-12-21T20:23Z)</span></td>
+                <td class="mono-cell"><a href="https://github.com/numactl/numactl/pull/294" target="_blank" rel="noopener noreferrer">numactl/numactl#294 ↗</a></td>
+                <td>Merged PR</td>
+                <td><strong>numactl: guard NULL and free sysfs_read() buffer in show_weighted_interleave_weights()</strong><br><span class="row-sub">Merged to numactl/numactl master on 2026-12-21T20:23:25Z by andikleen at commit ba844ae7 (+5/-2 lines in numactl.c: guard NULL and free sysfs_read() buffer in show_weighted_interleave_weights()). On master; not yet in a published release tag (latest: v2.0.19).</span></td>
+              </tr>
+              <tr data-up-state="kernel_fix">
+                <td><span class="tag tag-accent">Credited Report · Merged (2026-12-28)</span></td>
+                <td class="mono-cell"><a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer">torvalds/linux@07c25043b233 ↗</a><br><a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla #222348 ↗</a></td>
+                <td>Credited Report (Kernel Fix)</td>
+                <td><strong>xhci: dbc: advance transfer ring dequeue pointer</strong><br><span class="row-sub">Reported-by: Matthew Boyle (Linux Kernel Bugzilla #222348, 2026-11-30; initial <code>req-&gt;trb + 1</code> wrap-around patch proposed 2026-12-02). Upstream fix authored by Linux xHCI maintainer Mathias Nyman using <code>xhci_dma_to_trb()</code> and committed by Greg Kroah-Hartman (2026-12-11T18:01:34Z); merged into <code>torvalds/linux</code> master on 2026-12-28T17:47:21Z via <code>usb-7.5-rc1</code> merge commit <code>8561eff870a7</code>. Not yet in v7.4, <code>linux-7.2.y</code>/<code>7.3.y</code>/<code>7.4.y</code>, or <code>stable-queue.git</code>; <code>v7.5-rc1</code> is not yet tagged and Bugzilla #222348 remains <code>NEW</code>. Tracked separately from the 4 merged external PRs.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Draft PR Open (3/3 CI Passing)</span></td>
+                <td class="mono-cell"><a href="https://github.com/LMCache/LMCache/pull/7694" target="_blank" rel="noopener noreferrer">LMCache/LMCache#7694 ↗</a></td>
+                <td>Open PR (Draft)</td>
+                <td><strong>[Bugfix] transfer_channel: Reject non-positive sizes and enforce transfer size match</strong><br><span class="row-sub">Draft PR targeting dev (+21/-5 across 2 files); 3/3 check runs succeeded; no human reviews yet; awaiting ready-for-review.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Draft PR Open (3/3 CI Passing)</span></td>
+                <td class="mono-cell"><a href="https://github.com/LMCache/LMCache/pull/7693" target="_blank" rel="noopener noreferrer">LMCache/LMCache#7693 ↗</a></td>
+                <td>Open PR (Draft)</td>
+                <td><strong>[Bugfix] mooncake: Validate L1 and buffer ranges without uintptr_t wrap</strong><br><span class="row-sub">Draft PR targeting dev (+19/-5 across 1 file); 3/3 check runs succeeded; no human reviews yet; awaiting ready-for-review.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (12/16 CI Passing; Bot Reviewed)</span></td>
+                <td class="mono-cell"><a href="https://github.com/ai-dynamo/nixl/pull/3014" target="_blank" rel="noopener noreferrer">ai-dynamo/nixl#3014 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>mooncake: Reject same-base registrations larger than existing MR</strong><br><span class="row-sub">Targets main (+195/-2 across 2 files); 12/16 check runs succeeded (4 skipped); blossom-ci pending (auto-trigger declined); coderabbitai[bot] reviews (3x) + author reply; no human maintainer review yet.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (12/16 CI Passing; Bot Reviewed)</span></td>
+                <td class="mono-cell"><a href="https://github.com/ai-dynamo/nixl/pull/3013" target="_blank" rel="noopener noreferrer">ai-dynamo/nixl#3013 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>gpunetio: Add port_num and opt-in gid_index=auto RoCE v2 discovery</strong><br><span class="row-sub">Targets main (+204/-20 across 5 files); 12/16 check runs succeeded (4 skipped); blossom-ci pending (auto-trigger declined); coderabbitai[bot] review + author reply; no human maintainer review yet.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (1/1 CI Passing; Awaiting Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer">vmware/govmomi#4235 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>govc: support attaching existing RDM mapping VMDK in vm.rdm.attach</strong><br><span class="row-sub">Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach (+399/-6 across 3 files). 1/1 check run + combined status success; no reviews yet.</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/vmware/govmomi/pull/4235" target="_blank" rel="noopener noreferrer">vmware/govmomi#4235 ↗</a></td>
+                <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#343 ↗</a></td>
                 <td>Open PR</td>
-                <td><strong>govc: support attaching existing RDM mapping VMDK in vm.rdm.attach</strong><br><span class="row-sub">Fixes #3577 — adds existing RDM mapping VMDK attachment path in govc vm.rdm.attach.</span></td>
+                <td><strong>netmon: emit delete_address before link removal</strong><br><span class="row-sub">Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown (+432/-0 across 3 files). 0 check runs; mergeable=true; no reviews yet.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#342 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>network_monitor: prefer IFA_LOCAL over IFA_ADDRESS</strong><br><span class="row-sub">Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring (+456/-10 across 3 files). 0 check runs; mergeable=true; no reviews yet.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (Merge Conflict — Needs Rebase)</span></td>
+                <td class="mono-cell"><a href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">turboderp-org/exllamav3#824 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard</strong><br><span class="row-sub">72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) &amp; Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config&lt;64,true&gt; (+313/-22 across 6 files). 0 check runs; mergeable=false (dirty — merge conflict with master).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (SYCL Approved by arthw; 2/2 CI Passing)</span></td>
+                <td class="mono-cell"><a href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer">ggml-org/llama.cpp#35331 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>rpc : cut subgraph boundary recursion and use lockstep FIFO cache</strong><br><span class="row-sub">Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (+416/-113 across 5 files; 86.9×–140.7× serialized RPC tensor traffic reduction). 2/2 check runs succeeded; 1 APPROVED review by arthw (2026-12-21, tested on Intel B60 SYCL).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (6/6 CI Passing; Awaiting Review)</span></td>
+                <td class="mono-cell"><a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">uxlfoundation/oneDNN#6900 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>ze: detect interop command list ordering and fail closed to out-of-order</strong><br><span class="row-sub">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference; +289/-34 across 12 files). 6/6 check runs succeeded; no reviews yet.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (External LGTM Comment; Awaiting Maintainer)</span></td>
+                <td class="mono-cell"><a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer">tracel-ai/cubecl#2570 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</strong><br><span class="row-sub">142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305; +317/-4 across 8 files). 0 check runs; 1 external test comment (LGTM on Radeon 780M gfx1103 RADV with 2 small follow-ups noted, 2026-12-24).</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">PR Open (8/10 CI; 1 Unrelated Failure)</span></td>
+                <td class="mono-cell"><a href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer">FRRouting/frr#24995 ↗</a></td>
+                <td>Open PR</td>
+                <td><strong>bfdd: stop periodic TX when RemoteMinRxInterval is zero</strong><br><span class="row-sub">RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877; +564/-2 across 6 files). 10 check runs: 8 success, 1 skipped, 1 failure ([CI] Basic Tests: 48/49 passed, 1 unrelated ASan OSPFv3 test failed); greptile-apps[bot] 5/5 summary; no human reviews yet.</span></td>
+              </tr>
+              <tr data-up-state="closed">
+                <td><span class="tag">Closed, Not Merged</span></td>
+                <td class="mono-cell"><a href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer">herumi/xbyak#282 ↗</a></td>
+                <td>Closed PR (Unmerged)</td>
+                <td><strong>xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs</strong><br><span class="row-sub">My patch relied on a CPUID field that turned out to differ between Arrow Lake chips. The maintainer tested another chip and showed the patch would undercount cores sharing L2 cache, so I closed it. A separate problem I reported in the same discussion, in <code>getPhysicalCoreNum()</code>, was fixed by the maintainer in <a href="https://github.com/herumi/xbyak/commit/663c9f084bf7f3d8953c76d476dab3b5e91ba29e" target="_blank" rel="noopener noreferrer"><code>663c9f084bf7</code> ↗</a>.</span></td>
+              </tr>
+              <tr data-up-state="submitted">
+                <td><span class="tag tag-teal">Issue Open (Independently Reproduced)</span></td>
+                <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#41354 ↗</a></td>
+                <td>Open Issue (Reproducer)</td>
+                <td><strong>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</strong><br><span class="row-sub">Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504). Independently reproduced by Twarita11 on macOS arm64 (OpenVINO 2026.4.1, 2026-12-21).</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Technical Comment Posted</span></td>
@@ -99,81 +197,21 @@
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Technical Comment Posted</span></td>
-                <td class="mono-cell"><a href="https://github.com/qdrant/qdrant/pull/11838#issuecomment-7895376457" target="_blank" rel="noopener noreferrer">qdrant/qdrant#11838 ↗</a></td>
-                <td>Technical Comment</td>
-                <td><strong>Review catch: missing memoryBarrierBuffer() at run_insert_vector.comp:117</strong><br><span class="row-sub">Identified inter-workgroup buffer barrier gap at run_insert_vector.comp:117 alongside the PR&#x27;s existing barrier race analysis.</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/342" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#342 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>network_monitor: prefer IFA_LOCAL over IFA_ADDRESS</strong><br><span class="row-sub">Fixes #231 point-to-point IFA_LOCAL handling for accurate local endpoint monitoring.</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/multipath-tcp/mptcpd/pull/343" target="_blank" rel="noopener noreferrer">multipath-tcp/mptcpd#343 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>netmon: emit delete_address before link removal</strong><br><span class="row-sub">Fixes #334/#282 NO-CARRIER deladdr ordering so address deletion fires cleanly before link teardown.</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Issue Open</span></td>
-                <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#41354 ↗</a></td>
-                <td>Open Issue (Reproducer)</td>
-                <td><strong>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</strong><br><span class="row-sub">Distinct upstream bug report with zero-download 58-line ONNX reproducer and master C++ pass citations (inf/NaN above 65,504).</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/uxlfoundation/oneDNN/pull/6900" target="_blank" rel="noopener noreferrer">uxlfoundation/oneDNN#6900 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>ze: detect interop command list ordering and fail closed to out-of-order</strong><br><span class="row-sub">Fixes uxlfoundation/oneDNN#6801: detects Level Zero interop command list ordering, fails closed to out-of-order, restores intra-primitive event dependencies, and adds concurrency-safe event reclamation (0/100 diffs vs reference).</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/ggml-org/llama.cpp/pull/35331" target="_blank" rel="noopener noreferrer">ggml-org/llama.cpp#35331 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>rpc : cut subgraph boundary recursion and use lockstep FIFO cache</strong><br><span class="row-sub">Refs #35157: stops serialize_graph() ancestor recursion outside each RPC subgraph and replaces full cache wipes with lockstep FIFO eviction (86.9×–140.7× serialized RPC tensor traffic reduction).</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/herumi/xbyak/pull/282" target="_blank" rel="noopener noreferrer">herumi/xbyak#282 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>xbyak_util: cap CPUID leaf 4 sharing by leaf 0x1F/0xB logical procs</strong><br><span class="row-sub">Fixes Xbyak::util::Cpu::setCacheHierarchy() coresSharingDataCache_ misreporting on Intel Arrow Lake-S (Core Ultra 5 235T, CPUID 0x000C0662).</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/turboderp-org/exllamav3/pull/824" target="_blank" rel="noopener noreferrer">turboderp-org/exllamav3#824 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>Turing (sm_75): opt-in hgemm_f16acc with [96,128] single-wave gate, DP4A SMEM cap, MGEMM guard</strong><br><span class="row-sub">72-shape M=1..4096 sweep across RTX 2080 Ti (68 SMs) &amp; Tesla T4 (40 SMs); keeps hgemm_f16acc opt-in (EXL3_HGEMM_F16ACC=1) gated strictly to [96,128] single-wave Config&lt;64,true&gt;.</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/FRRouting/frr/pull/24995" target="_blank" rel="noopener noreferrer">FRRouting/frr#24995 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>bfdd: stop periodic TX when RemoteMinRxInterval is zero</strong><br><span class="row-sub">RFC 5880 §6.8.1 TX suppression restored; 9/13 RED → 13/13 GREEN standalone gcc/clang -Werror harness (Refs #22877).</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">PR Open (Awaiting Maintainer Review)</span></td>
-                <td class="mono-cell"><a href="https://github.com/tracel-ai/cubecl/pull/2570" target="_blank" rel="noopener noreferrer">tracel-ai/cubecl#2570 ↗</a></td>
-                <td>Open PR</td>
-                <td><strong>fix(ir,cpp): classify FloatFlex32Type as f32 in TypedExt and CUDA codegen</strong><br><span class="row-sub">142/142 unit tests passed; rustfmt + clippy -D warnings clean; CUDA ex2.approx.ftz.f32 denormal note documented (Refs #2305).</span></td>
-              </tr>
-              <tr data-up-state="submitted">
-                <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/open-mpi/hwloc/pull/779#issuecomment-7892080356" target="_blank" rel="noopener noreferrer">open-mpi/hwloc#779 ↗</a></td>
                 <td>Technical Comment</td>
-                <td><strong>Arrow Lake-S Mesa Vulkan 1.4 matrix &amp; pNext/ABI findings</strong><br><span class="row-sub">8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; patches offered cleanly to maintainer first.</span></td>
+                <td><strong>Arrow Lake-S Mesa Vulkan 1.4 matrix &amp; pNext/ABI findings</strong><br><span class="row-sub">8 ABI/pNext findings verified on live Arrow Lake-S Mesa 26.2.4 Vulkan 1.4; patches offered cleanly to maintainer first. Maintainer bgoglin replied (2026-12-21) inviting a PR on top of the rebased branch.</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/influxdata/telegraf/issues/19954#issuecomment-7892080561" target="_blank" rel="noopener noreferrer">influxdata/telegraf#19954 ↗</a></td>
                 <td>Technical Comment</td>
-                <td><strong>Redfish ThermalSubsystem / PowerSubsystem fallback evidence</strong><br><span class="row-sub">Sanitized Redfish fixtures, fallback analysis, and go test -race PASS.</span></td>
+                <td><strong>Redfish ThermalSubsystem / PowerSubsystem fallback evidence</strong><br><span class="row-sub">Sanitized Redfish fixtures, fallback analysis, and go test -race PASS. Maintainer richardelling replied (2026-12-21) noting both paths are needed via include_metrics.</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Technical Comment Posted</span></td>
                 <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/40411#issuecomment-7892080797" target="_blank" rel="noopener noreferrer">openvinotoolkit/openvino#40411 ↗</a></td>
                 <td>Technical Comment</td>
-                <td><strong>Linux Arrow Lake-S NPU 3720 compiler 524293 repro &amp; odd(b) law</strong><br><span class="row-sub">Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence.</span></td>
+                <td><strong>Linux Arrow Lake-S NPU 3720 compiler 524293 repro &amp; odd(b) law</strong><br><span class="row-sub">Static batch=1 workaround, FP32 odd(b) corruption law, and QDQ quantized collapse evidence. Issue author kylelloyd63-star replied (2026-12-24) requesting the raw JSON.</span></td>
               </tr>
               <tr data-up-state="submitted">
                 <td><span class="tag tag-teal">Technical Comment Posted</span></td>
@@ -350,7 +388,89 @@
                 <td><strong>feat(bench): Fabric V2.1 NL quality, staged crossover, fresh N=10 CIs &amp; 15+15m sustained load</strong><br><span class="row-sub">Merged to main at 7eb652b486dd (Fabric V2.1 NL quality, staged crossover, fresh N=10 CIs &amp; 15+15m sustained load).</span></td>
               </tr>
 </tbody></table></div>
-      <p class="strip-footnote">Scheduled refresh workflow (<code>refresh_contributions.py</code>) is implemented read-only and tested locally with <code>--dry-run</code>; GitHub workflow activation remains pending.</p>
+      <p class="strip-footnote">Scheduled read-only refresh (<code>scripts/refresh_contributions.py</code>) runs via <code>.github/workflows/refresh-contributions.yml</code> (active; last synced <code>2026-12-29T21:13:05Z</code>). The kernel fix (<code>torvalds/linux@07c25043b233</code>) is counted under Credited Report rather than merged PRs. Org PRs are self-merged inside <code>Boylenet-Labs</code> and are never combined with external upstream counts.</p>
+    </div></section>
+    <section class="section" id="org-merged-summary"><div class="container">
+      <h2>Boylenet-Labs Internal Org Merges (123 across 18 Public Repos)</h2>
+      <p class="row-sub">Per-repository merged PR totals verified via GitHub REST API (<code>data/contributions_catalog.json</code>, strictly separate from external upstream contributions above). The main table lists the 25 highlighted/recent org PRs.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Public Repository</th><th scope="col">Merged Org PRs</th></tr></thead><tbody>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/silicon-research" target="_blank" rel="noopener noreferrer">Boylenet-Labs/silicon-research ↗</a></td>
+                <td class="mono-cell">14</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/turing" target="_blank" rel="noopener noreferrer">Boylenet-Labs/turing ↗</a></td>
+                <td class="mono-cell">13</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/.github" target="_blank" rel="noopener noreferrer">Boylenet-Labs/.github ↗</a></td>
+                <td class="mono-cell">10</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/multipath" target="_blank" rel="noopener noreferrer">Boylenet-Labs/multipath ↗</a></td>
+                <td class="mono-cell">10</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">Boylenet-Labs/security-showcase ↗</a></td>
+                <td class="mono-cell">9</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io" target="_blank" rel="noopener noreferrer">Boylenet-Labs/Boylenet-Labs.github.io ↗</a></td>
+                <td class="mono-cell">8</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/triad" target="_blank" rel="noopener noreferrer">Boylenet-Labs/triad ↗</a></td>
+                <td class="mono-cell">8</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/fabric" target="_blank" rel="noopener noreferrer">Boylenet-Labs/fabric ↗</a></td>
+                <td class="mono-cell">7</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench ↗</a></td>
+                <td class="mono-cell">6</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid ↗</a></td>
+                <td class="mono-cell">6</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/usbc-net" target="_blank" rel="noopener noreferrer">Boylenet-Labs/usbc-net ↗</a></td>
+                <td class="mono-cell">6</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">Boylenet-Labs/atlas ↗</a></td>
+                <td class="mono-cell">5</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder ↗</a></td>
+                <td class="mono-cell">5</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/publications" target="_blank" rel="noopener noreferrer">Boylenet-Labs/publications ↗</a></td>
+                <td class="mono-cell">5</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></td>
+                <td class="mono-cell">4</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem ↗</a></td>
+                <td class="mono-cell">3</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/showcase-kit" target="_blank" rel="noopener noreferrer">Boylenet-Labs/showcase-kit ↗</a></td>
+                <td class="mono-cell">3</td>
+              </tr>
+              <tr>
+                <td class="mono-cell"><a href="https://github.com/Boylenet-Labs/frontier-50" target="_blank" rel="noopener noreferrer">Boylenet-Labs/frontier-50 ↗</a></td>
+                <td class="mono-cell">1</td>
+              </tr>
+              <tr>
+                <td><strong>Total (18 public repositories)</strong></td>
+                <td class="mono-cell"><strong>123</strong></td>
+              </tr>
+</tbody></table></div>
     </div></section>
   </main>
   <footer class="site-footer">
