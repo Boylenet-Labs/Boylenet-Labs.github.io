@@ -5,11 +5,11 @@
       "type": "page",
       "type_label": "Page",
       "title": "Matthew Boyle — Systems Engineering Portfolio",
-      "summary": "Selected engineering case studies covering Linux xHCI USB-C networking (Bugzilla #222348 / commit 07c25043b233 merged in torvalds/linux), GPU KV-cache parity, CI provenance verification, 5-stage offline ecosystem integration map, and sanitized handoff replay.",
+      "summary": "Selected engineering work covering Linux xHCI USB-C networking (Bugzilla #222348 / commit 07c25043b233), GPU KV cache parity, fail-closed CI provenance verification, illustrative NIST SP 800-53 / RMF ConMon (CA-7) governance mapping, 5-stage offline ecosystem integration map, and synthetic handoff replay.",
       "href": "./portfolio.html",
       "badge": "Portfolio",
       "featured": true,
-      "keywords": "portfolio matthew boyle resume case studies linux xhci dbc 07c25043b233 bugzilla 222348 usb-7.5-rc1 usbc-net triad fabric silicon-research security-showcase integration map handoff replay"
+      "keywords": "portfolio matthew boyle resume case studies linux xhci dbc 07c25043b233 bugzilla 222348 usb-7.5-rc1 usbc-net triad fabric silicon-research security-showcase integration map handoff replay isso rmf nist 800-53 ca-7 conmon poam appsec sre fail-closed kv cache usb-c"
     },
     {
       "type": "page",
@@ -179,7 +179,7 @@
       "href": "./projects/fabric.html",
       "badge": "v1.0.0 · 200 tests",
       "featured": true,
-      "keywords": "fabric Apache-2.0 v1.0.0 200 tests Dual Tesla T4 RTX 2080 Ti sm_75 magkv02 k3v2 k2v3 k2v2 disaggregated kv-cache crc32c"
+      "keywords": "fabric Apache-2.0 v1.0.0 200 tests Dual Tesla T4 RTX 2080 Ti sm_75 magkv02 k3v2 k2v3 k2v2 disaggregated kv-cache crc32c kv cache fail-closed"
     },
     {
       "type": "project",
@@ -214,12 +214,12 @@
     {
       "type": "page",
       "type_label": "Case Study",
-      "title": "Sanitized Engineering Case Studies (8)",
-      "summary": "Eight standalone sanitized design case studies using generic labels, synthetic fixtures (where approved), and explicit failure limits — zero live telemetry or private host details.",
+      "title": "Engineering Case Studies (9)",
+      "summary": "Nine standalone engineering design case studies using generic labels, synthetic fixtures (where approved), environment tags, and explicit failure limits — including a synthetic NIST SP 800-53 / RMF CA-7 worked example.",
       "href": "./case-studies/index.html",
-      "badge": "8 studies",
+      "badge": "9 studies",
       "featured": true,
-      "keywords": "case studies sanitized design synthetic fixtures architecture power thermal index agents drift usb release worktrees typescript monorepo"
+      "keywords": "case studies sanitized design synthetic fixtures architecture power thermal index agents drift usb release worktrees typescript monorepo isso rmf nist 800-53 ca-7 conmon appsec sre fail-closed kv cache usb-c"
     },
     {
       "type": "page",
@@ -302,14 +302,24 @@
       "keywords": "typescript monorepo acyclic packages project references boundary rule mistake log schema"
     },
     {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Fail-Closed RMF Continuous Monitoring & NIST SP 800-53 Assurance (Synthetic)",
+      "summary": "Illustrative FIPS 199 Moderate ISSO worked example covering authorization boundaries, STRIDE / NIST SP 800-30 threats, Rev. 5 controls (IA-9, RA-5, AC-12, CP-9/10, CA-7), signed JSONL ConMon pipeline with fail-closed exit codes 0/1/3/4, 60-day risk acceptance memo, and 3-row conditional-ATO POA&M.",
+      "href": "./case-studies/rmf-conmon-assurance/index.html",
+      "badge": "Synthetic · ISSO",
+      "featured": true,
+      "keywords": "isso rmf nist sp 800-53 rev 5 800-30 fips 199 moderate ca-7 conmon continuous monitoring stride poam risk acceptance ia-9 ra-5 ac-12 cp-9 cp-10 cm-3 si-7 au-9 fail-closed appsec sre"
+    },
+    {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/security-showcase",
-      "summary": "Curated security controls, linear-time DLP redactor, AppArmor/bubblewrap containment (apparmor_parser -Q -K -S syntax check in CI; reference template only), SHA-bound CI supply-chain provenance gates, worked-example assurance case, and Linux kernel xHCI DbC Bugzilla #222348 RCA (MIT, release v1.0.1, pyproject.toml 1.0.1 aligned, 592 passed in main push CI run 52633587233, verify-benchmarks run 52633587100 opsec=57 yaml=6 errors=0).",
+      "summary": "Curated security controls, linear-time DLP redactor, AppArmor/bubblewrap containment (apparmor_parser -Q -K -S syntax check in CI; reference template only), SHA-bound CI supply-chain provenance gates, worked-example assurance case (NIST SP 800-53 Rev. 5 & POA&M), and Linux kernel xHCI USB-C DbC Bugzilla #222348 RCA (MIT, release v1.0.1; fail-closed CI verification).",
       "href": "./projects/security-showcase.html",
-      "badge": "v1.0.1 · 592 tests",
+      "badge": "v1.0.1 · MIT",
       "featured": true,
-      "keywords": "security-showcase MIT v1.0.1 592 tests 52633587233 52633587100 dlp apparmor bubblewrap ci provenance assurance case nist 800-53 xhci_dbc Bugzilla 222348 07c25043b233"
+      "keywords": "security-showcase MIT v1.0.1 dlp apparmor bubblewrap ci provenance assurance case nist 800-53 rmf ca-7 conmon poam appsec sre fail-closed usb-c xhci_dbc Bugzilla 222348 07c25043b233"
     },
     {
       "type": "project",
@@ -405,11 +415,11 @@
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/thermal-digital-twin",
-      "summary": "Two-node RC thermal digital twin (die + chassis heat-soak) calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry with immutable 85.0 °C safety ceiling (Apache-2.0, pyproject 0.1.0 untagged, 4 merged PRs, 177 passed pytest Py 3.12/3.13 CI run 51866402334; SIMULATED_OFFLINE_NO_LIVE_CLEARANCE).",
+      "summary": "Two-node RC thermal digital twin (die + chassis heat-soak) calibrated via leak-free 8-fold LONO on pseudonymized fleet telemetry with 85.0 °C trip threshold (observed peak 90 °C; polling and shutdown latency allow overshoot) (Apache-2.0, pyproject 0.1.0 untagged, 4 merged PRs, 177 passed pytest Py 3.12/3.13 CI run 51866402334; SIMULATED_OFFLINE_NO_LIVE_CLEARANCE).",
       "href": "https://github.com/Boylenet-Labs/thermal-digital-twin",
       "badge": "0.1.0 · 177 tests",
       "featured": false,
-      "keywords": "thermal-digital-twin Apache-2.0 177 tests rc lumped capacitance thermal lono simulation 85C"
+      "keywords": "thermal-digital-twin Apache-2.0 177 tests rc lumped capacitance thermal lono simulation 85C thermal fail-closed simulation"
     },
     {
       "type": "project",
@@ -425,11 +435,11 @@
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/Boylenet-Labs.github.io",
-      "summary": "Static GitHub Pages research portal and Interactive Benchmark Explorer (590 validated entries, 73 preserved non-positive outcomes, 12-field evidence drawer, zero backend/CDN/telemetry) plus live Portfolio page (Apache-2.0, untagged, 8 merged PRs in baseline audit with PR #9 portfolio & PR #10 CI validator subsequently merged, refresh-contributions CI run 52607882899: 11 unittest passed).",
+      "summary": "Static GitHub Pages research portal, Interactive Benchmark Explorer, evidence drawer, engineering portfolio, and case-study library (Apache-2.0, zero backend/CDN/telemetry; pure-stdlib CSP, link, and sanitization CI gate).",
       "href": "https://github.com/Boylenet-Labs/Boylenet-Labs.github.io",
       "badge": "Portal · untagged",
       "featured": false,
-      "keywords": "Boylenet-Labs.github.io github pages portal benchmark explorer portfolio static site 590 entries"
+      "keywords": "Boylenet-Labs.github.io github pages portal benchmark explorer portfolio case studies static site appsec sre"
     },
     {
       "type": "hardware",

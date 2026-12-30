@@ -1,0 +1,135 @@
+{
+  "schema": "boylenet.case_studies.rmf_conmon.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "notice": "Illustrative synthetic fixture for a fictional FIPS 199 Moderate control plane. Not an ATO, compliance certification, or employer/production dataset.",
+  "policy": {
+    "max_evidence_age_hours": 24,
+    "require_valid_signature": true,
+    "require_schema_match": true,
+    "high_finding_poam_sla_business_days": 3,
+    "risk_acceptance_max_days": 60,
+    "approved_schema_version": "2026.1"
+  },
+  "synthetic_assets": {
+    "asset-sim-042": {
+      "fqdn": "asset-sim-042.example",
+      "address": "192.0.2.10",
+      "zone": "control-plane-sim"
+    },
+    "id-broker-sim": {
+      "fqdn": "id-broker.ctrl.example",
+      "address": "198.51.100.20",
+      "zone": "identity-broker-sim"
+    },
+    "vault-sim-01": {
+      "fqdn": "vault-sim-01.example",
+      "address": "203.0.113.30",
+      "zone": "secrets-vault-sim"
+    }
+  },
+  "exit_codes": {
+    "0": "COMPLIANT",
+    "1": "CONTROL_FAILURE",
+    "3": "INCONCLUSIVE_EVIDENCE_UNAVAILABLE",
+    "4": "INTEGRITY_OR_PIPELINE_VIOLATION"
+  },
+  "cases": [
+    {
+      "id": "CM-CASE-01",
+      "control_id": "CA-7",
+      "asset_id": "asset-sim-042",
+      "evidence_type": "config-monitoring",
+      "evidence_age_hours": 2,
+      "signature_valid": true,
+      "schema_version": "2026.1",
+      "control_result": "pass",
+      "poam_reference": null,
+      "expected_exit_code": 0,
+      "expected_verdict": "COMPLIANT",
+      "rationale": "Fresh signed baseline receipt matches approved profile with zero open drift."
+    },
+    {
+      "id": "CM-CASE-02",
+      "control_id": "IA-9",
+      "asset_id": "id-broker-sim",
+      "evidence_type": "fail-closed-heartbeat",
+      "check_id": "CM-IA9-HEARTBEAT-07",
+      "evidence_age_hours": 1,
+      "signature_valid": true,
+      "schema_version": "2026.1",
+      "control_result": "fail",
+      "observation": "Timeout after 3000 ms to id-broker.ctrl.example; retry queue retained cached trust context.",
+      "poam_reference": "PM-01",
+      "compensating_action": "production promotion manually frozen; 60-day risk acceptance memo required",
+      "expected_exit_code": 1,
+      "expected_verdict": "CONTROL_FAILURE",
+      "rationale": "Valid signed evidence proves IA-9 fail-closed objective was not met; mapped to PM-01."
+    },
+    {
+      "id": "CM-CASE-03",
+      "control_id": "RA-5",
+      "asset_id": "vault-sim-01",
+      "evidence_type": "authenticated-vuln-scan",
+      "evidence_age_hours": 4,
+      "signature_valid": true,
+      "schema_version": "2026.1",
+      "control_result": "fail",
+      "observation": "Credential scope excluded one bastion image variant during weekly scan.",
+      "poam_reference": "PM-03",
+      "expected_exit_code": 1,
+      "expected_verdict": "CONTROL_FAILURE",
+      "rationale": "Partial scan coverage fails RA-5 completeness until credential scope is corrected and rescanned."
+    },
+    {
+      "id": "CM-CASE-04",
+      "control_id": "CP-10",
+      "asset_id": "vault-sim-01",
+      "evidence_type": "recovery-drill-attestation",
+      "evidence_age_hours": 36,
+      "signature_valid": true,
+      "schema_version": "2026.1",
+      "control_result": "unknown",
+      "poam_reference": "PM-02",
+      "expected_exit_code": 3,
+      "expected_verdict": "INCONCLUSIVE_EVIDENCE_UNAVAILABLE",
+      "rationale": "Evidence age (36 h) exceeds 24 h freshness ceiling; fail-closed returns inconclusive, never pass."
+    },
+    {
+      "id": "CM-CASE-05",
+      "control_id": "AU-9",
+      "asset_id": "asset-sim-042",
+      "evidence_type": "config-monitoring",
+      "evidence_age_hours": 1,
+      "signature_valid": false,
+      "schema_version": "2026.1",
+      "control_result": "pass",
+      "poam_reference": null,
+      "expected_exit_code": 4,
+      "expected_verdict": "INTEGRITY_OR_PIPELINE_VIOLATION",
+      "rationale": "Invalid DSSE envelope signature invalidates self-reported pass; halt as integrity violation."
+    },
+    {
+      "id": "CM-CASE-06",
+      "control_id": "SI-7",
+      "asset_id": "asset-sim-042",
+      "evidence_type": "config-monitoring",
+      "evidence_age_hours": 1,
+      "signature_valid": true,
+      "schema_version": "1999.0-unexpected",
+      "control_result": "pass",
+      "poam_reference": null,
+      "expected_exit_code": 4,
+      "expected_verdict": "INTEGRITY_OR_PIPELINE_VIOLATION",
+      "rationale": "Unexpected schema version triggers fail-closed pipeline integrity refusal."
+    }
+  ],
+  "expected_summary": {
+    "total_cases": 6,
+    "exit_0_compliant": 1,
+    "exit_1_control_failure": 2,
+    "exit_3_inconclusive": 1,
+    "exit_4_integrity_violation": 2
+  }
+}

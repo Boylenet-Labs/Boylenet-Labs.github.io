@@ -60,7 +60,7 @@
       <p class="hero-copy">18 public repositories as of December 29, 2026: six with project pages, nine for research and tooling, and three for publications, this site, and the organization profile. Organized by engineering pillar across systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications (123 merged internal pull requests total; DOI minting pending).</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="../portfolio.html">View Matthew's portfolio →</a>
-        <a class="btn btn-secondary" href="../case-studies/index.html">Sanitized case studies (8) →</a>
+        <a class="btn btn-secondary" href="../case-studies/index.html">Engineering case studies (9) →</a>
         <a class="btn btn-secondary" href="../explorer/index.html">Explore benchmarks →</a>
       </div>
       <nav class="hero-meta" aria-label="Jump to engineering pillar">
@@ -82,7 +82,7 @@
       </div></div>
       <div class="charter-grid">
         <article class="charter-card">
-          <img class="og-thumb" src="../assets/og/og_atlas.png" alt="Boylenet Atlas blueprint social card" loading="lazy">
+          <img class="og-thumb" src="../assets/og/og_atlas.png" alt="Boylenet Atlas blueprint social card" width="1200" height="630" loading="lazy">
           <div class="charter-num">Apache-2.0 · v0.1.0 · Implemented, offline</div>
           <h3><a href="https://github.com/Boylenet-Labs/atlas" target="_blank" rel="noopener noreferrer">Boylenet-Labs/atlas ↗</a></h3>
           <p>Canonical 5-tier SHA-256 hardware capability and virtualization-masking profiler (<code>atlas.v1</code>) with read-only offline parsers and advisory thermal-power envelope profiles (zero live hardware writes).</p>
@@ -177,7 +177,7 @@
       </div></div>
       <div class="charter-grid">
         <article class="charter-card">
-          <img class="og-thumb" src="../assets/og/og_grid.png" alt="Boylenet Grid blueprint social card" loading="lazy">
+          <img class="og-thumb" src="../assets/og/og_grid.png" alt="Boylenet Grid blueprint social card" width="1200" height="630" loading="lazy">
           <div class="charter-num">Apache-2.0 · v0.1.0 · Simulation only</div>
           <h3><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Boylenet-Labs/grid ↗</a></h3>
           <p>Offline electrical-graph constraint solver enforcing NEC 80% branch-circuit limits (15A/20A and higher), multi-UPS DAG roll-ups, fail-closed telemetry provenance, and RAPL PL1/PL2 transient-surge nested KKT co-optimization (zero live writes).</p>
@@ -186,7 +186,7 @@
         <article class="charter-card">
           <div class="charter-num">Apache-2.0 · Simulation only</div>
           <h3><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></h3>
-          <p>Pure-stdlib 1-node and 2-node (die + chassis heat-soak) RC thermal digital twin calibrated via leak-free 8-fold LONO cross-validation on pseudonymized telemetry. Simulation only with no live clearance and an immutable 85.0 °C ceiling.</p>
+          <p>Pure-stdlib 1-node and 2-node (die + chassis heat-soak) RC thermal digital twin calibrated via leak-free 8-fold LONO cross-validation on pseudonymized telemetry. Simulation only with no live clearance; 85.0 °C trip threshold (observed peak 90 °C; polling and shutdown latency allow overshoot).</p>
           <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/thermal-digital-twin/actions/runs/51866402334" target="_blank" rel="noopener noreferrer">177 passed, CI run ↗</a></p>
         </article>
         <article class="charter-card">
@@ -206,7 +206,7 @@
       </div></div>
       <div class="pr-grid">
         <article class="charter-card">
-          <img class="og-thumb" src="../assets/og/og_bench.png" alt="Boylenet Bench blueprint social card" loading="lazy">
+          <img class="og-thumb" src="../assets/og/og_bench.png" alt="Boylenet Bench blueprint social card" width="1200" height="630" loading="lazy">
           <div class="charter-num">Apache-2.0 · v0.1.0 · Implemented</div>
           <h3><a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench ↗</a></h3>
           <p>Zero-dependency reproducibility primitives: strict RFC 8259 JSON receipt validation, paired non-parametric statistics, pure-stdlib <code>llm-eval</code> and <code>abba-audit</code> thermal/clock balance gates, binary GiB checks, and 12-class OPSEC scanning.</p>
@@ -257,8 +257,8 @@
 
     <section class="section" id="case-studies"><div class="container">
       <div class="section-header"><div>
-        <span class="section-kicker">Sanitized Designs · Synthetic Data · No Live Systems</span>
-        <h2>Sanitized Engineering Case Studies (8)</h2>
+        <span class="section-kicker">Engineering Designs · Synthetic Data · No Live Systems</span>
+        <h2>Engineering Case Studies (9)</h2>
         <p class="section-lead">Standalone architectural walkthroughs reconstructed with generic labels, explicit failure limits, and synthetic fixtures (where approved). Three separate examples live on <a href="../portfolio.html#replay">portfolio.html</a>.</p>
       </div></div>
       <div class="charter-grid">
@@ -270,6 +270,7 @@
         <article class="charter-card"><div class="charter-num">Case Study 06 · Security &amp; Release</div><h3><a href="../case-studies/release-invariants/index.html">Invariant-Driven Release and Static-Site Disclosure Gates →</a></h3><p>Split-plane generic public CI and local hash8-redacted pre-push checks gated by mandatory self-tests.</p></article>
         <article class="charter-card"><div class="charter-num">Case Study 07 · Orchestration</div><h3><a href="../case-studies/isolated-worktrees/index.html">Isolating Parallel Agent Worktrees on Ramdisk →</a></h3><p>Disjoint write-scope reservations, immutable cache seeds, isolated digest review, and gated cleanup (narrative and diagram only).</p></article>
         <article class="charter-card"><div class="charter-num">Case Study 08 · Architecture</div><h3><a href="../case-studies/typescript-monorepo/index.html">Structuring a TypeScript Monorepo →</a></h3><p>Acyclic four-package project references forbidding direct UI-to-storage imports and five-class mistake-log schema (narrative and diagram only).</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 09 · Governance &amp; ISSO</div><h3><a href="../case-studies/rmf-conmon-assurance/index.html">Fail-Closed RMF Continuous Monitoring (NIST SP 800-53) →</a></h3><p>Illustrative FIPS 199 Moderate boundary, STRIDE/800-30 threats, CA-7 exit codes 0/1/3/4, 60-day risk acceptance memo, and 3-row POA&amp;M (synthetic fixture).</p></article>
       </div>
       <p><a class="btn btn-secondary" href="../case-studies/index.html">Open Case Studies Index →</a></p>
     </div></section>

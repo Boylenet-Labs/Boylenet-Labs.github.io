@@ -2639,6 +2639,10 @@ a.flagship-link-card:focus-visible {
     display: table-header-group;
   }
 
+  .data-table {
+    table-layout: fixed;
+  }
+
   .data-table th,
   .data-table td {
     background: #ffffff !important;
@@ -2657,7 +2661,8 @@ a.flagship-link-card:focus-visible {
   }
 
   .data-table td:last-child a {
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   a { color: #000000 !important; text-decoration: underline !important; }
