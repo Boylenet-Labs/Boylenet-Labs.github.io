@@ -38,18 +38,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="./portfolio.html">Portfolio</a>
-        <a href="./projects/index.html">Projects</a>
         <a href="./case-studies/index.html">Case Studies</a>
-        <a href="./architecture.html">Architecture</a>
-        <a href="./hardware.html">Hardware</a>
+        <a href="./projects/index.html">Projects</a>
         <a href="./explorer/index.html">Benchmarks</a>
-        <a href="./tools/index.html">Tools</a>
-        <a href="./methodology.html">Methodology</a>
-        <a href="./publications.html">Publications</a>
         <a href="./upstream.html">Upstream</a>
         <a href="./about.html">About</a>
-        <a href="./search.html" aria-label="Global search">Search</a>
-        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
 
       <div class="header-actions">
@@ -79,7 +72,7 @@
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./portfolio.html">Engineering Portfolio</a>
-              <a class="btn btn-secondary" href="./case-studies/index.html">Case Studies (8)</a>
+              <a class="btn btn-secondary" href="./case-studies/index.html">Case Studies (9)</a>
               <a class="btn btn-secondary" href="./explorer/index.html">Explore Benchmarks</a>
               <a class="btn-text-link" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs GitHub ↗</a>
             </div>
@@ -255,7 +248,7 @@
           <article class="charter-card">
             <div class="charter-num">SECURITY · IMPLEMENTED, SYNTHETIC TESTS</div>
             <h3>Security</h3>
-            <p>Checks that required tests ran and keeps secrets out of logs. <a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">592 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">receipt verifier ↗</a> · <a href="./case-studies/index.html">8 sanitized case studies →</a></p>
+            <p>Checks that required tests ran and keeps secrets out of logs. <a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">592 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">receipt verifier ↗</a> · <a href="./case-studies/rmf-conmon-assurance/index.html">RMF / ConMon example →</a> · <a href="./case-studies/index.html">9 engineering case studies →</a></p>
           </article>
           <article class="charter-card">
             <div class="charter-num">RESEARCH &amp; PUBLICATIONS · IMPLEMENTED (NO DOI MINTED)</div>
@@ -707,9 +700,9 @@
               Disaggregated LLM serving runtime: Prefill → fused Triton <code class="mono">sm_75</code> KV codec (<code class="mono">AffineK8V4</code> / <code class="mono">RotatedK4V4_L01Fp16</code>) → validated ≤256 MiB <code class="mono">MAGKV02</code> chunks → Decode. Fail-closed <code class="mono">RoCEv2</code> boundary with zero silent TCP fallback.
             </p>
             <div class="repo-stats">
-              <span class="tag">43×–1,363× ENC</span>
-              <span class="tag">64/64 greedy (k8v4)</span>
-              <span class="tag">SSE4.2 CRC32C</span>
+              <span class="tag">2.8–3.3× ENC (compressed)</span>
+              <span class="tag">2.6–3.7× DEC (compressed)</span>
+              <span class="tag">FP16: 1.11× / 1.00× vs CUDA</span>
             </div>
           </article>
 
@@ -884,7 +877,7 @@
             <div class="charter-num">APACHE-2.0 · OFFLINE RC TWIN</div>
             <h3><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Boylenet-Labs/thermal-digital-twin ↗</a></h3>
             <p>
-              Pure-stdlib 1-node &amp; 2-node (CPU die + chassis heat-soak) lumped-capacitance RC thermal digital twin calibrated via leak-free 8-fold LONO on sanitized offline telemetry (<code class="mono">SIMULATED_OFFLINE_NO_LIVE_CLEARANCE</code>; immutable <code class="mono">85.0 °C</code> ceiling).
+              Pure-stdlib 1-node &amp; 2-node (CPU die + chassis heat-soak) lumped-capacitance RC thermal digital twin calibrated via leak-free 8-fold LONO on sanitized offline telemetry (<code class="mono">SIMULATED_OFFLINE_NO_LIVE_CLEARANCE</code>; <code class="mono">85.0 °C</code> trip threshold; observed peak <code class="mono">90 °C</code> because polling and shutdown latency allow overshoot).
             </p>
           </article>
         </div>
@@ -962,13 +955,13 @@
               <strong>Preserved Negative Result (Before):</strong> Early dual-T4 disaggregated serving runs proved network wire time (<code class="mono">111–1,014 ms</code>) and SSE4.2 CRC32C (<code class="mono">12–85 ms</code>) were minor. CPU NumPy encode (<code class="mono">3.0–66.4 s</code>) and decode (<code class="mono">0.12–15.6 s</code>) dominated TTFT (<code class="mono">5.4–74.0 s</code>), making disaggregation <strong>1.3–18× slower</strong> than single-T4 at <code class="mono">17.3–82.0 J/tok</code>.
             </p>
             <p>
-              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>; <strong>32/32 <code class="mono">MAGKV02</code> compatibility checks</strong> across four encodings — byte-identical wire frames for uncompressed FP16, and matching wire length, exact layer 0–1 keys, and tolerance bounds for the three compressed formats) cut encode <strong>43×–1,363×</strong> (<code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>) and decode <strong>1.6×–438.7×</strong>. <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
+              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>; <strong>32/32 <code class="mono">MAGKV02</code> compatibility checks</strong> across four encodings — byte-identical wire frames for uncompressed FP16, and matching wire length, exact layer 0–1 keys, and tolerance bounds for the three compressed formats) achieves <strong>2.8–3.3× full KV encode</strong> and <strong>2.6–3.7× full KV decode</strong> for <strong>compressed codecs</strong> versus PyTorch CUDA on Tesla T4 (uncompressed FP16 measures <strong>1.11× ENC / 1.00× DEC</strong>; as secondary CPU-baseline context, 43×–1,363× vs single-threaded CPU NumPy encode, <code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>, and 1.6×–438.7× decode). <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
             </p>
             <p>
               <strong>Honest Trade-offs Remaining:</strong> Unbatched dual-independent still leads aggregate throughput (<code class="mono">24.72 / 14.72 tok/s</code>) and energy (<code class="mono">4.81 / 7.92 J/tok</code> vs <code class="mono">9.83–15.82 J/tok</code>). Native 25GbE <code class="mono">RoCEv2</code> Arms 4–7 fail closed as <code class="mono">BLOCKED_TOPOLOGY_AND_STUB</code>.
             </p>
           </div>
-          <div class="case-svg-box">
+          <figure class="case-svg-box">
             <svg viewBox="0 0 380 236" width="100%" data-chart-type="log-bar" role="img" aria-label="Log10-scale comparison of Boylenet Fabric S=4096 RotatedK4V4_L01Fp16 encode latency and TTFT before and after Triton GPU codec">
               <text x="12" y="18" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="700">arm3c S=4096 · k4v4_l01 (log10 axis, ms — lower is better)</text>
               <!-- Decade gridlines: x = 12 + log10(ms) * 68 -->
@@ -980,12 +973,12 @@
               <!-- Encode group -->
               <text x="12" y="48" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">ENCODE — CPU NumPy (66,442.0 ms)</text>
               <rect x="12" y="54" width="327.9" height="19" rx="3" fill="var(--danger)"/>
-              <text x="12" y="92" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">ENCODE — Triton sm_75 (48.8 ms · 1,363× faster)</text>
+              <text x="12" y="92" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">ENCODE — Triton sm_75 (48.8 ms · 1,363× vs CPU NumPy)</text>
               <rect x="12" y="98" width="114.8" height="19" rx="3" fill="var(--teal)"/>
               <!-- TTFT group -->
               <text x="12" y="140" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">TTFT — CPU NumPy (74,003.4 ms)</text>
               <rect x="12" y="146" width="331.1" height="17" rx="3" fill="var(--danger)" fill-opacity="0.72"/>
-              <text x="12" y="179" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">TTFT — Triton sm_75 (3,892.6 ms · 19.0× faster)</text>
+              <text x="12" y="179" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">TTFT — Triton sm_75 (3,892.6 ms · 19.0× vs CPU NumPy)</text>
               <rect x="12" y="185" width="244.1" height="15" rx="3" fill="var(--accent)"/>
               <!-- Axis baseline and labels -->
               <line x1="12" y1="32" x2="12" y2="204" stroke="var(--border-strong)" stroke-width="1"/>
@@ -997,7 +990,8 @@
               <text x="339" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">100s</text>
               <text x="190" y="232" text-anchor="middle" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="8.5">Note: logarithmic axis (1 ms – 100 s), not linear bar length</text>
             </svg>
-          </div>
+            <figcaption class="strip-footnote">Logarithmic comparison against the historical CPU NumPy baseline; GPU-vs-GPU speedup vs. PyTorch CUDA on Tesla T4 is 2.8–3.3× ENC / 2.6–3.7× DEC for compressed codecs (FP16: 1.11× ENC / 1.00× DEC).</figcaption>
+          </figure>
         </article>
       </div>
     </section>

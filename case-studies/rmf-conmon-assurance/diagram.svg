@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="rmf-title rmf-desc">
+  <title id="rmf-title">Synthetic RMF Continuous Monitoring (CA-7) Authorization Boundary and Evidence Pipeline</title>
+  <desc id="rmf-desc">Illustrative authorization boundary diagram with excluded external systems on the left and, inside the control plane boundary, synthetic evidence producers feeding an ingest gate, canonical JSONL normalizer, DSSE-style signing layer, fail-closed policy evaluator with exit codes 0, 1, 3, and 4, POA&amp;M drift detector, risk-acceptance ledger, and offline auditor snapshot.</desc>
+  <defs>
+    <marker id="rmf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="rmf-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14532d"/>
+    </marker>
+    <marker id="rmf-arrow-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7f1d1d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="440" fill="#f8fafc"/>
+  <rect x="16" y="16" width="928" height="408" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="45" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Synthetic RMF ConMon (CA-7) Boundary &amp; Evidence Pipeline</text>
+  <text x="36" y="65" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">Illustrative FIPS 199 Moderate example · RFC 2606 / RFC 5737 placeholders · Not an ATO or live system</text>
+
+  <rect x="34" y="88" width="154" height="224" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="111" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">OUT OF SCOPE</text>
+
+  <rect x="48" y="130" width="126" height="58" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="111" y="153" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Tenant Workloads</text>
+  <text x="111" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#475569">Hosted apps (excluded)</text>
+
+  <rect x="48" y="204" width="126" height="58" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+  <text x="111" y="227" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">End-User Devices</text>
+  <text x="111" y="244" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#475569">External SaaS / Email</text>
+
+  <rect x="206" y="88" width="550" height="224" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="8 4"/>
+  <text x="481" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="700" fill="#1e3a8a">CONTROL PLANE AUTHORIZATION BOUNDARY (ILLUSTRATIVE FIPS 199 MODERATE)</text>
+
+  <rect x="218" y="126" width="102" height="74" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="269" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#78350f">0. Producers</text>
+  <text x="269" y="162" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.7" fill="#451a03">IA-9 · RA-5</text>
+  <text x="269" y="175" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.7" fill="#451a03">CP-10 · CA-7</text>
+  <text x="269" y="189" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.9" fill="#451a03">asset-sim-042</text>
+
+  <rect x="332" y="126" width="92" height="74" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="378" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">1. Ingest</text>
+  <text x="378" y="165" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.4" fill="#334155">Schema &amp; finite</text>
+  <text x="378" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.4" fill="#334155">JSON gate</text>
+
+  <rect x="436" y="126" width="96" height="74" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="484" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">2. Normalizer</text>
+  <text x="484" y="165" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.4" fill="#334155">Canonical JSONL</text>
+  <text x="484" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.4" fill="#334155">control + lineage</text>
+
+  <rect x="544" y="126" width="98" height="74" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="593" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#1e3a8a">3. Sign &amp; Pin</text>
+  <text x="593" y="165" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.2" fill="#334155">DSSE-style wrap</text>
+  <text x="593" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.2" fill="#334155">SHA-256 digest</text>
+
+  <rect x="654" y="126" width="90" height="74" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="699" y="148" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.6" font-weight="700" fill="#115e59">4. Policy</text>
+  <text x="699" y="165" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.1" fill="#334155">&lt;24h fresh</text>
+  <text x="699" y="180" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#115e59">Exit 0/1/3/4</text>
+
+  <line x1="320" y1="163" x2="330" y2="163" stroke="#1e293b" stroke-width="1.4" marker-end="url(#rmf-arrow)"/>
+  <line x1="424" y1="163" x2="434" y2="163" stroke="#1e293b" stroke-width="1.4" marker-end="url(#rmf-arrow)"/>
+  <line x1="532" y1="163" x2="542" y2="163" stroke="#1e293b" stroke-width="1.4" marker-end="url(#rmf-arrow)"/>
+  <line x1="642" y1="163" x2="652" y2="163" stroke="#1e293b" stroke-width="1.4" marker-end="url(#rmf-arrow)"/>
+
+  <rect x="218" y="228" width="256" height="66" rx="6" fill="#fef2f2" stroke="#991b1b" stroke-width="1.4"/>
+  <text x="346" y="249" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7f1d1d">POA&amp;M Drift Detector (CA-5 / CA-7)</text>
+  <text x="346" y="266" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">Flags failed checks without active POA&amp;M,</text>
+  <text x="346" y="281" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">closed items still failing, or overdue dates</text>
+
+  <rect x="492" y="228" width="252" height="66" rx="6" fill="#fffbeb" stroke="#92400e" stroke-width="1.4"/>
+  <text x="618" y="249" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Risk Acceptance Ledger (Time-Limited)</text>
+  <text x="618" y="266" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">AO decision record · 60-day expiry ·</text>
+  <text x="618" y="281" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">compensating controls &amp; reopen triggers</text>
+
+  <line x1="699" y1="200" x2="699" y2="215" stroke="#7f1d1d" stroke-width="1.4"/>
+  <line x1="699" y1="215" x2="346" y2="215" stroke="#7f1d1d" stroke-width="1.4"/>
+  <line x1="346" y1="215" x2="346" y2="226" stroke="#7f1d1d" stroke-width="1.4" marker-end="url(#rmf-arrow-stop)"/>
+  <line x1="474" y1="261" x2="490" y2="261" stroke="#1e293b" stroke-width="1.4" marker-end="url(#rmf-arrow)"/>
+
+  <rect x="774" y="108" width="152" height="88" rx="8" fill="#dcfce7" stroke="#14532d" stroke-width="2"/>
+  <text x="850" y="133" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#14532d">Auditor Snapshot</text>
+  <text x="850" y="151" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#166534">Signed JSONL bundle</text>
+  <text x="850" y="166" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#166534">Control &amp; POA&amp;M matrix</text>
+  <text x="850" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#14532d">Exit 0: COMPLIANT</text>
+
+  <rect x="774" y="218" width="152" height="94" rx="8" fill="#fee2e2" stroke="#7f1d1d" stroke-width="2"/>
+  <rect x="779" y="223" width="142" height="84" rx="5" fill="none" stroke="#7f1d1d" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="850" y="244" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">Fail-Closed Halt</text>
+  <text x="850" y="262" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.6" fill="#7f1d1d">1 = CONTROL_FAILURE</text>
+  <text x="850" y="278" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.6" fill="#7f1d1d">3 = INCONCLUSIVE</text>
+  <text x="850" y="294" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.6" fill="#7f1d1d">4 = INTEGRITY_ERROR</text>
+
+  <line x1="744" y1="152" x2="772" y2="152" stroke="#14532d" stroke-width="1.7" marker-end="url(#rmf-arrow-ok)"/>
+  <line x1="744" y1="184" x2="760" y2="184" stroke="#7f1d1d" stroke-width="1.5"/>
+  <line x1="760" y1="184" x2="760" y2="265" stroke="#7f1d1d" stroke-width="1.5"/>
+  <line x1="760" y1="265" x2="772" y2="265" stroke="#7f1d1d" stroke-width="1.7" marker-end="url(#rmf-arrow-stop)"/>
+
+  <rect x="34" y="330" width="892" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="52" y="352" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0f172a">FAIL-CLOSED INVARIANT:</text>
+  <text x="220" y="352" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" fill="#334155">Fresh &lt;24 h; missing, stale (≥24 h), or unverified evidence returns exit 3 — never assumed compliant. Signature or schema error returns exit 4.</text>
+  <text x="52" y="373" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0f172a">INDEPENDENCE NOTE:</text>
+  <text x="220" y="373" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.2" fill="#334155">Self-assessment caps public claims below formal assessment (CA-2(1) not met). AO owns risk acceptance; CI checks never grant an ATO.</text>
+
+  <text x="34" y="410" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#475569">Legend: Solid arrow = evidence flow · Dashed blue frame = authorization boundary · Double border = fail-closed stop · Grayscale-safe text labels</text>
+</svg>

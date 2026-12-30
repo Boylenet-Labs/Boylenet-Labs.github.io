@@ -51,9 +51,15 @@
     <section class="pf-intro" aria-labelledby="pf-name">
       <div class="container pf-wrap">
         <div>
-          <p class="pf-label">Founder &amp; systems engineer</p>
+          <p class="pf-label">Systems engineer · Infrastructure, security &amp; assurance</p>
           <h1 id="pf-name">Matthew Boyle</h1>
-          <p class="pf-lede">I build distributed systems and test where they break, from a USB-C network driver to the software that decides where an AI workload runs.</p>
+          <p class="pf-lede">I build distributed systems, fail-closed security controls, and reproducible diagnostics — and test where they break, from Linux kernel USB-C networking to governance and continuous assurance.</p>
+          <ul class="pf-highlights" aria-label="Core operating scope and evidence highlights">
+            <li><strong>Security &amp; Assurance:</strong> Fail-closed CI gates, DLP redaction, AppArmor/<code>bwrap</code> policies, and illustrative NIST SP 800-53 / RMF <code>CA-7</code> mapping (<a href="./case-studies/rmf-conmon-assurance/index.html">Case Study 09</a>).</li>
+            <li><strong>Systems &amp; Kernel:</strong> Root-cause diagnosis for upstream Linux <code>xhci_dbc</code> stall (<a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348">Bugzilla #222348</a>) and 2.223 Gbps USB-C networking.</li>
+            <li><strong>AI &amp; Distributed Infra:</strong> Cross-architecture GPU/NPU/CPU benchmarking, KV-cache parity checks, and isolated worktree release workflows.</li>
+          </ul>
+          <p class="pf-scope"><strong>Operating scope:</strong> Independent lab &amp; open-source maintainer — architect, implementer, and reviewer (not an Authorizing Official or independent assessor). AI tools assist with implementation, testing, and documentation.</p>
           <div class="pf-actions">
             <a class="pf-primary" href="#cases">Explore the work <span aria-hidden="true">↓</span></a>
             <a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a>
@@ -86,17 +92,18 @@
     <div class="container">
       <nav class="pf-contents" aria-label="On this page">
         <a href="#cases">Selected work</a>
-        <a href="./case-studies/index.html">Case studies (8)</a>
         <a href="#integration">Integration map</a>
+        <a href="#governance">RMF / NIST 800-53</a>
         <a href="#replay">Handoff demo</a>
+        <a href="./case-studies/index.html">Case studies (9)</a>
         <a href="#library">Research library</a>
         <button class="print-summary-btn" type="button">Print portfolio</button>
       </nav>
       <section class="pf-section" id="cases" aria-labelledby="pf-cases">
         <p class="pf-label">01 / Selected work</p>
-        <h2 id="pf-cases">Engineering decisions in the lab</h2>
+        <h2 id="pf-cases">Evidence-linked engineering work</h2>
         <article class="pf-case">
-          <div><p class="pf-tag">Linux · Networking</p><h3>A USB-C link that stalled at the same byte</h3></div>
+          <div><p class="pf-tag">Linux · Networking</p><span class="pf-env-badge">Upstream · Lab</span><h3>A USB-C link that stalled at the same byte</h3></div>
           <div>
             <p>Slowing the transfer down didn’t help. The Linux USB debug link still stopped at exactly 260,096 bytes. I isolated the failure to the transfer ring, proposed an initial patch and reported it upstream (<a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348">Linux Bugzilla #222348</a>). Linux maintainer Mathias Nyman authored the merged fix (<a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6"><code>07c25043b233</code></a>), which notes the issue was “originally reported and solved by Matthew Boyle” and merged into <code>torvalds/linux</code> master on December 28, 2026 via <code>usb-7.5-rc1</code>. Four external PRs are also merged: <a href="https://github.com/open-mpi/hwloc/pull/887"><code>hwloc#887</code></a>, <a href="https://github.com/open-mpi/hwloc/pull/888"><code>#888</code></a>, <a href="https://github.com/numactl/numactl/pull/293"><code>numactl#293</code></a> and <a href="https://github.com/numactl/numactl/pull/294"><code>#294</code></a> (all on master, not yet in a release).</p>
             <p>In a separate test on Arrow Lake with a Dell DA310 dock, a kernel network driver with packet batching raised throughput from a <strong>925 Mbps userspace serial baseline to 2.223 Gbps host-to-target</strong> (four streams, one hop; target-to-host 2.80–3.33 to 3.424 Gbps).</p>
@@ -108,7 +115,7 @@
           </div>
         </article>
         <article class="pf-case">
-          <div><p class="pf-tag">GPU · Distributed inference</p><h3>Can two processors read the same cache?</h3></div>
+          <div><p class="pf-tag">GPU · Distributed inference</p><span class="pf-env-badge">Lab · Hardware</span><h3>Can two processors read the same cache?</h3></div>
           <div>
             <p>To share a model’s attention cache between machines, I checked a GPU encoder against a CPU reference across 32 checks over four encodings. The tests verify <strong>byte-identical wire frames for <code>DENSE_FP16</code></strong>, plus matching wire length (rotated formats), exact layer 0–1 key equality for <code>L01_FP16</code>, &le;&nbsp;1 FP16 LSB max error on checked tensors, and relative L2 &lt;&nbsp;1e-3 on rotated keys.</p>
             <p>That test establishes format compatibility. Model accuracy and end-to-end transfer speed each need a separate experiment.</p>
@@ -119,7 +126,7 @@
           </div>
         </article>
         <article class="pf-case">
-          <div><p class="pf-tag">Security · Delivery</p><h3>Did the required tests actually run?</h3></div>
+          <div><p class="pf-tag">Security · Delivery</p><span class="pf-env-badge">Production-pattern · CI</span><h3>Did the required tests actually run?</h3></div>
           <div>
             <p>A successful workflow can skip the step that matters. I built a verifier that checks which code was tested, which steps ran and whether the resulting file tree matches the proposed merge. The release policy comes from the verifier, so a report cannot excuse its own missing tests.</p>
             <p>The public verifier runs offline on synthetic records. Unit tests reject a green job that omits executed test steps or records a failed step.</p>
@@ -132,7 +139,7 @@
           </div>
         </article>
         <article class="pf-case">
-          <div><p class="pf-tag">Applications · Private project</p><h3>When a deployment leaves the UI behind</h3></div>
+          <div><p class="pf-tag">Applications · Private project</p><span class="pf-env-badge">Production-pattern</span><h3>When a deployment leaves the UI behind</h3></div>
           <div>
             <p>In a batch processing app, updating the Flask backend could leave a stale React and TypeScript bundle on disk. I separated source updates from release checks. The deployment checklist covers the built UI, regenerated application data and service restart. CI selects suites by changed files and splits the longer tests across workers.</p>
           </div>
@@ -154,14 +161,73 @@
           <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem">Ecosystem source</a>
         </div>
       </section>
+      <section class="pf-section" id="governance" aria-labelledby="pf-gov">
+        <p class="pf-label">03 / Governance, Risk &amp; Continuous Assurance</p>
+        <h2 id="pf-gov">NIST SP 800-53 Rev. 5 &amp; RMF ConMon (CA-7) Mapping</h2>
+        <p class="pf-notice"><strong>Illustrative / Synthetic Scope:</strong> Self-assessment and worked governance example only — <strong>not</strong> a real Authority to Operate (ATO), third-party assessment (<code>CA-2(1)</code> not met), NIST compliance certification, or employer/agency system. In regulated environments the Authorizing Official owns risk acceptance.</p>
+        <div class="pf-table-wrap">
+          <table class="pf-table">
+            <thead>
+              <tr>
+                <th scope="col">Control Families</th>
+                <th scope="col">Engineering Safeguard &amp; Public Evidence</th>
+                <th scope="col">Boundary &amp; Level</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CM-2, CM-3, CM-5, CM-6, CM-14</strong><br><span class="pf-sub">Change &amp; baseline control</span></td>
+                <td>Hash-pinned lockfiles, isolated worktree lifecycle, and SHA-bound promotion receipts (<a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py"><code>promotion_receipt.py</code></a>, <a href="./case-studies/isolated-worktrees/index.html">isolated-worktrees</a>).</td>
+                <td>CI-tested (E3); receipts currently unsigned</td>
+              </tr>
+              <tr>
+                <td><strong>SA-10, SA-11, SA-15, SI-2, SI-7, SI-10, SI-11</strong><br><span class="pf-sub">Integrity &amp; negative testing</span></td>
+                <td>Fail-closed CI gates (<code>pytest -W error</code>, linear CPU ReDoS guard, SSRF canonicalization, strict finite JSON) and split-plane disclosure validator (<a href="./case-studies/release-invariants/index.html">release-invariants</a>).</td>
+                <td>CI-tested (E3); static checks only</td>
+              </tr>
+              <tr>
+                <td><strong>AU-2, AU-3, AU-6, AU-8, AU-9, AU-12</strong><br><span class="pf-sub">Audit protection &amp; redaction</span></td>
+                <td>Digest-only <code>0600</code> webhook DLQ with <code>O_NOFOLLOW</code>/<code>flock</code>, <code>hash8</code> diagnostic redaction, and secret-scrubbing CI gates (<a href="https://github.com/Boylenet-Labs/security-showcase">security-showcase</a>).</td>
+                <td>Synthetic tests (E2–E3); no remote WORM SIEM</td>
+              </tr>
+              <tr>
+                <td><strong>AC-3, AC-5, AC-6, AC-12, IA-5, IA-9</strong><br><span class="pf-sub">Least privilege &amp; workload ID</span></td>
+                <td>Read-only CI tokens, AppArmor/<code>bwrap</code> policy auditor (syntax-only in CI), <code>AES-256-GCM</code> vault envelope, and synthetic <code>IA-9</code> timeout/session-termination trace.</td>
+                <td>Partial (E1–E2); live kernel/IdP out of scope</td>
+              </tr>
+              <tr>
+                <td><strong>RA-5, CP-9, CP-10, SC-7, SC-8, SC-28</strong><br><span class="pf-sub">Scanning, recovery &amp; boundaries</span></td>
+                <td>STRIDE / NIST SP 800-30 threat model, authenticated scan scope check (<code>PM-03</code>), vault failover drill gap (<code>PM-02</code>), and trust-boundary diagrams.</td>
+                <td>Illustrative (E1); TLS/edge inherited</td>
+              </tr>
+              <tr>
+                <td><strong>CA-5, CA-7</strong><br><span class="pf-sub">POA&amp;M &amp; Continuous Monitoring</span></td>
+                <td>Automated JSONL evidence pipeline, POA&amp;M drift detection, 60-day risk-acceptance memo, and ATO-with-conditions 3-row POA&amp;M (<a href="./case-studies/rmf-conmon-assurance/index.html">Case Study 09</a>).</td>
+                <td>Synthetic worked example (E1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pf-codes" aria-label="Fail-closed CA-7 exit code contract">
+          <div><strong>Exit <code>0</code></strong><span>Compliant (fresh &lt;24 h)</span></div>
+          <div><strong>Exit <code>1</code></strong><span>Control failure (POA&amp;M)</span></div>
+          <div><strong>Exit <code>3</code></strong><span>Inconclusive / &ge;24 h</span></div>
+          <div><strong>Exit <code>4</code></strong><span>Integrity / schema violation</span></div>
+        </div>
+        <p class="pf-note">Evidence rubric: <strong>E1</strong> synthetic fixture/design · <strong>E2</strong> maintainer-tested at commit · <strong>E3</strong> public CI run tied to commit/digest · <strong>E4</strong> unaffiliated reproduction (not met) · <strong>E5</strong> independent assessment / <code>CA-2(1)</code> (not met).</p>
+        <div class="pf-sources">
+          <a href="./case-studies/rmf-conmon-assurance/index.html">Read the synthetic ISSO / RMF ConMon case study →</a>
+          <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/docs/ASSURANCE_CASE_WORKED_EXAMPLE.md">Toolkit assurance case &amp; POA&amp;M (security-showcase) <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
       <section class="pf-section" id="replay" aria-labelledby="pf-handoff">
-        <p class="pf-label">03 / Private engineering · Sanitized examples</p>
+        <p class="pf-label">04 / Engineering case studies · Synthetic replay</p>
         <h2 id="pf-handoff">When two workers think they’re in charge</h2>
         <div class="pf-demo">
           <div>
             <p>In a distributed job controller, a worker can lose its role while a result is still in transit. I tested a handoff that changes the owner and advances a generation number together. An old worker’s lease can still be valid when its result becomes stale.</p>
             <p>A related problem arises when a reader restarts. If recording delivery fails, the reader keeps its old position so it can retry. A saved record lets the reader skip a duplicate.</p>
-            <p class="pf-note">These examples recreate test cases with fictional data. The outcomes are illustrative and use no live services. <a href="./case-studies/index.html">Browse 8 additional sanitized case studies →</a></p>
+            <p class="pf-note">These examples recreate test cases with fictional data. The outcomes are illustrative and use no live services. <a href="./case-studies/index.html">Browse 9 engineering case studies →</a></p>
           </div>
           <fieldset class="pf-lab">
             <legend>Replay a handoff</legend>
@@ -184,7 +250,7 @@
         </div>
       </section>
       <section class="pf-section" id="library" aria-labelledby="pf-library">
-        <p class="pf-label">04 / Research library</p>
+        <p class="pf-label">05 / Research library</p>
         <h2 id="pf-library">Follow the evidence</h2>
         <dl class="pf-list">
           <dt>Observe</dt>
@@ -192,7 +258,7 @@
           <dt>Reproduce</dt>
           <dd>Try a self-contained <a href="https://github.com/Boylenet-Labs/showcase-kit">Showcase Kit</a> walkthrough or explore 50 analytical simulations in <a href="https://github.com/Boylenet-Labs/frontier-50">Frontier</a>.</dd>
           <dt>Read</dt>
-          <dd>Browse the <a href="./publications.html">research articles</a>, explore <a href="./case-studies/index.html">8 sanitized case studies</a>, compare <a href="./explorer/index.html">benchmark results</a> and check the <a href="./methodology.html">measurement methods</a>.</dd>
+          <dd>Browse the <a href="./publications.html">research articles</a>, explore <a href="./case-studies/index.html">9 engineering case studies</a>, compare <a href="./explorer/index.html">benchmark results</a> and check the <a href="./methodology.html">measurement methods</a>.</dd>
           <dt>Explore</dt>
           <dd>Start with the <a href="https://github.com/Boylenet-Labs/.github/blob/main/profile/README.md">lab overview</a> or inspect the <a href="https://github.com/Boylenet-Labs/Boylenet-Labs.github.io">website source</a>.</dd>
         </dl>

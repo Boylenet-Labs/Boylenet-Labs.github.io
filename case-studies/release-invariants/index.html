@@ -89,6 +89,24 @@
 <ul><li><strong>Plane A (public CI):</strong> A pure standard-library validator committed to the public site repository enforces only generic, standards-based checks. It verifies exact Content-Security-Policy (CSP) parity across HTML pages, checks relative links and fragment targets, rejects SVGs and raster images that carry comments or metadata, confirms synthetic-fixture provenance fields, and scans for generic private address classes (RFC 1918, RFC 6598, link-local, ULA), internal TLDs, hardware identifier patterns, and known secret-token prefixes. Zero private hostnames, domains, or repository names appear in the public validator.</li><li><strong>Plane B (local pre-push):</strong> A private denylist and secret scanner are designed to run locally before any push or external handoff. Reports emit only approved diagnostic fields—<code>rule_id</code>, file path (which must itself remain suitable for the intended disclosure boundary), line or byte offset, class, and an 8-character SHA-256 prefix (<code>hash8</code>) used solely as a correlation aid (not a general-purpose confidentiality guarantee)—rather than raw matched bytes.</li><li><strong>Mandatory self-test gate (fail-closed):</strong> Both planes execute dynamically built synthetic positive controls and clean public negative controls before scanning real inputs. If any planted defect fails to trigger, or any clean control triggers falsely, the validator exits with code <code>3</code> instead of trusting a zero-finding scan.</li></ul>
 <p><strong>Canonical CSP enforced identically on every page (no trailing semicolon):</strong></p>
 <pre><code class="language-text">default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'</code></pre>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Exit Code</th>
+        <th scope="col">Invariant Outcome</th>
+        <th scope="col">Plane A (Public CI) &amp; Plane B (Local Pre-Push) Behavior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>0</code></td><td><strong>PASS</strong></td><td>All positive/negative self-tests passed and zero blocking findings remain across HTML, JSON/XML, SVGs, rasters, and fixtures.</td></tr>
+      <tr><td><code>1</code></td><td><strong>BLOCK_FINDINGS</strong></td><td>Disclosure, CSP, broken-link, symlink (<code>PUB-STR-07</code>), metadata, or provenance violation detected; logs emit approved diagnostic fields and <code>hash8</code> only.</td></tr>
+      <tr><td><code>2</code></td><td><strong>BLOCK_RESERVED_PATH</strong></td><td>Diff, rename, or staged change touches a protected/reserved path configured for the gate; blocked before content checks pass.</td></tr>
+      <tr><td><code>3</code></td><td><strong>BLOCK_SELF_TEST_FAILED</strong></td><td>One or more synthetic positive controls failed to fire or negative controls triggered falsely; scan refused fail-closed.</td></tr>
+      <tr><td><code>4</code></td><td><strong>BLOCK_INPUT_OR_PARSE_ERROR</strong></td><td>Missing or unreadable file, corrupt binary, malformed JSON/XML, invalid git ref, or missing required local tool halts without passing.</td></tr>
+    </tbody>
+  </table>
+</div>
 <p><strong>Option rejected:</strong> Placing all private denylist literals inside a single public CI regex script. Publishing specific internal names inside a validator leaks private topology, while omitting local pre-push checks leaves permanent leaks in Git history.</p>
 </section>
 

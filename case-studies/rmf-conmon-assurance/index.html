@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RMF Continuous Monitoring &amp; NIST SP 800-53 Assurance (Synthetic) | Boylenet Labs</title>
+  <meta name="description" content="Illustrative synthetic ISSO worked example mapping a fail-closed control plane to NIST SP 800-53 Rev. 5, STRIDE/800-30 threats, CA-7 continuous monitoring with exit codes 0/1/3/4, a 60-day risk acceptance memo, and an ATO-with-conditions POA&amp;M.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/rmf-conmon-assurance/">
+  <link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../../feed.xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/rmf-conmon-assurance/">
+  <meta property="og:title" content="RMF Continuous Monitoring &amp; NIST SP 800-53 Assurance (Synthetic) | Boylenet Labs">
+  <meta property="og:description" content="Illustrative synthetic ISSO worked example mapping a fail-closed control plane to NIST SP 800-53 Rev. 5, STRIDE/800-30 threats, CA-7 continuous monitoring, risk acceptance, and POA&amp;M tracking.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RMF Continuous Monitoring &amp; NIST SP 800-53 Assurance (Synthetic) | Boylenet Labs">
+  <meta name="twitter:description" content="Illustrative synthetic ISSO worked example mapping a fail-closed control plane to NIST SP 800-53 Rev. 5, STRIDE/800-30 threats, CA-7 continuous monitoring, risk acceptance, and POA&amp;M tracking.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../portfolio.html">Portfolio</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../explorer/index.html">Benchmarks</a>
+        <a href="../../upstream.html">Upstream</a>
+        <a href="../../about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a><span aria-hidden="true">/</span>
+          <a href="../index.html">Case Studies</a><span aria-hidden="true">/</span>
+          <span>rmf-conmon-assurance</span>
+        </nav>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 09 · Governance &amp; Assurance · Synthetic / Illustrative</span></div>
+        <h1>Fail-Closed RMF Continuous Monitoring &amp; NIST SP 800-53 Assurance</h1>
+        <p class="cs-subtitle">An illustrative, synthetic worked example showing how authorization boundaries, STRIDE / NIST SP 800-30 threats, Rev. 5 controls, signed CA-7 evidence pipelines, time-limited risk acceptance, and POA&amp;M closure rules fit together.</p>
+        <div class="cs-status-bar">
+          <span>Environment: <strong>Synthetic / Illustrative</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Categorization: <strong>FIPS 199 Moderate (fictional)</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>Fixture: <a href="fixtures/conmon-cases.json" download>conmon-cases.json</a></span>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="cs-article">
+          <div class="cs-callout" role="note">
+            <p><strong>Synthetic / Illustrative Notice:</strong> This case study is <strong>entirely fictional</strong> and published as an engineering governance worked example. It does <strong>not</strong> represent a real Authority to Operate (ATO), a third-party assessment, a claim of NIST compliance, or any employer/agency system. All system names, domains (<code>.example</code>, RFC 2606), addresses (RFC 5737), IDs, and logs are invented. The Authorizing Official (AO) owns risk acceptance in regulated environments; the author acts as architect and maintainer, not an AO or independent assessor.</p>
+          </div>
+
+          <section id="problem">
+            <h2>Executive Summary &amp; Authorization Boundary</h2>
+            <p><strong>System (fictional):</strong> <em>Project Lantern Control Plane</em> — an illustrative infrastructure management plane categorized at <strong>FIPS 199 Moderate</strong> (Confidentiality: Moderate · Integrity: Moderate · Availability: Moderate). The boundary covers the management plane only: identity broker (<code>id-broker.ctrl.example</code>), configuration orchestrator, secrets vault (<code>vault-sim-01.example</code>), continuous monitoring collectors, backup/recovery coordinator, bastion interface, and job-history database. Hosted tenant workloads, end-user devices, third-party SaaS ticketing, and corporate email are explicitly <strong>excluded</strong>.</p>
+            <p><strong>Core invariant:</strong> When identity assertions, policy bundles, integrity signatures, or telemetry freshness fail, privileged orchestration halts fail-closed rather than guessing healthy state. Missing or stale evidence is a distinct <em>inconclusive</em> outcome (exit <code>3</code>), never permission.</p>
+          </section>
+
+          <section id="architecture-diagram">
+            <h2>Boundary &amp; CA-7 Evidence Pipeline Diagram</h2>
+            <figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable RMF Continuous Monitoring architecture diagram">
+              <img class="cs-diagram-img" src="./diagram.svg" alt="Illustrative RMF Continuous Monitoring authorization boundary and evidence pipeline showing ingest, normalization, DSSE signing, exit 0/1/3/4 policy evaluation, POA&amp;M drift detection, and auditor snapshots">
+            </figure>
+            <p class="cs-diagram-caption"><strong>Text equivalent:</strong> Excluded external systems sit outside the dashed boundary. Inside the control plane boundary, synthetic producers emit JSON records for <code>IA-9</code>, <code>RA-5</code>, <code>CP-10</code>, and <code>CA-7</code> checks into (1) an ingest schema gate, (2) a canonical JSONL normalizer, (3) a DSSE-style signing and SHA-256 pinning layer, and (4) a policy engine enforcing fresh <code>&lt; 24 h</code> / stale <code>&ge; 24 h</code> rules and deterministic exit codes (<code>0</code> <code>COMPLIANT</code>, <code>1</code> <code>CONTROL_FAILURE</code>, <code>3</code> <code>INCONCLUSIVE_EVIDENCE_UNAVAILABLE</code>, <code>4</code> <code>INTEGRITY_OR_PIPELINE_VIOLATION</code>). Failures feed the POA&amp;M drift detector and time-limited risk-acceptance ledger; compliant runs produce signed, offline-verifiable auditor snapshots.</p>
+          </section>
+
+          <section id="threat-model">
+            <h2>Threat Summary (STRIDE + NIST SP 800-30 Framing)</h2>
+            <p>Qualitative risk ratings follow <strong>NIST SP 800-30 Rev. 1 Table I-2</strong> (<code>Moderate &times; High = Moderate</code>, <code>Moderate &times; Moderate = Moderate</code>, <code>Low &times; High = Low</code>, <code>Low &times; Moderate = Low</code>).</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">STRIDE</th>
+                    <th scope="col">Synthetic Threat Scenario</th>
+                    <th scope="col">800-30 Risk</th>
+                    <th scope="col">Primary Safeguard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Spoofing</strong></td><td>Forged service identity issues privileged orchestration commands</td><td>Mod / High → <strong>Moderate</strong></td><td>MFA-backed admin access, unique service identities (<code>IA-9</code>), token binding</td></tr>
+                  <tr><td><strong>Tampering</strong></td><td>Unauthorized baseline change causes insecure deployment</td><td>Mod / High → <strong>Moderate</strong></td><td>Signed configuration bundles, change control (<code>CM-3</code>), fail-closed rejection (<code>SI-7</code>)</td></tr>
+                  <tr><td><strong>Repudiation</strong></td><td>Operator denies initiating a destructive rollback</td><td>Low / Mod → <strong>Low</strong></td><td>Immutable audit trail, synchronized timestamps (<code>AU-8</code>), protected logs (<code>AU-9</code>)</td></tr>
+                  <tr><td><strong>Info Disclosure</strong></td><td>Vault API returns secrets to an unauthorized caller</td><td>Low / High → <strong>Low</strong></td><td>Scoped credentials, least privilege (<code>AC-6</code>), encrypted transit/rest (<code>SC-8/28</code>)</td></tr>
+                  <tr><td><strong>Denial of Service</strong></td><td>Identity outage blocks all new admin sessions under fail-closed logic</td><td>Mod / Mod → <strong>Moderate</strong></td><td>Documented break-glass path, tested recovery playbooks (<code>CP-9/10</code>)</td></tr>
+                  <tr><td><strong>Elevation of Privilege</strong></td><td>Role inheritance grants orchestrator unrestricted production control</td><td>Mod / High → <strong>Moderate</strong></td><td>Separation of duties (<code>AC-5</code>), entitlement reviews, timeout enforcement (<code>AC-12</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="nist-controls">
+            <h2>NIST SP 800-53 Rev. 5 Control Mapping</h2>
+            <p>Evidence levels follow the conservative rubric below: <strong>E1</strong> synthetic fixture/design · <strong>E2</strong> maintainer-tested at a commit · <strong>E3</strong> public CI run tied to commit/digest · <strong>E4</strong> unaffiliated reproduction (not met) · <strong>E5</strong> independent assessment / <code>CA-2(1)</code> (<strong>not met</strong> in this portfolio self-assessment).</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Family / Controls</th>
+                    <th scope="col">Control Objective (Illustrative)</th>
+                    <th scope="col">Status &amp; Level</th>
+                    <th scope="col">Public Pattern / Gap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>AC-3, AC-5, AC-6, AC-12</strong></td><td>Least privilege, separation of duties, and privileged session termination on inactivity or lost heartbeat</td><td>Partial (E1–E3)</td><td>Read-only CI tokens, narrow <code>bwrap</code> policy; live session termination untested</td></tr>
+                  <tr><td><strong>IA-2, IA-5, IA-9</strong></td><td>MFA, authenticator custody, and unique machine/workload service identities verified before execution</td><td>Finding (E1)</td><td>Synthetic <code>CM-IA9-HEARTBEAT-07</code> finding tracked in <code>PM-01</code>; no live KMS/IdP</td></tr>
+                  <tr><td><strong>AU-2, AU-3, AU-6, AU-8, AU-9, AU-12</strong></td><td>Structured, time-synced audit records protected from tampering and reviewed on cadence</td><td>Partial (E1–E3)</td><td>Digest-only <code>0600</code> DLQ ledger and <code>hash8</code> redaction; no remote WORM SIEM</td></tr>
+                  <tr><td><strong>CM-2, CM-3, CM-6, CM-14</strong></td><td>Baseline config, approved changes, secure defaults, and signed components</td><td>Partial (E1–E3)</td><td>Hash-pinned lockfile &amp; SHA-bound receipts; receipt signing open gap</td></tr>
+                  <tr><td><strong>CP-9, CP-10</strong></td><td>Daily verified backups and quarterly recovery/reconstitution exercises</td><td>Partial (E1)</td><td>Full secrets-vault failover drill open gap (<code>PM-02</code>)</td></tr>
+                  <tr><td><strong>RA-5</strong></td><td>Scheduled authenticated vulnerability scanning with severity-based POA&amp;M triage</td><td>Finding (E1)</td><td>One bastion image excluded by credential scope (<code>PM-03</code>)</td></tr>
+                  <tr><td><strong>SA-10, SA-11, SI-2, SI-7, SI-10, SI-11</strong></td><td>Developer change control, negative testing, flaw remediation, integrity, strict input parsing, safe errors</td><td>Partial (E2–E3)</td><td><code>pytest -W error</code>, SSRF canonicalization, ReDoS guard, strict JSON validation</td></tr>
+                  <tr><td><strong>SC-7, SC-8, SC-28</strong></td><td>Boundary protection, encrypted transit (TLS), and encryption at rest</td><td>Partial (E1–E2)</td><td><code>AES-256-GCM</code> envelope helper; TLS/network edge inherited outside repo</td></tr>
+                  <tr><td><strong>CA-5, CA-7</strong></td><td>POA&amp;M lifecycle tracking and automated continuous monitoring with drift alerts</td><td>Illustrative (E1)</td><td>No independent assessor (<code>CA-2(1)</code>); single-maintainer portfolio</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="conmon-pipeline">
+            <h2>CA-7 Evidence Pipeline &amp; Fail-Closed Exit Codes</h2>
+            <p>Each synthetic collector emits a canonical JSONL receipt signed in a DSSE-style envelope (e.g., Sigstore/cosign) — or paired with a detached signature (e.g., Minisign) — so auditors can verify offline without live-system credentials:</p>
+            <pre><code class="language-json">{
+  "receipt_id": "rcpt-sim-001234",
+  "timestamp_utc": "2026-02-15T12:30:04Z",
+  "control_family": "CA",
+  "control_id": "CA-7",
+  "asset_id": "asset-sim-042",
+  "evidence_type": "config-monitoring",
+  "collector_version": "1.4.0",
+  "result": "pass",
+  "observation": "Synthetic configuration baseline matches approved profile.",
+  "source_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "lineage": ["collector/configmon", "normalizer/v2", "policy/ca7-ruleset-5"],
+  "poam_reference": null,
+  "schema_version": "2026.1"
+}</code></pre>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Exit</th><th scope="col">Verdict</th><th scope="col">Trigger Condition</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>0</code></td><td><code>COMPLIANT</code></td><td>Required evidence fresh (<code>&lt; 24 h</code>), signatures valid, schema exact, zero blocking control failures</td></tr>
+                  <tr><td><code>1</code></td><td><code>CONTROL_FAILURE</code></td><td>Valid, signed evidence proves one or more control objectives failed (maps to POA&amp;M)</td></tr>
+                  <tr><td><code>3</code></td><td><code>INCONCLUSIVE_EVIDENCE_UNAVAILABLE</code></td><td>Evidence missing, stale (<code>&ge; 24 h</code>), or unreachable — fail-closed, never assumed compliant</td></tr>
+                  <tr><td><code>4</code></td><td><code>INTEGRITY_OR_PIPELINE_VIOLATION</code></td><td>Signature mismatch, schema drift, replay, or unauthorized collector — halt immediately</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="failed-check-trace">
+            <h2>Failed-Check Trace &amp; Triage (Synthetic)</h2>
+            <p>During Month 10 review, check <code>CM-IA9-HEARTBEAT-07</code> tested whether queued orchestration jobs fail closed when <code>id-broker.ctrl.example</code> times out:</p>
+            <pre><code class="language-text">[2026-10-14T02:11:03.000Z] CHECK START CM-IA9-HEARTBEAT-07
+[2026-10-14T02:11:05.000Z] Introspect token via id-broker.ctrl.example (198.51.100.20)
+[2026-10-14T02:11:08.000Z] Timeout exceeded policy threshold: 3000 ms
+[2026-10-14T02:11:08.050Z] Expected: reject job and terminate pending privileged execution
+[2026-10-14T02:11:08.120Z] Observed: retry queue retained cached trust context
+[2026-10-14T02:11:08.150Z] POLICY RESULT: FAIL (exit 1) · TAGS: IA-9, AC-12, MODERATE
+[2026-10-14T02:11:10.000Z] COMPENSATING ACTION: production promotion manually frozen</code></pre>
+            <p><strong>Triage:</strong> A cached retry context undermined the fail-closed guarantee even though no exploitation occurred. Production promotions froze immediately while engineering prepared a hard-fail patch and regression test.</p>
+          </section>
+
+          <section id="risk-acceptance">
+            <h2>Time-Limited Risk Acceptance Memo (60-Day Expiry, Synthetic)</h2>
+            <p><strong>Subject:</strong> Temporary Risk Acceptance — Control Plane Identity Timeout Gap (<code>ATO-LANTERN-SIM-017</code>, fictional) · <strong>Decision Authority:</strong> Authorizing Official (AO) · <strong>Maximum Duration:</strong> 60 calendar days (auto-expires earlier upon verified fix).</p>
+            <ul>
+              <li><strong>Risk statement:</strong> Queued privileged jobs retained cached trust context after identity-broker timeout, creating a narrow window weakening <code>IA-9</code> fail-closed enforcement.</li>
+              <li><strong>Compensating controls:</strong> Automatic retries disabled for production-bound jobs; dual approval required for privileged deployments; daily review of failed introspection events; weekly status checks; rollback verified before each maintenance window.</li>
+              <li><strong>Reopen / void triggers:</strong> Any lapse in compensating controls, new anomalous introspection event, or missed Day 45 remediation milestone immediately voids acceptance and escalates to AO restriction review.</li>
+            </ul>
+          </section>
+
+          <section id="poam">
+            <h2>ATO with Conditions — POA&amp;M (3 Rows, Synthetic)</h2>
+            <p>Under NIST SP 800-37 framing, an Authorizing Official may issue an <strong>ATO with conditions</strong> tied to time-bound remediation items. A merge alone never closes a POA&amp;M item: closure requires a retest on the merged commit, linked verification evidence, and recorded residual risk.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Weakness &amp; Control</th>
+                    <th scope="col">800-30 Risk</th>
+                    <th scope="col">Corrective Action &amp; Closure Evidence</th>
+                    <th scope="col">Due</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>PM-01</code></td><td>Retry queue retains cached trust context after broker timeout (<code>IA-9</code>)</td><td><strong>Moderate</strong><br>(high priority)</td><td>Hard-fail queued privileged jobs on introspection error; unit/integration test + witness retest + 3 consecutive passing ConMon runs</td><td>Day 45</td></tr>
+                  <tr><td><code>PM-02</code></td><td>Secrets-vault failover not exercised end-to-end (<code>CP-10</code>)</td><td>Moderate</td><td>Execute full vault metadata &amp; policy restore drill; attach exercise report &amp; signed runbook update</td><td>Day 52</td></tr>
+                  <tr><td><code>PM-03</code></td><td>One bastion image (<code>bastion-sim-01.example</code>) excluded from authenticated scan (<code>RA-5</code>)</td><td>Moderate</td><td>Fix scan credential scope; rerun authenticated scan &amp; attach 100% coverage report</td><td>Day 30</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="try-it-synthetic-fixture">
+            <h2>Try It (Synthetic Fixture)</h2>
+            <p class="cs-fixture-box"><a href="fixtures/conmon-cases.json" download>fixtures/conmon-cases.json</a> carries <code>"synthetic": true</code>, <code>"data_origin": "SYNTHETIC_FIXTURE_ONLY"</code>, and <code>"no_live_telemetry": true</code> across six RFC 5737 / RFC 2606 test cases: <code>1</code> compliant (exit <code>0</code>), <code>2</code> control failures (exit <code>1</code>), <code>1</code> stale-evidence inconclusive (exit <code>3</code>), and <code>2</code> signature/schema integrity violations (exit <code>4</code>).</p>
+          </section>
+
+          <section id="limitations">
+            <h2>Role &amp; Honest Limitations</h2>
+            <ul>
+              <li><strong>Single maintainer:</strong> Architecture, code, review, and public risk notes are authored by Matthew Boyle with AI assistance for drafting, testing, and documentation. Independent assessment (<code>CA-2(1)</code>) is not met.</li>
+              <li><strong>No accredited system claimed:</strong> This page models enterprise RMF workflows using fictional IDs and synthetic fixtures. It does not imply an active ATO, classified/agency work, or employer endorsement.</li>
+              <li><strong>Related public repository:</strong> See the toolkit-scoped <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/docs/ASSURANCE_CASE_WORKED_EXAMPLE.md" target="_blank" rel="noopener noreferrer">Worked-Example Assurance Case in security-showcase ↗</a> for real unit-tested Python controls and open gaps (<code>POAM-001</code>..<code>POAM-004</code>).</li>
+            </ul>
+          </section>
+        </article>
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../typescript-monorepo/index.html">← Previous: typescript-monorepo</a>
+          <a href="../index.html">All Case Studies</a>
+          <a href="../../portfolio.html#governance">Portfolio Governance →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../../index.html">
+            <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Illustrative synthetic engineering case study — zero live telemetry, zero private identifiers, zero ATO claim.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../../portfolio.html">Portfolio</a></li>
+            <li><a href="../index.html">Case Studies</a></li>
+            <li><a href="../../projects/security-showcase.html">Security Showcase</a></li>
+            <li><a href="../../search.html">Global Search</a></li>
+            <li><a href="../../methodology.html">Methodology</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Synthetic worked example</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../pages.js" defer></script>
+  <script src="../../v22_tools.js" defer></script>
+</body>
+</html>

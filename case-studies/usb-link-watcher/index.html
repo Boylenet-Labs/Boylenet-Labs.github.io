@@ -79,8 +79,27 @@
       <div class="container">
         <article class="cs-article">
 <section id="problem">
-  <h2>Problem</h2>
-<p>Direct USB-C debug links and virtual network interfaces can carry multi-gigabit traffic between peers without an external switch, but naive daemon restarts or aggressive PCI power saving silently hang the link. When a watcher assumes missing telemetry means healthy hardware, a stalled kernel queue can drop an entire peer ring instead of pausing cleanly for recovery.</p>
+  <h2>Executive Summary &amp; Problem</h2>
+  <p><strong>Outcome pattern:</strong> Replace timer-based blind daemon restarts on USB-C debug links with three explicit fail-closed boundaries: non-destructive PCI/xHCI state watching, lock-free <code>8 MiB</code> SPSC RX buffering with MTU bounds (<code>16 KiB</code> default, <code>65,535 B</code> max), and a six-phase drain/pause/reboot/resume state machine backed by an fsynced intent journal.</p>
+  <p>Direct USB-C debug links and virtual network interfaces can carry multi-gigabit traffic between peers without an external switch, but naive daemon restarts or aggressive PCI power saving silently hang the link. When a watcher assumes missing telemetry means healthy hardware, a stalled kernel queue can drop an entire peer ring instead of pausing cleanly for recovery.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Failure / Condition</th>
+          <th scope="col">Invariant Violated</th>
+          <th scope="col">Fail-Closed Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Competing host-debug leg on <code>disabled</code> controller</td><td>No port preemption</td><td>Skip writing <code>enable</code>; log hold state</td></tr>
+        <tr><td>Marker probe returns permission error / timeout</td><td>Only <code>ENOENT</code> means absent</td><td>Hold operation; never treat unreadable as absent</td></tr>
+        <tr><td><code>EBUSY</code> on debug TTY in Phase 5 vs Phase 6</td><td>Ownership must be proven</td><td>Block in Phase 5; allow in Phase 6 only after daemon owner check</td></tr>
+        <tr><td>Unsegmented frame &gt; <code>65,535</code> bytes</td><td>Linear MTU ceiling</td><td>Reject at ring edge before kernel submission</td></tr>
+        <tr><td>Reboot transport drop / boot-ID timeout</td><td>Ambiguous-safe state</td><td>Keep pause guards held; require operator verification</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section id="decision">

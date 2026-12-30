@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sanitized Engineering Case Studies | Boylenet Labs</title>
-  <meta name="description" content="Eight sanitized systems engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, and TypeScript monorepo structure.">
+  <title>Engineering Case Studies | Boylenet Labs</title>
+  <meta name="description" content="Nine engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, TypeScript monorepo structure, and synthetic RMF continuous monitoring (NIST SP 800-53).">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/">
@@ -15,14 +15,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/">
-  <meta property="og:title" content="Sanitized Engineering Case Studies | Boylenet Labs">
-  <meta property="og:description" content="Eight sanitized systems engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, and TypeScript monorepo structure.">
+  <meta property="og:title" content="Engineering Case Studies | Boylenet Labs">
+  <meta property="og:description" content="Nine engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, TypeScript monorepo structure, and synthetic RMF continuous monitoring (NIST SP 800-53).">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sanitized Engineering Case Studies | Boylenet Labs">
-  <meta name="twitter:description" content="Eight sanitized systems engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, and TypeScript monorepo structure.">
+  <meta name="twitter:title" content="Engineering Case Studies | Boylenet Labs">
+  <meta name="twitter:description" content="Nine engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, TypeScript monorepo structure, and synthetic RMF continuous monitoring (NIST SP 800-53).">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="../">
@@ -57,9 +57,9 @@
   <main id="main" tabindex="-1">
     <section class="hero hero-compact">
       <div class="container hero-inner">
-        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Sanitized designs · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
-        <h1>Sanitized Engineering Case Studies</h1>
-        <p class="hero-copy">Eight design case studies reconstructed with generic labels, synthetic fixtures (where approved), and explicit failure limits. No private hostnames, addresses, logs, or live system telemetry are published here.</p>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Engineering designs · synthetic fixtures · no live systems · updated 2026-12-30</span></div>
+        <h1>Engineering Case Studies</h1>
+        <p class="hero-copy">Nine design case studies reconstructed with generic labels, synthetic fixtures (where approved), environment tags, and explicit failure limits. No private hostnames, addresses, logs, or live system telemetry are published here.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="../portfolio.html">View Matthew’s portfolio →</a>
           <a class="btn btn-secondary" href="../projects/index.html">Browse 18 public repositories →</a>
@@ -71,9 +71,9 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Eight Standalone Designs</span>
+            <span class="section-kicker">Nine Standalone Designs</span>
             <h2 id="cs-list-heading">Explore by System Boundary</h2>
-            <p class="section-lead">Six case studies include deterministic synthetic JSON fixtures (RFC 5737 addresses and RFC 2606 example hosts where applicable). Two case studies publish narrative and architecture diagrams only. Three separate sanitized examples (owner-and-generation handoff, delivery retry and duplicate skipping, and stale UI bundle deployment) live directly on <a href="../portfolio.html#replay">portfolio.html</a> and are not duplicated here.</p>
+            <p class="section-lead">Seven case studies include deterministic synthetic JSON fixtures (RFC 5737 addresses and RFC 2606 example hosts where applicable). Two case studies publish narrative and architecture diagrams only. Three separate examples (owner-and-generation handoff, delivery retry and duplicate skipping, and stale UI bundle deployment) live directly on <a href="../portfolio.html#replay">portfolio.html</a> and are not duplicated here.</p>
           </div>
         </div>
         <div class="cs-grid">
@@ -82,8 +82,8 @@
             <h3><a href="./power-envelope/index.html">Admitting Work Within Power and Heat Limits</a></h3>
             <p>Two abstract electrical branches, battery-recharge reserve, fail-closed missing-data refusal, and a latched 84 °C admission ceiling separate from hardware protection.</p>
             <div class="cs-card-meta">
-              <span class="tag">Synthetic fixture</span>
-              <a href="./power-envelope/index.html">Read case study →</a> · <a href="./power-envelope/fixtures/admission-cases.json">Fixture (JSON)</a>
+              <span class="tag">Simulation · Fixture</span>
+              <a href="./power-envelope/index.html">Read case study →</a> · <a href="./power-envelope/fixtures/admission-cases.json" download>Fixture (JSON)</a>
             </div>
           </article>
           <article class="cs-card">
@@ -91,8 +91,8 @@
             <h3><a href="./durable-index/index.html">Updating a Search Index Without Losing Data</a></h3>
             <p>Append-only JSONL ledger, supersession replay, finite-vector validation, upsert-before-delete indexing with atomic last-known-good cursor swap, and honest text fallback.</p>
             <div class="cs-card-meta">
-              <span class="tag">Synthetic fixture</span>
-              <a href="./durable-index/index.html">Read case study →</a> · <a href="./durable-index/fixtures/index-cases.json">Fixture (JSON)</a>
+              <span class="tag">Production-pattern · Fixture</span>
+              <a href="./durable-index/index.html">Read case study →</a> · <a href="./durable-index/fixtures/index-cases.json" download>Fixture (JSON)</a>
             </div>
           </article>
           <article class="cs-card">
@@ -100,8 +100,8 @@
             <h3><a href="./agent-admission/index.html">Keeping AI Coding Agents Within Quota and Under Review</a></h3>
             <p>Live fail-closed quota stops, exclusive single-writer worktree locks that quarantine expired copies, blind cross-family review seals, and explicit daily-use limits.</p>
             <div class="cs-card-meta">
-              <span class="tag">Synthetic fixture</span>
-              <a href="./agent-admission/index.html">Read case study →</a> · <a href="./agent-admission/fixtures/agent-cases.json">Fixture (JSON)</a>
+              <span class="tag">Production-pattern · Fixture</span>
+              <a href="./agent-admission/index.html">Read case study →</a> · <a href="./agent-admission/fixtures/agent-cases.json" download>Fixture (JSON)</a>
             </div>
           </article>
           <article class="cs-card">
@@ -109,8 +109,8 @@
             <h3><a href="./drift-reconciler/index.html">Finding Capabilities That Silently Disappear</a></h3>
             <p>Append-only capability registry, hold guards blocking auto-repair on tamper or recurrence, guarded atomic repair with modeled symlink and path-safety checks, and explicit COULD_NOT_LOOK heartbeats.</p>
             <div class="cs-card-meta">
-              <span class="tag">Synthetic fixture</span>
-              <a href="./drift-reconciler/index.html">Read case study →</a> · <a href="./drift-reconciler/fixtures/drift-cases.json">Fixture (JSON)</a>
+              <span class="tag">Production-pattern · Fixture</span>
+              <a href="./drift-reconciler/index.html">Read case study →</a> · <a href="./drift-reconciler/fixtures/drift-cases.json" download>Fixture (JSON)</a>
             </div>
           </article>
           <article class="cs-card">
@@ -118,8 +118,8 @@
             <h3><a href="./usb-link-watcher/index.html">Watching a USB Link Without Making It Worse</a></h3>
             <p>Non-destructive PCI/xHCI power-management watcher, lock-free 8 MiB SPSC ring buffering, MTU-bounded frame checks, and a six-phase drain, pause, reboot, and resume flow.</p>
             <div class="cs-card-meta">
-              <span class="tag">Synthetic fixture</span>
-              <a href="./usb-link-watcher/index.html">Read case study →</a> · <a href="./usb-link-watcher/fixtures/watcher-cases.json">Fixture (JSON)</a>
+              <span class="tag">Lab-pattern · Fixture</span>
+              <a href="./usb-link-watcher/index.html">Read case study →</a> · <a href="./usb-link-watcher/fixtures/watcher-cases.json" download>Fixture (JSON)</a>
             </div>
           </article>
           <article class="cs-card">
@@ -127,8 +127,8 @@
             <h3><a href="./release-invariants/index.html">Invariant-Driven Release and Static-Site Disclosure Gates</a></h3>
             <p>Split-plane release and disclosure gating separating generic public CI checks from local hash8-redacted private scans, both gated by mandatory positive/negative self-tests.</p>
             <div class="cs-card-meta">
-              <span class="tag">Synthetic fixture</span>
-              <a href="./release-invariants/index.html">Read case study →</a> · <a href="./release-invariants/fixtures/release-gate.json">Fixture (JSON)</a>
+              <span class="tag">Production-pattern · Fixture</span>
+              <a href="./release-invariants/index.html">Read case study →</a> · <a href="./release-invariants/fixtures/release-gate.json" download>Fixture (JSON)</a>
             </div>
           </article>
           <article class="cs-card">
@@ -147,6 +147,15 @@
             <div class="cs-card-meta">
               <span class="tag">Narrative &amp; diagram only</span>
               <a href="./typescript-monorepo/index.html">Read case study →</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 09 · Governance &amp; ISSO</div>
+            <h3><a href="./rmf-conmon-assurance/index.html">Fail-Closed RMF Continuous Monitoring (NIST SP 800-53)</a></h3>
+            <p>Illustrative FIPS 199 Moderate worked example: authorization boundary, STRIDE / 800-30 threats, Rev. 5 controls, CA-7 exit codes 0/1/3/4, 60-day risk acceptance memo, and 3-row POA&amp;M.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic · Illustrative</span>
+              <a href="./rmf-conmon-assurance/index.html">Read case study →</a> · <a href="./rmf-conmon-assurance/fixtures/conmon-cases.json" download>Fixture (JSON)</a>
             </div>
           </article>
         </div>
