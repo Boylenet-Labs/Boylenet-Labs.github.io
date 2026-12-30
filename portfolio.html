@@ -202,18 +202,19 @@
               </tr>
               <tr>
                 <td><strong>CA-5, CA-7</strong><br><span class="pf-sub">POA&amp;M &amp; Continuous Monitoring</span></td>
-                <td>Automated JSONL evidence pipeline, POA&amp;M drift detection, 60-day risk-acceptance memo, and conditional-ATO 3-row POA&amp;M (<a href="./case-studies/rmf-conmon-assurance/index.html">Case Study 09</a>).</td>
+                <td>Automated JSONL evidence pipeline, POA&amp;M drift detection, 60-day risk-acceptance memo, and ATO-with-conditions 3-row POA&amp;M (<a href="./case-studies/rmf-conmon-assurance/index.html">Case Study 09</a>).</td>
                 <td>Synthetic worked example (E1)</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="pf-codes" aria-label="Fail-closed CA-7 exit code contract">
-          <div><strong>Exit <code>0</code></strong><span>Compliant (fresh &amp; valid)</span></div>
+          <div><strong>Exit <code>0</code></strong><span>Compliant (fresh &lt;24 h)</span></div>
           <div><strong>Exit <code>1</code></strong><span>Control failure (POA&amp;M)</span></div>
-          <div><strong>Exit <code>3</code></strong><span>Inconclusive / missing</span></div>
+          <div><strong>Exit <code>3</code></strong><span>Inconclusive / &ge;24 h</span></div>
           <div><strong>Exit <code>4</code></strong><span>Integrity / schema violation</span></div>
         </div>
+        <p class="pf-note">Evidence rubric: <strong>E1</strong> synthetic fixture/design · <strong>E2</strong> maintainer-tested at commit · <strong>E3</strong> public CI run tied to commit/digest · <strong>E4</strong> unaffiliated reproduction (not met) · <strong>E5</strong> independent assessment / <code>CA-2(1)</code> (not met).</p>
         <div class="pf-sources">
           <a href="./case-studies/rmf-conmon-assurance/index.html">Read the synthetic ISSO / RMF ConMon case study →</a>
           <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/docs/ASSURANCE_CASE_WORKED_EXAMPLE.md">Toolkit assurance case &amp; POA&amp;M (security-showcase) <span aria-hidden="true">↗</span></a>

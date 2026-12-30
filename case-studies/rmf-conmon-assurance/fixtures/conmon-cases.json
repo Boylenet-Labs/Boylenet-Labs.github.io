@@ -6,6 +6,8 @@
   "notice": "Illustrative synthetic fixture for a fictional FIPS 199 Moderate control plane. Not an ATO, compliance certification, or employer/production dataset.",
   "policy": {
     "max_evidence_age_hours": 24,
+    "fresh_rule": "age_hours < 24",
+    "stale_rule": "age_hours >= 24",
     "require_valid_signature": true,
     "require_schema_match": true,
     "high_finding_poam_sla_business_days": 3,
@@ -27,6 +29,11 @@
       "fqdn": "vault-sim-01.example",
       "address": "203.0.113.30",
       "zone": "secrets-vault-sim"
+    },
+    "bastion-sim-01": {
+      "fqdn": "bastion-sim-01.example",
+      "address": "203.0.113.40",
+      "zone": "bastion-sim"
     }
   },
   "exit_codes": {
@@ -70,7 +77,7 @@
     {
       "id": "CM-CASE-03",
       "control_id": "RA-5",
-      "asset_id": "vault-sim-01",
+      "asset_id": "bastion-sim-01",
       "evidence_type": "authenticated-vuln-scan",
       "evidence_age_hours": 4,
       "signature_valid": true,
@@ -94,7 +101,7 @@
       "poam_reference": "PM-02",
       "expected_exit_code": 3,
       "expected_verdict": "INCONCLUSIVE_EVIDENCE_UNAVAILABLE",
-      "rationale": "Evidence age (36 h) exceeds 24 h freshness ceiling; fail-closed returns inconclusive, never pass."
+      "rationale": "Evidence age (36 h >= 24 h) meets or exceeds freshness ceiling; fail-closed returns inconclusive, never pass."
     },
     {
       "id": "CM-CASE-05",
@@ -108,7 +115,7 @@
       "poam_reference": null,
       "expected_exit_code": 4,
       "expected_verdict": "INTEGRITY_OR_PIPELINE_VIOLATION",
-      "rationale": "Invalid DSSE envelope signature invalidates self-reported pass; halt as integrity violation."
+      "rationale": "Invalid DSSE-style envelope signature invalidates self-reported pass; halt as integrity violation."
     },
     {
       "id": "CM-CASE-06",

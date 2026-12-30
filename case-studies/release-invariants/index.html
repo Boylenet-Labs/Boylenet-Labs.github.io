@@ -100,9 +100,10 @@
     </thead>
     <tbody>
       <tr><td><code>0</code></td><td><strong>PASS</strong></td><td>All positive/negative self-tests passed and zero blocking findings remain across HTML, JSON/XML, SVGs, rasters, and fixtures.</td></tr>
-      <tr><td><code>1</code></td><td><strong>BLOCK_FINDINGS</strong></td><td>Disclosure, CSP, broken-link, metadata, or provenance violation detected; logs emit approved diagnostic fields and <code>hash8</code> only.</td></tr>
+      <tr><td><code>1</code></td><td><strong>BLOCK_FINDINGS</strong></td><td>Disclosure, CSP, broken-link, symlink (<code>PUB-STR-07</code>), metadata, or provenance violation detected; logs emit approved diagnostic fields and <code>hash8</code> only.</td></tr>
+      <tr><td><code>2</code></td><td><strong>BLOCK_RESERVED_PATH</strong></td><td>Diff, rename, or staged change touches a protected/reserved path configured for the gate; blocked before content checks pass.</td></tr>
       <tr><td><code>3</code></td><td><strong>BLOCK_SELF_TEST_FAILED</strong></td><td>One or more synthetic positive controls failed to fire or negative controls triggered falsely; scan refused fail-closed.</td></tr>
-      <tr><td><code>4</code></td><td><strong>BLOCK_INPUT_OR_PARSE_ERROR</strong></td><td>Missing file, corrupt binary, unknown extension, symlink escape, or missing required local tool halts without passing.</td></tr>
+      <tr><td><code>4</code></td><td><strong>BLOCK_INPUT_OR_PARSE_ERROR</strong></td><td>Missing or unreadable file, corrupt binary, malformed JSON/XML, invalid git ref, or missing required local tool halts without passing.</td></tr>
     </tbody>
   </table>
 </div>

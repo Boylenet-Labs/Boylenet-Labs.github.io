@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RMF Continuous Monitoring &amp; NIST SP 800-53 Assurance (Synthetic) | Boylenet Labs</title>
-  <meta name="description" content="Illustrative synthetic ISSO worked example mapping a fail-closed control plane to NIST SP 800-53 Rev. 5, STRIDE/800-30 threats, CA-7 continuous monitoring with exit codes 0/1/3/4, a 60-day risk acceptance memo, and a conditional-ATO POA&amp;M.">
+  <meta name="description" content="Illustrative synthetic ISSO worked example mapping a fail-closed control plane to NIST SP 800-53 Rev. 5, STRIDE/800-30 threats, CA-7 continuous monitoring with exit codes 0/1/3/4, a 60-day risk acceptance memo, and an ATO-with-conditions POA&amp;M.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/rmf-conmon-assurance/">
@@ -85,11 +85,12 @@
             <figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable RMF Continuous Monitoring architecture diagram">
               <img class="cs-diagram-img" src="./diagram.svg" alt="Illustrative RMF Continuous Monitoring authorization boundary and evidence pipeline showing ingest, normalization, DSSE signing, exit 0/1/3/4 policy evaluation, POA&amp;M drift detection, and auditor snapshots">
             </figure>
-            <p class="cs-diagram-caption"><strong>Text equivalent:</strong> Excluded external systems sit outside the dashed boundary. Synthetic producers emit JSON records for <code>IA-9</code>, <code>RA-5</code>, and <code>CP-9</code> checks into (1) an ingest schema gate, (2) a canonical JSONL normalizer, (3) a DSSE signing and SHA-256 pinning layer, and (4) a policy engine enforcing &lt;24 h freshness and deterministic exit codes (<code>0</code> compliant, <code>1</code> control failure, <code>3</code> inconclusive/missing, <code>4</code> integrity/pipeline violation). Failures feed the POA&amp;M drift detector and time-limited risk-acceptance ledger; compliant runs produce signed, offline-verifiable auditor snapshots.</p>
+            <p class="cs-diagram-caption"><strong>Text equivalent:</strong> Excluded external systems sit outside the dashed boundary. Inside the control plane boundary, synthetic producers emit JSON records for <code>IA-9</code>, <code>RA-5</code>, <code>CP-10</code>, and <code>CA-7</code> checks into (1) an ingest schema gate, (2) a canonical JSONL normalizer, (3) a DSSE-style signing and SHA-256 pinning layer, and (4) a policy engine enforcing fresh <code>&lt; 24 h</code> / stale <code>&ge; 24 h</code> rules and deterministic exit codes (<code>0</code> <code>COMPLIANT</code>, <code>1</code> <code>CONTROL_FAILURE</code>, <code>3</code> <code>INCONCLUSIVE_EVIDENCE_UNAVAILABLE</code>, <code>4</code> <code>INTEGRITY_OR_PIPELINE_VIOLATION</code>). Failures feed the POA&amp;M drift detector and time-limited risk-acceptance ledger; compliant runs produce signed, offline-verifiable auditor snapshots.</p>
           </section>
 
           <section id="threat-model">
             <h2>Threat Summary (STRIDE + NIST SP 800-30 Framing)</h2>
+            <p>Qualitative risk ratings follow <strong>NIST SP 800-30 Rev. 1 Table I-2</strong> (<code>Moderate &times; High = Moderate</code>, <code>Moderate &times; Moderate = Moderate</code>, <code>Low &times; High = Low</code>, <code>Low &times; Moderate = Low</code>).</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
@@ -101,12 +102,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>Spoofing</strong></td><td>Forged service identity issues privileged orchestration commands</td><td>Mod / High → <strong>High</strong></td><td>MFA-backed admin access, unique service identities (<code>IA-9</code>), token binding</td></tr>
-                  <tr><td><strong>Tampering</strong></td><td>Unauthorized baseline change causes insecure deployment</td><td>Mod / High → <strong>High</strong></td><td>Signed configuration bundles, change control (<code>CM-3</code>), fail-closed rejection (<code>SI-7</code>)</td></tr>
-                  <tr><td><strong>Repudiation</strong></td><td>Operator denies initiating a destructive rollback</td><td>Low / Mod → <strong>Moderate</strong></td><td>Immutable audit trail, synchronized timestamps (<code>AU-8</code>), protected logs (<code>AU-9</code>)</td></tr>
-                  <tr><td><strong>Info Disclosure</strong></td><td>Vault API returns secrets to an unauthorized caller</td><td>Low / High → <strong>Moderate</strong></td><td>Scoped credentials, least privilege (<code>AC-6</code>), encrypted transit/rest (<code>SC-8/28</code>)</td></tr>
+                  <tr><td><strong>Spoofing</strong></td><td>Forged service identity issues privileged orchestration commands</td><td>Mod / High → <strong>Moderate</strong></td><td>MFA-backed admin access, unique service identities (<code>IA-9</code>), token binding</td></tr>
+                  <tr><td><strong>Tampering</strong></td><td>Unauthorized baseline change causes insecure deployment</td><td>Mod / High → <strong>Moderate</strong></td><td>Signed configuration bundles, change control (<code>CM-3</code>), fail-closed rejection (<code>SI-7</code>)</td></tr>
+                  <tr><td><strong>Repudiation</strong></td><td>Operator denies initiating a destructive rollback</td><td>Low / Mod → <strong>Low</strong></td><td>Immutable audit trail, synchronized timestamps (<code>AU-8</code>), protected logs (<code>AU-9</code>)</td></tr>
+                  <tr><td><strong>Info Disclosure</strong></td><td>Vault API returns secrets to an unauthorized caller</td><td>Low / High → <strong>Low</strong></td><td>Scoped credentials, least privilege (<code>AC-6</code>), encrypted transit/rest (<code>SC-8/28</code>)</td></tr>
                   <tr><td><strong>Denial of Service</strong></td><td>Identity outage blocks all new admin sessions under fail-closed logic</td><td>Mod / Mod → <strong>Moderate</strong></td><td>Documented break-glass path, tested recovery playbooks (<code>CP-9/10</code>)</td></tr>
-                  <tr><td><strong>Elevation of Privilege</strong></td><td>Role inheritance grants orchestrator unrestricted production control</td><td>Mod / High → <strong>High</strong></td><td>Separation of duties (<code>AC-5</code>), entitlement reviews, timeout enforcement (<code>AC-12</code>)</td></tr>
+                  <tr><td><strong>Elevation of Privilege</strong></td><td>Role inheritance grants orchestrator unrestricted production control</td><td>Mod / High → <strong>Moderate</strong></td><td>Separation of duties (<code>AC-5</code>), entitlement reviews, timeout enforcement (<code>AC-12</code>)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -114,7 +115,7 @@
 
           <section id="nist-controls">
             <h2>NIST SP 800-53 Rev. 5 Control Mapping</h2>
-            <p>Evidence levels follow the conservative rubric below: <strong>E1</strong> synthetic fixture/design · <strong>E2</strong> maintainer-tested at a commit · <strong>E3</strong> public CI run tied to commit/digest. Formal independent assessment (<strong>E5</strong> / <code>CA-2(1)</code>) is <strong>not met</strong> in this portfolio self-assessment.</p>
+            <p>Evidence levels follow the conservative rubric below: <strong>E1</strong> synthetic fixture/design · <strong>E2</strong> maintainer-tested at a commit · <strong>E3</strong> public CI run tied to commit/digest · <strong>E4</strong> unaffiliated reproduction (not met) · <strong>E5</strong> independent assessment / <code>CA-2(1)</code> (<strong>not met</strong> in this portfolio self-assessment).</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
@@ -142,7 +143,7 @@
 
           <section id="conmon-pipeline">
             <h2>CA-7 Evidence Pipeline &amp; Fail-Closed Exit Codes</h2>
-            <p>Each synthetic collector emits a canonical JSONL receipt paired with a detached DSSE-style signature envelope (e.g., Sigstore/cosign or Minisign) so auditors can verify offline without live-system credentials:</p>
+            <p>Each synthetic collector emits a canonical JSONL receipt signed in a DSSE-style envelope (e.g., Sigstore/cosign) — or paired with a detached signature (e.g., Minisign) — so auditors can verify offline without live-system credentials:</p>
             <pre><code class="language-json">{
   "receipt_id": "rcpt-sim-001234",
   "timestamp_utc": "2026-02-15T12:30:04Z",
@@ -164,10 +165,10 @@
                   <tr><th scope="col">Exit</th><th scope="col">Verdict</th><th scope="col">Trigger Condition</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><code>0</code></td><td><strong>COMPLIANT</strong></td><td>Required evidence present (&lt;24 h), signatures valid, schema exact, zero blocking control failures</td></tr>
-                  <tr><td><code>1</code></td><td><strong>CONTROL_FAILURE</strong></td><td>Valid, signed evidence proves one or more control objectives failed (maps to POA&amp;M)</td></tr>
-                  <tr><td><code>3</code></td><td><strong>INCONCLUSIVE</strong></td><td>Evidence missing, stale (&gt;24 h), or unreachable — fail-closed, never assumed compliant</td></tr>
-                  <tr><td><code>4</code></td><td><strong>INTEGRITY_VIOLATION</strong></td><td>Signature mismatch, schema drift, replay, or unauthorized collector — halt immediately</td></tr>
+                  <tr><td><code>0</code></td><td><code>COMPLIANT</code></td><td>Required evidence fresh (<code>&lt; 24 h</code>), signatures valid, schema exact, zero blocking control failures</td></tr>
+                  <tr><td><code>1</code></td><td><code>CONTROL_FAILURE</code></td><td>Valid, signed evidence proves one or more control objectives failed (maps to POA&amp;M)</td></tr>
+                  <tr><td><code>3</code></td><td><code>INCONCLUSIVE_EVIDENCE_UNAVAILABLE</code></td><td>Evidence missing, stale (<code>&ge; 24 h</code>), or unreachable — fail-closed, never assumed compliant</td></tr>
+                  <tr><td><code>4</code></td><td><code>INTEGRITY_OR_PIPELINE_VIOLATION</code></td><td>Signature mismatch, schema drift, replay, or unauthorized collector — halt immediately</td></tr>
                 </tbody>
               </table>
             </div>
@@ -176,13 +177,13 @@
           <section id="failed-check-trace">
             <h2>Failed-Check Trace &amp; Triage (Synthetic)</h2>
             <p>During Month 10 review, check <code>CM-IA9-HEARTBEAT-07</code> tested whether queued orchestration jobs fail closed when <code>id-broker.ctrl.example</code> times out:</p>
-            <pre><code class="language-text">[2026-10-14T02:11:03Z] CHECK START CM-IA9-HEARTBEAT-07
-[2026-10-14T02:11:05Z] Introspect token via id-broker.ctrl.example (198.51.100.20)
-[2026-10-14T02:11:06Z] Timeout exceeded policy threshold: 3000 ms
-[2026-10-14T02:11:06Z] Expected: reject job and terminate pending privileged execution
-[2026-10-14T02:11:07Z] Observed: retry queue retained cached trust context
-[2026-10-14T02:11:07Z] POLICY RESULT: FAIL (exit 1) · TAGS: IA-9, AC-12, HIGH
-[2026-10-14T02:11:10Z] COMPENSATING ACTION: production promotion manually frozen</code></pre>
+            <pre><code class="language-text">[2026-10-14T02:11:03.000Z] CHECK START CM-IA9-HEARTBEAT-07
+[2026-10-14T02:11:05.000Z] Introspect token via id-broker.ctrl.example (198.51.100.20)
+[2026-10-14T02:11:08.000Z] Timeout exceeded policy threshold: 3000 ms
+[2026-10-14T02:11:08.050Z] Expected: reject job and terminate pending privileged execution
+[2026-10-14T02:11:08.120Z] Observed: retry queue retained cached trust context
+[2026-10-14T02:11:08.150Z] POLICY RESULT: FAIL (exit 1) · TAGS: IA-9, AC-12, MODERATE
+[2026-10-14T02:11:10.000Z] COMPENSATING ACTION: production promotion manually frozen</code></pre>
             <p><strong>Triage:</strong> A cached retry context undermined the fail-closed guarantee even though no exploitation occurred. Production promotions froze immediately while engineering prepared a hard-fail patch and regression test.</p>
           </section>
 
@@ -197,23 +198,23 @@
           </section>
 
           <section id="poam">
-            <h2>Conditional ATO POA&amp;M (3 Rows, Synthetic)</h2>
-            <p>A merge alone never closes a POA&amp;M item: closure requires a retest on the merged commit, linked verification evidence, and recorded residual risk.</p>
+            <h2>ATO with Conditions — POA&amp;M (3 Rows, Synthetic)</h2>
+            <p>Under NIST SP 800-37 framing, an Authorizing Official may issue an <strong>ATO with conditions</strong> tied to time-bound remediation items. A merge alone never closes a POA&amp;M item: closure requires a retest on the merged commit, linked verification evidence, and recorded residual risk.</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
                     <th scope="col">ID</th>
                     <th scope="col">Weakness &amp; Control</th>
-                    <th scope="col">Severity</th>
+                    <th scope="col">800-30 Risk</th>
                     <th scope="col">Corrective Action &amp; Closure Evidence</th>
                     <th scope="col">Due</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td><code>PM-01</code></td><td>Retry queue retains cached trust context after broker timeout (<code>IA-9</code>)</td><td><strong>High</strong></td><td>Hard-fail queued privileged jobs on introspection error; unit/integration test + witness retest + 3 consecutive passing ConMon runs</td><td>Day 45</td></tr>
+                  <tr><td><code>PM-01</code></td><td>Retry queue retains cached trust context after broker timeout (<code>IA-9</code>)</td><td><strong>Moderate</strong><br>(high priority)</td><td>Hard-fail queued privileged jobs on introspection error; unit/integration test + witness retest + 3 consecutive passing ConMon runs</td><td>Day 45</td></tr>
                   <tr><td><code>PM-02</code></td><td>Secrets-vault failover not exercised end-to-end (<code>CP-10</code>)</td><td>Moderate</td><td>Execute full vault metadata &amp; policy restore drill; attach exercise report &amp; signed runbook update</td><td>Day 52</td></tr>
-                  <tr><td><code>PM-03</code></td><td>One bastion image excluded from authenticated scan (<code>RA-5</code>)</td><td>Moderate</td><td>Fix scan credential scope; rerun authenticated scan &amp; attach 100% coverage report</td><td>Day 30</td></tr>
+                  <tr><td><code>PM-03</code></td><td>One bastion image (<code>bastion-sim-01.example</code>) excluded from authenticated scan (<code>RA-5</code>)</td><td>Moderate</td><td>Fix scan credential scope; rerun authenticated scan &amp; attach 100% coverage report</td><td>Day 30</td></tr>
                 </tbody>
               </table>
             </div>
@@ -267,7 +268,7 @@
             <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
             <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
             <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+            <li><a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a></li>
           </ul>
         </div>
       </div>

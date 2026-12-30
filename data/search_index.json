@@ -305,7 +305,7 @@
       "type": "page",
       "type_label": "Case Study",
       "title": "Fail-Closed RMF Continuous Monitoring & NIST SP 800-53 Assurance (Synthetic)",
-      "summary": "Illustrative FIPS 199 Moderate ISSO worked example covering authorization boundaries, STRIDE / NIST SP 800-30 threats, Rev. 5 controls (IA-9, RA-5, AC-12, CP-9/10, CA-7), signed JSONL ConMon pipeline with fail-closed exit codes 0/1/3/4, 60-day risk acceptance memo, and 3-row conditional-ATO POA&M.",
+      "summary": "Illustrative FIPS 199 Moderate ISSO worked example covering authorization boundaries, STRIDE / NIST SP 800-30 Rev. 1 Table I-2 threats, Rev. 5 controls (IA-9, RA-5, AC-12, CP-9/10, CA-7), signed JSONL ConMon pipeline with fail-closed exit codes 0/1/3/4, 60-day risk acceptance memo, and 3-row ATO-with-conditions POA&M.",
       "href": "./case-studies/rmf-conmon-assurance/index.html",
       "badge": "Synthetic · ISSO",
       "featured": true,

@@ -700,9 +700,9 @@
               Disaggregated LLM serving runtime: Prefill → fused Triton <code class="mono">sm_75</code> KV codec (<code class="mono">AffineK8V4</code> / <code class="mono">RotatedK4V4_L01Fp16</code>) → validated ≤256 MiB <code class="mono">MAGKV02</code> chunks → Decode. Fail-closed <code class="mono">RoCEv2</code> boundary with zero silent TCP fallback.
             </p>
             <div class="repo-stats">
-              <span class="tag">2.8–3.3× ENC vs CUDA</span>
-              <span class="tag">2.6–3.7× DEC vs CUDA</span>
-              <span class="tag">64/64 greedy (k8v4)</span>
+              <span class="tag">2.8–3.3× ENC (compressed)</span>
+              <span class="tag">2.6–3.7× DEC (compressed)</span>
+              <span class="tag">FP16: 1.11× / 1.00× vs CUDA</span>
             </div>
           </article>
 
@@ -955,7 +955,7 @@
               <strong>Preserved Negative Result (Before):</strong> Early dual-T4 disaggregated serving runs proved network wire time (<code class="mono">111–1,014 ms</code>) and SSE4.2 CRC32C (<code class="mono">12–85 ms</code>) were minor. CPU NumPy encode (<code class="mono">3.0–66.4 s</code>) and decode (<code class="mono">0.12–15.6 s</code>) dominated TTFT (<code class="mono">5.4–74.0 s</code>), making disaggregation <strong>1.3–18× slower</strong> than single-T4 at <code class="mono">17.3–82.0 J/tok</code>.
             </p>
             <p>
-              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>; <strong>32/32 <code class="mono">MAGKV02</code> compatibility checks</strong> across four encodings — byte-identical wire frames for uncompressed FP16, and matching wire length, exact layer 0–1 keys, and tolerance bounds for the three compressed formats) achieves <strong>2.8–3.3× full KV encode</strong> and <strong>2.6–3.7× full KV decode</strong> versus PyTorch CUDA on Tesla T4 (and, as secondary CPU-baseline context, 43×–1,363× vs single-threaded CPU NumPy encode, <code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>, and 1.6×–438.7× decode). <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
+              <strong>Fused Triton Turnaround (After):</strong> Moving quantization and FWHT packing onto Turing <code class="mono">sm_75</code> (IEEE-754 <code class="mono">tl.div_rn</code>; <strong>32/32 <code class="mono">MAGKV02</code> compatibility checks</strong> across four encodings — byte-identical wire frames for uncompressed FP16, and matching wire length, exact layer 0–1 keys, and tolerance bounds for the three compressed formats) achieves <strong>2.8–3.3× full KV encode</strong> and <strong>2.6–3.7× full KV decode</strong> for <strong>compressed codecs</strong> versus PyTorch CUDA on Tesla T4 (uncompressed FP16 measures <strong>1.11× ENC / 1.00× DEC</strong>; as secondary CPU-baseline context, 43×–1,363× vs single-threaded CPU NumPy encode, <code class="mono">66,442.0 → 48.8 ms</code> at <code class="mono">S=4096</code> <code class="mono">k4v4_l01</code>, and 1.6×–438.7× decode). <code class="mono">AffineK8V4</code> now beats both single-T4 baselines on single-request E2E tok/s (<code class="mono">14.75</code> @ <code class="mono">S=2048</code>, <code class="mono">7.91</code> @ <code class="mono">S=4096</code>, <code class="mono">64/64</code> greedy match).
             </p>
             <p>
               <strong>Honest Trade-offs Remaining:</strong> Unbatched dual-independent still leads aggregate throughput (<code class="mono">24.72 / 14.72 tok/s</code>) and energy (<code class="mono">4.81 / 7.92 J/tok</code> vs <code class="mono">9.83–15.82 J/tok</code>). Native 25GbE <code class="mono">RoCEv2</code> Arms 4–7 fail closed as <code class="mono">BLOCKED_TOPOLOGY_AND_STUB</code>.
@@ -990,7 +990,7 @@
               <text x="339" y="218" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="9">100s</text>
               <text x="190" y="232" text-anchor="middle" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="8.5">Note: logarithmic axis (1 ms – 100 s), not linear bar length</text>
             </svg>
-            <figcaption class="strip-footnote">Logarithmic comparison against the historical CPU NumPy baseline; headline GPU-vs-GPU speedup vs. PyTorch CUDA on Tesla T4 is 2.8–3.3× ENC and 2.6–3.7× DEC.</figcaption>
+            <figcaption class="strip-footnote">Logarithmic comparison against the historical CPU NumPy baseline; GPU-vs-GPU speedup vs. PyTorch CUDA on Tesla T4 is 2.8–3.3× ENC / 2.6–3.7× DEC for compressed codecs (FP16: 1.11× ENC / 1.00× DEC).</figcaption>
           </figure>
         </article>
       </div>
