@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc" font-family="ui-sans-serif, system-ui, sans-serif">
+  <title id="title">Power and heat admission governor</title>
+  <desc id="desc">Readings from two power branches and a temperature sensor feed four ordered checks: latch clear, readings fresh, both branches fit, and heat in range. A job starts only when all four pass. Any failed or unknown check refuses it. A lost branch, an exceeded limit or 84 degrees Celsius sets a latch that only a guarded rearm can clear. All values are synthetic.</desc>
+<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="36" y="40" font-size="20" font-weight="700" fill="#0f172a">Power and heat admission governor</text>
+  <text x="36" y="62" font-size="13" fill="#334155">Synthetic values. Design model only, with no live equipment control.</text>
+
+  <g text-anchor="middle">
+    <rect x="36" y="82" width="280" height="78" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="176" y="106" font-size="14" font-weight="700" fill="#0f172a">Branch A</text>
+    <text x="176" y="127" font-size="13" fill="#334155">Limit 1,000 W</text>
+    <text x="176" y="146" font-size="13" fill="#334155">60 W kept for battery recharge</text>
+
+    <rect x="340" y="82" width="280" height="78" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="480" y="106" font-size="14" font-weight="700" fill="#0f172a">Branch B</text>
+    <text x="480" y="127" font-size="13" fill="#334155">Limit 1,500 W</text>
+    <text x="480" y="146" font-size="13" fill="#334155">90 W kept for battery recharge</text>
+
+    <rect x="644" y="82" width="280" height="78" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="784" y="106" font-size="14" font-weight="700" fill="#0f172a">Temperature sensor</text>
+    <text x="784" y="127" font-size="13" fill="#334155">Throttle from 78 °C</text>
+    <text x="784" y="146" font-size="13" fill="#334155">Stop and latch at 84 °C</text>
+  </g>
+
+  <g fill="none" stroke="#334155" stroke-width="1.5">
+    <path d="M 176 160 V 184 H 784 V 160"/>
+    <path d="M 480 160 V 184"/>
+    <path d="M 313 184 V 212" marker-end="url(#arrow)"/>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="36" y="214" width="170" height="92" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="121" y="240" font-size="14" font-weight="700" fill="#0f172a">1. Latch clear?</text>
+    <text x="121" y="264" font-size="13" fill="#334155">Unreadable record</text>
+    <text x="121" y="282" font-size="13" fill="#334155">counts as set</text>
+
+    <rect x="228" y="214" width="170" height="92" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="313" y="240" font-size="14" font-weight="700" fill="#0f172a">2. Readings fresh?</text>
+    <text x="313" y="264" font-size="13" fill="#334155">At most 10 s old,</text>
+    <text x="313" y="282" font-size="13" fill="#334155">none missing</text>
+
+    <rect x="420" y="214" width="170" height="92" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="505" y="240" font-size="14" font-weight="700" fill="#0f172a">3. Branches fit?</text>
+    <text x="505" y="264" font-size="13" fill="#334155">In normal use and</text>
+    <text x="505" y="282" font-size="13" fill="#334155">if either one fails</text>
+
+    <rect x="612" y="214" width="170" height="92" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="697" y="240" font-size="14" font-weight="700" fill="#0f172a">4. Heat in range?</text>
+    <text x="697" y="264" font-size="13" fill="#334155">Below 78 °C and</text>
+    <text x="697" y="282" font-size="13" fill="#334155">not throttling</text>
+
+    <rect x="804" y="214" width="120" height="92" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+    <text x="864" y="250" font-size="15" font-weight="700" fill="#0f172a">ALLOW</text>
+    <text x="864" y="274" font-size="13" fill="#334155">All four pass</text>
+
+    <rect x="140" y="344" width="642" height="50" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="2"/>
+    <text x="461" y="374" font-size="14" font-weight="700" fill="#0f172a">REFUSE: any check says no or cannot tell</text>
+  </g>
+
+  <g fill="none" stroke="#334155" stroke-width="1.5">
+    <path d="M 206 260 H 226" marker-end="url(#arrow)"/>
+    <path d="M 398 260 H 418" marker-end="url(#arrow)"/>
+    <path d="M 590 260 H 610" marker-end="url(#arrow)"/>
+    <path d="M 782 260 H 802" marker-end="url(#arrow)"/>
+    <path d="M 170 306 V 342" marker-end="url(#arrow)"/>
+    <path d="M 313 306 V 342" marker-end="url(#arrow)"/>
+    <path d="M 505 306 V 342" marker-end="url(#arrow)"/>
+    <path d="M 697 306 V 342" marker-end="url(#arrow)"/>
+  </g>
+
+  <text x="924" y="432" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">After a serious event (read right to left)</text>
+
+  <g text-anchor="middle">
+    <rect x="36" y="446" width="280" height="118" rx="8" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+    <text x="176" y="472" font-size="14" font-weight="700" fill="#0f172a">Guarded rearm</text>
+    <text x="176" y="495" font-size="13" fill="#334155">Both branches online and fit</text>
+    <text x="176" y="515" font-size="13" fill="#334155">Below 72 °C for 300 s</text>
+    <text x="176" y="535" font-size="13" fill="#334155">Named, single-use approval</text>
+
+    <rect x="340" y="446" width="280" height="118" rx="8" fill="#fffbeb" stroke="#92400e" stroke-width="1.5"/>
+    <text x="480" y="472" font-size="14" font-weight="700" fill="#0f172a">Latch set</text>
+    <text x="480" y="495" font-size="13" fill="#334155">New work is refused</text>
+    <text x="480" y="515" font-size="13" fill="#334155">Stays set when readings recover</text>
+    <text x="480" y="535" font-size="13" fill="#334155">Never clears on its own</text>
+
+    <rect x="644" y="446" width="280" height="118" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="1.5"/>
+    <text x="784" y="472" font-size="14" font-weight="700" fill="#0f172a">Serious event</text>
+    <text x="784" y="495" font-size="13" fill="#334155">A branch is lost</text>
+    <text x="784" y="515" font-size="13" fill="#334155">A branch limit is exceeded</text>
+    <text x="784" y="535" font-size="13" fill="#334155">Temperature reaches 84 °C</text>
+  </g>
+
+  <g fill="none" stroke="#334155" stroke-width="1.5">
+    <path d="M 644 505 H 622" marker-end="url(#arrow)"/>
+    <path d="M 340 505 H 318" marker-end="url(#arrow)"/>
+    <path d="M 88 446 V 308" marker-end="url(#arrow)"/>
+  </g>
+</svg>

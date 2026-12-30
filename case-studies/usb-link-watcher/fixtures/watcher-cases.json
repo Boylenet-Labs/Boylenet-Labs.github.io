@@ -1,0 +1,110 @@
+{
+  "schema": "boylenet.case_study.usb_ring_guard_fixture.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "banner": "SYNTHETIC FIXTURE ONLY — no live hardware telemetry, real identifiers, or operational logs.",
+  "topology_demo": {
+    "peers": [
+      {
+        "label": "peer-alpha.example",
+        "address": "192.0.2.10",
+        "iface": "tun-sim0"
+      },
+      {
+        "label": "peer-beta.example",
+        "address": "198.51.100.20",
+        "iface": "tun-sim0"
+      },
+      {
+        "label": "peer-gamma.example",
+        "address": "203.0.113.30",
+        "iface": "tun-sim0"
+      }
+    ],
+    "default_mtu_bytes": 16384,
+    "max_mtu_bytes": 65535,
+    "spsc_ring_bytes": 8388608
+  },
+  "cases": [
+    {
+      "id": "case-01-power-and-dbc-healthy",
+      "phase": "watcher",
+      "input": {
+        "d3cold_allowed": 0,
+        "power_control": "on",
+        "dbc_state": "configured",
+        "usb_debug_host_present": false
+      },
+      "expected_outcome": "PASS",
+      "expected_write_enable": false,
+      "expected_reason": "Already in allowed state with continuous power configured."
+    },
+    {
+      "id": "case-02-competing-host-debug-leg",
+      "phase": "watcher",
+      "input": {
+        "d3cold_allowed": 0,
+        "power_control": "on",
+        "dbc_state": "disabled",
+        "usb_debug_host_present": true
+      },
+      "expected_outcome": "HOLD_NO_ENABLE",
+      "expected_write_enable": false,
+      "expected_reason": "Refuse writing enable onto disabled controller while competing host-debug leg is attached."
+    },
+    {
+      "id": "case-03-ebusy-phase-asymmetry",
+      "phase": "health_gate",
+      "input": {
+        "char_device": true,
+        "dbc_state": "configured",
+        "open_errno": "EBUSY",
+        "outq_stalled": false,
+        "eagain_since_boot": false
+      },
+      "expected_outcome_phase_5_pre_resume": "BLOCKED",
+      "expected_outcome_phase_6_post_resume": "PASS",
+      "expected_reason": "EBUSY is accepted only after Phase 6 resume when the line-discipline daemon owns the tty."
+    },
+    {
+      "id": "case-04-unreadable-marker-probe",
+      "phase": "phase_2_budget",
+      "input": {
+        "markers": {
+          "pause_marker": "absent",
+          "reboot_marker": "permission_error"
+        }
+      },
+      "expected_outcome": "BLOCKED",
+      "expected_reason": "Only explicit ENOENT counts as absent; unreadable marker state fails closed."
+    },
+    {
+      "id": "case-05-oversized-frame-boundary",
+      "phase": "ring_boundary",
+      "input": {
+        "mtu_limit_bytes": 65535,
+        "valid_frame_bytes": 16384,
+        "oversized_frame_bytes": 70000,
+        "segmented": false
+      },
+      "expected_valid_frame": "ACCEPT",
+      "expected_oversized_frame": "REJECT_LINEAR_LIMIT",
+      "expected_reason": "Oversized unsegmented buffers are rejected before kernel submission."
+    },
+    {
+      "id": "case-06-stalled-output-queue",
+      "phase": "phase_5_wait_gate",
+      "input": {
+        "boot_id_changed": true,
+        "char_device": true,
+        "dbc_state": "configured",
+        "open_errno": null,
+        "outq_stalled": true,
+        "eagain_since_boot": true
+      },
+      "expected_outcome": "HOLD_PAUSED",
+      "expected_reason": "Output-queue stall or post-boot backpressure holds both peers paused for manual recovery."
+    }
+  ]
+}

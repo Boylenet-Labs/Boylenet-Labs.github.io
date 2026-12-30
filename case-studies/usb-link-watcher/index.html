@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watching a USB Link Without Making It Worse — Case Study | Boylenet Labs</title>
+  <meta name="description" content="Sanitized design for non-destructive USB-C link watching, lock-free SPSC ring buffering, frame-length bounds, and six-phase peer drain and resume orchestration.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/usb-link-watcher/">
+  <link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../../feed.xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/usb-link-watcher/">
+  <meta property="og:title" content="Watching a USB Link Without Making It Worse — Case Study | Boylenet Labs">
+  <meta property="og:description" content="Sanitized design for non-destructive USB-C link watching, lock-free SPSC ring buffering, frame-length bounds, and six-phase peer drain and resume orchestration.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Watching a USB Link Without Making It Worse — Case Study | Boylenet Labs">
+  <meta name="twitter:description" content="Sanitized design for non-destructive USB-C link watching, lock-free SPSC ring buffering, frame-length bounds, and six-phase peer drain and resume orchestration.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../portfolio.html">Portfolio</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../architecture.html">Architecture</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../../explorer/index.html">Benchmarks</a>
+        <a href="../../tools/index.html">Tools</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../publications.html">Publications</a>
+        <a href="../../upstream.html">Upstream</a>
+        <a href="../../about.html">About</a>
+        <a href="../../search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html">Case Studies</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">usb-link-watcher</span>
+        </nav>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 05 · Linux &amp; Networking · Synthetic fixture</span></div>
+        <h1>Watching a USB Link Without Making It Worse</h1>
+        
+        <div class="cs-status-bar"><span>Sanitized design · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
+          <a class="btn btn-secondary" href="./fixtures/watcher-cases.json">Download synthetic fixture (JSON)</a>
+          <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="cs-article">
+<section id="problem">
+  <h2>Problem</h2>
+<p>Direct USB-C debug links and virtual network interfaces can carry multi-gigabit traffic between peers without an external switch, but naive daemon restarts or aggressive PCI power saving silently hang the link. When a watcher assumes missing telemetry means healthy hardware, a stalled kernel queue can drop an entire peer ring instead of pausing cleanly for recovery.</p>
+</section>
+
+<section id="decision">
+  <h2>Decision</h2>
+<p>We split reliability across three explicit boundaries rather than relying on periodic blind restarts:</p>
+<ol><li><strong>Non-destructive power and state watching.</strong> On each controller, the watcher enforces <code>d3cold_allowed=0</code> and <code>power/control=on</code>, and checks the debug-capability state against an explicit allow-list (<code>enabled</code>, <code>connected</code>, <code>configured</code>). Crucially, it never writes <code>disable</code>, and when a competing USB host-debug leg is already present it refuses to write <code>enable</code> onto a <code>disabled</code> controller—preventing the device leg from seizing the SuperSpeed port.</li><li><strong>Userspace buffering and linear-length checks.</strong> A dedicated TTY reader thread drains the debug character device continuously into a power-of-two lock-free single-producer, single-consumer (SPSC) ring (<code>8 MiB</code>), so the kernel TTY receive buffer does not fill and throttle the port. At the TUN/NIC ring edge, frame coalescing honors an explicit MTU ceiling (<code>16 KiB</code> default, <code>65,535</code> bytes maximum) so oversized or unsegmented buffers fail closed at the boundary before kernel submission.</li><li><strong>Six-phase drain, pause, reboot, and resume sequencing.</strong> Peer maintenance uses an allow-list orchestrator backed by an fsynced intent journal:<ul><li><em>Phase 1 — Power continuity:</em> Verify continuous USB bus power before touching any interface; unreadable status refuses the operation.</li><li><em>Phase 2 — Shared budget and markers:</em> Probe peer health and in-flight pause markers; only explicit <code>ENOENT</code> counts as absent, while permission errors, timeouts, or parse failures hold the operation.</li><li><em>Phase 3 — Ordered pause:</em> Write drop-in guard files, stop the auto-healer timer before the healer service and link daemon, and assert all three are inactive.</li><li><em>Phase 4 — Ambiguous-safe reboot:</em> Record the prior boot ID, persist journal intent, and issue the reboot request. A transport disconnect or timeout is treated as potentially in flight—pause guards remain held.</li><li><em>Phase 5 — Boot and health gate:</em> Wait for a distinct boot ID and positive allow-list health (character device present, <code>configured</code> state, clean open, unstalled output queue, and zero backpressure errors since boot). Any timeout leaves both peers paused for operator recovery.</li><li><em>Phase 6 — Ordered resume:</em> Remove guards, start the link daemon before the healer timer, and verify bidirectional ring links. Post-resume probes accept <code>EBUSY</code> on the debug TTY only because the line-discipline daemon holds it; Phase 5 rejects <code>EBUSY</code> outright.</li></ul></li></ol>
+<p><strong>Rejected alternative:</strong> Restarting the link daemon on a fixed timer whenever ping drops. Blind restarts clear symptoms during transient jitter, collide with competing host-debug legs, and mask stalled kernel transfer queues rather than refusing unsafe transitions.</p>
+</section>
+
+<section id="architecture-diagram">
+  <h2>Architecture Diagram</h2>
+<figure class="cs-diagram-frame">
+  <img class="cs-diagram-img" src="./architecture.svg" alt="Layered guarding architecture for USB-C debug links and MTU-bounded TUN/NIC rings" loading="eager">
+</figure>
+<p>See !<a href="architecture.svg">Layered USB-C and NIC ring guarding architecture</a> for the full boundary diagram.</p>
+<p class="cs-diagram-caption"><strong>Text equivalent:</strong> Control enters through the watcher and six-phase orchestrator (<code>peer-alpha.example</code> and <code>peer-beta.example</code>, RFC 2606 synthetic labels). The orchestrator checks bus power and marker state, writes pause guards, and coordinates drain/resume order. Beneath it, the PCI/xHCI power boundary enforces <code>d3cold_allowed=0</code> and <code>power/control=on</code> while protecting competing host-debug legs. On the data plane, the debug TTY feeds a dedicated reader thread and an <code>8 MiB</code> lock-free SPSC ring, which bridges into the MTU-bounded TUN/NIC ring (<code>16 KiB</code> default, <code>65,535</code> bytes maximum). A mainline kernel fix resolves dequeue pointer advancement beneath this stack; link probes verify <code>configured</code> state and unstalled queues before traffic resumes.</p>
+</section>
+
+<section id="kernel-context">
+  <h2>Kernel Context</h2>
+<p>Beneath userspace, Linux maintainer Mathias Nyman authored the merged transfer-ring fix (<a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><code>07c25043b233</code> ↗</a>), based on Matthew Boyle's report and initial proposal, committed by Greg Kroah-Hartman and merged into mainline on December 28, 2026 (<a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">root-cause analysis ↗</a>). The userspace guards above remain necessary independently to protect power transitions, frame limits, and peer restarts.</p>
+</section>
+
+<section id="try-it-synthetic-fixture">
+  <h2>Try It (Synthetic Fixture)</h2>
+<p class="cs-fixture-box"><a href="fixtures/watcher-cases.json">fixtures/watcher-cases.json</a> contains six deterministic synthetic cases labeled <code>"synthetic": true</code> with RFC 5737 addresses (<code>192.0.2.10</code>, <code>198.51.100.20</code>, <code>203.0.113.30</code>) and zero live telemetry:</p>
+<ul><li>Healthy power-management state passes.</li><li>Competing host-debug leg with <code>dbc_state="disabled"</code> holds without writing <code>enable</code>.</li><li><code>open_errno="EBUSY"</code> is <code>BLOCKED</code> before resume (Phase 5) and <code>PASS</code> after resume (Phase 6).</li><li>Marker probe returning a permission error evaluates as <code>BLOCKED</code>, never absent.</li><li>Oversized unsegmented frame (<code>70,000</code> bytes &gt; <code>65,535</code> maximum) rejects cleanly at the ring boundary.</li><li>Stalled output queue or post-boot backpressure error holds both peers paused.</li></ul>
+</section>
+
+<section id="what-can-still-fail">
+  <h2>What Can Still Fail</h2>
+<ul><li><strong>Kernel-version scope:</strong> As of 2026-12-29, commit <code>07c25043b233</code> is in mainline (<code>v7.5-rc1</code> path, not yet tagged) and absent from <code>v7.4</code> and the audited <code>7.2.y</code>, <code>7.3.y</code>, and <code>7.4.y</code> stable branches. Unpatched kernels can still stall at the transfer ring regardless of userspace pause ordering.</li><li><strong>Unverified hardware matrix:</strong> Non-Linux hosts, unvalidated USB4/dock chipsets, and multi-hop switched rings are outside tested bounds.</li><li><strong>Manual recovery boundary:</strong> If Phase 5 times out waiting for a new boot ID or clean queue probe, automation leaves both peers paused rather than risking a half-initialized ring; recovery requires explicit operator verification before resuming.</li><li><strong>Synthetic evidence limit:</strong> The attached diagram and fixture model state-machine logic only and contain no live throughput, latency, or hardware captures.</li></ul>
+</section>
+
+<section id="role-and-ai-assistance">
+  <h2>Role and AI Assistance</h2>
+<p>Matthew Boyle directs the architecture, verifies safety invariants, and is responsible for the results. AI tools assist with implementation, test scaffolding, and documentation.</p>
+</section>
+
+<section id="related-public-work">
+  <h2>Related Public Work</h2>
+<ul><li>Linux mainline commit <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><code>07c25043b233</code> ↗</a> (<code>xhci: dbc: advance transfer ring dequeue pointer</code>)</li><li>Kernel root-cause analysis in <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Boylenet-Labs/security-showcase ↗</a></li><li>Userspace USB-C networking driver and tests in <a href="https://github.com/Boylenet-Labs/usbc-net" target="_blank" rel="noopener noreferrer">Boylenet-Labs/usbc-net ↗</a></li></ul>
+</section>
+        </article>
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../drift-reconciler/index.html">← Previous: drift-reconciler</a>
+          <a href="../index.html">All Case Studies</a>
+          <a href="../release-invariants/index.html">Next: release-invariants →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../../index.html">
+            <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Sanitized systems engineering design case studies using synthetic data and generic labels — zero live telemetry or private host details.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../../portfolio.html">Portfolio</a></li>
+            <li><a href="../../case-studies/index.html">Case Studies</a></li>
+            <li><a href="../../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../../sim/index.html">Roofline Simulator</a></li>
+            <li><a href="../../tools/index.html">Research Tools Hub</a></li>
+            <li><a href="../../search.html">Global Search</a></li>
+            <li><a href="../../publications.html">Publications</a></li>
+            <li><a href="../../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../../reproduce.html">Submit Reproduction</a></li>
+            <li><a href="../../highlights.html">Research Highlights</a></li>
+            <li><a href="../../changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="../../feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Sanitized synthetic designs</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../pages.js" defer></script>
+  <script src="../../v22_tools.js" defer></script>
+</body>
+</html>

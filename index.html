@@ -7,6 +7,7 @@
   <meta name="description" content="Matthew Boyle’s multi-domain engineering portfolio at Boylenet Labs: distributed systems, Linux kernel and USB-C networking, GPU and Arrow Lake silicon, observability, testing, security, and AI inference — with reproducible benchmarks and preserved negative results.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/">
   <link rel="icon" type="image/png" href="./assets/favicon-32.png">
   <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="./feed.xml">
   <link rel="stylesheet" href="./styles.css">
@@ -38,7 +39,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="./portfolio.html">Portfolio</a>
         <a href="./projects/index.html">Projects</a>
-        <a href="./highlights.html">Highlights</a>
+        <a href="./case-studies/index.html">Case Studies</a>
         <a href="./architecture.html">Architecture</a>
         <a href="./hardware.html">Hardware</a>
         <a href="./explorer/index.html">Benchmarks</a>
@@ -62,7 +63,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Hero (Evidence-first above the fold on 1440×900) -->
     <section class="hero hero-v2" id="top">
       <div class="container">
@@ -78,8 +79,9 @@
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./portfolio.html">Engineering Portfolio</a>
+              <a class="btn btn-secondary" href="./case-studies/index.html">Case Studies (8)</a>
               <a class="btn btn-secondary" href="./explorer/index.html">Explore Benchmarks</a>
-              <a class="btn-text-link" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+              <a class="btn-text-link" href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs GitHub ↗</a>
             </div>
             <div class="hero-stat-strip" id="hero-stat-strip">
               <a class="hero-stat" href="#projects"><strong>18</strong> public repos</a>
@@ -173,14 +175,13 @@
               <svg class="mini-svg" data-chart-type="bar" data-axis-min="0" data-axis-max="5" data-direction="higher-is-better" viewBox="0 0 264 58" aria-hidden="true"><text x="4" y="16" class="mini-lbl">Stock</text><rect x="52" y="7" width="120.79" height="12" rx="2" fill="var(--purple)" data-bar-value="4.314" data-bar-role="baseline"/><text x="176.8" y="16" class="mini-lbl">4.314</text><text x="4" y="34" class="mini-lbl">v2_agg</text><rect x="52" y="25" width="121.02" height="12" rx="2" fill="var(--mint)" data-bar-value="4.322" data-bar-role="primary"/><text x="177.0" y="34" class="mini-lbl">4.322</text><line x1="52" y1="4" x2="52" y2="42" stroke="var(--ink-subtle)" stroke-width="1"/><text x="52" y="53" class="mini-lbl">0</text><text x="122" y="53" text-anchor="middle" class="mini-lbl">2.5</text><text x="192" y="53" text-anchor="middle" class="mini-lbl">5.0</text><text x="260" y="53" text-anchor="end" class="mini-lbl">↑ higher</text></svg>
               <span class="flagship-cta">Inspect evidence →</span>
             </button>
-            <button class="flagship-card" type="button" data-metric-id="onednn347-bdw2690v4-ic8192" aria-label="Open evidence for contributor PR oneDNN#347 AVX2 benchmark on Broadwell Xeon E5-2690 v4">
-              <div class="flagship-head"><span class="f-tag f-tag-orange">Broadwell Xeon</span><span class="f-kind">Contrib. PR · Local</span></div>
-              <div class="flagship-headline">Testing a contributor’s AVX2 fix on an older Xeon</div>
-              <div class="flagship-val">4.79× <span>faster</span></div>
-              <p class="flagship-sub"><strong>Open PR oneDNN#347 (by Aadrit555)</strong> · E5-2690 v4: 58.6 → 12.2 ms (local receipt, no CI; A/A drift 0.789).</p>
-              <svg class="mini-svg" data-chart-type="bar" data-axis-min="0" data-axis-max="60" data-direction="lower-is-better" viewBox="0 0 264 58" aria-hidden="true"><text x="4" y="16" class="mini-lbl">Before</text><rect x="52" y="7" width="136.82" height="12" rx="2" fill="var(--purple)" data-bar-value="58.64" data-bar-role="baseline"/><text x="192.8" y="16" class="mini-lbl">58.6 ms</text><text x="4" y="34" class="mini-lbl">PR#347</text><rect x="52" y="25" width="28.55" height="12" rx="2" fill="var(--mint)" data-bar-value="12.24" data-bar-role="primary"/><text x="84.6" y="34" class="mini-lbl">12.2 ms</text><line x1="52" y1="4" x2="52" y2="42" stroke="var(--ink-subtle)" stroke-width="1"/><text x="52" y="53" class="mini-lbl">0</text><text x="122" y="53" text-anchor="middle" class="mini-lbl">30</text><text x="192" y="53" text-anchor="middle" class="mini-lbl">60</text><text x="260" y="53" text-anchor="end" class="mini-lbl">↓ lower</text></svg>
-              <span class="flagship-cta">Inspect evidence →</span>
-            </button>
+            <a class="flagship-card flagship-link-card" href="./projects/security-showcase.html" aria-label="Open details for Linux mainline kernel fix 07c25043b233 credited report and Bugzilla 222348">
+              <div class="flagship-head"><span class="f-tag f-tag-orange">Linux Kernel · Mainline</span><span class="f-kind">Credited report</span></div>
+              <div class="flagship-headline">USB-C debug ring stall fixed in torvalds/linux master</div>
+              <div class="flagship-val">07c25043b233</div>
+              <p class="flagship-sub"><strong>Reported-by: Matthew Boyle</strong> (Bugzilla #222348). Math. Nyman wrote the merged fix (2026-12-28 via <code>usb-7.5-rc1</code>); not yet in <code>v7.4</code> or audited 7.2–7.4 stable branches.</p>
+              <span class="flagship-cta">Read RCA &amp; security showcase →</span>
+            </a>
         </div>
       </div>
     </section>
@@ -254,7 +255,7 @@
           <article class="charter-card">
             <div class="charter-num">SECURITY · IMPLEMENTED, SYNTHETIC TESTS</div>
             <h3>Security</h3>
-            <p>Checks that required tests ran and keeps secrets out of logs. <a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">receipt verifier ↗</a></p>
+            <p>Checks that required tests ran and keeps secrets out of logs. <a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">592 tests (CI) ↗</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">receipt verifier ↗</a> · <a href="./case-studies/index.html">8 sanitized case studies →</a></p>
           </article>
           <article class="charter-card">
             <div class="charter-num">RESEARCH &amp; PUBLICATIONS · IMPLEMENTED (NO DOI MINTED)</div>
@@ -403,35 +404,35 @@
               </g>
               <text x="390.0" y="170" text-anchor="middle" class="tchart-axis">sentences / second (zero-origin axis; 3× ideal = 718.98)</text>
             </svg>
-            <svg class="triad-svg triad-dot-svg" data-chart-type="dot-plot" data-axis-min="680" data-axis-max="730" viewBox="0 0 720 144" role="img" aria-label="Zoomed trial variation dot plot showing Trial 1 722.65, Trial 2 685.79, Trial 3 720.10 sentences per second">
-              <text x="110" y="16" class="tchart-title">Zoomed trial variation (dot plot — non-zero axis, 680–730 sentences/s)</text>
-              <line x1="110.0" y1="22" x2="110.0" y2="116" class="tchart-grid" stroke-dasharray="3 3"/>
-              <text x="110.0" y="132" text-anchor="middle" class="tchart-axis">680</text>
-              <line x1="242.0" y1="22" x2="242.0" y2="116" class="tchart-grid" stroke-dasharray="3 3"/>
-              <text x="242.0" y="132" text-anchor="middle" class="tchart-axis">695</text>
-              <line x1="374.0" y1="22" x2="374.0" y2="116" class="tchart-grid" stroke-dasharray="3 3"/>
-              <text x="374.0" y="132" text-anchor="middle" class="tchart-axis">710</text>
-              <line x1="506.0" y1="22" x2="506.0" y2="116" class="tchart-grid" stroke-dasharray="3 3"/>
-              <text x="506.0" y="132" text-anchor="middle" class="tchart-axis">725</text>
-              <line x1="369.7" y1="18" x2="369.7" y2="116" stroke="var(--orange)" stroke-width="2" stroke-dasharray="4 3"/>
-              <text x="369.7" y="14" text-anchor="middle" fill="var(--orange)" font-size="10" font-weight="700" class="tchart-mean-lbl">Mean 709.51</text>
+            <svg class="triad-svg triad-dot-svg" data-chart-type="dot-plot" data-axis-min="680" data-axis-max="730" viewBox="0 0 720 162" role="img" aria-label="Zoomed trial variation dot plot showing Trial 1 722.65, Trial 2 685.79, Trial 3 720.10 sentences per second">
+              <text x="110" y="15" class="tchart-title">Zoomed trial variation (dot plot — non-zero axis, 680–730 sentences/s)</text>
+              <line x1="110.0" y1="40" x2="110.0" y2="134" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="110.0" y="150" text-anchor="middle" class="tchart-axis">680</text>
+              <line x1="242.0" y1="40" x2="242.0" y2="134" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="242.0" y="150" text-anchor="middle" class="tchart-axis">695</text>
+              <line x1="374.0" y1="40" x2="374.0" y2="134" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="374.0" y="150" text-anchor="middle" class="tchart-axis">710</text>
+              <line x1="506.0" y1="40" x2="506.0" y2="134" class="tchart-grid" stroke-dasharray="3 3"/>
+              <text x="506.0" y="150" text-anchor="middle" class="tchart-axis">725</text>
+              <line x1="369.7" y1="36" x2="369.7" y2="134" stroke="var(--orange)" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="369.7" y="32" text-anchor="middle" fill="var(--orange)" font-size="10" font-weight="700" class="tchart-mean-lbl">Mean 709.51</text>
               <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-t1" aria-label="Trace Trial 1: 722.65 sentences per second (triad-3node-sync-embed-t1)">
-                <text x="98" y="44" text-anchor="end" class="tchart-label">Trial 1</text>
-                <line x1="110" y1="40" x2="550" y2="40" class="tchart-grid" stroke-width="2"/>
-                <circle cx="485.3" cy="40" r="6" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5" class="tchart-dot"/>
-                <text x="564" y="44" class="tchart-val">722.65 sent/s</text>
+                <text x="98" y="62" text-anchor="end" class="tchart-label">Trial 1</text>
+                <line x1="110" y1="58" x2="550" y2="58" class="tchart-grid" stroke-width="2"/>
+                <circle cx="485.3" cy="58" r="6" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5" class="tchart-dot"/>
+                <text x="564" y="62" class="tchart-val">722.65 sent/s</text>
               </g>
               <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-t2" aria-label="Trace Trial 2: 685.79 sentences per second (triad-3node-sync-embed-t2)">
-                <text x="98" y="74" text-anchor="end" class="tchart-label">Trial 2</text>
-                <line x1="110" y1="70" x2="550" y2="70" class="tchart-grid" stroke-width="2"/>
-                <circle cx="161.0" cy="70" r="6" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5" class="tchart-dot"/>
-                <text x="564" y="74" class="tchart-val">685.79 sent/s</text>
+                <text x="98" y="92" text-anchor="end" class="tchart-label">Trial 2</text>
+                <line x1="110" y1="88" x2="550" y2="88" class="tchart-grid" stroke-width="2"/>
+                <circle cx="161.0" cy="88" r="6" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5" class="tchart-dot"/>
+                <text x="564" y="92" class="tchart-val">685.79 sent/s</text>
               </g>
               <g class="chart-point" role="button" tabindex="0" data-metric-id="triad-3node-sync-embed-t3" aria-label="Trace Trial 3: 720.10 sentences per second (triad-3node-sync-embed-t3)">
-                <text x="98" y="104" text-anchor="end" class="tchart-label">Trial 3</text>
-                <line x1="110" y1="100" x2="550" y2="100" class="tchart-grid" stroke-width="2"/>
-                <circle cx="462.9" cy="100" r="6" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5" class="tchart-dot"/>
-                <text x="564" y="104" class="tchart-val">720.10 sent/s</text>
+                <text x="98" y="122" text-anchor="end" class="tchart-label">Trial 3</text>
+                <line x1="110" y1="118" x2="550" y2="118" class="tchart-grid" stroke-width="2"/>
+                <circle cx="462.9" cy="118" r="6" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5" class="tchart-dot"/>
+                <text x="564" y="122" class="tchart-val">720.10 sent/s</text>
               </g>
             </svg>
           </div>
@@ -751,8 +752,8 @@
               Asymmetric USB-C + Ethernet <code class="mono">usbc_blest</code> MPTCP scheduler (4 runtime objective modes), cgroup-v2 CO-RE eBPF TCP→MPTCP upgrader, FRR OSPF+BFD templates, Ubuntu <code class="mono">backlog_list</code> livelock RCA, and reproducible <code class="mono">netns</code> harness.
             </p>
             <div class="repo-stats">
-              <span class="tag">4.539 Gbps inv. asym</span>
-              <span class="tag">7.700 Gbps 3-path</span>
+              <span class="tag">4.539 Gbps inv. asym (emulated; stock 4.538)</span>
+              <span class="tag">7.700 Gbps 3-path (emulated; stock 7.671)</span>
               <span class="tag">CO-RE eBPF</span>
             </div>
           </article>
@@ -778,10 +779,10 @@
               <span class="tag tag-accent">MIT</span>
             </div>
             <p class="repo-desc">
-              Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, sanitization checks, and upstream Linux <code class="mono">xhci_dbc</code> root-cause analysis (<code class="mono">Bugzilla #222348</code>). 580 synthetic tests passing in CI; DOI pending.
+              Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, worked-example assurance case, and upstream Linux <code class="mono">xhci_dbc</code> root-cause analysis (<code class="mono">Bugzilla #222348</code>). 592 synthetic tests passing in CI; DOI pending.
             </p>
             <div class="repo-stats">
-              <a class="tag" href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 tests (CI) ↗</a>
+              <a class="tag" href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">592 tests (CI) ↗</a>
               <span class="tag">SHA-Bound CI</span>
               <span class="tag">Synthetic Tests</span>
             </div>
@@ -1072,25 +1073,25 @@
                   <td class="mono-cell">vllm-project/vllm#55380</td>
                   <td><span class="tag">Technical Comment</span></td>
                   <td>Independent dual-Turing (SM75) FP16 + FP8 KV-cache validation</td>
-                  <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                  <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/55380#issuecomment-7896365788" target="_blank" rel="noopener noreferrer">View vllm#55380 comment ↗</a></td>
                 </tr>
                 <tr>
                   <td class="mono-cell">vllm-project/vllm#43577</td>
                   <td><span class="tag">Technical Comment</span></td>
                   <td>Status verification against current main (stale prevention)</td>
-                  <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                  <td class="mono-cell"><a href="https://github.com/vllm-project/vllm/pull/43577#issuecomment-7896366055" target="_blank" rel="noopener noreferrer">View vllm#43577 comment ↗</a></td>
                 </tr>
                 <tr>
                   <td class="mono-cell">openvinotoolkit/oneDNN#347</td>
                   <td><span class="tag">Technical Comment</span></td>
                   <td>Independent Broadwell Xeon AVX2 benchmark on Aadrit555’s open PR (local receipt, no CI; A/A drift 0.789)</td>
-                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/oneDNN/pull/347#issuecomment-7892081024" target="_blank" rel="noopener noreferrer">View oneDNN#347 comment ↗</a></td>
                 </tr>
                 <tr>
                   <td class="mono-cell">openvinotoolkit/openvino#41354</td>
                   <td><span class="tag">Open Issue (Reproducer)</span></td>
                   <td>f16 compression narrows MatMulInteger (int32→f32) accumulators to f16</td>
-                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+                  <td class="mono-cell"><a href="https://github.com/openvinotoolkit/openvino/issues/41354" target="_blank" rel="noopener noreferrer">View openvino#41354 issue ↗</a></td>
                 </tr>
 </tbody></table></div>
         </div>
@@ -1285,6 +1286,7 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="./portfolio.html">Engineering Portfolio</a></li>
+            <li><a href="./case-studies/index.html">Case Studies</a></li>
             <li><a href="./explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="./architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="./sim/index.html">Roofline Simulator</a></li>

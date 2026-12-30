@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">Append-Only Decision Ledger, Supersession Propagation, and Hybrid Recall Architecture</title>
+  <desc id="desc">Architecture diagram showing an append-only JSONL ledger feeding strict schema/float validation and batched upsert-before-delete indexing into a vector store with atomic LKG cursor handoff, alongside a tiered hybrid query path with exact-ID payload text fallback on embedder timeout.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#92400e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="470" fill="#f8fafc"/>
+  <rect x="16" y="16" width="928" height="438" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="46" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Append-Only Ledger and Durable Hybrid Recall (Synthetic View)</text>
+  <text x="36" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#475569">Supersession-aware JSONL history, upsert-before-delete indexing, atomic LKG cursor, and honest outage fallback · RFC 2606 hosts</text>
+
+  <rect x="36" y="84" width="888" height="162" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="52" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">WRITE AND DURABLE INDEX PATH — UPSERT BEFORE DELETE, ATOMIC LKG HANDOFF</text>
+
+  <rect x="52" y="122" width="186" height="106" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="145" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">APPEND-ONLY JSONL</text>
+  <text x="145" y="160" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#334155">seq=1 DEC-2026-0001 (v1)</text>
+  <text x="145" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#334155">seq=2 note</text>
+  <text x="145" y="192" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#166534">seq=3 supersedes_seq=1</text>
+  <text x="145" y="210" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#64748b">Skip partial tail line</text>
+
+  <rect x="266" y="122" width="194" height="106" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="363" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">STRICT VALIDATOR</text>
+  <text x="363" y="161" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Closed kind + UTC ts</text>
+  <text x="363" y="177" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">No dup keys / NaN / Inf</text>
+  <text x="363" y="193" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Model ID + exact dim</text>
+  <text x="363" y="209" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Nonzero upper-tail check</text>
+
+  <rect x="488" y="122" width="204" height="106" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+  <text x="590" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#166534">UPSERT -&gt; PRUNE GATE</text>
+  <text x="590" y="161" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">1. Embed via embed.example</text>
+  <text x="590" y="177" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">2. Batch PUT (wait=true)</text>
+  <text x="590" y="193" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#166534">3. All OK? Delete id &gt; N</text>
+  <text x="590" y="210" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#991b1b">Mid-fail keeps prev gen</text>
+
+  <rect x="720" y="122" width="188" height="106" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/>
+  <text x="814" y="142" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#166534">ATOMIC LKG CURSOR</text>
+  <text x="814" y="161" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Write temp file</text>
+  <text x="814" y="177" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">fsync(file) -&gt; replace</text>
+  <text x="814" y="193" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">fsync(parent dir)</text>
+  <text x="814" y="210" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">vectors.example</text>
+
+  <line x1="238" y1="175" x2="264" y2="175" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="175" x2="486" y2="175" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="692" y1="175" x2="718" y2="175" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
+
+  <rect x="36" y="268" width="888" height="168" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="52" y="290" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">READ AND RECALL PATH — AS-OF SUPERSESSION RESOLUTION AND HONEST OUTAGE FALLBACK</text>
+
+  <rect x="52" y="308" width="186" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="145" y="328" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">QUERY + AS_OF</text>
+  <text x="145" y="348" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Horizon: as_of_seq or</text>
+  <text x="145" y="364" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">UTC cutoff timestamp</text>
+  <text x="145" y="384" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#475569">Detect exact decision_id</text>
+  <text x="145" y="399" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#475569">vs semantic-only query</text>
+
+  <rect x="266" y="308" width="234" height="48" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="383" y="328" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#166534">EMBEDDER HEALTHY</text>
+  <text x="383" y="344" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#1e293b">Tier 1-3 exact ID -&gt; Tier 4 dense cosine</text>
+
+  <rect x="266" y="366" width="234" height="48" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+  <text x="383" y="386" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#92400e">EMBEDDER TIMEOUT</text>
+  <text x="383" y="402" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#1e293b">Exact ID: text scroll · Semantic: fail closed</text>
+
+  <rect x="530" y="308" width="184" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="622" y="328" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">CHAIN RESOLVER</text>
+  <text x="622" y="348" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Walk supersedes_seq</text>
+  <text x="622" y="364" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">within as_of cutoff</text>
+  <text x="622" y="384" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#166534">Return active head only</text>
+  <text x="622" y="399" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b">Mark prior superseded</text>
+
+  <rect x="742" y="308" width="166" height="106" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="825" y="328" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">RANKED RESULT</text>
+  <text x="825" y="349" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Dedupe by body hash</text>
+  <text x="825" y="367" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Cite ledger://seq/N</text>
+  <text x="825" y="385" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#991b1b">Or EMBED_UNAVAILABLE</text>
+  <text x="825" y="401" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" fill="#475569">No fake hash vectors</text>
+
+  <line x1="238" y1="336" x2="264" y2="332" stroke="#166534" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+  <line x1="238" y1="384" x2="264" y2="390" stroke="#92400e" stroke-width="1.4" marker-end="url(#arrow-warn)"/>
+  <line x1="500" y1="332" x2="528" y2="346" stroke="#166534" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+  <line x1="500" y1="390" x2="528" y2="376" stroke="#92400e" stroke-width="1.4" marker-end="url(#arrow-warn)"/>
+  <line x1="714" y1="361" x2="740" y2="361" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="228" x2="590" y2="266" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+</svg>

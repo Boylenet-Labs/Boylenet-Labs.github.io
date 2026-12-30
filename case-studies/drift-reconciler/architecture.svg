@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 468" width="960" height="468" role="img" aria-labelledby="t d" font-family="sans-serif" font-size="13">
+  <title id="t">Drift reconciler, hold guard and symlink-safe repair flow</title>
+  <desc id="d">An append-only capability registry, pending proposals and live probe heartbeats feed the drift reconciler, which verifies log integrity and marks missing or stale probes as COULD_NOT_LOOK. In-sync and pending capabilities take no action. Held states including manual pause, unreadable hold records, recurring drift, and drift, unapproved or unknown block auto-repair and report. Eligible unheld single-episode drift enters the O_NOFOLLOW path check, which either writes an atomic regular-file repair inside the managed root or refuses unsafe paths and records a hold.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="468" fill="#ffffff"/>
+  <g fill="#f8fafc" stroke="#1f2933" stroke-width="1.5">
+    <rect x="24" y="80" width="186" height="58" rx="6"/>
+    <rect x="24" y="158" width="186" height="58" rx="6"/>
+    <rect x="24" y="236" width="186" height="58" rx="6"/>
+    <rect x="24" y="314" width="186" height="58" rx="6"/>
+  </g>
+  <g fill="#eef2f6" stroke="#1f2933" stroke-width="1.5">
+    <rect x="256" y="106" width="232" height="98" rx="6"/>
+    <rect x="256" y="262" width="232" height="106" rx="6"/>
+    <rect x="572" y="186" width="148" height="104" rx="6"/>
+  </g>
+  <rect x="776" y="82" width="156" height="62" rx="6" fill="#f0f4f8" stroke="#334e68" stroke-width="1.5"/>
+  <rect x="776" y="172" width="156" height="66" rx="6" fill="#e6f4ea" stroke="#1e4620" stroke-width="1.5"/>
+  <rect x="776" y="264" width="156" height="66" rx="6" fill="#fdecea" stroke="#611a15" stroke-width="1.5"/>
+  <rect x="776" y="356" width="156" height="66" rx="6" fill="#fff8e1" stroke="#5c4300" stroke-width="1.5"/>
+  <g fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M210 109L256 130"/>
+    <path d="M210 187L256 156"/>
+    <path d="M210 265L256 182"/>
+    <path d="M210 343L256 326"/>
+    <path d="M372 204L372 262"/>
+    <path d="M488 122L776 122"/>
+    <path d="M488 286L504 286L504 238L572 238"/>
+    <path d="M488 340L504 340L504 390L776 390"/>
+    <path d="M720 205L776 205"/>
+    <path d="M720 268L748 268L748 297L776 297"/>
+    <path d="M854 330L854 356"/>
+  </g>
+  <g fill="#1f2933" text-anchor="middle">
+    <text x="480" y="30" font-size="16" font-weight="bold">Drift Reconciler and Symlink-Safe Repair Flow</text>
+    <text x="480" y="50" font-size="11.5" fill="#4b5563">Synthetic design diagram · no live hosts, private paths or telemetry</text>
+    <text x="117" y="105" font-weight="bold">Capability registry</text>
+    <text x="117" y="124" font-size="12">append-only log</text>
+    <text x="117" y="183" font-weight="bold">Proposed change</text>
+    <text x="117" y="202" font-size="12">waiting for approval</text>
+    <text x="117" y="261" font-weight="bold">Live probe &amp; heartbeat</text>
+    <text x="117" y="280" font-size="12">state + observation age</text>
+    <text x="117" y="339" font-weight="bold">Hold record</text>
+    <text x="117" y="358" font-size="12">manual pause or intact</text>
+    <text x="372" y="130" font-weight="bold">Drift reconciler</text>
+    <text x="372" y="150" font-size="12">verify append-only sequence</text>
+    <text x="372" y="169" font-size="12">OBSERVED vs COULD_NOT_LOOK</text>
+    <text x="372" y="188" font-size="12">classify capability state</text>
+    <text x="372" y="286" font-weight="bold">Hold guard</text>
+    <text x="372" y="306" font-size="11.5">manual hold, unreadable record,</text>
+    <text x="372" y="325" font-size="11.5">tamper, recurring drift, or</text>
+    <text x="372" y="344" font-size="11.5">drift, unapproved or unknown</text>
+    <text x="646" y="210" font-weight="bold">O_NOFOLLOW check</text>
+    <text x="646" y="230" font-size="11.5">no symlink target</text>
+    <text x="646" y="249" font-size="11.5">no symlink parent</text>
+    <text x="646" y="268" font-size="11.5">regular file in root</text>
+    <text x="854" y="109" font-weight="bold">No action</text>
+    <text x="854" y="128" font-size="11.5">in sync or pending</text>
+    <text x="854" y="197" font-weight="bold">Atomic repair</text>
+    <text x="854" y="214" font-size="11.5">temp file + rename</text>
+    <text x="854" y="230" font-size="11.5">in managed root</text>
+    <text x="854" y="289" font-weight="bold">Refuse unsafe</text>
+    <text x="854" y="306" font-size="11.5">symlink or escape</text>
+    <text x="854" y="322" font-size="11.5">never follow path</text>
+    <text x="854" y="381" font-weight="bold">Hold &amp; report</text>
+    <text x="854" y="398" font-size="11.5">block auto-repair</text>
+    <text x="854" y="414" font-size="11.5">wait for review</text>
+    <text x="632" y="114" font-size="11" fill="#334e68">in sync / pending</text>
+    <text x="380" y="238" font-size="11" text-anchor="start" fill="#334e68">classified</text>
+    <text x="538" y="229" font-size="10.5" fill="#334e68">unheld drift</text>
+    <text x="646" y="382" font-size="11" fill="#5c4300">held / blocked</text>
+    <text x="748" y="198" font-size="11" fill="#1e4620">pass</text>
+    <text x="748" y="261" font-size="11" fill="#611a15">fail</text>
+    <text x="862" y="347" font-size="11" text-anchor="start" fill="#611a15">hold</text>
+    <text x="480" y="452" font-size="11" fill="#4b5563">Missing, failed, stale or future heartbeats emit COULD_NOT_LOOK, classify as UNKNOWN and enter Hold &amp; report.</text>
+  </g>
+</svg>

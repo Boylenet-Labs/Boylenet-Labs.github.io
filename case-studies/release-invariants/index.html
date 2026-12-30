@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invariant-Driven Release and Static-Site Disclosure Gates — Case Study | Boylenet Labs</title>
+  <meta name="description" content="Sanitized split-plane release and disclosure gate design separating generic public CI checks from local hash8-redacted pre-push scans with mandatory self-tests.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/release-invariants/">
+  <link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../../feed.xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/release-invariants/">
+  <meta property="og:title" content="Invariant-Driven Release and Static-Site Disclosure Gates — Case Study | Boylenet Labs">
+  <meta property="og:description" content="Sanitized split-plane release and disclosure gate design separating generic public CI checks from local hash8-redacted pre-push scans with mandatory self-tests.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Invariant-Driven Release and Static-Site Disclosure Gates — Case Study | Boylenet Labs">
+  <meta name="twitter:description" content="Sanitized split-plane release and disclosure gate design separating generic public CI checks from local hash8-redacted pre-push scans with mandatory self-tests.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../portfolio.html">Portfolio</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../architecture.html">Architecture</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../../explorer/index.html">Benchmarks</a>
+        <a href="../../tools/index.html">Tools</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../publications.html">Publications</a>
+        <a href="../../upstream.html">Upstream</a>
+        <a href="../../about.html">About</a>
+        <a href="../../search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html">Case Studies</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">release-invariants</span>
+        </nav>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 06 · Security &amp; Release · Synthetic fixture</span></div>
+        <h1>Invariant-Driven Release and Static-Site Disclosure Gates</h1>
+        
+        <div class="cs-status-bar"><span>Sanitized design · synthetic fixture · no live systems · last reviewed 2026-12-29</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
+          <a class="btn btn-secondary" href="./fixtures/release-gate.json">Download synthetic fixture (JSON)</a>
+          <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="cs-article">
+<section id="problem">
+  <h2>Problem</h2>
+<p>A static documentation site generates many connected outputs—HTML pages, JSON search indexes, feeds, and SVG diagrams—so one careless edit can break internal links, weaken browser security policy, or commit private details into permanent Git history. Manual checklists drift across files, and storing private denylist strings inside a public CI validator would disclose the very inventory the gate is meant to protect.</p>
+</section>
+
+<section id="decision">
+  <h2>Decision</h2>
+<p>The pipeline splits validation into two separate planes and forces every run to pass an internal self-test before reporting a clean result:</p>
+<ul><li><strong>Plane A (public CI):</strong> A pure standard-library validator committed to the public site repository enforces only generic, standards-based checks. It verifies exact Content-Security-Policy (CSP) parity across HTML pages, checks relative links and fragment targets, rejects SVGs and raster images that carry comments or metadata, confirms synthetic-fixture provenance fields, and scans for generic private address classes (RFC 1918, RFC 6598, link-local, ULA), internal TLDs, hardware identifier patterns, and known secret-token prefixes. Zero private hostnames, domains, or repository names appear in the public validator.</li><li><strong>Plane B (local pre-push):</strong> A private denylist and secret scanner run locally before any push or external handoff. Reports record only <code>rule_id</code>, file path, line or byte offset, class, and an 8-character SHA-256 prefix (<code>hash8</code>) of the matched bytes, so sensitive text is never echoed into logs.</li><li><strong>Mandatory self-test gate (fail-closed):</strong> Both planes execute dynamically built synthetic positive controls and clean public negative controls before scanning real inputs. If any planted defect fails to trigger, or any clean control triggers falsely, the validator exits with code <code>3</code> instead of trusting a zero-finding scan.</li></ul>
+<p><strong>Canonical CSP enforced identically on every page (no trailing semicolon):</strong></p>
+<pre><code class="language-text">default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'</code></pre>
+<p><strong>Option rejected:</strong> Placing all private denylist literals inside a single public CI regex script. Publishing specific internal names inside a validator leaks private topology, while omitting local pre-push checks leaves permanent leaks in Git history.</p>
+</section>
+
+<section id="architecture-diagram">
+  <h2>Architecture diagram</h2>
+<figure class="cs-diagram-frame">
+  <img class="cs-diagram-img" src="./diagram.svg" alt="Split-plane release and static-site disclosure gate flow showing local pre-push and public CI planes" loading="eager">
+</figure>
+<p class="cs-diagram-caption"><strong>Text equivalent:</strong></p>
+<ol><li>Candidate outputs (HTML and CSS, JSON/XML/feeds, SVGs and rasters, and synthetic fixtures) enter both gates at different trust boundaries.</li><li><strong>Plane B (local pre-push)</strong> runs self-tests (exit <code>3</code> on failure), then scans with the private denylist and secret scanner while redacting every match to a <code>hash8</code> digest. Private literals never leave the local workspace.</li><li><strong>Plane A (public CI)</strong> runs synthetic self-tests (exit <code>3</code> on failure), then executes generic structural checks covering CSP parity, links, media metadata, RFC address classes, and provenance headers.</li><li>Both planes exit <code>0</code> (<code>PASS</code>) only when self-tests pass and zero blocking findings remain; any finding, parse error, or self-test failure halts fail-closed (<code>exit 1–4</code>).</li></ol>
+</section>
+
+<section id="try-it-synthetic-fixture">
+  <h2>Try it (synthetic fixture)</h2>
+<p>The companion fixture <a href="fixtures/release-gate.json"><code>fixtures/release-gate.json</code></a> carries <code>"synthetic": true</code>, <code>"data_origin": "SYNTHETIC_FIXTURE_ONLY"</code>, and <code>"no_live_telemetry": true</code>. It models six illustrative cases using generic placeholders—zero live scan logs or real private tokens:</p>
+<ol><li><code>case-clean-baseline</code> — exact CSP, valid relative link, clean semantic SVG, provenance header (<code>PASS</code>, exit <code>0</code>).</li><li><code>case-csp-drift</code> — trailing semicolon and missing <code>form-action</code> directive (<code>BLOCK</code>, exit <code>1</code>).</li><li><code>case-broken-link</code> — relative anchor pointing to a missing page (<code>BLOCK</code>, exit <code>1</code>).</li><li><code>case-svg-metadata-leak</code> — XML comment, <code>&lt;metadata&gt;</code>, and embedded script tag in an SVG (<code>BLOCK</code>, exit <code>1</code>).</li><li><code>case-split-plane-leak</code> — local pre-push match redacted to <code>hash8</code> with zero raw token text logged (<code>BLOCK</code>, exit <code>1</code>).</li><li><code>case-self-test-disabled</code> — missing self-test pass forces fail-closed refusal (<code>BLOCK</code>, exit <code>3</code>).</li></ol>
+<p>Expected summary: <code>1</code> passed, <code>4</code> blocked by findings, <code>1</code> blocked by failed self-test, and <code>0</code> raw secrets logged.</p>
+</section>
+
+<section id="what-can-still-fail">
+  <h2>What can still fail</h2>
+<ul><li><strong>Semantic leaks bypass regexes:</strong> Prose that hints at private topology without matching a literal format still requires independent human or cross-model review.</li><li><strong>Static checks skip runtime behavior:</strong> HTML parsing validates declared attributes, CSP strings, and static links, not dynamic JavaScript routes or runtime fetches.</li><li><strong>Obfuscated payloads can hide in opaque blobs:</strong> Text drawn inside screenshots or custom-encoded strings can evade regex and chunk checks without strict file-extension allowlists and manual review.</li><li><strong>Untested rules give false confidence:</strong> A zero-finding scan only proves what active positive controls can catch; every new invariant needs a paired planted example.</li></ul>
+</section>
+
+<section id="role">
+  <h2>Role</h2>
+<p>Matthew directs the research, sets the disclosure boundaries, reviews the work, and is responsible for the results. AI tools assist with implementation, testing, and documentation.</p>
+</section>
+
+<section id="related-public-work">
+  <h2>Related public work</h2>
+<ul><li><a href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">security-showcase ↗</a> — CI receipt checks and log-redaction patterns (synthetic tests).</li><li><a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">promotion_receipt.py ↗</a> — rejects a passing job whose receipt shows no executed test step.</li><li><a href="../../methodology.html">Methodology</a> — measurement and reporting standards.</li></ul>
+</section>
+        </article>
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../usb-link-watcher/index.html">← Previous: usb-link-watcher</a>
+          <a href="../index.html">All Case Studies</a>
+          <a href="../isolated-worktrees/index.html">Next: isolated-worktrees →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../../index.html">
+            <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Sanitized systems engineering design case studies using synthetic data and generic labels — zero live telemetry or private host details.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../../portfolio.html">Portfolio</a></li>
+            <li><a href="../../case-studies/index.html">Case Studies</a></li>
+            <li><a href="../../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../../sim/index.html">Roofline Simulator</a></li>
+            <li><a href="../../tools/index.html">Research Tools Hub</a></li>
+            <li><a href="../../search.html">Global Search</a></li>
+            <li><a href="../../publications.html">Publications</a></li>
+            <li><a href="../../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../../reproduce.html">Submit Reproduction</a></li>
+            <li><a href="../../highlights.html">Research Highlights</a></li>
+            <li><a href="../../changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="../../feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Sanitized synthetic designs</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../pages.js" defer></script>
+  <script src="../../v22_tools.js" defer></script>
+</body>
+</html>

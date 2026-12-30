@@ -181,7 +181,7 @@
       "sim_role": "none",
       "summary": "Public defensive engineering repository implementing encode-aware DLP scrubbing, AppArmor/bubblewrap containment audits, SHA-pinned CI provenance gates, and OPSEC positive/negative control regression suites.",
       "metrics": [
-        "580/580 pytest checks passing (CI run 50845569839; verify-benchmarks opsec=56 yaml=6 errors=0)",
+        "592/592 pytest checks passing (main push CI run 52633587233, commit 17b94ed040; verify-benchmarks run 52633587100: opsec=57 yaml=6 errors=0)",
         "12/12 OPSEC positive-control rules verified on site build",
         "SHA-pinned GitHub Actions & SHA-256-verified gitleaks v8.30.1"
       ],

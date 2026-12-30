@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updating a Search Index Without Losing Data — Case Study | Boylenet Labs</title>
+  <meta name="description" content="Sanitized design for append-only decision ledgers, upsert-before-delete vector indexing, finite-number checks, atomic cursor handoff, and exact-ID text fallback.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/durable-index/">
+  <link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../../feed.xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/durable-index/">
+  <meta property="og:title" content="Updating a Search Index Without Losing Data — Case Study | Boylenet Labs">
+  <meta property="og:description" content="Sanitized design for append-only decision ledgers, upsert-before-delete vector indexing, finite-number checks, atomic cursor handoff, and exact-ID text fallback.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Updating a Search Index Without Losing Data — Case Study | Boylenet Labs">
+  <meta name="twitter:description" content="Sanitized design for append-only decision ledgers, upsert-before-delete vector indexing, finite-number checks, atomic cursor handoff, and exact-ID text fallback.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../portfolio.html">Portfolio</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../architecture.html">Architecture</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../../explorer/index.html">Benchmarks</a>
+        <a href="../../tools/index.html">Tools</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../publications.html">Publications</a>
+        <a href="../../upstream.html">Upstream</a>
+        <a href="../../about.html">About</a>
+        <a href="../../search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html">Case Studies</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">durable-index</span>
+        </nav>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 02 · Data &amp; Retrieval · Synthetic fixture</span></div>
+        <h1>Updating a Search Index Without Losing Data</h1>
+        <p class="cs-subtitle">Append-only decision ledger, supersession propagation, and hybrid vector recall</p>
+        <div class="cs-status-bar"><span>Sanitized design · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
+          <a class="btn btn-secondary" href="./fixtures/index-cases.json">Download synthetic fixture (JSON)</a>
+          <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="cs-article">
+<section id="problem">
+  <h2>Problem</h2>
+<p>Long-running engineering programs accumulate hundreds of design rulings, reversals, and incident lessons across tools and sessions. Rewriting state files in place erases why a prior assumption changed, while naive vector-index refreshes can drop healthy records mid-run or silently return stale decisions after an embedding outage.</p>
+</section>
+
+<section id="decision">
+  <h2>Decision</h2>
+<p>We separate authoritative history, derived vector indexing, and query-time recall behind four strict invariants:</p>
+<ol><li><strong>Append-only JSONL ledger with closed-form validation.</strong> Every record appends one complete newline-terminated JSON object carrying a monotonic integer sequence (<code>seq &gt;= 1</code>), a closed <code>kind</code> token (<code>^[a-z][a-z0-9_]{1,39}$</code>), a UTC-only timestamp, a non-empty <code>event_key</code>, an optional <code>decision_id</code>, a validated <code>pointer</code> (<code>ledger://seq/&lt;int&gt;</code>, traversal-free path, or <code>vector://&lt;collection&gt;/points/&lt;id&gt;</code>), and an optional <code>supersedes_seq</code> link. Readers consume complete lines only—ignoring an unterminated trailing line while an append is in flight—and reject duplicate JSON keys, case-folded key collisions, oversized integers, and non-finite <code>NaN</code> or <code>Infinity</code> literals.</li><li><strong>Supersession propagation and <code>as_of</code> replay.</strong> Corrections never overwrite earlier lines. Instead, a new entry sets <code>supersedes_seq</code> to the prior sequence number. Query resolution accepts an explicit <code>as_of_seq</code> or UTC cutoff, walks supersession chains up to that horizon, and returns only active head records while flagging superseded predecessors. Historical replay therefore answers what was valid at an earlier checkpoint without maintaining separate snapshots.</li><li><strong>Upsert-before-delete durability and finite-vector checks.</strong> Before indexing any chunk into the vector store (<code>https://vectors.example</code>), coordinates must match the single configured model family and target dimension (for example, <code>1024</code>-d cosine), be real numbers (booleans and strings rejected) and pass <code>math.isfinite</code> (rejecting <code>NaN</code> and <code>Infinity</code>), and carry nonzero mass in the upper tail so zero-padded lower-dimensional vectors cannot impersonate full-width embeddings. Writes proceed in acknowledged batches (<code>wait=true</code>). Orphan point IDs beyond the new generation count <code>N</code> are deleted <em>only after every batch succeeds</em>. Checkpoints and last-known-good (LKG) cursor files advance through an fsynced temp file, atomic replace, and directory fsync.</li><li><strong>Tiered hybrid recall with honest text fallback.</strong> Queries rank exact <code>decision_id</code> records ahead of ledger entries citing that ID, general citations, and dense semantic hits, deduplicating by content hash. If the embedding service (<code>https://embed.example</code>) misses its short timeout, bare exact-ID queries fall back to payload text filtering so authoritative lookups keep working. Open-ended semantic queries fail closed with <code>EMBED_UNAVAILABLE</code> rather than substituting synthetic hash vectors.</li></ol>
+<p><strong>Rejected alternative:</strong> Delete-then-insert re-indexing paired with in-place JSON updates and hash-vector fallbacks. A mid-run crash leaves an empty or partial search index, in-place mutation destroys supersession auditability, and fake hash vectors pollute cosine rankings with plausible-looking noise.</p>
+</section>
+
+<section id="architecture-diagram">
+  <h2>Architecture Diagram</h2>
+<figure class="cs-diagram-frame">
+  <img class="cs-diagram-img" src="./architecture.svg" alt="Append-only decision ledger, upsert-before-delete vector indexing, atomic LKG cursor handoff, and hybrid recall fallback diagram" loading="eager">
+</figure>
+<p class="cs-diagram-caption"><strong>Text equivalent:</strong> New events append strictly to the right edge of the append-only JSONL ledger, where strict parsing accepts complete lines and links revisions via <code>supersedes_seq</code>. The indexer validates embedding model identity, dimension width, finite floats, and nonzero upper-tail density, then upserts acknowledged batches into the vector index. Only after all batches commit does it prune orphan IDs past <code>N</code> and atomically swap the LKG cursor file. On the read path, queries resolve <code>as_of</code> supersession chains and execute tiered ranking (exact decision ID, citing ledger event, general citation, dense vector); embedder timeouts route exact-ID lookups to payload text fallback and fail closed on semantic-only queries.</p>
+</section>
+
+<section id="try-it-synthetic-fixture">
+  <h2>Try It (Synthetic Fixture)</h2>
+<p class="cs-fixture-box"><a href="fixtures/index-cases.json">fixtures/index-cases.json</a> provides deterministic synthetic inputs labeled <code>"synthetic": true</code> using RFC 2606 hosts (<code>vectors.example</code>, <code>embed.example</code>) and compact <code>8</code>-d demonstration vectors:</p>
+<ul><li>An unterminated trailing JSONL fragment is deferred without aborting ingestion.</li><li>Replaying <code>DEC-2026-0001</code> with <code>as_of_seq=2</code> returns <code>seq=1</code>; replaying with <code>as_of_seq=4</code> follows <code>supersedes_seq=1</code> and returns <code>seq=3</code>.</li><li>Vector validation passes a finite <code>8</code>-d vector with nonzero tail, rejects string/non-finite <code>"NaN"</code>, rejects a zero-padded lower-dim tail, rejects a mismatched model label, and rejects duplicate JSON keys.</li><li>A simulated partial batch failure leaves previous-generation IDs untouched and freezes the LKG cursor; full batch acknowledgement unlocks orphan pruning and atomic cursor replacement.</li><li>Under embedder timeout, an exact-ID query falls back to lexical payload matching while a semantic-only query returns <code>EMBED_UNAVAILABLE</code>.</li></ul>
+</section>
+
+<section id="what-can-still-fail">
+  <h2>What Can Still Fail</h2>
+<ul><li><strong>Embedding space migrations:</strong> Switching model families invalidates stored vectors; a full re-index into a fresh space is required rather than mixing dimensions or cosine distributions.</li><li><strong>Contiguous-ID pruning assumption:</strong> Deleting IDs above <code>N</code> works cleanly for positional single-writer generations; concurrent multi-writer ingestion would require immutable generation tags and alias swaps instead.</li><li><strong>Limited outage recall:</strong> Payload text fallback preserves exact-ID lookups when <code>embed.example</code> is down, but paraphrased semantic queries cannot resolve without live embeddings.</li><li><strong>Single-writer sequence allocation:</strong> Monotonic <code>seq</code> assignment still depends on advisory locking or a single append coordinator; uncoordinated appends can fork sequence order.</li><li><strong>Synthetic evidence limit:</strong> The fixture uses synthetic <code>8</code>-d demonstration vectors and fabricated entries with no real operational records, documents, or live service measurements.</li></ul>
+</section>
+
+<section id="role-and-ai-assistance">
+  <h2>Role and AI Assistance</h2>
+<p>Matthew Boyle directs the architecture, verifies fail-closed invariants, and is responsible for the results. AI tools assist with implementation, test scaffolding, and documentation.</p>
+</section>
+
+<section id="related-public-work">
+  <h2>Related Public Work</h2>
+<ul><li>Offline incident timeline reconstruction with explicit missing-data markers in <a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">Boylenet-Labs/flight-recorder ↗</a></li><li>Statistical benchmark gating in <a href="https://github.com/Boylenet-Labs/bench" target="_blank" rel="noopener noreferrer">Boylenet-Labs/bench ↗</a></li><li>Multi-stage contract schemas in <a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">Boylenet-Labs/boylenet-ecosystem ↗</a></li></ul>
+</section>
+        </article>
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../power-envelope/index.html">← Previous: power-envelope</a>
+          <a href="../index.html">All Case Studies</a>
+          <a href="../agent-admission/index.html">Next: agent-admission →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../../index.html">
+            <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Sanitized systems engineering design case studies using synthetic data and generic labels — zero live telemetry or private host details.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../../portfolio.html">Portfolio</a></li>
+            <li><a href="../../case-studies/index.html">Case Studies</a></li>
+            <li><a href="../../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../../sim/index.html">Roofline Simulator</a></li>
+            <li><a href="../../tools/index.html">Research Tools Hub</a></li>
+            <li><a href="../../search.html">Global Search</a></li>
+            <li><a href="../../publications.html">Publications</a></li>
+            <li><a href="../../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../../reproduce.html">Submit Reproduction</a></li>
+            <li><a href="../../highlights.html">Research Highlights</a></li>
+            <li><a href="../../changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="../../feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Sanitized synthetic designs</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../pages.js" defer></script>
+  <script src="../../v22_tools.js" defer></script>
+</body>
+</html>

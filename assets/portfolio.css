@@ -177,5 +177,6 @@
   .pf .pf-footer .container { gap: 3pt; }
   .pf .pf-footer .pf-sources { display: none; }
   .pf .pf-footer p { margin: 2pt 0 0; }
-  .pf .pf-footer .container::after { content: "boylenet-labs.github.io"; font: 8.6pt var(--font-mono); }
+  .pf .pf-footer .container::after { content: "boylenetlabs@pm.me  ·  github.com/mcboyle  ·  linkedin.com/in/matthewboyle21  ·  boylenet-labs.github.io"; font: 8pt var(--font-mono); color: #222; }
+  .pf .pf-actions a[href^="mailto:"] { font-family: var(--font-mono); font-size: 8.2pt; }
 }

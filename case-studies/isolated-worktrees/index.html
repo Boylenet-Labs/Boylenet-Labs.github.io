@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isolating Parallel Agent Worktrees on Ramdisk — Case Study | Boylenet Labs</title>
+  <meta name="description" content="Sanitized design for isolating parallel CLI coding agents in ephemeral RAM worktrees with disjoint write-scope locks, immutable cache seeds, and gated cleanup.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/isolated-worktrees/">
+  <link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../../feed.xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/isolated-worktrees/">
+  <meta property="og:title" content="Isolating Parallel Agent Worktrees on Ramdisk — Case Study | Boylenet Labs">
+  <meta property="og:description" content="Sanitized design for isolating parallel CLI coding agents in ephemeral RAM worktrees with disjoint write-scope locks, immutable cache seeds, and gated cleanup.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Isolating Parallel Agent Worktrees on Ramdisk — Case Study | Boylenet Labs">
+  <meta name="twitter:description" content="Sanitized design for isolating parallel CLI coding agents in ephemeral RAM worktrees with disjoint write-scope locks, immutable cache seeds, and gated cleanup.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../portfolio.html">Portfolio</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../architecture.html">Architecture</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../../explorer/index.html">Benchmarks</a>
+        <a href="../../tools/index.html">Tools</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../publications.html">Publications</a>
+        <a href="../../upstream.html">Upstream</a>
+        <a href="../../about.html">About</a>
+        <a href="../../search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html">Case Studies</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">isolated-worktrees</span>
+        </nav>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 07 · Orchestration · Narrative &amp; diagram only</span></div>
+        <h1>Isolating Parallel Agent Worktrees on Ramdisk</h1>
+        <p class="cs-subtitle">Local-first multi-CLI orchestration and ephemeral RAM-worktree execution</p>
+        <div class="cs-status-bar"><span>Sanitized design · synthetic workload · no live systems · last reviewed 2026-12-29</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
+          
+          <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="cs-article">
+<section id="problem">
+  <h2>Problem</h2>
+<p>Running several command-line coding tools against one shared repository checkout corrupts state quietly: one task overwrites another's branch, leaves untracked scratch files behind, or mutates a shared build cache while tests are running. Cloning a fresh full repository from scratch for each task avoids collisions, but repeated downloads and disk writes slow down iteration.</p>
+</section>
+
+<section id="decision">
+  <h2>Decision</h2>
+<p>Work runs across disjoint, short-lived Git worktrees mounted on an ephemeral RAM filesystem, backed by immutable cache seeds and an isolated review step:</p>
+<ul><li><strong>One task per ephemeral RAM worktree:</strong> A coordinator creates an isolated worktree branched from a verified base commit for each task. No two active tasks share a working directory or branch name.</li><li><strong>Immutable cache warm-seeding:</strong> Dependency archives, static-analysis caches, and compiled bytecode are seeded from a read-only snapshot into each worktree's private overlay and invalidated whenever the lockfile digest changes. Active writers never share mutable caches.</li><li><strong>Disjoint write-scope reservations:</strong> Each queued task declares the path prefix it plans to edit before dispatch. Tasks targeting disjoint prefixes run in parallel; any task whose prefix overlaps an active reservation waits until the earlier scope is released.</li><li><strong>Isolated cross-tool review:</strong> Lint, type, and targeted tests run inside the task's worktree. An independent review tool then checks the resulting <code>write-tree</code> digest inside a separate read-only snapshot rather than trusting the author's summary text.</li><li><strong>Verification-gated cleanup:</strong> Manual destructive resets and <code>git stash</code> transitions are disallowed. Only an automated reaper removes an idle worktree, and only after verifying its tree digest has been integrated or archived.</li></ul>
+<p><strong>Option rejected:</strong> Running multiple CLI tools sequentially inside one shared working tree using <code>stash</code> to swap between tasks. Interrupted runs leave orphaned patches, sweep untracked files into unrelated commits, and serialize independent work without providing isolation guarantees.</p>
+</section>
+
+<section id="architecture-diagram">
+  <h2>Architecture diagram</h2>
+<figure class="cs-diagram-frame">
+  <img class="cs-diagram-img" src="./diagram.svg" alt="Multi-CLI orchestration and ephemeral RAM-worktree isolation architecture diagram" loading="eager">
+</figure>
+<p class="cs-diagram-caption"><strong>Text equivalent:</strong></p>
+<ol><li><strong>Read-only base:</strong> A bare Git mirror at a verified commit and an immutable cache seed (dependency archives and bytecode keyed by lockfile digest).</li><li><strong>Coordinator:</strong> A scope-lock table verifies disjoint path prefixes and holds overlapping tasks in a wait queue.</li><li><strong>Ephemeral RAM worktrees (Wave 1):</strong> Disjoint tasks execute concurrently in separate memory-backed trees (<code>wt-alpha</code>, <code>wt-beta</code>, <code>wt-delta</code>), each with a private cache overlay. Overlapping <code>task-gamma</code> waits for <code>checks/</code> release before Wave 2.</li><li><strong>Isolated review:</strong> A clean read-only tree checks the exact candidate tree digest, lint, type checks, targeted tests, and unmodified paths outside the declared scope.</li><li><strong>Exit path:</strong> Verified work is integrated or archived by digest; only then does the gated reaper remove the idle RAM worktree.</li></ol>
+</section>
+
+<section id="worked-example-synthetic">
+  <h2>Worked example (synthetic)</h2>
+<p>The figures below are a synthetic arithmetic model. All paths (<code>&lt;ram-mount&gt;/...</code>), durations, and memory figures are illustrative model parameters rather than measured host telemetry.</p>
+<p>Four synthetic tasks arrive together:</p>
+<ul><li><code>task-alpha</code> (<code>cli-profile-a</code>, scope <code>docs/</code>, <code>40 s</code> synthetic) — Wave 1, parallel.</li><li><code>task-beta</code> (<code>cli-profile-b</code>, scope <code>checks/</code>, <code>65 s</code> synthetic) — Wave 1, parallel.</li><li><code>task-gamma</code> (<code>cli-profile-c</code>, scope <code>checks/</code>, <code>45 s</code> synthetic) — Wave 2, queued until <code>task-beta</code> releases <code>checks/</code>.</li><li><code>task-delta</code> (<code>cli-profile-a</code>, scope <code>diagrams/</code>, <code>30 s</code> synthetic) — Wave 1, parallel.</li></ul>
+<p>Under this simple arithmetic model, serialized execution totals <code>180 s</code> (<code>40 + 65 + 45 + 30</code>), while the disjoint wave schedule finishes in <code>110 s</code> (<code>max(40, 65, 30) + 45</code>) with <code>208 MB</code> of illustrative Wave 1 overlay space and <code>0</code> admitted write-scope overlaps. Real throughput depends on CPU contention, cache cold-start variance, and integration checks, none of which are modeled here.</p>
+</section>
+
+<section id="what-can-still-fail">
+  <h2>What can still fail</h2>
+<ul><li><strong>RAM exhaustion:</strong> Memory-backed trees compete with compilers and test runners; un-reaped finished worktrees or oversized caches can starve memory without explicit size quotas.</li><li><strong>Semantic conflicts survive path locks:</strong> Editing disjoint directories (<code>docs/</code> and <code>checks/</code>) prevents merge collisions on disk, not broken cross-module assumptions; integration checks remain mandatory after merge.</li><li><strong>Stale seed caches mask drift:</strong> If an immutable cache snapshot contains outdated artifacts or mismatched dependency versions, every child worktree inherits that drift until the digest changes.</li><li><strong>Power loss drops uncommitted work:</strong> Ephemeral RAM worktrees vanish on an abrupt reboot, so durable commits or exported patches are needed before pauses or host maintenance.</li></ul>
+</section>
+
+<section id="role">
+  <h2>Role</h2>
+<p>Matthew directs the architecture, defines the isolation and review rules, reviews the work, and is responsible for the results. AI tools assist with implementation, synthetic model examples, and documentation.</p>
+</section>
+
+<section id="related-public-work">
+  <h2>Related public work</h2>
+<ul><li><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem" target="_blank" rel="noopener noreferrer">boylenet-ecosystem ↗</a> — data contracts passed between orchestration stages (integrated with synthetic data; tests are not in CI).</li><li><a href="https://github.com/Boylenet-Labs/boylenet-ecosystem/blob/main/docs/INTEGRATION_BENCH.md" target="_blank" rel="noopener noreferrer">INTEGRATION_BENCH.md ↗</a> — five-stage synthetic integration benchmark.</li><li><a href="https://github.com/Boylenet-Labs/flight-recorder" target="_blank" rel="noopener noreferrer">flight-recorder ↗</a> — offline incident timeline reconstruction that marks missing evidence explicitly.</li></ul>
+</section>
+        </article>
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../release-invariants/index.html">← Previous: release-invariants</a>
+          <a href="../index.html">All Case Studies</a>
+          <a href="../typescript-monorepo/index.html">Next: typescript-monorepo →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../../index.html">
+            <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Sanitized systems engineering design case studies using synthetic data and generic labels — zero live telemetry or private host details.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../../portfolio.html">Portfolio</a></li>
+            <li><a href="../../case-studies/index.html">Case Studies</a></li>
+            <li><a href="../../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../../sim/index.html">Roofline Simulator</a></li>
+            <li><a href="../../tools/index.html">Research Tools Hub</a></li>
+            <li><a href="../../search.html">Global Search</a></li>
+            <li><a href="../../publications.html">Publications</a></li>
+            <li><a href="../../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../../reproduce.html">Submit Reproduction</a></li>
+            <li><a href="../../highlights.html">Research Highlights</a></li>
+            <li><a href="../../changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="../../feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Sanitized synthetic designs</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../pages.js" defer></script>
+  <script src="../../v22_tools.js" defer></script>
+</body>
+</html>
