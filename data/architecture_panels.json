@@ -185,7 +185,7 @@
         "12/12 OPSEC positive-control rules verified on site build",
         "SHA-pinned GitHub Actions & SHA-256-verified gitleaks v8.30.1"
       ],
-      "caveats": "Synthetic leak fixtures are strictly confined to self-tests; zero real secrets or private host details exist in published receipts.",
+      "caveats": "Published receipts are subject to automated disclosure checks; synthetic leak fixtures are strictly confined to self-tests.",
       "links": [
         {
           "label": "Project Page",
@@ -330,8 +330,8 @@
       "w": 856,
       "h": 428,
       "title": "Boylenet Fabric",
-      "status": "Synthetic Transport Disclosed · V2.1 Merged (#3)",
-      "status_kind": "synthetic",
+      "status": "Physical TCP Surrogate · V2.1 Merged (#3)",
+      "status_kind": "surrogate",
       "is_staging": false,
       "sim_role": "network",
       "summary": "Disaggregated LLM serving pipeline pairing fused single-pass Triton sm_75 KV-cache codecs (K4V4_L01 / K8V4) with <=256 MiB CRC32C-verified MAGKV02 chunks and fail-closed RDMA routing checks.",
@@ -414,7 +414,7 @@
         "65 µs minimum RTT · 28/28 OSPF / BFD checks",
         "Linux kernel fix 07c25043b233 (Bugzilla #222348) merged into torvalds/linux master via usb-7.5-rc1 (2026-12-28; authored by Mathias Nyman, Reported-by Matthew Boyle)"
       ],
-      "caveats": "Native USB-C metrics are kept separate from the shared MPTCP group. 65 µs min RTT and 1.65% CPU overhead come from the upstream README table and are not yet exported as a standalone JSON receipt inside validated_catalog.json. Fix 07c25043b233 is not in v7.4 or audited 7.2.y/7.3.y/7.4.y stable branches; v7.5-rc1 is not yet tagged; Bugzilla #222348 remains NEW.",
+      "caveats": "Native USB-C metrics are kept separate from the shared MPTCP group. 65 µs min RTT and 1.65% CPU overhead come from the upstream README table and are not yet exported as a standalone JSON receipt inside validated_catalog.json. As of 2026-12-29, fix 07c25043b233 is not in v7.4 or audited 7.2.y/7.3.y/7.4.y stable branches; v7.5-rc1 is not yet tagged; Bugzilla #222348 remains NEW.",
       "links": [
         {
           "label": "Project Page",

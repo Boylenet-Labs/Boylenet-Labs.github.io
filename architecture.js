@@ -133,7 +133,7 @@
     document.getElementById("arch-insp-title").textContent = p.title;
     var badges = document.getElementById("arch-insp-badges");
     clearNode(badges);
-    var bCls = "tag " + (p.is_staging || p.status_kind === "negative" ? "tag-amber" : "tag-teal");
+    var bCls = "tag " + (p.is_staging || p.status_kind === "negative" || p.status_kind === "surrogate" ? "tag-amber" : "tag-teal");
     badges.appendChild(el("span", bCls, p.status));
     if (p.is_staging) {
       badges.appendChild(el("span", "tag", "Public repo pending release"));
