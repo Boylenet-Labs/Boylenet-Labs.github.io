@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-labelledby="wt-title wt-desc">
   <title id="wt-title">Multi-CLI Orchestration and Ephemeral RAM-Worktree Architecture</title>
-  <desc id="wt-desc">Architecture diagram showing five stages: read-only bare Git mirror and immutable cache seed, a coordinator with a disjoint path-prefix scope-lock table and wait queue, parallel Wave 1 ephemeral RAM worktrees with private overlays plus queued Wave 2 task-gamma waiting on checks/, an isolated read-only review tree verifying the tree digest and tests, and digest-backed integration followed by a verification-gated reaper.</desc>
+  <desc id="wt-desc">Architecture diagram showing five stages: immutable source mirror with writable Git common admin directory and immutable cache seed, a coordinator with a disjoint path-prefix scope-lock table and wait queue, parallel Wave 1 ephemeral RAM worktrees with private overlays plus queued Wave 2 task-gamma waiting on checks/, an isolated read-only review tree verifying the tree digest and tests, and digest-backed integration followed by a verification-gated reaper.</desc>
   <defs>
     <marker id="wt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
@@ -16,12 +16,12 @@
   <text x="24" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">Synthetic diagram — disjoint write scopes, immutable cache seeds, isolated review, gated cleanup</text>
 
   <rect x="24" y="96" width="144" height="264" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-  <text x="96" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. Read-Only Base</text>
+  <text x="96" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. Base &amp; Admin</text>
 
   <rect x="36" y="134" width="120" height="84" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
-  <text x="96" y="159" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Bare Git Mirror</text>
-  <text x="96" y="178" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155">verified base ref</text>
-  <text x="96" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#475569">(read-only)</text>
+  <text x="96" y="156" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Source Mirror</text>
+  <text x="96" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">RO ref + writable</text>
+  <text x="96" y="190" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">common Git dir</text>
 
   <rect x="36" y="238" width="120" height="96" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
   <text x="96" y="263" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Cache Seed</text>

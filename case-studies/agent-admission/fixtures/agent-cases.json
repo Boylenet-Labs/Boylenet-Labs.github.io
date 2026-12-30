@@ -18,7 +18,7 @@
       "Apply in order; the first match decides.",
       "Missing reading: REFUSE / UNKNOWN_READING.",
       "operator_hold is true: REFUSE / OPERATOR_HOLD.",
-      "Wrong unit, a value that is not a number from 0 to 100, age above max_reading_age_seconds, or a timestamp more than max_future_skew_seconds ahead: REFUSE / UNKNOWN_READING.",
+      "Wrong unit, weekly or short_window not a number from 0 to 100, active or max_active not valid non-negative integers (with max_active >= 1), age above max_reading_age_seconds, or a timestamp more than max_future_skew_seconds ahead: REFUSE / UNKNOWN_READING.",
       "state is LIMITED: REFUSE / PROVIDER_LIMITED. Any other state except OPEN: REFUSE / UNKNOWN_READING.",
       "weekly at or above weekly_stop_percent: REFUSE / WEEKLY_STOP.",
       "short_window at or above short_window_stop_percent: REFUSE / SHORT_WINDOW_STOP.",
@@ -26,7 +26,7 @@
       "Otherwise: ADMIT / OK."
     ],
     "routing": [
-      "Skip pools in the author's family and pools that the quota rules do not admit.",
+      "Skip pools in the author's family (reviewers need not be in different families from each other) and pools that the quota rules do not admit.",
       "Take the first reviewers_required pools left, in listed order. If there are too few, WAIT and assign nobody."
     ],
     "worktree_lock": [
@@ -144,6 +144,40 @@
       "expected": {
         "decision": "REFUSE",
         "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-07a-future-skew-tolerated",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T12:00:30Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
+      }
+    },
+    {
+      "id": "quota-07b-future-skew-at-limit",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T12:01:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
       }
     },
     {

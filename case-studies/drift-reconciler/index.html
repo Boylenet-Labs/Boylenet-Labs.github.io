@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding Capabilities That Silently Disappear — Case Study | Boylenet Labs</title>
-  <meta name="description" content="Sanitized drift-reconciler design combining an append-only capability registry, hold-guard protection, symlink-safe O_NOFOLLOW atomic repair, and COULD_NOT_LOOK reporting.">
+  <meta name="description" content="Sanitized drift-reconciler design combining an append-only capability registry, hold-guard protection, O_NOFOLLOW atomic repair checks, and COULD_NOT_LOOK reporting.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/drift-reconciler/">
@@ -16,13 +16,13 @@
   <meta property="og:site_name" content="Boylenet Labs">
   <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/drift-reconciler/">
   <meta property="og:title" content="Finding Capabilities That Silently Disappear — Case Study | Boylenet Labs">
-  <meta property="og:description" content="Sanitized drift-reconciler design combining an append-only capability registry, hold-guard protection, symlink-safe O_NOFOLLOW atomic repair, and COULD_NOT_LOOK reporting.">
+  <meta property="og:description" content="Sanitized drift-reconciler design combining an append-only capability registry, hold-guard protection, O_NOFOLLOW atomic repair checks, and COULD_NOT_LOOK reporting.">
   <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Finding Capabilities That Silently Disappear — Case Study | Boylenet Labs">
-  <meta name="twitter:description" content="Sanitized drift-reconciler design combining an append-only capability registry, hold-guard protection, symlink-safe O_NOFOLLOW atomic repair, and COULD_NOT_LOOK reporting.">
+  <meta name="twitter:description" content="Sanitized drift-reconciler design combining an append-only capability registry, hold-guard protection, O_NOFOLLOW atomic repair checks, and COULD_NOT_LOOK reporting.">
   <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
 </head>
 <body data-base-prefix="../../">
@@ -66,11 +66,11 @@
         </nav>
         <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 04 · Reliability · Synthetic fixture</span></div>
         <h1>Finding Capabilities That Silently Disappear</h1>
-        <p class="cs-subtitle">Append-only capability registry, hold-guard protection and symlink-safe drift repair</p>
+        <p class="cs-subtitle">Append-only capability registry, hold-guard protection and guarded atomic drift repair</p>
         <div class="cs-status-bar"><span>Sanitized design · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
         <div class="hero-cta">
           <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
-          <a class="btn btn-secondary" href="./fixtures/drift-cases.json">Download synthetic fixture (JSON)</a>
+          <a class="btn btn-secondary" href="./fixtures/drift-cases.json" download>Download synthetic fixture (JSON)</a>
           <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
         </div>
       </div>
@@ -87,8 +87,8 @@
 <section id="decision">
   <h2>Decision</h2>
 <p>The reconciler separates recording expectations, guarding holds and writing files:</p>
-<ol><li><strong>Append-only capability registry.</strong> Each entry maps a capability to its expected unit, contract version and target path, using a strictly increasing sequence number linked to the prior entry. Retirement appends a <code>RETIRED</code> record instead of erasing history. Missing rows, reused sequence numbers or edited past entries trigger tamper drift and a hold.</li><li><strong>Hold-guard protection.</strong> Manual holds, unreadable hold records, unapproved proposals, registry tamper, recurring drift and missing evidence all block auto-repair until a human reviews them.</li><li><strong>Symlink-safe <code>O_NOFOLLOW</code> repair.</strong> Repair verifies that the path stays inside the managed root, neither parent nor target is a symlink, and the target is a regular file (or absent when recreating a missing file) with no extra hard links. Writes use a temp file in that directory and an atomic rename.</li><li><strong>Explicit missing-evidence reporting.</strong> Each cycle emits a heartbeat with observation age and status. Missing, failed, stale (over 60 seconds) or future-dated probes record <code>COULD_NOT_LOOK</code>, classify as <code>UNKNOWN</code> and set a hold.</li></ol>
-<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Live state</th><th scope="col">Evidence</th><th scope="col">Hold</th><th scope="col">Auto-repair</th></tr></thead><tbody><tr><td>Matches approved, no proposal</td><td><code>OBSERVED</code></td><td>No</td><td>No action</td></tr><tr><td>Matches approved, proposal waiting</td><td><code>OBSERVED</code></td><td>No</td><td>No action</td></tr><tr><td>Matches unapproved proposal</td><td><code>OBSERVED</code></td><td>Yes</td><td>Blocked</td></tr><tr><td>Changed, missing or tampered</td><td><code>OBSERVED</code></td><td>Yes (hold-only, tamper or recurring)</td><td>Only unheld single-episode file drift (never tamper)</td></tr><tr><td>Missing, failed, stale or future</td><td><code>COULD_NOT_LOOK</code></td><td>Yes</td><td>Blocked</td></tr></tbody></table></div>
+<ol><li><strong>Append-only capability registry.</strong> Each entry maps a capability to its expected unit, contract version and target path, using a strictly increasing sequence number linked to the prior entry. Retirement appends a <code>RETIRED</code> record instead of erasing history. Comparing candidates against a trustworthy reference baseline detects missing rows, reused sequence numbers or edited past entries (sequential IDs and predecessor links alone cannot catch a rewritten history), triggering tamper drift and a hold.</li><li><strong>Hold-guard protection (mode-dependent).</strong> Classification state (<code>IN_SYNC</code>, <code>PENDING</code>, <code>APPLIED_UNAPPROVED</code>, <code>DRIFT</code>, <code>UNKNOWN</code>), repair mode (<code>hold_only</code> vs <code>auto_when_unheld</code>), existing hold conditions, and recurrence status are evaluated separately. Manual holds, unreadable hold records, unapproved proposals, registry tamper, recurring drift, missing evidence, and any <code>hold_only</code> capability block auto-repair and hold until a human reviews them; only ordinary first-episode file drift in <code>auto_when_unheld</code> mode is eligible for guarded repair.</li><li><strong><code>O_NOFOLLOW</code> and path-guarded repair.</strong> Before writing, the modeled check rejects paths outside the managed root, symlinked parents or targets, non-regular files (unless recreating a missing file), and extra hard links, then writes a temp file in that directory and performs an atomic rename. This rejects the unsafe path conditions modeled in the fixture; full defense against concurrent filesystem races (TOCTOU) across intervening directory components requires directory-fd-anchored operations (for example, <code>openat</code> step-by-step) and concurrency guarantees not demonstrated by the static fixture.</li><li><strong>Explicit missing-evidence reporting.</strong> Each cycle emits a heartbeat with observation age and status. Missing, failed, stale (over 60 seconds) or future-dated probes record <code>COULD_NOT_LOOK</code>, classify as <code>UNKNOWN</code> and set a hold.</li></ol>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Live state</th><th scope="col">Evidence</th><th scope="col">Resulting hold</th><th scope="col">Auto-repair</th></tr></thead><tbody><tr><td>Matches approved, no proposal</td><td><code>OBSERVED</code></td><td>No</td><td>No action</td></tr><tr><td>Matches approved, proposal waiting</td><td><code>OBSERVED</code></td><td>No</td><td>No action</td></tr><tr><td>Matches unapproved proposal</td><td><code>OBSERVED</code></td><td>Yes</td><td>Blocked</td></tr><tr><td>Changed or missing file (<code>auto_when_unheld</code>, 1st episode, unheld, valid registry)</td><td><code>OBSERVED</code></td><td>No (if path check passes)</td><td>Guarded atomic repair</td></tr><tr><td>Changed or missing file (<code>hold_only</code>, manual hold, unreadable record, tamper or recurring)</td><td><code>OBSERVED</code></td><td>Yes</td><td>Blocked</td></tr><tr><td>Missing, failed, stale or future</td><td><code>COULD_NOT_LOOK</code></td><td>Yes</td><td>Blocked</td></tr></tbody></table></div>
 <p><strong>Rejected options:</strong> Rebuilding the baseline from live hosts hides silent removals. Treating silence as healthy hides dead watchers. Auto-repairing recurring drift masks root causes, so a second drift episode halts repair and holds; <code>UNKNOWN</code> gaps do not end an episode.</p>
 </section>
 
@@ -97,7 +97,7 @@
 <figure class="cs-diagram-frame">
   <img class="cs-diagram-img" src="./architecture.svg" alt="Drift reconciler, hold guard, COULD_NOT_LOOK heartbeat, and symlink-safe atomic repair flow diagram" loading="eager">
 </figure>
-<p class="cs-diagram-caption"><strong>Text equivalent:</strong> The append-only registry, waiting proposals and live heartbeats feed the drift reconciler, which verifies sequence integrity and flags bad heartbeats as <code>COULD_NOT_LOOK</code>. In-sync and pending items take no action. Held cases—manual pause, unreadable hold record, tamper, recurring drift, or <code>drift, unapproved or unknown</code>—block repair and report. Unheld single-episode drift enters the <code>O_NOFOLLOW</code> check, which either performs an atomic regular-file repair inside the managed root or refuses an unsafe path and holds.</p>
+<p class="cs-diagram-caption"><strong>Text equivalent:</strong> The append-only registry, waiting proposals and live heartbeats feed the drift reconciler, which verifies sequence integrity against a reference baseline and flags bad heartbeats as <code>COULD_NOT_LOOK</code>. In-sync and pending items take no action. Held cases—<code>hold_only</code> mode, manual pause, unreadable hold record, tamper, recurring drift, <code>APPLIED_UNAPPROVED</code>, or <code>UNKNOWN</code>—block repair and report. Only unheld first-episode file drift in <code>auto_when_unheld</code> mode enters the <code>O_NOFOLLOW</code> check, which either performs an atomic regular-file repair inside the managed root or refuses an unsafe path and holds.</p>
 </section>
 
 <section id="try-it">

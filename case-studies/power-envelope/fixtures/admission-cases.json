@@ -17,6 +17,7 @@
       "sensor_error_c": 1.0,
       "max_ramp_c_per_s": 0.5,
       "response_delay_s": 10,
+      "response_delay_note": "End-to-end budget assumed to include sensing latency, sampling interval, reading age, and actuator delay; headroom narrows if reading age sits outside this window.",
       "throttle_start_c": 78.0,
       "release_below_c": 72.0,
       "release_hold_s": 60
@@ -32,6 +33,7 @@
     "a reading that is missing, older than max_reading_age_s or has a negative age refuses the job",
     "a branch load must be at or below its limit",
     "a temperature at or above throttle_start_c refuses the job",
+    "new work is refused while the governor thermal_state is THROTTLED or STOPPED_AND_LATCHED, even if temp_c has fallen below throttle_start_c",
     "losing a branch, exceeding a branch limit or reaching ceiling_c sets the latch",
     "throttling ends after release_hold_s of continuous readings below release_below_c",
     "a set latch never clears on its own; every rearm condition must hold"
@@ -47,6 +49,7 @@
       "running_jobs": [],
       "job": { "id": "job-1", "feed": "dual", "watts": 100, "source": "estimated" },
       "latch": "CLEAR",
+      "thermal_state": "NORMAL",
       "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
       "expected": {
         "decision": "ALLOW",
@@ -60,6 +63,7 @@
       "running_jobs": [{ "id": "job-1", "feed": "dual", "watts": 100, "source": "estimated" }],
       "job": { "id": "job-2", "feed": "dual", "watts": 150, "source": "metered" },
       "latch": "CLEAR",
+      "thermal_state": "NORMAL",
       "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
       "expected": {
         "decision": "REFUSE",
@@ -74,6 +78,7 @@
       "running_jobs": [],
       "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
       "latch": "CLEAR",
+      "thermal_state": "NORMAL",
       "readings": { "branch_a_age_s": 45, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
       "expected": { "decision": "REFUSE", "reason": "READING_UNKNOWN" }
     },
@@ -82,6 +87,7 @@
       "running_jobs": [],
       "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
       "latch": "CLEAR",
+      "thermal_state": "NORMAL",
       "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": null, "temp_age_s": 1 },
       "expected": { "decision": "REFUSE", "reason": "READING_UNKNOWN" }
     },
@@ -90,6 +96,7 @@
       "running_jobs": [],
       "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
       "latch": "CLEAR",
+      "thermal_state": "NORMAL",
       "readings": { "branch_a_age_s": 2, "branch_b_age_s": -5, "temp_c": 66.0, "temp_age_s": 1 },
       "expected": { "decision": "REFUSE", "reason": "READING_UNKNOWN" }
     },
@@ -98,8 +105,18 @@
       "running_jobs": [],
       "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
       "latch": "UNREADABLE",
+      "thermal_state": "NORMAL",
       "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
       "expected": { "decision": "REFUSE", "reason": "LATCH_NOT_CLEAR" }
+    },
+    {
+      "id": "throttled-below-threshold",
+      "running_jobs": [],
+      "job": { "id": "job-4", "feed": "dual", "watts": 50, "source": "metered" },
+      "latch": "CLEAR",
+      "thermal_state": "THROTTLED",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 74.0, "temp_age_s": 1 },
+      "expected": { "decision": "REFUSE", "reason": "THERMAL_THROTTLED" }
     }
   ],
   "branch_loss_trace": {
@@ -111,6 +128,7 @@
       { "t_s": 120, "online": ["branch-a", "branch-b"], "expected_load_w": { "branch-a": 670, "branch-b": 800 }, "expected_latch": "SET", "expected_new_work": "CLOSED" }
     ]
   },
+  "thermal_traces_note": "Trace samples are selected illustrative checkpoints rather than exhaustive sensor polls; live polling must still honor max_reading_age_s.",
   "thermal_traces": [
     {
       "id": "ramp-throttle-works",

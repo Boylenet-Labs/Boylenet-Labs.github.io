@@ -60,12 +60,30 @@
         "char_device": true,
         "dbc_state": "configured",
         "open_errno": "EBUSY",
+        "line_discipline_daemon_active": true,
+        "device_holder_verified": true,
         "outq_stalled": false,
         "eagain_since_boot": false
       },
       "expected_outcome_phase_5_pre_resume": "BLOCKED",
       "expected_outcome_phase_6_post_resume": "PASS",
-      "expected_reason": "EBUSY is accepted only after Phase 6 resume when the line-discipline daemon owns the tty."
+      "expected_reason": "EBUSY is accepted only after Phase 6 resume when corroborated by active daemon status and verified device ownership."
+    },
+    {
+      "id": "case-03b-ebusy-unknown-owner",
+      "phase": "health_gate",
+      "input": {
+        "char_device": true,
+        "dbc_state": "configured",
+        "open_errno": "EBUSY",
+        "line_discipline_daemon_active": false,
+        "device_holder_verified": false,
+        "outq_stalled": false,
+        "eagain_since_boot": false
+      },
+      "expected_outcome_phase_5_pre_resume": "BLOCKED",
+      "expected_outcome_phase_6_post_resume": "BLOCKED",
+      "expected_reason": "EBUSY without verified line-discipline daemon ownership fails closed in both Phase 5 and Phase 6."
     },
     {
       "id": "case-04-unreadable-marker-probe",

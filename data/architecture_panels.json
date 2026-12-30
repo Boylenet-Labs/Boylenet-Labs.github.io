@@ -181,7 +181,7 @@
       "sim_role": "none",
       "summary": "Public defensive engineering repository implementing encode-aware DLP scrubbing, AppArmor/bubblewrap containment audits, SHA-pinned CI provenance gates, and OPSEC positive/negative control regression suites.",
       "metrics": [
-        "592/592 pytest checks passing (main push CI run 52633587233, commit 17b94ed040; verify-benchmarks run 52633587100: opsec=57 yaml=6 errors=0)",
+        "Release v1.0.1; latest verified main push CI run 52633587233 (commit 17b94ed040): 592/592 synthetic pytest checks passing (verify-benchmarks run 52633587100: opsec=57 yaml=6 errors=0)",
         "12/12 OPSEC positive-control rules verified on site build",
         "SHA-pinned GitHub Actions & SHA-256-verified gitleaks v8.30.1"
       ],
@@ -276,7 +276,7 @@
       "summary": "Custom Turing (sm_75) CUDA/PTX Tensor Core kernels, 3-way FlashAttention-Turing speed attribution, ExLlamaV3 HGEMM crossover sweeps, W4A4 quantization experiments, and preserved negative results.",
       "metrics": [
         "FA-Turing T4 S=8192: 6.43× vs SDPA MATH (1.115× vs A_sdpa_eff; 1.002× vs upstream ssiu)",
-        "ExLlamaV3 sm_75 HGEMM: 7/72 honest wins (negative result preserved on 71/72 T4 shapes)",
+        "ExLlamaV3 sm_75 HGEMM crossover (vs cuBLAS FP32): 7/72 wins on RTX 2080 Ti (65 losses); 1/72 win on Tesla T4 (71 losses). Negative results preserved.",
         "Humming W4A4 target: 155.9 TOPS",
         "SageAttention sm_75: NO-GO evaluated & rejected (retained to avoid re-running refuted hypotheses)",
         "silicon-research: 20/20 merged bundles (19 empirical + 1 disconfirmed; 15 test files on disk, no pytest CI workflow)"
@@ -336,12 +336,12 @@
       "sim_role": "network",
       "summary": "Disaggregated LLM serving pipeline pairing fused single-pass Triton sm_75 KV-cache codecs (K4V4_L01 / K8V4) with <=256 MiB CRC32C-verified MAGKV02 chunks and fail-closed RDMA routing checks.",
       "metrics": [
-        "K4V4_L01 codec: 1,363× encode speedup vs CPU NumPy (synthetic 10GbE TCP surrogate)",
-        "K8V4 codec: 256× encode speedup vs CPU NumPy (synthetic transport)",
+        "K4V4_L01 codec: 1,363× encode speedup vs CPU NumPy (measured over physical 10GbE TCP, MTU 9000 jumbo frames, as a surrogate for RDMA)",
+        "K8V4 codec: 256× encode speedup vs CPU NumPy (physical 10GbE TCP MTU 9000 surrogate)",
         "32/32 compatibility checks (FP16 byte-exact; compressed formats within tolerance)",
         "V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN)."
       ],
-      "caveats": "Note: the static 4K SVG poster image and footer labels still reflect Rev 1.0 pre-merge text from before fabric#3 merged (2026-12-21). Synthetic 10GbE TCP surrogate disclosed (commit family 85e289d1). V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN). MAGKV02 sub-3-bit encodings (#7) merged 2026-12-25. Physical RoCEv2 arms 4–7 remain pending physical RDMA wiring.",
+      "caveats": "Note: the static 4K SVG poster image and footer labels still reflect Rev 1.0 pre-merge text from before fabric#3 merged (2026-12-21). Measured over physical 10GbE TCP using MTU 9000 jumbo frames (commit family 85e289d1); TCP serves as a surrogate for the intended RDMA deployment. V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN). MAGKV02 sub-3-bit encodings (#7) merged 2026-12-25. Native Fabric RoCEv2 execution remains blocked pending physical RDMA wiring.",
       "links": [
         {
           "label": "Project Page",

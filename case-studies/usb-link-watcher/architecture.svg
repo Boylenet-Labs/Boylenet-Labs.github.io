@@ -92,7 +92,7 @@
 
   <rect x="348" y="384" width="276" height="40" rx="6" fill="#ffffff" stroke="#a16207" stroke-width="1.1"/>
   <text x="486" y="401" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#713f12">xHCI DbC Transfer Ring (07c25043b233)</text>
-  <text x="486" y="416" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">Mainline 2026-12-28 · stable status as of 2026-12-29</text>
+  <text x="486" y="416" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">RCA snapshot 2026-12-29 (verify upstream)</text>
 
   <rect x="644" y="384" width="264" height="40" rx="6" fill="#ffffff" stroke="#a16207" stroke-width="1.1"/>
   <text x="776" y="401" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#713f12">TUN / Virtual NIC Ring (tun-sim0)</text>

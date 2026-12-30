@@ -110,7 +110,10 @@
       "batches_total": 2,
       "expected_prune_executed": false,
       "expected_cursor_advanced": false,
-      "expected_retained_ids": [1, 2, 3, 4]
+      "expected_retained_ids": [1, 2, 3, 4],
+      "expected_prior_generation_isolated": false,
+      "mixed_generation_possible": true,
+      "note": "An interrupted refresh does not prune outstanding point IDs or advance the LKG cursor. Previously acknowledged upserts may already be visible at overlapping IDs, so preserving a fully consistent prior generation requires separate generation isolation."
     },
     {
       "id": "gen-full-ack",

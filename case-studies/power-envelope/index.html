@@ -70,7 +70,7 @@
         <div class="cs-status-bar"><span>Sanitized design · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
         <div class="hero-cta">
           <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
-          <a class="btn btn-secondary" href="./fixtures/admission-cases.json">Download synthetic fixture (JSON)</a>
+          <a class="btn btn-secondary" href="./fixtures/admission-cases.json" download>Download synthetic fixture (JSON)</a>
           <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
         </div>
       </div>
@@ -95,7 +95,7 @@
 <h3>Throttle early, stop at the ceiling</h3>
 <p>This model stops work and latches at 84 °C. It starts throttling at 78 °C, a figure that comes from a delay budget:</p>
 <pre><code>84 − 1 (sensor error) − 0.5 °C/s × 10 s (response delay) = 78 °C</code></pre>
-<p>Throttling ends only after 60 seconds below 72 °C, which prevents rapid switching. The 84 °C value is a choice made for this model, not a hardware rating. It does not replace a device's built-in protection, and it is separate from the 85 °C stop in the public thermal twin.</p>
+<p>Throttling ends only after 60 seconds continuously below 72 °C, which prevents rapid switching. New work is refused while the governor is throttled or stopped even if the current reading has dropped below 78 °C. The 10 s response delay above is treated as an <em>end-to-end</em> bound covering sensor lag, sampling interval, reading age, and actuator latency; if sensing latency or reading age (up to 10 s in this fixture) falls outside that window, the effective headroom is smaller. The 84 °C value is a choice made for this model, not a hardware rating. It does not replace a device's built-in protection, and it is separate from the 85 °C stop in the public thermal twin.</p>
 </section>
 
 <section id="architecture-diagram">
@@ -109,8 +109,8 @@
 <section id="try-it">
   <h2>Try It</h2>
 <p class="cs-fixture-box"><a href="fixtures/admission-cases.json">fixtures/admission-cases.json</a> contains the limits, rules, inputs and expected results.</p>
-<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Scenario</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Normal load</td><td>A 100 W estimated job counts as 120 W and is allowed. Branch A would carry 980 W of 1,000 W if Branch B failed.</td></tr><tr><td>One job too many</td><td>A further 150 W job is refused, although both branches fit in normal use.</td></tr><tr><td>Branch loss</td><td>Branch B carries 1,110 W of 1,500 W. Work fed by Branch B continues, and new work stays refused after Branch A returns.</td></tr><tr><td>Heat ramp</td><td>Throttling starts at 78.5 °C, and the temperature peaks at 82.2 °C.</td></tr><tr><td>Throttle has no effect</td><td>The model stops work at 84.5 °C and stays latched after cooling.</td></tr><tr><td>Bad data</td><td>Old, missing and future-dated readings, and an unreadable latch, are all refused.</td></tr></tbody></table></div>
-<p>These temperatures are scripted inputs. They test the decision rules and do not predict how real hardware heats or cools.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Scenario</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Normal load</td><td>A 100 W estimated job counts as 120 W and is allowed. Branch A would carry 980 W of 1,000 W if Branch B failed.</td></tr><tr><td>One job too many</td><td>A further 150 W job is refused, although both branches fit in normal use.</td></tr><tr><td>Branch loss</td><td>Branch B carries 1,110 W of 1,500 W. Work fed by Branch B continues, and new work stays refused after Branch A returns.</td></tr><tr><td>Heat ramp</td><td>Throttling starts at 78.5 °C, and the temperature peaks at 82.2 °C.</td></tr><tr><td>Below threshold while throttled</td><td>A 74.0 °C reading during an active throttle still refuses new work until 60 s below 72 °C completes.</td></tr><tr><td>Throttle has no effect</td><td>The model stops work at 84.5 °C and stays latched after cooling.</td></tr><tr><td>Bad data</td><td>Old, missing and future-dated readings, and an unreadable latch, are all refused.</td></tr></tbody></table></div>
+<p>These temperatures are selected checkpoint inputs illustrating the decision rules—not exhaustive 10 s sensor logs—and they do not predict how real hardware heats or cools.</p>
 </section>
 
 <section id="what-can-still-fail">
@@ -131,7 +131,6 @@
         </article>
         <nav class="cs-pager" aria-label="Case study navigation">
           <a href="../index.html">← All case studies</a>
-          <a href="../index.html">All Case Studies</a>
           <a href="../durable-index/index.html">Next: durable-index →</a>
         </nav>
       </div>
