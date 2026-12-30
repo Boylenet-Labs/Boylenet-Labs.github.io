@@ -255,13 +255,26 @@
   max-width: 66ch;
 }
 
-@media (max-width: 780px) {
+@media screen and (max-width: 780px) {
   .cs-grid {
     grid-template-columns: 1fr;
   }
 
   .cs-diagram-frame {
     padding: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cs-diagram-frame:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .cs-diagram-img {
+    width: 960px;
+    max-width: none;
+    height: auto;
   }
 }
 
@@ -290,7 +303,9 @@
   }
 
   .cs-diagram-img {
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
   }
 
   .cs-article th {

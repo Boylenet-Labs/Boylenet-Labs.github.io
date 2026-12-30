@@ -81,7 +81,8 @@
       "id": "vec-02-non-finite-string",
       "model": "demo-embed-v1",
       "coords": [0.12, "NaN", 0.56, 0.08, -0.21, 0.44, -0.17, 0.29],
-      "expected_outcome": "REJECT_NON_FINITE"
+      "expected_outcome": "REJECT_NON_FINITE",
+      "note": "JSON string \"NaN\" keeps this fixture valid RFC 8259 JSON; strict parsers may reject it on numeric type validation before finiteness checking. REJECT_NON_FINITE covers both non-numeric and non-finite coordinates."
     },
     {
       "id": "vec-03-zero-padded-tail",

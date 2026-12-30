@@ -36,7 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../../portfolio.html">Portfolio</a>
         <a href="../../projects/index.html">Projects</a>
-        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../case-studies/index.html" aria-current="location">Case Studies</a>
         <a href="../../architecture.html">Architecture</a>
         <a href="../../hardware.html">Hardware</a>
         <a href="../../explorer/index.html">Benchmarks</a>
@@ -94,7 +94,7 @@
 
 <section id="diagram">
   <h2>Diagram</h2>
-<figure class="cs-diagram-frame">
+<figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
   <img class="cs-diagram-img" src="./architecture.svg" alt="Drift reconciler, hold guard, COULD_NOT_LOOK heartbeat, and symlink-safe atomic repair flow diagram" loading="eager">
 </figure>
 <p class="cs-diagram-caption"><strong>Text equivalent:</strong> The append-only registry, waiting proposals and live heartbeats feed the drift reconciler, which verifies sequence integrity against a reference baseline and flags bad heartbeats as <code>COULD_NOT_LOOK</code>. In-sync and pending items take no action. Held cases—<code>hold_only</code> mode, manual pause, unreadable hold record, tamper, recurring drift, <code>APPLIED_UNAPPROVED</code>, or <code>UNKNOWN</code>—block repair and report. Only unheld first-episode file drift in <code>auto_when_unheld</code> mode enters the <code>O_NOFOLLOW</code> check, which either performs an atomic regular-file repair inside the managed root or refuses an unsafe path and holds.</p>

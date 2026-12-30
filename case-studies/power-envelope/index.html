@@ -36,7 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../../portfolio.html">Portfolio</a>
         <a href="../../projects/index.html">Projects</a>
-        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../case-studies/index.html" aria-current="location">Case Studies</a>
         <a href="../../architecture.html">Architecture</a>
         <a href="../../hardware.html">Hardware</a>
         <a href="../../explorer/index.html">Benchmarks</a>
@@ -100,7 +100,7 @@
 
 <section id="architecture-diagram">
   <h2>Architecture Diagram</h2>
-<figure class="cs-diagram-frame">
+<figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
   <img class="cs-diagram-img" src="./architecture.svg" alt="Admission checks, latch and guarded rearm diagram for two abstract power branches and a temperature sensor" loading="eager">
 </figure>
 <p class="cs-diagram-caption"><strong>Text equivalent:</strong> Readings from Branch A, Branch B and the temperature sensor feed four checks, in order: latch clear, readings fresh, both branches fit, and heat in range. A job starts only if all four pass. Any "no" or "cannot tell" refuses it. Separately, a lost branch, an exceeded limit or 84 °C sets the latch, which only a guarded rearm can clear.</p>

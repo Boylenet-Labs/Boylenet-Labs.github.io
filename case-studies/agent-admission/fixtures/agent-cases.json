@@ -41,7 +41,7 @@
       "All reject, each with a reproducible failure: RETURN.",
       "Anything else: ADJUDICATE."
     ],
-    "seal": "seal_sha256 is the SHA-256 of the opened object as UTF-8 JSON with sorted keys and no extra spaces."
+    "seal": "seal_sha256 is the lowercase hex SHA-256 of the opened object serialized as UTF-8 JSON with sorted ASCII keys, compact separators (\",\", \":\"), ASCII-escaped non-ASCII characters, and no trailing newline (equivalent to Python json.dumps(obj, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True).encode(\"utf-8\"))."
   },
   "quota_cases": [
     {

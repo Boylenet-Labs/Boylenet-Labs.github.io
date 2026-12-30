@@ -36,7 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../../portfolio.html">Portfolio</a>
         <a href="../../projects/index.html">Projects</a>
-        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../case-studies/index.html" aria-current="location">Case Studies</a>
         <a href="../../architecture.html">Architecture</a>
         <a href="../../hardware.html">Hardware</a>
         <a href="../../explorer/index.html">Benchmarks</a>
@@ -92,7 +92,7 @@
 
 <section id="architecture-diagram">
   <h2>Architecture Diagram</h2>
-<figure class="cs-diagram-frame">
+<figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
   <img class="cs-diagram-img" src="./architecture.svg" alt="Append-only decision ledger, upsert-before-delete vector indexing, atomic LKG cursor handoff, and hybrid recall fallback diagram" loading="eager">
 </figure>
 <p class="cs-diagram-caption"><strong>Text equivalent:</strong> New events append strictly to the right edge of the append-only JSONL ledger, where strict parsing accepts complete lines and links revisions via <code>supersedes_seq</code>. The indexer validates embedding model identity, dimension width, finite floats, and nonzero upper-tail density, then upserts acknowledged batches into the vector index. Only after all batches commit does it prune orphan IDs past <code>N</code> and atomically swap the LKG cursor file; an interrupted refresh skips pruning and cursor advancement, though previously acknowledged upserts may already be visible (so preserving a fully consistent prior generation requires separate generation isolation). On the read path, queries resolve <code>as_of</code> supersession chains and execute tiered ranking (exact decision ID, citing ledger event, general citation, dense vector); embedder timeouts route exact-ID lookups to payload text fallback and fail closed on semantic-only queries.</p>
@@ -101,7 +101,7 @@
 <section id="try-it-synthetic-fixture">
   <h2>Try It (Synthetic Fixture)</h2>
 <p class="cs-fixture-box"><a href="fixtures/index-cases.json">fixtures/index-cases.json</a> provides deterministic synthetic inputs labeled <code>"synthetic": true</code> using RFC 2606 hosts (<code>vectors.example</code>, <code>embed.example</code>) and compact <code>8</code>-d demonstration vectors:</p>
-<ul><li>An unterminated trailing JSONL fragment is deferred without aborting ingestion.</li><li>Replaying <code>DEC-2026-0001</code> with <code>as_of_seq=2</code> returns <code>seq=1</code>; replaying with <code>as_of_seq=4</code> follows <code>supersedes_seq=1</code> and returns <code>seq=3</code>.</li><li>Vector validation passes a finite <code>8</code>-d vector with nonzero tail, rejects string/non-finite <code>"NaN"</code>, rejects a zero-padded lower-dim tail, rejects a mismatched model label, and rejects duplicate JSON keys.</li><li>A simulated partial batch failure skips orphan pruning (leaving outstanding point IDs present) and freezes the LKG cursor—though previously acknowledged upserts may already be visible at overlapping IDs, so full prior-generation isolation requires separate immutable generations; full batch acknowledgement unlocks orphan pruning and atomic cursor replacement.</li><li>Under embedder timeout, an exact-ID query falls back to lexical payload matching while a semantic-only query returns <code>EMBED_UNAVAILABLE</code>.</li></ul>
+<ul><li>An unterminated trailing JSONL fragment is deferred without aborting ingestion.</li><li>Replaying <code>DEC-2026-0001</code> with <code>as_of_seq=2</code> returns <code>seq=1</code>; replaying with <code>as_of_seq=4</code> follows <code>supersedes_seq=1</code> and returns <code>seq=3</code>.</li><li>Vector validation passes a finite <code>8</code>-d vector with nonzero tail, rejects non-numeric/non-finite string <code>"NaN"</code> (strict parsers may reject on type before finiteness; <code>REJECT_NON_FINITE</code> covers both), rejects a zero-padded lower-dim tail, rejects a mismatched model label, and rejects duplicate JSON keys.</li><li>A simulated partial batch failure skips orphan pruning (leaving outstanding point IDs present) and freezes the LKG cursor—though previously acknowledged upserts may already be visible at overlapping IDs, so full prior-generation isolation requires separate immutable generations; full batch acknowledgement unlocks orphan pruning and atomic cursor replacement.</li><li>Under embedder timeout, an exact-ID query falls back to lexical payload matching while a semantic-only query returns <code>EMBED_UNAVAILABLE</code>.</li></ul>
 </section>
 
 <section id="what-can-still-fail">

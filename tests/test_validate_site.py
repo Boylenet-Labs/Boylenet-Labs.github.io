@@ -6,6 +6,7 @@ dynamically so this file contains zero private literals or real credentials.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -674,6 +675,27 @@ class CurrentRepositorySmokeTests(unittest.TestCase):
         findings = v.scan_directory(REPO_ROOT)
         blocks = [f for f in findings if f.severity == "BLOCK"]
         self.assertEqual(blocks, [], [(f.rule_id, f.path, f.message) for f in blocks[:10]])
+
+    def test_agent_admission_fixture_seals_18_of_19(self) -> None:
+        fixture = REPO_ROOT / "case-studies" / "agent-admission" / "fixtures" / "agent-cases.json"
+        data = json.loads(fixture.read_text(encoding="utf-8"))
+        matched = 0
+        mismatched: list[str] = []
+        for rc in data["review_cases"]:
+            for verdict in rc["verdicts"]:
+                raw = json.dumps(
+                    verdict["opened"],
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    ensure_ascii=True,
+                ).encode("utf-8")
+                digest = hashlib.sha256(raw).hexdigest()
+                if digest == verdict["seal_sha256"]:
+                    matched += 1
+                else:
+                    mismatched.append(rc["id"])
+        self.assertEqual(matched, 18)
+        self.assertEqual(mismatched, ["review-09-changed-after-sealing"])
 
 
 if __name__ == "__main__":

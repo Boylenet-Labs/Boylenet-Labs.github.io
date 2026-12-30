@@ -36,7 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../../portfolio.html">Portfolio</a>
         <a href="../../projects/index.html">Projects</a>
-        <a href="../../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../../case-studies/index.html" aria-current="location">Case Studies</a>
         <a href="../../architecture.html">Architecture</a>
         <a href="../../hardware.html">Hardware</a>
         <a href="../../explorer/index.html">Benchmarks</a>
@@ -93,7 +93,7 @@
 
 <section id="architecture-diagram">
   <h2>Architecture Diagram</h2>
-<figure class="cs-diagram-frame">
+<figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
   <img class="cs-diagram-img" src="./architecture.svg" alt="State machine for quota checks, single-writer worktrees, blind cross-family review, and adjudication" loading="eager">
 </figure>
 <p class="cs-diagram-caption"><strong>Text equivalent:</strong> Queued work goes to a quota check. A stop or an unknown reading sends it to Waiting until a fresh reading arrives. Admitted work is built by one locked writer, then frozen under a content digest. Two reviewers from other families each seal a verdict, and the verdicts are opened together. An invalid verdict is discarded and that reviewer replaced. Two approvals make the change eligible to merge. Two evidenced rejections return it, and the fix joins the queue as new work. Anything else goes to an adjudicator, who approves or returns it.</p>
@@ -103,7 +103,7 @@
   <h2>Try It (Synthetic Fixture)</h2>
 <p class="cs-fixture-box"><a href="fixtures/agent-cases.json">fixtures/agent-cases.json</a> holds the ordered rules, inputs and expected results. Its thresholds are examples, not operating settings.</p>
 <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Case</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Usage exactly at the 96% stop</td><td>Refused</td></tr><tr><td>Reading 901 seconds old, with a 900-second limit</td><td>Unknown, refused</td></tr><tr><td>Value reported as percent <em>remaining</em></td><td>Unknown, refused</td></tr><tr><td>Only the author's family has quota left</td><td>Wait; no self-review</td></tr><tr><td>Lock expired with unsaved work</td><td>Set aside; no takeover</td></tr><tr><td>One approval, one evidenced rejection</td><td>Adjudicate</td></tr><tr><td>Verdict edited after sealing</td><td>Discarded; review incomplete</td></tr></tbody></table></div>
-<p>To check a seal, serialize the <code>opened</code> object as UTF-8 JSON with sorted keys and no extra spaces, then compare its SHA-256 with <code>seal_sha256</code>. In this fixture, 18 of 19 seals match and <code>review-09-changed-after-sealing</code> intentionally mismatches.</p>
+<p>To check a seal, serialize the <code>opened</code> object as canonical UTF-8 JSON with sorted ASCII keys, compact separators (<code>","</code>, <code>":"</code>), ASCII-escaped non-ASCII characters, and no trailing newline (equivalent to Python <code>json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")</code>), then compare its lowercase hex SHA-256 with <code>seal_sha256</code>. In this fixture, 18 of 19 seals match and <code>review-09-changed-after-sealing</code> intentionally mismatches.</p>
 </section>
 
 <section id="what-can-still-fail">

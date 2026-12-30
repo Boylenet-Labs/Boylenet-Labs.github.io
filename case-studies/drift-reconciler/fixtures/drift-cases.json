@@ -462,8 +462,10 @@
     },
     {
       "case": "gap_in_data",
+      "repair_mode": "hold_only",
       "states": ["DRIFT", "UNKNOWN", "DRIFT"],
-      "expected": {"episodes": 1, "recurring": false, "hold": true}
+      "expected": {"episodes": 1, "recurring": false, "hold": true},
+      "note": "UNKNOWN does not break a drift episode; in hold_only mode, drift sets a persistent human-clearable hold."
     }
   ]
 }

@@ -460,7 +460,7 @@
     document.getElementById("replay-step-label").textContent = st.label;
     var tagEl = document.getElementById("replay-step-tag");
     tagEl.textContent = st.status_tag;
-    tagEl.className = "tag " + (st.status_kind === "negative" || st.status_kind === "synthetic" ? "tag-amber" : "tag-teal");
+    tagEl.className = "tag " + (st.status_kind === "negative" || st.status_kind === "synthetic" || st.status_kind === "surrogate" ? "tag-amber" : "tag-teal");
     document.getElementById("replay-step-note").textContent = st.note;
     document.getElementById("replay-sha").textContent = "SHA-256: " + (st.receipt_sha256 || "").slice(0, 12) + "…";
     document.getElementById("replay-local-link").setAttribute("href", st.local_receipt_url || "./methodology.html");
