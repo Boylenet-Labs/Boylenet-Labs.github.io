@@ -56,11 +56,11 @@ python3 scripts/validate_site.py --self-test
 # Unit tests
 python3 -m unittest discover -s tests -v
 
-# Full-tree validation (baseline-aware; add --strict to fail on tracked baseline warnings)
-python3 scripts/validate_site.py --root . --skip-self-test
+# Full-tree validation (strict mode; zero baseline debt waivers)
+python3 scripts/validate_site.py --root . --skip-self-test --strict
 
 # Diff, commit-history, and filename checks against a base commit
-python3 scripts/validate_site.py --root . --skip-self-test --check-diff "${BASE_SHA}...HEAD"
+python3 scripts/validate_site.py --root . --skip-self-test --strict --check-diff "${BASE_SHA}...HEAD"
 ```
 
 What `validate_site.py` checks:

@@ -42,7 +42,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
 
       - name: Validate full site tree
-        run: python3 scripts/validate_site.py --root . --skip-self-test
+        run: python3 scripts/validate_site.py --root . --skip-self-test --strict
 
       - name: Validate pull request diff and commit history
         if: github.event_name == 'pull_request'
@@ -53,6 +53,7 @@ jobs:
           python3 scripts/validate_site.py \
             --root . \
             --skip-self-test \
+            --strict \
             --check-diff "${BASE_SHA}...${HEAD_SHA}"
 
       - name: Validate push diff and commit history
@@ -68,5 +69,6 @@ jobs:
           python3 scripts/validate_site.py \
             --root . \
             --skip-self-test \
+            --strict \
             --allow-merges \
             --check-diff "${BEFORE_SHA}..${AFTER_SHA}"
