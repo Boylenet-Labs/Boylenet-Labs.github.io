@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">Kernel-to-Userspace Guarding Architecture for USB-C and NIC Ring Meshes</title>
+  <desc id="desc">Layered diagram showing a six-phase drain/pause/reboot/resume orchestrator with marker checks and intent journal above a PCI power-management watcher, a dedicated TTY reader feeding an 8 MiB SPSC ring into an MTU-bounded TUN/NIC ring, and the mainline kernel dequeue boundary.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+    </marker>
+    <marker id="arrow-stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991b1b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="470" fill="#f8fafc"/>
+  <rect x="16" y="16" width="928" height="438" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="46" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">USB-C and NIC Ring Guard Architecture (Synthetic View)</text>
+  <text x="36" y="66" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#475569">Fail-closed power checks, bounded ring buffers, and six-phase peer maintenance · labels: peer-alpha.example / peer-beta.example</text>
+
+  <rect x="36" y="84" width="888" height="122" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="52" y="106" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">CONTROL PLANE — 6-PHASE DRAIN / PAUSE / REBOOT / RESUME ORCHESTRATOR (FSYNCED INTENT JOURNAL)</text>
+
+  <rect x="52" y="120" width="128" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="116" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">P1: POWER</text>
+  <text x="116" y="157" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Continuous USB</text>
+  <text x="116" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">power verified</text>
+
+  <rect x="196" y="120" width="128" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="260" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">P2: BUDGET</text>
+  <text x="260" y="157" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Only ENOENT =</text>
+  <text x="260" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">absent marker</text>
+
+  <rect x="340" y="120" width="128" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="404" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">P3: PAUSE</text>
+  <text x="404" y="157" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Guards + timer</text>
+  <text x="404" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">before daemon</text>
+
+  <rect x="484" y="120" width="128" height="68" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+  <text x="548" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#92400e">P4: REBOOT</text>
+  <text x="548" y="157" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Save boot ID;</text>
+  <text x="548" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">drop = ambiguous</text>
+
+  <rect x="628" y="120" width="132" height="68" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="694" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#991b1b">P5: WAIT GATE</text>
+  <text x="694" y="157" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">New boot ID; no</text>
+  <text x="694" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">EBUSY / stall</text>
+
+  <rect x="776" y="120" width="132" height="68" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="842" y="140" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#166534">P6: RESUME</text>
+  <text x="842" y="157" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Start daemon;</text>
+  <text x="842" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">EBUSY expected</text>
+
+  <line x1="180" y1="154" x2="194" y2="154" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="324" y1="154" x2="338" y2="154" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="468" y1="154" x2="482" y2="154" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="612" y1="154" x2="626" y2="154" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="760" y1="154" x2="774" y2="154" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-ok)"/>
+
+  <rect x="36" y="226" width="888" height="106" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="52" y="248" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">USERSPACE DATA AND GUARD PLANE — PEER RING BOUNDARY (peer-alpha.example &lt;-&gt; peer-beta.example)</text>
+
+  <rect x="52" y="262" width="210" height="54" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="157" y="283" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">WATCHER STATE GUARD</text>
+  <text x="157" y="301" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155">Allow-list: enabled/connected/configured</text>
+
+  <rect x="288" y="262" width="188" height="54" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+  <text x="382" y="283" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">TTY RX READER</text>
+  <text x="382" y="301" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155">Drains kernel TTY receive buffer</text>
+
+  <rect x="502" y="262" width="194" height="54" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="599" y="283" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#166534">8 MiB SPSC RING</text>
+  <text x="599" y="301" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">Lock-free power-of-two buffer</text>
+
+  <rect x="722" y="262" width="186" height="54" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+  <text x="815" y="283" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#92400e">MTU / LINEAR GUARD</text>
+  <text x="815" y="301" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b">16 KiB default · 65,535 B max</text>
+
+  <line x1="476" y1="289" x2="500" y2="289" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="696" y1="289" x2="720" y2="289" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="694" y1="188" x2="694" y2="224" stroke="#991b1b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-stop)"/>
+  <text x="702" y="217" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#991b1b">Timeout = hold paused</text>
+  <line x1="157" y1="206" x2="157" y2="260" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="36" y="352" width="888" height="84" rx="10" fill="#fefce8" stroke="#854d0e" stroke-width="1.5"/>
+  <text x="52" y="374" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#713f12">KERNEL AND PCI HARDWARE BOUNDARY (OUTSIDE USERSPACE REPLAY SCOPE)</text>
+
+  <rect x="52" y="384" width="276" height="40" rx="6" fill="#ffffff" stroke="#a16207" stroke-width="1.1"/>
+  <text x="190" y="401" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#713f12">d3cold_allowed=0 · power/control=on</text>
+  <text x="190" y="416" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">Skip enable if host-debug leg present</text>
+
+  <rect x="348" y="384" width="276" height="40" rx="6" fill="#ffffff" stroke="#a16207" stroke-width="1.1"/>
+  <text x="486" y="401" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#713f12">xHCI DbC Transfer Ring (07c25043b233)</text>
+  <text x="486" y="416" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">RCA snapshot 2026-12-29 (verify upstream)</text>
+
+  <rect x="644" y="384" width="264" height="40" rx="6" fill="#ffffff" stroke="#a16207" stroke-width="1.1"/>
+  <text x="776" y="401" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#713f12">TUN / Virtual NIC Ring (tun-sim0)</text>
+  <text x="776" y="416" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#334155">Linear length validated pre-submit</text>
+
+  <line x1="157" y1="316" x2="157" y2="382" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="382" y1="384" x2="382" y2="318" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="815" y1="316" x2="815" y2="382" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>

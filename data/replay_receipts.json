@@ -418,8 +418,8 @@
     {
       "id": "fabric-codec",
       "title": "Boylenet Fabric — CPU Bottleneck vs Fused Triton sm_75 GPU Codec",
-      "short_title": "Fabric Codec (Synthetic)",
-      "disclaimer": "SYNTHETIC TRANSPORT DISCLOSED (10GbE TCP surrogate, 85e289d1) · fabric#3 merged 2026-12-21 — V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
+      "short_title": "Fabric Codec (TCP Surrogate)",
+      "disclaimer": "PHYSICAL 10GbE TCP SURROGATE DISCLOSED (MTU 9000 jumbo frames, commit family 85e289d1; synthetic prompt/payload characteristics disclosed separately) · TCP serves as a surrogate for native RDMA execution · fabric#3 merged 2026-12-21 — V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
       "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
       "pinned_commit": "42a59d45b6685e38c4f0c78487b6ae82290fca26",
       "pending_slot": "Fabric V2.1 (fabric#3, merged 2026-12-21) — V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
@@ -428,8 +428,8 @@
           "step": 1,
           "label": "Step 1/4 · CPU NumPy K4V4_L01 Encode Bottleneck (S=4096)",
           "short_label": "CPU K4V4",
-          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
-          "status_kind": "synthetic",
+          "status_tag": "PHYSICAL TCP SURROGATE",
+          "status_kind": "surrogate",
           "active_panels": [
             "fabric",
             "hw-turing"
@@ -456,7 +456,7 @@
               "raw": 33
             }
           ],
-          "note": "SYNTHETIC 10GbE TCP surrogate (85e289d1). CPU NumPy encode dominates TTFT at 66.4 s.",
+          "note": "Physical 10GbE TCP surrogate (MTU 9000; synthetic prompt/payload, 85e289d1). CPU NumPy encode dominates TTFT at 66.4 s.",
           "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
           "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
           "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
@@ -466,8 +466,8 @@
           "step": 2,
           "label": "Step 2/4 · Fused Triton sm_75 GPU K4V4_L01 (S=4096)",
           "short_label": "GPU K4V4",
-          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
-          "status_kind": "synthetic",
+          "status_tag": "PHYSICAL TCP SURROGATE",
+          "status_kind": "surrogate",
           "active_panels": [
             "fabric",
             "hw-turing",
@@ -495,7 +495,7 @@
               "raw": 33
             }
           ],
-          "note": "Fused Triton sm_75 codec cuts encode 1,362.73× (SYNTHETIC 10GbE TCP surrogate; RoCEv2 arms 4–7 pending).",
+          "note": "Fused Triton sm_75 codec cuts encode 1,362.73× (physical 10GbE TCP MTU 9000 surrogate; synthetic prompt/payload; RoCEv2 arms 4–7 pending).",
           "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
           "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
           "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
@@ -505,8 +505,8 @@
           "step": 3,
           "label": "Step 3/4 · CPU NumPy K8V4 Encode Bottleneck (S=4096)",
           "short_label": "CPU K8V4",
-          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
-          "status_kind": "synthetic",
+          "status_tag": "PHYSICAL TCP SURROGATE",
+          "status_kind": "surrogate",
           "active_panels": [
             "fabric",
             "hw-turing"
@@ -533,7 +533,7 @@
               "raw": 64
             }
           ],
-          "note": "SYNTHETIC 10GbE TCP surrogate. K8V4 preserves 64/64 greedy match; CPU encode stalls at 17.0 s.",
+          "note": "Physical 10GbE TCP surrogate (MTU 9000; synthetic prompt/payload, 85e289d1). K8V4 preserves 64/64 greedy match; CPU encode stalls at 17.0 s.",
           "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
           "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
           "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",
@@ -543,8 +543,8 @@
           "step": 4,
           "label": "Step 4/4 · Fused Triton sm_75 GPU K8V4 (S=4096)",
           "short_label": "GPU K8V4",
-          "status_tag": "SYNTHETIC TRANSPORT DISCLOSED",
-          "status_kind": "synthetic",
+          "status_tag": "PHYSICAL TCP SURROGATE",
+          "status_kind": "surrogate",
           "active_panels": [
             "fabric",
             "hw-turing",
@@ -572,7 +572,7 @@
               "raw": 64
             }
           ],
-          "note": "66.30 ms GPU encode (256.07× faster), 64/64 greedy parity. fabric#3 merged 2026-12-21: V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
+          "note": "66.30 ms GPU encode (256.07× faster), 64/64 greedy parity over physical 10GbE TCP surrogate (MTU 9000). fabric#3 merged 2026-12-21: V2.1 fresh N=10 (Holm): disaggregated A->B regresses TTFT/energy vs single node at S=512–8192 (6/14 REGRESSION_CONFIRMED, 3 INCONCLUSIVE, 1 MARGINAL); wins only placement and C=2 pipelining (4/14 WIN).",
           "receipt_sha256": "db8bd5ed32d15153808608a8dddf2b68f3e22257466aba8a2a1c37a40b40303f",
           "local_receipt_url": "./data/receipts/boylenet-fabric/live_receipts/dual_t4_gpu_codec_ab.json",
           "github_blob_url": "https://github.com/Boylenet-Labs/fabric/blob/42a59d45b6685e38c4f0c78487b6ae82290fca26/live_receipts/dual_t4_gpu_codec_ab.json",

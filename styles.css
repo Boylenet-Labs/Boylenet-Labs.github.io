@@ -2103,6 +2103,15 @@ a:focus-visible .topo-node rect {
   transform: translateY(-2px);
 }
 
+a.flagship-link-card {
+  text-decoration: none;
+}
+
+a.flagship-link-card:hover,
+a.flagship-link-card:focus-visible {
+  text-decoration: none;
+}
+
 .flagship-head {
   display: flex;
   justify-content: space-between;
@@ -2510,6 +2519,11 @@ a:focus-visible .topo-node rect {
   main#main > #about { order: 5; }
   main#main > #upstream { order: 6; }
   main#main > #gallery { order: 7; }
+  main#main > #v26-releases { order: 8; }
+  .icon-btn {
+    min-height: 40px;
+    min-width: 44px;
+  }
   .highlight-grid { grid-template-columns: 1fr; }
 }
 
@@ -2631,7 +2645,19 @@ a:focus-visible .topo-node rect {
     color: #000000 !important;
     border-color: #888888 !important;
     white-space: normal !important;
+  }
+
+  .data-table th {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .data-table td.mono-cell {
     overflow-wrap: anywhere;
+  }
+
+  .data-table td:last-child a {
+    white-space: nowrap;
   }
 
   a { color: #000000 !important; text-decoration: underline !important; }

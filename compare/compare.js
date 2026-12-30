@@ -620,7 +620,7 @@
         `<rect x="920" y="73" width="234" height="23" rx="11.5" fill="${pal.synth_bg}" stroke="${pal.synth_border}" stroke-width="1.2" stroke-dasharray="5 3"/>`
       );
       parts.push(
-        `<text x="1037" y="88.5" text-anchor="middle" font-family='${fontMono}' font-size="10.5" font-weight="700" fill="${pal.synth_text}">SYNTHETIC TRANSPORT DISCLOSED</text>`
+        `<text x="1037" y="88.5" text-anchor="middle" font-family='${fontMono}' font-size="10.5" font-weight="700" fill="${pal.synth_text}">TRANSPORT / PAYLOAD CAVEAT</text>`
       );
     } else {
       const pwrTxt = `PWR: ${cmp.power_domains.join(", ")}`;

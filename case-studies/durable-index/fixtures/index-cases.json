@@ -1,0 +1,147 @@
+{
+  "schema": "boylenet.case_study.durable_ledger_recall_fixture.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "banner": "SYNTHETIC FIXTURE ONLY — no real decision text, documents, embeddings, or live service endpoints.",
+  "service_endpoints_synthetic": {
+    "vector_store": "https://vectors.example/collections/demo_recall",
+    "embedder": "https://embed.example/v1/embeddings",
+    "target_space_model": "demo-embed-v1",
+    "target_space_dim": 1024,
+    "fixture_vector_dim_demo": 8,
+    "lower_dim_tail_start_demo": 4
+  },
+  "jsonl_ledger_entries": [
+    {
+      "seq": 1,
+      "kind": "design_decision",
+      "decision_id": "DEC-2026-0001",
+      "event_key": "evt-alpha-v1",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "pointer": "ledger://seq/1",
+      "supersedes_seq": null,
+      "summary": "Synthetic initial batch size set to 32 points with wait enabled."
+    },
+    {
+      "seq": 2,
+      "kind": "verification_note",
+      "decision_id": "DEC-2026-0002",
+      "event_key": "evt-beta-note",
+      "timestamp": "2026-12-05T14:30:00Z",
+      "pointer": "ledger://seq/2",
+      "supersedes_seq": null,
+      "summary": "Synthetic note citing DEC-2026-0001 during offline replay."
+    },
+    {
+      "seq": 3,
+      "kind": "design_decision",
+      "decision_id": "DEC-2026-0001",
+      "event_key": "evt-alpha-v2",
+      "timestamp": "2026-12-10T09:15:00Z",
+      "pointer": "ledger://seq/3",
+      "supersedes_seq": 1,
+      "summary": "Synthetic revision raising batch size to 64 points with orphan pruning gated on full ack."
+    },
+    {
+      "seq": 4,
+      "kind": "index_checkpoint",
+      "decision_id": "",
+      "event_key": "evt-ckpt-004",
+      "timestamp": "2026-12-10T09:20:00Z",
+      "pointer": "vector://demo_recall/points/0003",
+      "supersedes_seq": null,
+      "summary": "Synthetic checkpoint written after atomic LKG cursor replacement."
+    }
+  ],
+  "unterminated_tail_line_sample": "{\"seq\":5,\"kind\":\"design_decision\",\"event_key\":\"evt-in-flight\"",
+  "expected_tail_handling": "DEFER_UNTIL_NEWLINE",
+  "as_of_replay_cases": [
+    {
+      "decision_id": "DEC-2026-0001",
+      "as_of_seq": 2,
+      "expected_active_seq": 1,
+      "expected_superseded_seqs": []
+    },
+    {
+      "decision_id": "DEC-2026-0001",
+      "as_of_seq": 4,
+      "expected_active_seq": 3,
+      "expected_superseded_seqs": [1]
+    }
+  ],
+  "validation_cases": [
+    {
+      "id": "vec-01-valid-demo",
+      "model": "demo-embed-v1",
+      "coords": [0.12, -0.34, 0.56, 0.08, -0.21, 0.44, -0.17, 0.29],
+      "expected_outcome": "ACCEPT"
+    },
+    {
+      "id": "vec-02-non-finite-string",
+      "model": "demo-embed-v1",
+      "coords": [0.12, "NaN", 0.56, 0.08, -0.21, 0.44, -0.17, 0.29],
+      "expected_outcome": "REJECT_NON_FINITE",
+      "note": "JSON string \"NaN\" keeps this fixture valid RFC 8259 JSON; strict parsers may reject it on numeric type validation before finiteness checking. REJECT_NON_FINITE covers both non-numeric and non-finite coordinates."
+    },
+    {
+      "id": "vec-03-zero-padded-tail",
+      "model": "demo-embed-v1",
+      "coords": [0.12, -0.34, 0.56, 0.08, 0.0, 0.0, 0.0, 0.0],
+      "expected_outcome": "REJECT_ZERO_TAIL"
+    },
+    {
+      "id": "vec-04-wrong-model",
+      "model": "other-embed-v9",
+      "coords": [0.12, -0.34, 0.56, 0.08, -0.21, 0.44, -0.17, 0.29],
+      "expected_outcome": "REJECT_MODEL_MISMATCH"
+    },
+    {
+      "id": "json-05-duplicate-key",
+      "raw_json_sample": "{\"seq\":1,\"seq\":2}",
+      "expected_outcome": "REJECT_DUPLICATE_KEY"
+    }
+  ],
+  "upsert_before_delete_cases": [
+    {
+      "id": "gen-partial-failure",
+      "prev_generation_ids": [1, 2, 3, 4],
+      "new_generation_count": 3,
+      "batches_acked": [1],
+      "batches_total": 2,
+      "expected_prune_executed": false,
+      "expected_cursor_advanced": false,
+      "expected_retained_ids": [1, 2, 3, 4],
+      "expected_prior_generation_isolated": false,
+      "mixed_generation_possible": true,
+      "note": "An interrupted refresh does not prune outstanding point IDs or advance the LKG cursor. Previously acknowledged upserts may already be visible at overlapping IDs, so preserving a fully consistent prior generation requires separate generation isolation."
+    },
+    {
+      "id": "gen-full-ack",
+      "prev_generation_ids": [1, 2, 3, 4],
+      "new_generation_count": 3,
+      "batches_acked": [1, 2],
+      "batches_total": 2,
+      "expected_prune_executed": true,
+      "expected_deleted_orphan_ids": [4],
+      "expected_cursor_advanced": true,
+      "expected_atomic_fsync_dir": true
+    }
+  ],
+  "recall_fallback_cases": [
+    {
+      "id": "query-exact-id-embedder-timeout",
+      "query": "DEC-2026-0001",
+      "embedder_status": "TIMEOUT",
+      "expected_mode": "PAYLOAD_TEXT_FALLBACK",
+      "expected_top_seq": 3
+    },
+    {
+      "id": "query-semantic-embedder-timeout",
+      "query": "how should batch orphan cleanup handle mid-run outages",
+      "embedder_status": "TIMEOUT",
+      "expected_mode": "FAIL_CLOSED",
+      "expected_error": "EMBED_UNAVAILABLE"
+    }
+  ]
+}

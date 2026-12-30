@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="rg-title rg-desc">
+  <title id="rg-title">Split-Plane Release and Disclosure Gate Flow</title>
+  <desc id="rg-desc">Architecture diagram showing candidate static-site outputs checked by two separate fail-closed validation planes: Plane B for local pre-push private rules with hash8 redaction, and Plane A for public CI generic structural checks. Both planes execute positive and negative self-tests first before producing PASS exit 0 or BLOCK exit 1 through 4.</desc>
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14532d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7f1d1d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="420" fill="#f8fafc"/>
+
+  <text x="30" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Split-Plane Release and Disclosure Gate Flow</text>
+  <text x="30" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">Synthetic diagram — generic labels, no private names, no live scan telemetry</text>
+
+  <rect x="30" y="96" width="160" height="236" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="110" y="120" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Candidate Outputs</text>
+
+  <rect x="44" y="136" width="132" height="36" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="110" y="159" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0f172a">HTML and CSS</text>
+
+  <rect x="44" y="184" width="132" height="36" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="110" y="207" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0f172a">JSON, XML, Feeds</text>
+
+  <rect x="44" y="232" width="132" height="36" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="110" y="255" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0f172a">SVGs and Rasters</text>
+
+  <rect x="44" y="280" width="132" height="36" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="110" y="303" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0f172a">Synthetic Fixtures</text>
+
+  <path d="M 190 214 L 214 214 L 214 155 L 234 155" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+  <path d="M 214 214 L 214 295 L 234 295" fill="none" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+
+  <rect x="236" y="88" width="448" height="122" rx="8" fill="#fef3c7" fill-opacity="0.45" stroke="#92400e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="252" y="109" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">PLANE B — Local Pre-Push Gate (Private Rules Stay Local)</text>
+
+  <rect x="252" y="122" width="186" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="345" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. Self-Test Gate</text>
+  <text x="345" y="159" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">Dynamic +/- controls</text>
+  <text x="345" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#7f1d1d">Fail -> Exit 3</text>
+
+  <line x1="438" y1="154" x2="465" y2="154" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <rect x="468" y="122" width="200" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="568" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">2. Full Scan + Redact</text>
+  <text x="568" y="159" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">Private denylist + secrets</text>
+  <text x="568" y="174" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f172a">Emit hash8 digest only</text>
+
+  <text x="460" y="201" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#78350f">Private literals never enter the public repository</text>
+
+  <rect x="236" y="228" width="448" height="122" rx="8" fill="#dbeafe" fill-opacity="0.45" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="252" y="249" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">PLANE A — Public CI Gate (Generic Rules Only)</text>
+
+  <rect x="252" y="262" width="186" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="345" y="282" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">3. Self-Test Gate</text>
+  <text x="345" y="299" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">Synthetic +/- controls</text>
+  <text x="345" y="314" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#7f1d1d">Fail -> Exit 3</text>
+
+  <line x1="438" y1="294" x2="465" y2="294" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow-dark)"/>
+
+  <rect x="468" y="262" width="200" height="64" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="568" y="282" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">4. Generic Structural Scan</text>
+  <text x="568" y="299" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">CSP, links, SVG/raster chunks</text>
+  <text x="568" y="314" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#0f172a">RFC classes + provenance</text>
+
+  <text x="460" y="341" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#1e3a8a">Zero private names stored in public validator code</text>
+
+  <path d="M 668 154 L 706 154 L 706 294 L 668 294" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="706" y1="158" x2="727" y2="158" stroke="#14532d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="706" y1="286" x2="727" y2="286" stroke="#7f1d1d" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <rect x="730" y="110" width="160" height="96" rx="8" fill="#dcfce7" stroke="#14532d" stroke-width="2"/>
+  <text x="810" y="138" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#14532d">PASS (exit 0)</text>
+  <text x="810" y="160" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#14532d">Self-tests green</text>
+  <text x="810" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#14532d">0 blocking findings</text>
+  <text x="810" y="194" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#166534">Ready for review</text>
+
+  <rect x="730" y="238" width="160" height="96" rx="8" fill="#fee2e2" stroke="#7f1d1d" stroke-width="2"/>
+  <rect x="735" y="243" width="150" height="86" rx="5" fill="none" stroke="#7f1d1d" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="810" y="266" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#7f1d1d">BLOCK (exit 1–4)</text>
+  <text x="810" y="288" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">Fail-closed halt</text>
+  <text x="810" y="305" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#7f1d1d">rule_id + hash8 only</text>
+  <text x="810" y="321" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#991b1b">No raw values logged</text>
+
+  <line x1="30" y1="368" x2="890" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="30" y="392" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">Legend: Solid arrow = validation flow  |  Dashed frame = trust boundary  |  Double border = fail-closed stop  |  Text carries status (grayscale-safe)</text>
+</svg>

@@ -1,0 +1,471 @@
+{
+  "schema": "boylenet.case_study.drift_reconciler_fixture.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "banner": "SYNTHETIC FIXTURE ONLY — fictional capabilities, abstract paths and scripted observations. No live systems, private paths or real telemetry.",
+  "rules": {
+    "max_observation_age_s": 60,
+    "registry_append_only": "Entries have strictly increasing seq starting at 1, unique entry_id, and prev_entry_id pointing to the immediately prior entry (null for seq 1). Tamper detection compares candidates against a trusted reference baseline (sequential IDs and predecessor links alone cannot detect rewritten history). Dropping a prior entry, reusing a seq, or changing any field of an earlier entry is REGISTRY_TAMPER (state DRIFT, hold true). Retiring a capability appends a new RETIRED record while keeping earlier records.",
+    "evidence_status": "OBSERVED when probe_ok is true and observation_age_s is non-null with 0 <= observation_age_s <= max_observation_age_s; otherwise COULD_NOT_LOOK.",
+    "classification": "Evaluated separately from repair_mode, existing holds, and recurrence: COULD_NOT_LOOK -> UNKNOWN; registry_valid false -> DRIFT; retired_still_active true -> DRIFT; live equals approved and proposed is null -> IN_SYNC; live equals approved and proposed is non-null -> PENDING; proposed is non-null and live equals proposed (different from approved) -> APPLIED_UNAPPROVED; otherwise (changed value or missing target) -> DRIFT.",
+    "hold_states": ["DRIFT", "APPLIED_UNAPPROVED", "UNKNOWN"],
+    "hold_guard": "Inputs are evaluated separately: classification state, repair_mode, existing hold conditions (manual_hold, hold_record_state), and prior_drift_episodes. In hold_only mode, every hold_state sets hold true and blocks repair. In auto_when_unheld mode, repair runs ONLY when evidence is OBSERVED, state is DRIFT, drift_kind is VALUE_MISMATCH or MISSING_FILE, registry_valid is true, manual_hold is false, hold_record_state is VALID, and prior_drift_episodes is 0 (first episode; resulting hold is false if path_safety passes). Any other combination sets hold true and blocks repair.",
+    "path_safety": "Before writing, verify within_managed_root is true, parent_is_symlink is false, target_is_symlink is false (O_NOFOLLOW), file_type is regular_file (or absent when drift_kind is MISSING_FILE), and hardlink_count is 1 (or 0 when absent). Any failure returns REFUSED_UNSAFE_PATH and sets hold true. These fixture checks model policy predicates only; full OS-level TOCTOU race resistance requires directory-fd-anchored operations (e.g., openat traversal) and concurrency controls not modeled here.",
+    "repair_write": "Safe repairs write a temp file inside the verified directory without following symlinks and replace the target atomically.",
+    "recurrence": "Count separate DRIFT episodes across ordered states. UNKNOWN (COULD_NOT_LOOK) does not end an active episode. Two or more episodes mark recurring true, set hold true, and block auto-repair regardless of repair_mode. A single final hold_state sets hold true in hold_only mode, or for non-repairable states (APPLIED_UNAPPROVED, UNKNOWN, REGISTRY_TAMPER) and active holds in auto_when_unheld mode; only unheld first-episode file drift in auto_when_unheld mode remains eligible for guarded repair."
+  },
+  "capabilities": [
+    {
+      "seq": 1,
+      "entry_id": "cap-001",
+      "prev_entry_id": null,
+      "capability": "metrics-export",
+      "unit": "metrics-export.service",
+      "contract": "v1",
+      "status": "ACTIVE",
+      "target_path": "managed-root/units/metrics-export.conf",
+      "repair_mode": "auto_when_unheld",
+      "reason": null
+    },
+    {
+      "seq": 2,
+      "entry_id": "cap-002",
+      "prev_entry_id": "cap-001",
+      "capability": "backup-timer",
+      "unit": "backup-timer.timer",
+      "contract": "v1",
+      "status": "ACTIVE",
+      "target_path": "managed-root/units/backup-timer.conf",
+      "repair_mode": "hold_only",
+      "reason": null
+    },
+    {
+      "seq": 3,
+      "entry_id": "cap-003",
+      "prev_entry_id": "cap-002",
+      "capability": "config-sync",
+      "unit": "config-sync.service",
+      "contract": "v1",
+      "status": "ACTIVE",
+      "target_path": "managed-root/units/config-sync.conf",
+      "repair_mode": "auto_when_unheld",
+      "reason": null
+    }
+  ],
+  "registry_cases": [
+    {
+      "case": "valid_append",
+      "baseline": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "metrics-export", "unit": "metrics-export.service", "contract": "v1", "status": "ACTIVE"}
+      ],
+      "candidate": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "metrics-export", "unit": "metrics-export.service", "contract": "v1", "status": "ACTIVE"},
+        {"seq": 2, "entry_id": "cap-002", "prev_entry_id": "cap-001", "capability": "backup-timer", "unit": "backup-timer.timer", "contract": "v1", "status": "ACTIVE"}
+      ],
+      "expected": {"registry_valid": true, "state": "VALID", "reason": "appended", "hold": false}
+    },
+    {
+      "case": "explicit_retirement",
+      "baseline": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "legacy-export", "unit": "legacy-export.service", "contract": "v1", "status": "ACTIVE"}
+      ],
+      "candidate": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "legacy-export", "unit": "legacy-export.service", "contract": "v1", "status": "ACTIVE"},
+        {"seq": 2, "entry_id": "cap-002", "prev_entry_id": "cap-001", "capability": "legacy-export", "unit": "legacy-export.service", "contract": "v1", "status": "RETIRED"}
+      ],
+      "expected": {"registry_valid": true, "state": "VALID", "reason": "retired_by_append", "hold": false}
+    },
+    {
+      "case": "silent_deletion",
+      "baseline": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "metrics-export", "unit": "metrics-export.service", "contract": "v1", "status": "ACTIVE"},
+        {"seq": 2, "entry_id": "cap-002", "prev_entry_id": "cap-001", "capability": "backup-timer", "unit": "backup-timer.timer", "contract": "v1", "status": "ACTIVE"}
+      ],
+      "candidate": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "metrics-export", "unit": "metrics-export.service", "contract": "v1", "status": "ACTIVE"}
+      ],
+      "expected": {"registry_valid": false, "state": "DRIFT", "reason": "registry_entry_missing", "hold": true}
+    },
+    {
+      "case": "in_place_rewrite",
+      "baseline": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "metrics-export", "unit": "metrics-export.service", "contract": "v1", "status": "ACTIVE"}
+      ],
+      "candidate": [
+        {"seq": 1, "entry_id": "cap-001", "prev_entry_id": null, "capability": "metrics-export", "unit": "metrics-export.service", "contract": "v2", "status": "ACTIVE"}
+      ],
+      "expected": {"registry_valid": false, "state": "DRIFT", "reason": "registry_entry_rewritten", "hold": true}
+    }
+  ],
+  "classification_cases": [
+    {
+      "case": "in_sync",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": null,
+      "live": "v1",
+      "probe_ok": true,
+      "observation_age_s": 12,
+      "expected": {"evidence": "OBSERVED", "state": "IN_SYNC", "hold": false, "action": "NO_ACTION"}
+    },
+    {
+      "case": "change_waiting",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": "v2",
+      "live": "v1",
+      "probe_ok": true,
+      "observation_age_s": 12,
+      "expected": {"evidence": "OBSERVED", "state": "PENDING", "hold": false, "action": "NO_ACTION"}
+    },
+    {
+      "case": "applied_early",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": "v2",
+      "live": "v2",
+      "probe_ok": true,
+      "observation_age_s": 12,
+      "expected": {"evidence": "OBSERVED", "state": "APPLIED_UNAPPROVED", "hold": true, "action": "BLOCKED_HOLD"}
+    },
+    {
+      "case": "unexpected_value",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": "v2",
+      "live": "v3",
+      "probe_ok": true,
+      "observation_age_s": 12,
+      "expected": {"evidence": "OBSERVED", "state": "DRIFT", "hold": true, "action": "BLOCKED_HOLD"}
+    },
+    {
+      "case": "capability_disappeared",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": null,
+      "live": null,
+      "probe_ok": true,
+      "observation_age_s": 12,
+      "expected": {"evidence": "OBSERVED", "state": "DRIFT", "hold": true, "action": "BLOCKED_HOLD"}
+    },
+    {
+      "case": "stale_heartbeat",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": null,
+      "live": "v1",
+      "probe_ok": true,
+      "observation_age_s": 180,
+      "expected": {"evidence": "COULD_NOT_LOOK", "state": "UNKNOWN", "hold": true, "action": "BLOCKED_HOLD"}
+    },
+    {
+      "case": "future_timestamp",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": null,
+      "live": "v1",
+      "probe_ok": true,
+      "observation_age_s": -5,
+      "expected": {"evidence": "COULD_NOT_LOOK", "state": "UNKNOWN", "hold": true, "action": "BLOCKED_HOLD"}
+    },
+    {
+      "case": "missing_probe",
+      "node": "host-sim-a",
+      "capability": "backup-timer",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "approved": "v1",
+      "proposed": null,
+      "live": null,
+      "probe_ok": false,
+      "observation_age_s": null,
+      "expected": {"evidence": "COULD_NOT_LOOK", "state": "UNKNOWN", "hold": true, "action": "BLOCKED_HOLD"}
+    },
+    {
+      "case": "retired_capability_still_running",
+      "node": "host-sim-a",
+      "capability": "legacy-export",
+      "repair_mode": "hold_only",
+      "registry_valid": true,
+      "retired_still_active": true,
+      "approved": null,
+      "proposed": null,
+      "live": "v1",
+      "probe_ok": true,
+      "observation_age_s": 12,
+      "expected": {"evidence": "OBSERVED", "state": "DRIFT", "hold": true, "action": "BLOCKED_HOLD"}
+    }
+  ],
+  "repair_cases": [
+    {
+      "case": "clean_regular_file_repair",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "REPAIRED_ATOMIC", "hold": false, "reason": "repaired_regular_file"}
+    },
+    {
+      "case": "missing_file_atomic_create",
+      "capability": "config-sync",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "MISSING_FILE",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "absent",
+      "hardlink_count": 0,
+      "expected": {"action": "REPAIRED_ATOMIC", "hold": false, "reason": "created_regular_file"}
+    },
+    {
+      "case": "manual_hold_blocks_repair",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": true,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "BLOCKED_HOLD", "hold": true, "reason": "manual_hold_active"}
+    },
+    {
+      "case": "unreadable_hold_record",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "UNREADABLE",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "BLOCKED_HOLD", "hold": true, "reason": "hold_record_unreadable"}
+    },
+    {
+      "case": "unapproved_proposal_blocks_repair",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "APPLIED_UNAPPROVED",
+      "drift_kind": null,
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "BLOCKED_HOLD", "hold": true, "reason": "applied_unapproved"}
+    },
+    {
+      "case": "missing_heartbeat_blocks_repair",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "COULD_NOT_LOOK",
+      "state": "UNKNOWN",
+      "drift_kind": null,
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "BLOCKED_HOLD", "hold": true, "reason": "could_not_look"}
+    },
+    {
+      "case": "registry_tamper_blocks_repair",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "REGISTRY_TAMPER",
+      "registry_valid": false,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "BLOCKED_HOLD", "hold": true, "reason": "registry_tampered"}
+    },
+    {
+      "case": "recurring_drift_blocks_repair",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 1,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "BLOCKED_HOLD", "hold": true, "reason": "recurring_drift"}
+    },
+    {
+      "case": "target_symlink_refused",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": true,
+      "file_type": "symlink",
+      "hardlink_count": 1,
+      "expected": {"action": "REFUSED_UNSAFE_PATH", "hold": true, "reason": "target_symlink"}
+    },
+    {
+      "case": "parent_symlink_refused",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": true,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "REFUSED_UNSAFE_PATH", "hold": true, "reason": "parent_symlink"}
+    },
+    {
+      "case": "root_escape_refused",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": false,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 1,
+      "expected": {"action": "REFUSED_UNSAFE_PATH", "hold": true, "reason": "outside_managed_root"}
+    },
+    {
+      "case": "non_regular_file_refused",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "fifo",
+      "hardlink_count": 1,
+      "expected": {"action": "REFUSED_UNSAFE_PATH", "hold": true, "reason": "not_regular_file"}
+    },
+    {
+      "case": "extra_hardlink_refused",
+      "capability": "metrics-export",
+      "repair_mode": "auto_when_unheld",
+      "evidence": "OBSERVED",
+      "state": "DRIFT",
+      "drift_kind": "VALUE_MISMATCH",
+      "registry_valid": true,
+      "manual_hold": false,
+      "hold_record_state": "VALID",
+      "prior_drift_episodes": 0,
+      "within_managed_root": true,
+      "parent_is_symlink": false,
+      "target_is_symlink": false,
+      "file_type": "regular_file",
+      "hardlink_count": 2,
+      "expected": {"action": "REFUSED_UNSAFE_PATH", "hold": true, "reason": "extra_hardlink"}
+    }
+  ],
+  "recurrence_cases": [
+    {
+      "case": "returns_after_repair",
+      "states": ["IN_SYNC", "DRIFT", "IN_SYNC", "DRIFT"],
+      "expected": {"episodes": 2, "recurring": true, "hold": true}
+    },
+    {
+      "case": "gap_in_data",
+      "repair_mode": "hold_only",
+      "states": ["DRIFT", "UNKNOWN", "DRIFT"],
+      "expected": {"episodes": 1, "recurring": false, "hold": true},
+      "note": "UNKNOWN does not break a drift episode; in hold_only mode, drift sets a persistent human-clearable hold."
+    }
+  ]
+}

@@ -7,6 +7,7 @@
   <meta name="description" content="Complete catalog of all 18 public Boylenet-Labs repositories as of 2026-12-29, grouped by engineering pillar: systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/projects/">
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
   <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
   <link rel="stylesheet" href="../styles.css">
@@ -35,7 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../portfolio.html">Portfolio</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
-        <a href="../highlights.html">Highlights</a>
+        <a href="../case-studies/index.html">Case Studies</a>
         <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
@@ -53,12 +54,13 @@
       </div>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero hero-compact"><div class="container hero-inner">
       <h1>Boylenet Labs Projects</h1>
       <p class="hero-copy">18 public repositories as of December 29, 2026: six with project pages, nine for research and tooling, and three for publications, this site, and the organization profile. Organized by engineering pillar across systems, orchestration, AI inference, silicon/GPU/kernel, networking, thermal/power, observability, testing, security, and publications (123 merged internal pull requests total; DOI minting pending).</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="../portfolio.html">View Matthew's portfolio →</a>
+        <a class="btn btn-secondary" href="../case-studies/index.html">Sanitized case studies (8) →</a>
         <a class="btn btn-secondary" href="../explorer/index.html">Explore benchmarks →</a>
       </div>
       <nav class="hero-meta" aria-label="Jump to engineering pillar">
@@ -213,17 +215,17 @@
         <article class="charter-card proj-accent-security-showcase">
           <div class="charter-num">MIT · v1.0.1 · Implemented, synthetic tests · DOI pending · Project Page</div>
           <h3><a href="./security-showcase.html">Boylenet-Labs/security-showcase →</a></h3>
-          <p>Linear-time secret DLP redactor, AppArmor/bubblewrap containment policy auditor, SHA-bound CI promotion receipts (rejecting passing jobs whose receipts show no executed test step), and Linux <code>xhci_dbc</code> 260,096-byte transfer-ring stall root-cause analysis (Bugzilla #222348; credited report for mainline commit <code>07c25043b233</code>, authored by Mathias Nyman).</p>
-          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Kernel root-cause analysis ↗</a> · <a class="btn-text-link" href="../methodology.html">How results are measured →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">580 passed, CI run ↗</a></p>
+          <p>Linear-time secret DLP redactor, AppArmor/bubblewrap containment policy auditor (syntax-verified via non-loading <code>apparmor_parser -Q -K -S</code> in CI), SHA-bound CI promotion receipts (rejecting passing jobs whose receipts show no executed test step), worked-example assurance case, and Linux <code>xhci_dbc</code> 260,096-byte transfer-ring stall root-cause analysis (Bugzilla #222348; credited report for mainline commit <code>07c25043b233</code>, authored by Mathias Nyman).</p>
+          <p><a class="btn-text-link" href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer">Kernel root-cause analysis ↗</a> · <a class="btn-text-link" href="../methodology.html">How results are measured →</a> · <a class="btn-text-link" href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">592 passed, CI run ↗</a></p>
         </article>
       </div>
     </div></section>
 
     <section class="section" id="publications-portal"><div class="container">
       <div class="section-header"><div>
-        <span class="section-kicker">Pillar 07 · Publications, Site &amp; Organization</span>
-        <h2>Publications, Site &amp; Organization Profile</h2>
-        <p class="section-lead">Published research articles, interactive schema walkthroughs, this static portal, and organization-level methodology and AI-assistance policies. Upstream patch forks are tracked separately on <a href="../upstream.html">Upstream →</a>.</p>
+        <span class="section-kicker">Pillar 07 · Research Tooling, Publications, Site &amp; Organization</span>
+        <h2>Publications, Tooling, Site &amp; Organization Profile</h2>
+        <p class="section-lead">Published research articles, the offline ecosystem walkthrough (grouped here alongside publications, portal, and org profile), this static portal, and organization-level methodology and AI-assistance policies. Upstream patch forks are tracked separately on <a href="../upstream.html">Upstream →</a>.</p>
       </div></div>
       <div class="pr-grid">
         <article class="charter-card">
@@ -252,6 +254,25 @@
         </article>
       </div>
     </div></section>
+
+    <section class="section" id="case-studies"><div class="container">
+      <div class="section-header"><div>
+        <span class="section-kicker">Sanitized Designs · Synthetic Data · No Live Systems</span>
+        <h2>Sanitized Engineering Case Studies (8)</h2>
+        <p class="section-lead">Standalone architectural walkthroughs reconstructed with generic labels, explicit failure limits, and synthetic fixtures (where approved). Three separate examples live on <a href="../portfolio.html#replay">portfolio.html</a>.</p>
+      </div></div>
+      <div class="charter-grid">
+        <article class="charter-card"><div class="charter-num">Case Study 01 · Thermal &amp; Power</div><h3><a href="../case-studies/power-envelope/index.html">Admitting Work Within Power and Heat Limits →</a></h3><p>Two abstract electrical branches, battery-recharge reserve, fail-closed refusal, and latched 84 °C ceiling with synthetic fixture.</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 02 · Data &amp; Retrieval</div><h3><a href="../case-studies/durable-index/index.html">Updating a Search Index Without Losing Data →</a></h3><p>Append-only decision ledger, finite-number checks, upsert-before-delete indexing, atomic cursor swap, and text fallback.</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 03 · AI Governance</div><h3><a href="../case-studies/agent-admission/index.html">Keeping AI Coding Agents Within Quota and Under Review →</a></h3><p>Fail-closed quota stops, single-writer lock quarantine, blind cross-family review seals, and explicit daily-use limits.</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 04 · Reliability</div><h3><a href="../case-studies/drift-reconciler/index.html">Finding Capabilities That Silently Disappear →</a></h3><p>Append-only capability registry, hold guards, symlink-safe O_NOFOLLOW repair, and explicit COULD_NOT_LOOK heartbeats.</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 05 · Linux &amp; Networking</div><h3><a href="../case-studies/usb-link-watcher/index.html">Watching a USB Link Without Making It Worse →</a></h3><p>Non-destructive power watcher, 8 MiB lock-free SPSC ring, MTU bounds, and six-phase drain/pause/resume sequencing.</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 06 · Security &amp; Release</div><h3><a href="../case-studies/release-invariants/index.html">Invariant-Driven Release and Static-Site Disclosure Gates →</a></h3><p>Split-plane generic public CI and local hash8-redacted pre-push checks gated by mandatory self-tests.</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 07 · Orchestration</div><h3><a href="../case-studies/isolated-worktrees/index.html">Isolating Parallel Agent Worktrees on Ramdisk →</a></h3><p>Disjoint write-scope reservations, immutable cache seeds, isolated digest review, and gated cleanup (narrative and diagram only).</p></article>
+        <article class="charter-card"><div class="charter-num">Case Study 08 · Architecture</div><h3><a href="../case-studies/typescript-monorepo/index.html">Structuring a TypeScript Monorepo →</a></h3><p>Acyclic four-package project references forbidding direct UI-to-storage imports and five-class mistake-log schema (narrative and diagram only).</p></article>
+      </div>
+      <p><a class="btn btn-secondary" href="../case-studies/index.html">Open Case Studies Index →</a></p>
+    </div></section>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -267,6 +288,7 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../portfolio.html">Portfolio</a></li>
+            <li><a href="../case-studies/index.html">Case Studies</a></li>
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="../sim/index.html">Roofline Simulator</a></li>

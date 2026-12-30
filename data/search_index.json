@@ -157,7 +157,7 @@
       "title": "Publication Library & Immutable Sources",
       "summary": "Five published independently audited engineering articles (01–05, incl. Turing 512K & single-L2-norm 1-bit 1M KV compression), pinned datasets, and DOI-ready metadata.",
       "href": "./publications.html",
-      "badge": "Library",
+      "badge": "Publications",
       "featured": false,
       "keywords": "publications library doi zenodo datasets articles 04 05 turing 512k 1m single-l2-norm kv"
     },
@@ -212,14 +212,104 @@
       "keywords": "multipath GPL-2.0 v1.0.0 254 tests mptcp usbc_blest ebpf frr ospf bfd usb-c ethernet MTU 9000 failover"
     },
     {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Sanitized Engineering Case Studies (8)",
+      "summary": "Eight standalone sanitized design case studies using generic labels, synthetic fixtures (where approved), and explicit failure limits — zero live telemetry or private host details.",
+      "href": "./case-studies/index.html",
+      "badge": "8 studies",
+      "featured": true,
+      "keywords": "case studies sanitized design synthetic fixtures architecture power thermal index agents drift usb release worktrees typescript monorepo"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Admitting Work Within Power and Heat Limits",
+      "summary": "Sanitized design with two abstract electrical branches, battery-recharge reserve, fail-closed missing-data refusal, and latched 84 °C admission ceiling with synthetic fixture.",
+      "href": "./case-studies/power-envelope/index.html",
+      "badge": "Synthetic fixture",
+      "featured": false,
+      "keywords": "power thermal admission branch circuit recharge reserve latch rearm 84c synthetic fixture"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Updating a Search Index Without Losing Data",
+      "summary": "Sanitized design for append-only JSONL decision ledgers, supersession replay, finite-number vector validation, upsert-before-delete durability, atomic cursor swap, and text fallback.",
+      "href": "./case-studies/durable-index/index.html",
+      "badge": "Synthetic fixture",
+      "featured": false,
+      "keywords": "durable search index append-only jsonl ledger supersession vector upsert-before-delete atomic cursor fallback"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Keeping AI Coding Agents Within Quota and Under Review",
+      "summary": "Sanitized design covering live fail-closed quota stops, single-writer lock quarantine, blind cross-family review seals, daily-use exceptions, and synthetic test cases.",
+      "href": "./case-studies/agent-admission/index.html",
+      "badge": "Synthetic fixture",
+      "featured": false,
+      "keywords": "ai coding agents quota admission lock quarantine blind cross-family review seal synthetic fixture"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Finding Capabilities That Silently Disappear",
+      "summary": "Sanitized drift-reconciler design with an append-only capability registry, hold guards, symlink-safe O_NOFOLLOW atomic repair, and explicit COULD_NOT_LOOK heartbeats.",
+      "href": "./case-studies/drift-reconciler/index.html",
+      "badge": "Synthetic fixture",
+      "featured": false,
+      "keywords": "drift reconciler append-only capability registry hold guard symlink o_nofollow atomic repair could_not_look heartbeat"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Watching a USB Link Without Making It Worse",
+      "summary": "Sanitized design for non-destructive PCI/xHCI power-management watching, 8 MiB lock-free SPSC ring buffering, MTU-bounded frame checks, and six-phase peer drain/pause/resume sequencing.",
+      "href": "./case-studies/usb-link-watcher/index.html",
+      "badge": "Synthetic fixture",
+      "featured": false,
+      "keywords": "usb link watcher xhci d3cold spsc ring mtu frame six-phase drain pause resume"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Invariant-Driven Release and Static-Site Disclosure Gates",
+      "summary": "Sanitized split-plane release and disclosure gate separating generic public CI checks from local hash8-redacted pre-push scans, gated by mandatory positive and negative self-tests.",
+      "href": "./case-studies/release-invariants/index.html",
+      "badge": "Synthetic fixture",
+      "featured": false,
+      "keywords": "release invariants static site disclosure gate split-plane csp self-test hash8 redaction svg metadata"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Isolating Parallel Agent Worktrees on Ramdisk",
+      "summary": "Sanitized design for disjoint write-scope reservations, isolated ephemeral RAM worktrees with immutable cache seeds, read-only digest review, and verification-gated cleanup (narrative and diagram only).",
+      "href": "./case-studies/isolated-worktrees/index.html",
+      "badge": "Narrative & diagram",
+      "featured": false,
+      "keywords": "isolated worktrees ramdisk multi-cli write-scope reservation cache seed digest review reaper"
+    },
+    {
+      "type": "page",
+      "type_label": "Case Study",
+      "title": "Structuring a TypeScript Monorepo",
+      "summary": "Sanitized architecture for acyclic four-package TypeScript project references forbidding direct UI-to-storage imports, paired with a six-field, five-class mistake-log schema (narrative and diagram only).",
+      "href": "./case-studies/typescript-monorepo/index.html",
+      "badge": "Narrative & diagram",
+      "featured": false,
+      "keywords": "typescript monorepo acyclic packages project references boundary rule mistake log schema"
+    },
+    {
       "type": "project",
       "type_label": "Project",
       "title": "Boylenet-Labs/security-showcase",
-      "summary": "Curated security controls, linear-time DLP redactor, AppArmor/bubblewrap containment, SHA-bound CI supply-chain provenance gates, and Linux kernel xHCI DbC Bugzilla #222348 RCA (MIT, release v1.0.1, 9 merged PRs, 580 passed pytest CI run 50845569839; 1 open Dependabot PR; pyproject 1.0.0 drift noted).",
+      "summary": "Curated security controls, linear-time DLP redactor, AppArmor/bubblewrap containment (apparmor_parser -Q -K -S syntax check in CI; reference template only), SHA-bound CI supply-chain provenance gates, worked-example assurance case, and Linux kernel xHCI DbC Bugzilla #222348 RCA (MIT, release v1.0.1, pyproject.toml 1.0.1 aligned, 592 passed in main push CI run 52633587233, verify-benchmarks run 52633587100 opsec=57 yaml=6 errors=0).",
       "href": "./projects/security-showcase.html",
-      "badge": "v1.0.1 · 580 tests",
+      "badge": "v1.0.1 · 592 tests",
       "featured": true,
-      "keywords": "security-showcase MIT v1.0.1 580 tests 50845569839 dlp apparmor bubblewrap ci provenance xhci_dbc Bugzilla 222348 07c25043b233"
+      "keywords": "security-showcase MIT v1.0.1 592 tests 52633587233 52633587100 dlp apparmor bubblewrap ci provenance assurance case nist 800-53 xhci_dbc Bugzilla 222348 07c25043b233"
     },
     {
       "type": "project",

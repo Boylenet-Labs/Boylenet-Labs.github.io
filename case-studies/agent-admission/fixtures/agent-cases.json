@@ -1,0 +1,924 @@
+{
+  "schema": "boylenet.case_study.agent_governance_fixture.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "banner": "SYNTHETIC FIXTURE ONLY: invented pools, agents, readings and verdicts. Thresholds are examples, not operating settings.",
+  "now": "2026-01-15T12:00:00Z",
+  "example_policy": {
+    "weekly_stop_percent": 96.0,
+    "short_window_stop_percent": 85.0,
+    "max_reading_age_seconds": 900,
+    "max_future_skew_seconds": 60,
+    "required_unit": "percent_used",
+    "reviewers_required": 2
+  },
+  "rules": {
+    "quota": [
+      "Apply in order; the first match decides.",
+      "Missing reading: REFUSE / UNKNOWN_READING.",
+      "operator_hold is true: REFUSE / OPERATOR_HOLD.",
+      "Wrong unit, weekly or short_window not a number from 0 to 100, active or max_active not valid non-negative integers (with max_active >= 1), age above max_reading_age_seconds, or a timestamp more than max_future_skew_seconds ahead: REFUSE / UNKNOWN_READING.",
+      "state is LIMITED: REFUSE / PROVIDER_LIMITED. Any other state except OPEN: REFUSE / UNKNOWN_READING.",
+      "weekly at or above weekly_stop_percent: REFUSE / WEEKLY_STOP.",
+      "short_window at or above short_window_stop_percent: REFUSE / SHORT_WINDOW_STOP.",
+      "active at or above max_active: QUEUE / CONCURRENCY_FULL.",
+      "Otherwise: ADMIT / OK."
+    ],
+    "routing": [
+      "Skip pools in the author's family (reviewers need not be in different families from each other) and pools that the quota rules do not admit.",
+      "Take the first reviewers_required pools left, in listed order. If there are too few, WAIT and assign nobody."
+    ],
+    "worktree_lock": [
+      "Unexpired lock: KEEP for its holder, REFUSE for anyone else.",
+      "Expired lock, or unsaved work with no lock: SET_ASIDE for a check. Never take over, reset or delete.",
+      "No lock and no unsaved work: GRANT."
+    ],
+    "review": [
+      "Discard a verdict if its seal does not match, its tree differs from the frozen tree, its reviewer is the author or in the author's family, or its reviewer already has a verdict.",
+      "Fewer than reviewers_required valid verdicts: INCOMPLETE.",
+      "All approve: ELIGIBLE_TO_MERGE; automated tests must still pass.",
+      "All reject, each with a reproducible failure: RETURN.",
+      "Anything else: ADJUDICATE."
+    ],
+    "seal": "seal_sha256 is the lowercase hex SHA-256 of the opened object serialized as UTF-8 JSON with sorted ASCII keys, compact separators (\",\", \":\"), ASCII-escaped non-ASCII characters, and no trailing newline (equivalent to Python json.dumps(obj, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True).encode(\"utf-8\"))."
+  },
+  "quota_cases": [
+    {
+      "id": "quota-01-open",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
+      }
+    },
+    {
+      "id": "quota-02-below-stop",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 94.9,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
+      }
+    },
+    {
+      "id": "quota-03-at-weekly-stop",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 96.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "WEEKLY_STOP"
+      }
+    },
+    {
+      "id": "quota-04-at-short-window-stop",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 85.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "SHORT_WINDOW_STOP"
+      }
+    },
+    {
+      "id": "quota-05-age-at-limit",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:45:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
+      }
+    },
+    {
+      "id": "quota-06-stale",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:44:59Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-07a-future-skew-tolerated",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T12:00:30Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
+      }
+    },
+    {
+      "id": "quota-07b-future-skew-at-limit",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T12:01:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "ADMIT",
+        "reason": "OK"
+      }
+    },
+    {
+      "id": "quota-07-future-dated",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T12:01:01Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-08-missing-reading",
+      "reading": null,
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-09-missing-value",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": null,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-10-out-of-range",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 101.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-11-wrong-unit",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_remaining",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "UNKNOWN_READING"
+      }
+    },
+    {
+      "id": "quota-12-operator-hold",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": true,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "OPERATOR_HOLD"
+      }
+    },
+    {
+      "id": "quota-13-provider-limited",
+      "reading": {
+        "state": "LIMITED",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 1,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "PROVIDER_LIMITED"
+      }
+    },
+    {
+      "id": "quota-14-concurrency-full",
+      "reading": {
+        "state": "OPEN",
+        "unit": "percent_used",
+        "weekly": 40.0,
+        "short_window": 20.0,
+        "observed_at": "2026-01-15T11:55:00Z",
+        "operator_hold": false,
+        "active": 4,
+        "max_active": 4
+      },
+      "expected": {
+        "decision": "QUEUE",
+        "reason": "CONCURRENCY_FULL"
+      }
+    }
+  ],
+  "routing_cases": [
+    {
+      "id": "route-01-two-reviewers",
+      "author_family": "family-a",
+      "pools": [
+        {
+          "pool": "pool-alpha",
+          "family": "family-a",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-beta",
+          "family": "family-b",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-gamma",
+          "family": "family-c",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        }
+      ],
+      "expected": {
+        "decision": "ASSIGN",
+        "reviewers": [
+          "pool-beta",
+          "pool-gamma"
+        ]
+      }
+    },
+    {
+      "id": "route-02-skip-stopped-pool",
+      "author_family": "family-a",
+      "pools": [
+        {
+          "pool": "pool-beta",
+          "family": "family-b",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 97.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-gamma",
+          "family": "family-c",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-delta",
+          "family": "family-b",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        }
+      ],
+      "expected": {
+        "decision": "ASSIGN",
+        "reviewers": [
+          "pool-gamma",
+          "pool-delta"
+        ]
+      }
+    },
+    {
+      "id": "route-03-only-author-family-open",
+      "author_family": "family-a",
+      "pools": [
+        {
+          "pool": "pool-alpha",
+          "family": "family-a",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-beta",
+          "family": "family-b",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 97.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-gamma",
+          "family": "family-c",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:00:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        }
+      ],
+      "expected": {
+        "decision": "WAIT",
+        "reviewers": []
+      }
+    },
+    {
+      "id": "route-04-one-reviewer-is-not-enough",
+      "author_family": "family-a",
+      "pools": [
+        {
+          "pool": "pool-alpha",
+          "family": "family-a",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-beta",
+          "family": "family-b",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 40.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        },
+        {
+          "pool": "pool-gamma",
+          "family": "family-c",
+          "reading": {
+            "state": "OPEN",
+            "unit": "percent_used",
+            "weekly": 97.0,
+            "short_window": 20.0,
+            "observed_at": "2026-01-15T11:55:00Z",
+            "operator_hold": false,
+            "active": 1,
+            "max_active": 4
+          }
+        }
+      ],
+      "expected": {
+        "decision": "WAIT",
+        "reviewers": []
+      }
+    }
+  ],
+  "worktree_lock_cases": [
+    {
+      "id": "lock-01-free",
+      "lock": null,
+      "unsaved_work": false,
+      "requester": "agent-one",
+      "expected": "GRANT"
+    },
+    {
+      "id": "lock-02-held",
+      "lock": {
+        "holder": "agent-one",
+        "expires_at": "2026-01-15T12:10:00Z"
+      },
+      "unsaved_work": false,
+      "requester": "agent-two",
+      "expected": "REFUSE"
+    },
+    {
+      "id": "lock-03-same-holder",
+      "lock": {
+        "holder": "agent-one",
+        "expires_at": "2026-01-15T12:10:00Z"
+      },
+      "unsaved_work": true,
+      "requester": "agent-one",
+      "expected": "KEEP"
+    },
+    {
+      "id": "lock-04-expired-unsaved",
+      "lock": {
+        "holder": "agent-one",
+        "expires_at": "2026-01-15T11:00:00Z"
+      },
+      "unsaved_work": true,
+      "requester": "agent-two",
+      "expected": "SET_ASIDE"
+    },
+    {
+      "id": "lock-05-expired-clean",
+      "lock": {
+        "holder": "agent-one",
+        "expires_at": "2026-01-15T11:00:00Z"
+      },
+      "unsaved_work": false,
+      "requester": "agent-two",
+      "expected": "SET_ASIDE"
+    },
+    {
+      "id": "lock-06-free-but-unsaved",
+      "lock": null,
+      "unsaved_work": true,
+      "requester": "agent-two",
+      "expected": "SET_ASIDE"
+    }
+  ],
+  "review_cases": [
+    {
+      "id": "review-01-both-approve",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "ff840a5d60660dfc8ef652e752c5f799dde4beb4f01976ae8917b9cdd343ecc0",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-01"
+          }
+        },
+        {
+          "seal_sha256": "d322cf7c733e2a3770e5ce3defee80bc913e817bb0c832ea2b5123e195d0b816",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-02"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "ELIGIBLE_TO_MERGE",
+        "discarded_reviewers": []
+      }
+    },
+    {
+      "id": "review-02-both-reject",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "c4b185a072cdb9ca5b6edeb068d1c2fc77980441e62a50557541187ace8fc3e8",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "REJECT",
+            "reproducible_failure": true,
+            "salt": "synthetic-salt-03"
+          }
+        },
+        {
+          "seal_sha256": "bd28582f3c243c799e5b2056a5ea74d7393159ad4e0cbf4fbabb1e2add4e71ab",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "REJECT",
+            "reproducible_failure": true,
+            "salt": "synthetic-salt-04"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "RETURN",
+        "discarded_reviewers": []
+      }
+    },
+    {
+      "id": "review-03-split",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "12f2b546c6128b1ad51213f1eeece727b6fec1c3c03fb95d81fd1d44b298f975",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-05"
+          }
+        },
+        {
+          "seal_sha256": "76e3fdbb8ae74508ce4592d5c6e58d6e3d96ead2b4e0549a68ef5c906ddcb5be",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "REJECT",
+            "reproducible_failure": true,
+            "salt": "synthetic-salt-06"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "ADJUDICATE",
+        "discarded_reviewers": []
+      }
+    },
+    {
+      "id": "review-04-rejection-without-evidence",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "bb80f097395e4a1d67aad5165b3dcd60c23ce884484717bd55b4ac3b08c124ff",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "REJECT",
+            "reproducible_failure": true,
+            "salt": "synthetic-salt-07"
+          }
+        },
+        {
+          "seal_sha256": "3f82d371af2ca2076df6b139cdcfbf5a1d664289f7cb8e669322c747ab94f7e0",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "REJECT",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-08"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "ADJUDICATE",
+        "discarded_reviewers": []
+      }
+    },
+    {
+      "id": "review-05-one-verdict",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "36e0bb8fae4d72adc6b0fcb23f20345626886df144c26f9239ae52c7abc9ff07",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-09"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "INCOMPLETE",
+        "discarded_reviewers": []
+      }
+    },
+    {
+      "id": "review-06-self-review",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "7e7c7d1b6b88163e49df7a52a94bd983e36bca3d81b07bc79afeb823b4a0c95b",
+          "opened": {
+            "reviewer": "agent-one",
+            "family": "family-a",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-10"
+          }
+        },
+        {
+          "seal_sha256": "c74146376c9014b0d32b20a396d7c5ab00ec59dc621b9bb582a489107b3249b0",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-11"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "INCOMPLETE",
+        "discarded_reviewers": [
+          "agent-one"
+        ]
+      }
+    },
+    {
+      "id": "review-07-same-family",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "9b621579b2d72b5b92fb9605debc18e55349549de15bce4386f2caf8d2568d85",
+          "opened": {
+            "reviewer": "reviewer-a",
+            "family": "family-a",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-12"
+          }
+        },
+        {
+          "seal_sha256": "faf2cada4a997f4f526bbcaaf635f8ee289658a12170a2086d779c4ebce94f1a",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-13"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "INCOMPLETE",
+        "discarded_reviewers": [
+          "reviewer-a"
+        ]
+      }
+    },
+    {
+      "id": "review-08-older-tree",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "b9538661d34d3e98a9e8aa7b709bd667cc3094f1a08f7ee2f141d55dea9a2886",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "1119176911b61a4df3792272bc40e2613ba3544c2f8457c748fa5bdc38a2dec0",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-14"
+          }
+        },
+        {
+          "seal_sha256": "4a8b2f774b5e05039d0f9710cf0741c3f563576de3da44253b45fa80409b86e2",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-15"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "INCOMPLETE",
+        "discarded_reviewers": [
+          "reviewer-b"
+        ]
+      }
+    },
+    {
+      "id": "review-09-changed-after-sealing",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "1f11ae173eee500224aa2d78e729b0790e200fe99557925e76f13a28bf5f2ff2",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": true,
+            "salt": "synthetic-salt-16"
+          }
+        },
+        {
+          "seal_sha256": "f6c5299b00b85adce39631691e8271e6ac6bbdbec91b62073b15fcbbf19ad7f4",
+          "opened": {
+            "reviewer": "reviewer-c",
+            "family": "family-c",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-17"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "INCOMPLETE",
+        "discarded_reviewers": [
+          "reviewer-b"
+        ]
+      }
+    },
+    {
+      "id": "review-10-duplicate-reviewer",
+      "author": "agent-one",
+      "author_family": "family-a",
+      "frozen_tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+      "verdicts": [
+        {
+          "seal_sha256": "d242b5798ad7f1e1867bb1c20fe78c278f5a8169e97838aaa1f4dfbbfbbacf2f",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-18"
+          }
+        },
+        {
+          "seal_sha256": "38b00189aff017ed9864285c028fd12dd4e38f8d909855253d784d4c5824bb3c",
+          "opened": {
+            "reviewer": "reviewer-b",
+            "family": "family-b",
+            "tree_sha256": "bd6f79712a921f6e9ecda6903c4e1c73c7cf3a8630a3729b6882c90dac2610ff",
+            "verdict": "APPROVE",
+            "reproducible_failure": false,
+            "salt": "synthetic-salt-19"
+          }
+        }
+      ],
+      "expected": {
+        "outcome": "INCOMPLETE",
+        "discarded_reviewers": [
+          "reviewer-b"
+        ]
+      }
+    }
+  ]
+}

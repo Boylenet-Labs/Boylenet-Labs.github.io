@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 580" role="img" aria-labelledby="title desc">
+  <title id="title">Quota stops, single-writer work and blind cross-family review</title>
+  <desc id="desc">State machine. Queued work goes to a quota check. A stop or unknown reading sends it to Waiting until a fresh reading arrives. Admitted work is built by one locked writer, frozen under a content digest, and reviewed by two sealed reviewers from other model families. Verdicts are opened together. An invalid verdict is discarded and its reviewer replaced. Two approvals make the change eligible to merge. Two evidenced rejections return it, and the fix joins the queue as new work. Any other result goes to an adjudicator, who approves or returns it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1010" height="580" rx="12" fill="#ffffff"/>
+  <text x="36" y="38" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#0f172a">From queued work to an eligible change</text>
+  <text x="36" y="60" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Sanitized design with generic labels. No live systems.</text>
+  <rect x="36" y="90" width="150" height="92" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+  <text x="111" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Queued</text>
+  <text x="111" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">New work or a fix</text>
+  <rect x="232" y="90" width="150" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="307" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Quota check</text>
+  <text x="307" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Fresh reading?</text>
+  <text x="307" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Below every stop?</text>
+  <rect x="428" y="90" width="150" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="503" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Building</text>
+  <text x="503" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">One locked writer</text>
+  <text x="503" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">per worktree</text>
+  <rect x="624" y="90" width="150" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="699" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Frozen</text>
+  <text x="699" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Change identified by</text>
+  <text x="699" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">content digest</text>
+  <rect x="820" y="90" width="150" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="895" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Sealed review</text>
+  <text x="895" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Two reviewers from</text>
+  <text x="895" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">other model families</text>
+  <rect x="232" y="280" width="150" height="92" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text x="307" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Waiting</text>
+  <text x="307" y="326" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">No new work starts</text>
+  <text x="307" y="343" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Running work finishes</text>
+  <rect x="428" y="280" width="150" height="92" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text x="503" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Returned</text>
+  <text x="503" y="326" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Reproducible failure</text>
+  <text x="503" y="343" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">sent to the author</text>
+  <rect x="624" y="280" width="150" height="92" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text x="699" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Adjudicate</text>
+  <text x="699" y="326" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">One fresh reviewer</text>
+  <text x="699" y="343" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">reads both verdicts</text>
+  <rect x="820" y="280" width="150" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="895" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Compare</text>
+  <text x="895" y="326" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">Check seals, digest</text>
+  <text x="895" y="343" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">and evidence</text>
+  <rect x="820" y="450" width="150" height="92" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+  <text x="895" y="475" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Eligible</text>
+  <text x="895" y="496" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">To merge, automated</text>
+  <text x="895" y="513" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" fill="#334155">tests must still pass</text>
+  <path d="M 186 136 H 229" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 382 136 H 425" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 578 136 H 621" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 774 136 H 817" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 274 182 V 277" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="266" y="222" text-anchor="end" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">stop or</text>
+  <text x="266" y="238" text-anchor="end" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">unknown</text>
+  <path d="M 340 280 V 185" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="348" y="222" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">fresh</text>
+  <text x="348" y="238" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">reading</text>
+  <path d="M 895 182 V 277" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="887" y="214" text-anchor="end" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">both sealed,</text>
+  <text x="887" y="230" text-anchor="end" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">open together</text>
+  <path d="M 938 280 V 185" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="945" y="214" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">invalid:</text>
+  <text x="945" y="230" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">replace</text>
+  <path d="M 838 280 V 252 H 503 V 277" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="645" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">both reject, with evidence</text>
+  <path d="M 820 326 H 777" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="797" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">else</text>
+  <path d="M 624 326 H 581" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="601" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">reject</text>
+  <path d="M 503 372 V 392 H 111 V 185" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="307" y="387" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">fix</text>
+  <path d="M 895 372 V 447" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="903" y="415" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">both approve</text>
+  <path d="M 699 372 V 496 H 817" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="758" y="488" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">approve</text>
+  <rect x="36" y="410" width="584" height="140" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="54" y="436" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Rules that hold in every state</text>
+  <text x="54" y="461" font-family="system-ui, sans-serif" font-size="13.5" fill="#1e293b">1. An unknown quota reading is a stop, never permission.</text>
+  <text x="54" y="484" font-family="system-ui, sans-serif" font-size="13.5" fill="#1e293b">2. The author never reviews the change, even if nobody else is available.</text>
+  <text x="54" y="507" font-family="system-ui, sans-serif" font-size="13.5" fill="#1e293b">3. A verdict counts only for the exact content that was reviewed.</text>
+  <text x="54" y="530" font-family="system-ui, sans-serif" font-size="13.5" fill="#1e293b">4. An expired lock is set aside for a check, never taken over.</text>
+</svg>

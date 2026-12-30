@@ -7,6 +7,7 @@
   <meta name="description" content="Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.">
   <meta name="color-scheme" content="dark light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/projects/security-showcase.html">
   <link rel="icon" type="image/png" href="../assets/favicon-32.png">
   <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
   <link rel="stylesheet" href="../styles.css">
@@ -35,7 +36,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="../portfolio.html">Portfolio</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
-        <a href="../highlights.html">Highlights</a>
+        <a href="../case-studies/index.html">Case Studies</a>
         <a href="../architecture.html">Architecture</a>
         <a href="../hardware.html">Hardware</a>
         <a href="../explorer/index.html">Benchmarks</a>
@@ -53,7 +54,7 @@
       </div>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero hero-compact"><div class="container hero-inner">
       <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>v1.0.1 · MIT · Implemented, synthetic tests · DOI pending</span></div>
       <h1>Boylenet-Labs/security-showcase</h1>
@@ -64,7 +65,7 @@
         <a class="btn btn-secondary" href="https://github.com/Boylenet-Labs/security-showcase" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <button class="btn btn-secondary print-summary-btn" type="button">Print summary</button>
       </div>
-      <p class="hero-copy"><a href="../methodology.html">How results are measured →</a> · <a href="../portfolio.html">View Matthew’s portfolio →</a></p>
+      <p class="hero-copy"><a href="../methodology.html">How results are measured →</a> · <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/docs/ASSURANCE_CASE_WORKED_EXAMPLE.md" target="_blank" rel="noopener noreferrer">Worked-example assurance case ↗</a> · <a href="../case-studies/release-invariants/index.html">Split-plane gate case study →</a> · <a href="../portfolio.html">View Matthew’s portfolio →</a></p>
     </div></section>
     <section class="section"><div class="container">
       <div class="proj-diagram-card proj-accent-security-showcase">
@@ -95,9 +96,9 @@
     <section class="section"><div class="container">
       <h2>Verified Defensive Validation (Boylenet-Labs/security-showcase)</h2>
       <div class="charter-grid">
-        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">UNIT &amp; INVARIANT SUITE</div><h3>CI Test &amp; Invariant Suite</h3><p>Main branch <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">CI run 50845569839 ↗</a> (2026-12-21, <code>b8dcb052be54</code>) executed <strong>580 passed in 16.82s</strong> with synthetic tests covering encode-aware DLP scrubbing, URL/SSRF guards, AES-GCM vault, thread-safety, ReDoS linear-CPU scaling, AppArmor 4.0/bubblewrap auditing, and <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">SHA-bound promotion receipts ↗</a>.</p></article>
-        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">OPSEC POSITIVE CONTROLS</div><h3>9 Positive / 2 Clean Controls</h3><p><code>opsec_hygiene_check.py --self-test</code> verified 9 positive leak rules fire and 2 benign control fixtures stay clean without false positives. Main branch <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845570025" target="_blank" rel="noopener noreferrer">verify-benchmarks run 50845570025 ↗</a> (2026-12-21) reported <code>opsec=56 yaml=6 errors=0</code>.</p></article>
-        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">SUPPLY CHAIN &amp; CI</div><h3>SHA-Pinned Actions + gitleaks v8.30.1</h3><p><code>ubuntu-latest</code> Python 3.12 <code>ci.yml</code> installs from hash-pinned <code>requirements-ci.txt</code> (<code>--require-hashes</code>), pins GitHub Actions by full commit SHA, and verifies gitleaks v8.30.1 tarball SHA-256 with <code>--redact=100</code>. Note: <code>benchmark-verify.yml</code> installs PyYAML without <code>--require-hashes</code>.</p></article>
+        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">UNIT, CONTAINMENT &amp; INVARIANT SUITE</div><h3>CI Test, Syntax &amp; Invariant Suite</h3><p>Main branch push <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">CI run 52633587233 ↗</a> (2026-12-29, commit <code>17b94ed040</code>, PR #12) executed <strong>592 passed in 16.80s</strong> with synthetic tests covering encode-aware DLP scrubbing, URL/SSRF guards, AES-GCM vault, thread-safety, ReDoS linear-CPU scaling, AppArmor 4.0/bubblewrap auditing (non-loading <code>apparmor_parser -Q -K -S</code> check rejecting bare-<code>x</code> mutants on <code>rwkl</code> scratch rules — reference template only, not loaded into a live kernel), and <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/ci_provenance/promotion_receipt.py" target="_blank" rel="noopener noreferrer">SHA-bound promotion receipts ↗</a>.</p></article>
+        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">OPSEC &amp; ASSURANCE CONTROLS</div><h3>OPSEC Gates &amp; Worked-Example Assurance Case</h3><p><code>opsec_hygiene_check.py</code> reported <code>OPSEC-PASS: scanned 57 files cleanly</code> (plus <code>gitleaks</code> zero leaks on working tree and git history). Main branch push <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587100" target="_blank" rel="noopener noreferrer">verify-benchmarks run 52633587100 ↗</a> (2026-12-29, commit <code>17b94ed040</code>) passed its positive/negative self-test and reported <code>VERIFY-PASS: json=0 sha256=0 unit_pairs=0 opsec=57 yaml=6 errors=0</code>. Includes a public <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/docs/ASSURANCE_CASE_WORKED_EXAMPLE.md" target="_blank" rel="noopener noreferrer">worked-example assurance case ↗</a> (NIST SP 800-53 Rev. 5 mappings, threat model, and 4-item POA&amp;M on this synthetic reference repo — not an accredited system or an ATO).</p></article>
+        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">SUPPLY CHAIN &amp; CI</div><h3>SHA-Pinned Actions + Hash-Pinned Dependencies</h3><p><code>ubuntu-latest</code> Python 3.12 <code>ci.yml</code> installs from hash-pinned <code>requirements-ci.txt</code> (<code>--require-hashes</code>), pins GitHub Actions by full commit SHA, and verifies gitleaks v8.30.1 tarball SHA-256 with <code>--redact=100</code>. <code>benchmark-verify.yml</code> installs hash-pinned <code>pyyaml==6.0.5</code> with <code>--require-hashes --only-binary=:all:</code>.</p></article>
       </div>
     </div></section>
     <section class="section"><div class="container">
@@ -105,7 +106,7 @@
       <div class="charter-grid">
         <article class="charter-card proj-accent-security-showcase"><div class="charter-num">MAINLINE STATUS (AS OF 2026-12-29)</div><h3>Merged Into torvalds/linux Master</h3><p>Fix commit <a href="https://github.com/torvalds/linux/commit/07c25043b233834ee0c407f41875161f4fea1bb6" target="_blank" rel="noopener noreferrer"><code>07c25043b233</code> ↗</a> (<code>xhci: dbc: advance transfer ring dequeue pointer</code>) merged into <code>torvalds/linux</code> master on 2026-12-28 via <code>usb-7.5-rc1</code> (<code>8561eff870a7</code>). Not yet in tag <code>v7.4</code> or audited <code>linux-7.2.y</code>, <code>linux-7.3.y</code>, and <code>linux-7.4.y</code> branches (or <code>stable-queue.git</code>); <code>v7.5-rc1</code> is not yet tagged, and <a href="https://bugzilla.kernel.org/show_bug.cgi?id=222348" target="_blank" rel="noopener noreferrer">Bugzilla #222348 ↗</a> remains <code>NEW</code>.</p></article>
         <article class="charter-card proj-accent-security-showcase"><div class="charter-num">ATTRIBUTION</div><h3>Reported &amp; Reproduced; Maintainer Fix</h3><p>Matthew Boyle reproduced the deterministic <code>-EBUSY</code> stall at exactly 260,096 bytes (254 × 1024 B TRBs), traced it to the transfer ring, filed Bugzilla #222348, and proposed an initial patch (2026-12-02). Linux xHCI maintainer Mathias Nyman authored the merged fix using <code>xhci_dma_to_trb()</code>, Greg Kroah-Hartman committed it, and Michał Pecio directed the report to the mailing list.</p></article>
-        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">DOCUMENTATION</div><h3>Root-Cause Write-Up</h3><p>Full technical trace and reproduction notes live in <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer"><code>kernel_rca/xhci-dbc-transfer-ring-stall.md</code> ↗</a>. The repository’s RCA document was last verified on 2026-12-13, prior to the 2026-12-28 mainline merge reflected here.</p></article>
+        <article class="charter-card proj-accent-security-showcase"><div class="charter-num">DOCUMENTATION</div><h3>Root-Cause Write-Up</h3><p>Full technical trace and reproduction notes live in <a href="https://github.com/Boylenet-Labs/security-showcase/blob/main/kernel_rca/xhci-dbc-transfer-ring-stall.md" target="_blank" rel="noopener noreferrer"><code>kernel_rca/xhci-dbc-transfer-ring-stall.md</code> ↗</a>. Upstream disposition in the repository’s RCA document was re-verified on 2026-12-29, reflecting the 2026-12-28 mainline merge via <code>usb-7.5-rc1</code>.</p></article>
       </div>
     </div></section>
     <section class="section"><div class="container">
@@ -113,7 +114,7 @@
       <div class="charter-grid">
       <article class="charter-card proj-accent-security-showcase"><div class="charter-num">ARCHITECTURE</div><h3>Design Summary</h3><p>Validates defense-in-depth invariants strictly inside user-space CPU CI: in-memory literal DLP scrubbing, ReDoS linear-CPU timing assertions, AppArmor 4.0 + bubblewrap policy auditing, SHA-bound promotion receipts, and hash-pinned GitHub Actions supply-chain verification.</p></article>
       <article class="charter-card proj-accent-security-showcase"><div class="charter-num">HARDWARE</div><h3>Verified Platforms</h3><ul class="proj-hw-list"><li>GitHub-hosted ubuntu-latest CI (Python 3.12, CPU-only verification)</li></ul></article>
-      <article class="charter-card proj-accent-security-showcase"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Synthetic Tests Only · DOI Pending</h3><p>Pure CPU test suite using SHA-256 hash-pinned <code>requirements-ci.txt</code>: <code>pip install --require-hashes -r requirements-ci.txt &amp;&amp; pytest -q</code>.</p><p>Release <a href="https://github.com/Boylenet-Labs/security-showcase/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer"><code>v1.0.1</code> ↗</a> (tag commit <code>eac012805b0b</code>, 2026-12-20). <code>CITATION.cff</code> and <code>.zenodo.json</code> declare <code>1.0.1</code> while <code>pyproject.toml</code> remains <code>1.0.0</code>; Zenodo DOI is pending / unminted (<code>doi: null</code> as of 2026-12-29).</p><p>No live host containment modification runs in CI and no GPU throughput benchmarks belong on this page. All test counts come strictly from <code>Boylenet-Labs/security-showcase</code> main branch <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/50845569839" target="_blank" rel="noopener noreferrer">CI run 50845569839 ↗</a> (580 passed, 2026-12-21).</p></article>
+      <article class="charter-card proj-accent-security-showcase"><div class="charter-num">REPRODUCIBILITY &amp; LIMITS</div><h3>Synthetic Tests Only · DOI Pending</h3><p>Pure CPU test suite using SHA-256 hash-pinned <code>requirements-ci.txt</code>: <code>pip install --require-hashes -r requirements-ci.txt &amp;&amp; pytest -q</code>.</p><p>Release <a href="https://github.com/Boylenet-Labs/security-showcase/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer"><code>v1.0.1</code> ↗</a> (tag commit <code>eac012805b0b</code>, 2026-12-20). <code>pyproject.toml</code>, <code>CITATION.cff</code>, and <code>.zenodo.json</code> all declare <code>1.0.1</code>; Zenodo DOI is pending / unminted (<code>doi: null</code> as of 2026-12-29).</p><p>No live host containment modification or kernel AppArmor profile loading runs in CI, and no GPU throughput benchmarks belong on this page. All test counts come strictly from <code>Boylenet-Labs/security-showcase</code> main-branch push <a href="https://github.com/Boylenet-Labs/security-showcase/actions/runs/52633587233" target="_blank" rel="noopener noreferrer">CI run 52633587233 ↗</a> (592 passed in 16.80s, 2026-12-29, commit <code>17b94ed040</code>).</p></article>
     </div></div></section>
     <section class="section"><div class="container">
       <div class="bib-box">
@@ -123,7 +124,7 @@
   title = {Boylenet-Labs/security-showcase: Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, OPSEC positive controls, and Linux xhci_dbc Bugzilla #222348 RCA.},
   year = {2026},
   howpublished = {\url{https://github.com/Boylenet-Labs/security-showcase}},
-  note = {Release v1.0.1 (tag commit eac012805b0b); main CI run 50845569839 (580 passed, 2026-12-21); license MIT; DOI pending (unminted)}
+  note = {Release v1.0.1 (tag commit eac012805b0b); main push CI run 52633587233 (592 passed, 2026-12-29, commit 17b94ed040); license MIT; DOI pending (unminted)}
 }</code></pre>
       </div>
     </div></section>
@@ -142,6 +143,7 @@
           <p class="footer-heading">Explore</p>
           <ul class="footer-links">
             <li><a href="../portfolio.html">Portfolio</a></li>
+            <li><a href="../case-studies/index.html">Case Studies</a></li>
             <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
             <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
             <li><a href="../sim/index.html">Roofline Simulator</a></li>

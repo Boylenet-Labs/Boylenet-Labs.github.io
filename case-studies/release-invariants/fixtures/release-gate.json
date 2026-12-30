@@ -1,0 +1,142 @@
+{
+  "schema": "boylenet.synthetic.release_gate_fixture.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "generated_at_utc": "2026-12-29T00:00:00Z",
+  "disclaimer": "100% synthetic fixture illustrating split-plane validation logic. Contains zero real secrets, zero internal hostnames, zero private repository names, and zero live scan telemetry.",
+  "canonical_csp_policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'",
+  "exit_codes": {
+    "PASS": 0,
+    "BLOCK_FINDINGS": 1,
+    "BLOCK_RESERVED_PATH": 2,
+    "BLOCK_SELF_TEST_FAILED": 3,
+    "BLOCK_INPUT_OR_PARSE_ERROR": 4
+  },
+  "redaction_policy": {
+    "echo_raw_match": false,
+    "emit_fields": [
+      "rule_id",
+      "plane",
+      "path",
+      "line_or_offset",
+      "forbidden_class",
+      "match_sha256_8"
+    ]
+  },
+  "controls_self_test": {
+    "positive_controls_required": true,
+    "negative_controls_required": true,
+    "sample_positive_control": {
+      "control_id": "synth-pos-address-class",
+      "construction_mode": "assembled_at_runtime_never_stored_literal",
+      "expected_rule_family": "private_ipv4_class",
+      "must_fire": true,
+      "expected_log_mode": "sha256_prefix_8_only"
+    },
+    "sample_negative_control": {
+      "control_id": "synth-neg-public-baseline",
+      "url": "https://example.org/docs",
+      "ipv4_rfc5737": "198.51.100.20",
+      "ipv6_rfc3849": "2001:db8::10",
+      "expected_findings": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case-clean-baseline",
+      "plane": "public_ci",
+      "self_test_passed": true,
+      "input": {
+        "csp_matches_canonical": true,
+        "link_href": "./guide.html",
+        "link_target_exists": true,
+        "svg_has_title_and_desc": true,
+        "svg_forbidden_features": [],
+        "fixture_provenance_complete": true
+      },
+      "expected_verdict": "PASS",
+      "expected_exit_code": 0,
+      "expected_rule_class": null,
+      "raw_match_echoed_in_log": false
+    },
+    {
+      "case_id": "case-csp-drift",
+      "plane": "public_ci",
+      "self_test_passed": true,
+      "input": {
+        "csp_matches_canonical": false,
+        "csp_mutation": "trailing_semicolon_and_missing_form_action"
+      },
+      "expected_verdict": "BLOCK",
+      "expected_exit_code": 1,
+      "expected_rule_class": "csp_parity_drift",
+      "raw_match_echoed_in_log": false
+    },
+    {
+      "case_id": "case-broken-link",
+      "plane": "public_ci",
+      "self_test_passed": true,
+      "input": {
+        "link_href": "./missing-guide.html",
+        "link_target_exists": false
+      },
+      "expected_verdict": "BLOCK",
+      "expected_exit_code": 1,
+      "expected_rule_class": "broken_internal_link",
+      "raw_match_echoed_in_log": false
+    },
+    {
+      "case_id": "case-svg-metadata-leak",
+      "plane": "public_ci",
+      "self_test_passed": true,
+      "input": {
+        "asset_type": "svg",
+        "svg_forbidden_features": [
+          "xml_comment",
+          "metadata_element",
+          "inline_script_tag"
+        ]
+      },
+      "expected_verdict": "BLOCK",
+      "expected_exit_code": 1,
+      "expected_rule_class": "svg_hygiene_violation",
+      "raw_match_echoed_in_log": false
+    },
+    {
+      "case_id": "case-split-plane-leak",
+      "plane": "local_pre_push",
+      "self_test_passed": true,
+      "input": {
+        "token_source": "synthetic_placeholder_omitted_by_redaction_policy",
+        "redacted_digest_example_sha256_8": "00000000"
+      },
+      "expected_verdict": "BLOCK",
+      "expected_exit_code": 1,
+      "expected_rule_class": "private_denylist_match",
+      "raw_match_echoed_in_log": false
+    },
+    {
+      "case_id": "case-self-test-disabled",
+      "plane": "public_ci",
+      "self_test_passed": false,
+      "input": {
+        "reason": "positive_control_skipped_or_failed",
+        "scan_findings_observed": 0
+      },
+      "expected_verdict": "BLOCK",
+      "expected_exit_code": 3,
+      "expected_rule_class": "self_test_gate_failed",
+      "trust_zero_findings": false,
+      "raw_match_echoed_in_log": false
+    }
+  ],
+  "expected_summary": {
+    "total_cases": 6,
+    "passed": 1,
+    "blocked_findings": 4,
+    "blocked_self_test": 1,
+    "raw_secrets_logged": 0,
+    "synthetic_note": "Illustrative expected outcomes only; not executed against live infrastructure."
+  }
+}

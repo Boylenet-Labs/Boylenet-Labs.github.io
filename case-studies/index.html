@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanitized Engineering Case Studies | Boylenet Labs</title>
+  <meta name="description" content="Eight sanitized systems engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, and TypeScript monorepo structure.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/">
+  <link rel="icon" type="image/png" href="../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../feed.xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/">
+  <meta property="og:title" content="Sanitized Engineering Case Studies | Boylenet Labs">
+  <meta property="og:description" content="Eight sanitized systems engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, and TypeScript monorepo structure.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sanitized Engineering Case Studies | Boylenet Labs">
+  <meta name="twitter:description" content="Eight sanitized systems engineering case studies covering power/thermal admission, durable indexing, AI agent quotas, drift reconciliation, USB-C link watching, split-plane release gates, isolated worktrees, and TypeScript monorepo structure.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../portfolio.html">Portfolio</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../case-studies/index.html" aria-current="page">Case Studies</a>
+        <a href="../architecture.html">Architecture</a>
+        <a href="../hardware.html">Hardware</a>
+        <a href="../explorer/index.html">Benchmarks</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../upstream.html">Upstream</a>
+        <a href="../about.html">About</a>
+        <a href="../search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Sanitized designs · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
+        <h1>Sanitized Engineering Case Studies</h1>
+        <p class="hero-copy">Eight design case studies reconstructed with generic labels, synthetic fixtures (where approved), and explicit failure limits. No private hostnames, addresses, logs, or live system telemetry are published here.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="../portfolio.html">View Matthew’s portfolio →</a>
+          <a class="btn btn-secondary" href="../projects/index.html">Browse 18 public repositories →</a>
+          <a class="btn btn-secondary" href="../projects/security-showcase.html">Security showcase →</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="cs-list-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Eight Standalone Designs</span>
+            <h2 id="cs-list-heading">Explore by System Boundary</h2>
+            <p class="section-lead">Six case studies include deterministic synthetic JSON fixtures (RFC 5737 addresses and RFC 2606 example hosts where applicable). Two case studies publish narrative and architecture diagrams only. Three separate sanitized examples (owner-and-generation handoff, delivery retry and duplicate skipping, and stale UI bundle deployment) live directly on <a href="../portfolio.html#replay">portfolio.html</a> and are not duplicated here.</p>
+          </div>
+        </div>
+        <div class="cs-grid">
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 01 · Thermal &amp; Power</div>
+            <h3><a href="./power-envelope/index.html">Admitting Work Within Power and Heat Limits</a></h3>
+            <p>Two abstract electrical branches, battery-recharge reserve, fail-closed missing-data refusal, and a latched 84 °C admission ceiling separate from hardware protection.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic fixture</span>
+              <a href="./power-envelope/index.html">Read case study →</a> · <a href="./power-envelope/fixtures/admission-cases.json">Fixture (JSON)</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 02 · Data &amp; Retrieval</div>
+            <h3><a href="./durable-index/index.html">Updating a Search Index Without Losing Data</a></h3>
+            <p>Append-only JSONL ledger, supersession replay, finite-vector validation, upsert-before-delete indexing with atomic last-known-good cursor swap, and honest text fallback.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic fixture</span>
+              <a href="./durable-index/index.html">Read case study →</a> · <a href="./durable-index/fixtures/index-cases.json">Fixture (JSON)</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 03 · AI Governance</div>
+            <h3><a href="./agent-admission/index.html">Keeping AI Coding Agents Within Quota and Under Review</a></h3>
+            <p>Live fail-closed quota stops, exclusive single-writer worktree locks that quarantine expired copies, blind cross-family review seals, and explicit daily-use limits.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic fixture</span>
+              <a href="./agent-admission/index.html">Read case study →</a> · <a href="./agent-admission/fixtures/agent-cases.json">Fixture (JSON)</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 04 · Reliability</div>
+            <h3><a href="./drift-reconciler/index.html">Finding Capabilities That Silently Disappear</a></h3>
+            <p>Append-only capability registry, hold guards blocking auto-repair on tamper or recurrence, guarded atomic repair with modeled symlink and path-safety checks, and explicit COULD_NOT_LOOK heartbeats.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic fixture</span>
+              <a href="./drift-reconciler/index.html">Read case study →</a> · <a href="./drift-reconciler/fixtures/drift-cases.json">Fixture (JSON)</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 05 · Linux &amp; Networking</div>
+            <h3><a href="./usb-link-watcher/index.html">Watching a USB Link Without Making It Worse</a></h3>
+            <p>Non-destructive PCI/xHCI power-management watcher, lock-free 8 MiB SPSC ring buffering, MTU-bounded frame checks, and a six-phase drain, pause, reboot, and resume flow.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic fixture</span>
+              <a href="./usb-link-watcher/index.html">Read case study →</a> · <a href="./usb-link-watcher/fixtures/watcher-cases.json">Fixture (JSON)</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 06 · Security &amp; Release</div>
+            <h3><a href="./release-invariants/index.html">Invariant-Driven Release and Static-Site Disclosure Gates</a></h3>
+            <p>Split-plane release and disclosure gating separating generic public CI checks from local hash8-redacted private scans, both gated by mandatory positive/negative self-tests.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Synthetic fixture</span>
+              <a href="./release-invariants/index.html">Read case study →</a> · <a href="./release-invariants/fixtures/release-gate.json">Fixture (JSON)</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 07 · Orchestration</div>
+            <h3><a href="./isolated-worktrees/index.html">Isolating Parallel Agent Worktrees on Ramdisk</a></h3>
+            <p>Disjoint write-scope reservations, isolated ephemeral RAM worktrees with immutable cache seeds, read-only digest review, and verification-gated cleanup.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Narrative &amp; diagram only</span>
+              <a href="./isolated-worktrees/index.html">Read case study →</a>
+            </div>
+          </article>
+          <article class="cs-card">
+            <div class="cs-card-num">Case Study 08 · Architecture</div>
+            <h3><a href="./typescript-monorepo/index.html">Structuring a TypeScript Monorepo</a></h3>
+            <p>Acyclic four-package TypeScript project references forbidding direct UI-to-storage imports, paired with a six-field, five-class structured mistake-log schema.</p>
+            <div class="cs-card-meta">
+              <span class="tag">Narrative &amp; diagram only</span>
+              <a href="./typescript-monorepo/index.html">Read case study →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="cs-boundary-heading">
+      <div class="container">
+        <div class="cs-callout">
+          <h2 id="cs-boundary-heading">Scope &amp; Evidence Boundary</h2>
+          <p>Every diagram and JSON fixture in this section represents a sanitized design model using invented identifiers and synthetic inputs — not live hardware captures, uptime metrics, or safety certifications. Matthew Boyle directs the architecture, reviews the work, and is responsible for the results; AI tools assist with drafting, synthetic examples, and documentation.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../index.html">
+            <img class="brand-logo" src="../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Sanitized systems engineering design case studies using synthetic data and generic labels — zero live telemetry or private host details.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../portfolio.html">Portfolio</a></li>
+            <li><a href="../case-studies/index.html">Case Studies</a></li>
+            <li><a href="../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../sim/index.html">Roofline Simulator</a></li>
+            <li><a href="../tools/index.html">Research Tools Hub</a></li>
+            <li><a href="../search.html">Global Search</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../reproduce.html">Submit Reproduction</a></li>
+            <li><a href="../highlights.html">Research Highlights</a></li>
+            <li><a href="../changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="../feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Sanitized synthetic designs</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../pages.js" defer></script>
+  <script src="../v22_tools.js" defer></script>
+</body>
+</html>

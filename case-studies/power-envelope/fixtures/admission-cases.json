@@ -1,0 +1,198 @@
+{
+  "schema": "boylenet.case_study.power_envelope_fixture.v1",
+  "synthetic": true,
+  "data_origin": "SYNTHETIC_FIXTURE_ONLY",
+  "no_live_telemetry": true,
+  "banner": "SYNTHETIC FIXTURE ONLY. All limits, loads, times and temperatures are invented. Nothing here was read from real equipment.",
+  "policy": {
+    "branches": {
+      "branch-a": { "limit_w": 1000, "recharge_reserve_w": 60 },
+      "branch-b": { "limit_w": 1500, "recharge_reserve_w": 90 }
+    },
+    "dual_feed_normal_share": 0.5,
+    "source_multiplier": { "metered": 1.0, "estimated": 1.2 },
+    "max_reading_age_s": 10,
+    "thermal": {
+      "ceiling_c": 84.0,
+      "sensor_error_c": 1.0,
+      "max_ramp_c_per_s": 0.5,
+      "response_delay_s": 10,
+      "response_delay_note": "End-to-end budget assumed to include sensing latency, sampling interval, reading age, and actuator delay; headroom narrows if reading age sits outside this window.",
+      "throttle_start_c": 78.0,
+      "release_below_c": 72.0,
+      "release_hold_s": 60
+    },
+    "rearm_hold_s": 300
+  },
+  "decision_rules": [
+    "planning watts = watts * source_multiplier[source]",
+    "normal branch load = recharge reserve + single-feed loads on that branch + half of each dual-feed load",
+    "failover branch load = recharge reserve + single-feed loads on that branch + all of each dual-feed load",
+    "admission checks run in this order and the first failure is the reason: latch, readings, branch-a normal, branch-b normal, branch-a failover, branch-b failover, heat",
+    "a latch that is set or unreadable refuses the job",
+    "a reading that is missing, older than max_reading_age_s or has a negative age refuses the job",
+    "a branch load must be at or below its limit",
+    "a temperature at or above throttle_start_c refuses the job",
+    "new work is refused while the governor thermal_state is THROTTLED or STOPPED_AND_LATCHED, even if temp_c has fallen below throttle_start_c",
+    "losing a branch, exceeding a branch limit or reaching ceiling_c sets the latch",
+    "throttling ends after release_hold_s of continuous readings below release_below_c",
+    "a set latch never clears on its own; every rearm condition must hold"
+  ],
+  "base_loads": [
+    { "id": "storage-sim", "feed": "branch-a", "watts": 300, "source": "metered" },
+    { "id": "control-sim", "feed": "branch-b", "watts": 400, "source": "metered" },
+    { "id": "compute-sim", "feed": "dual", "watts": 500, "source": "metered" }
+  ],
+  "admission_cases": [
+    {
+      "id": "normal-load",
+      "running_jobs": [],
+      "job": { "id": "job-1", "feed": "dual", "watts": 100, "source": "estimated" },
+      "latch": "CLEAR",
+      "thermal_state": "NORMAL",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
+      "expected": {
+        "decision": "ALLOW",
+        "reason": "ALL_CHECKS_PASSED",
+        "normal_w": { "branch-a": 670, "branch-b": 800 },
+        "failover_w": { "branch-a": 980, "branch-b": 1110 }
+      }
+    },
+    {
+      "id": "one-job-too-many",
+      "running_jobs": [{ "id": "job-1", "feed": "dual", "watts": 100, "source": "estimated" }],
+      "job": { "id": "job-2", "feed": "dual", "watts": 150, "source": "metered" },
+      "latch": "CLEAR",
+      "thermal_state": "NORMAL",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
+      "expected": {
+        "decision": "REFUSE",
+        "reason": "BRANCH_A_FAILOVER_LIMIT",
+        "normal_w": { "branch-a": 745, "branch-b": 875 },
+        "failover_w": { "branch-a": 1130, "branch-b": 1260 },
+        "shared_budget_comparison": { "planned_w": 1620, "combined_limit_w": 2500, "shared_budget_would_allow": true }
+      }
+    },
+    {
+      "id": "stale-branch-reading",
+      "running_jobs": [],
+      "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
+      "latch": "CLEAR",
+      "thermal_state": "NORMAL",
+      "readings": { "branch_a_age_s": 45, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
+      "expected": { "decision": "REFUSE", "reason": "READING_UNKNOWN" }
+    },
+    {
+      "id": "missing-temperature",
+      "running_jobs": [],
+      "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
+      "latch": "CLEAR",
+      "thermal_state": "NORMAL",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": null, "temp_age_s": 1 },
+      "expected": { "decision": "REFUSE", "reason": "READING_UNKNOWN" }
+    },
+    {
+      "id": "future-dated-reading",
+      "running_jobs": [],
+      "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
+      "latch": "CLEAR",
+      "thermal_state": "NORMAL",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": -5, "temp_c": 66.0, "temp_age_s": 1 },
+      "expected": { "decision": "REFUSE", "reason": "READING_UNKNOWN" }
+    },
+    {
+      "id": "unreadable-latch",
+      "running_jobs": [],
+      "job": { "id": "job-3", "feed": "dual", "watts": 50, "source": "metered" },
+      "latch": "UNREADABLE",
+      "thermal_state": "NORMAL",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 66.0, "temp_age_s": 1 },
+      "expected": { "decision": "REFUSE", "reason": "LATCH_NOT_CLEAR" }
+    },
+    {
+      "id": "throttled-below-threshold",
+      "running_jobs": [],
+      "job": { "id": "job-4", "feed": "dual", "watts": 50, "source": "metered" },
+      "latch": "CLEAR",
+      "thermal_state": "THROTTLED",
+      "readings": { "branch_a_age_s": 2, "branch_b_age_s": 2, "temp_c": 74.0, "temp_age_s": 1 },
+      "expected": { "decision": "REFUSE", "reason": "THERMAL_THROTTLED" }
+    }
+  ],
+  "branch_loss_trace": {
+    "id": "branch-loss-failover",
+    "running_jobs": [{ "id": "job-1", "feed": "dual", "watts": 100, "source": "estimated" }],
+    "samples": [
+      { "t_s": 0, "online": ["branch-a", "branch-b"], "expected_load_w": { "branch-a": 670, "branch-b": 800 }, "expected_latch": "CLEAR", "expected_new_work": "OPEN" },
+      { "t_s": 10, "online": ["branch-b"], "expected_load_w": { "branch-b": 1110 }, "expected_latch": "SET", "expected_new_work": "CLOSED" },
+      { "t_s": 120, "online": ["branch-a", "branch-b"], "expected_load_w": { "branch-a": 670, "branch-b": 800 }, "expected_latch": "SET", "expected_new_work": "CLOSED" }
+    ]
+  },
+  "thermal_traces_note": "Trace samples are selected illustrative checkpoints rather than exhaustive sensor polls; live polling must still honor max_reading_age_s.",
+  "thermal_traces": [
+    {
+      "id": "ramp-throttle-works",
+      "samples": [
+        { "t_s": 0, "temp_c": 74.0, "expected_state": "NORMAL" },
+        { "t_s": 10, "temp_c": 76.5, "expected_state": "NORMAL" },
+        { "t_s": 20, "temp_c": 78.5, "expected_state": "THROTTLED" },
+        { "t_s": 30, "temp_c": 81.0, "expected_state": "THROTTLED" },
+        { "t_s": 40, "temp_c": 82.2, "expected_state": "THROTTLED" },
+        { "t_s": 60, "temp_c": 79.0, "expected_state": "THROTTLED" },
+        { "t_s": 90, "temp_c": 74.0, "expected_state": "THROTTLED" },
+        { "t_s": 120, "temp_c": 71.5, "expected_state": "THROTTLED" },
+        { "t_s": 150, "temp_c": 70.5, "expected_state": "THROTTLED" },
+        { "t_s": 180, "temp_c": 70.0, "expected_state": "NORMAL" }
+      ],
+      "expected_peak_c": 82.2
+    },
+    {
+      "id": "ramp-throttle-has-no-effect",
+      "samples": [
+        { "t_s": 0, "temp_c": 76.0, "expected_state": "NORMAL" },
+        { "t_s": 10, "temp_c": 79.5, "expected_state": "THROTTLED" },
+        { "t_s": 20, "temp_c": 84.5, "expected_state": "STOPPED_AND_LATCHED" },
+        { "t_s": 200, "temp_c": 69.0, "expected_state": "STOPPED_AND_LATCHED" },
+        { "t_s": 900, "temp_c": 60.0, "expected_state": "STOPPED_AND_LATCHED" }
+      ],
+      "expected_peak_c": 84.5
+    }
+  ],
+  "rearm_cases": [
+    {
+      "id": "cooled-too-briefly",
+      "incident": "synthetic-incident-1",
+      "evidence": { "branches_online": 2, "failover_check_passed": true, "readings_fresh": true, "seconds_below_release": 120 },
+      "approval": { "incident": "synthetic-incident-1", "approved_by": "operator-sim", "already_used": false },
+      "expected": "REFUSE_REARM"
+    },
+    {
+      "id": "no-approval",
+      "incident": "synthetic-incident-1",
+      "evidence": { "branches_online": 2, "failover_check_passed": true, "readings_fresh": true, "seconds_below_release": 300 },
+      "approval": null,
+      "expected": "REFUSE_REARM"
+    },
+    {
+      "id": "approval-for-another-incident",
+      "incident": "synthetic-incident-2",
+      "evidence": { "branches_online": 2, "failover_check_passed": true, "readings_fresh": true, "seconds_below_release": 300 },
+      "approval": { "incident": "synthetic-incident-1", "approved_by": "operator-sim", "already_used": false },
+      "expected": "REFUSE_REARM"
+    },
+    {
+      "id": "approval-already-used",
+      "incident": "synthetic-incident-1",
+      "evidence": { "branches_online": 2, "failover_check_passed": true, "readings_fresh": true, "seconds_below_release": 300 },
+      "approval": { "incident": "synthetic-incident-1", "approved_by": "operator-sim", "already_used": true },
+      "expected": "REFUSE_REARM"
+    },
+    {
+      "id": "all-conditions-met",
+      "incident": "synthetic-incident-1",
+      "evidence": { "branches_online": 2, "failover_check_passed": true, "readings_fresh": true, "seconds_below_release": 300 },
+      "approval": { "incident": "synthetic-incident-1", "approved_by": "operator-sim", "already_used": false },
+      "expected": "REARMED"
+    }
+  ]
+}

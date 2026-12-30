@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admitting Work Within Power and Heat Limits — Case Study | Boylenet Labs</title>
+  <meta name="description" content="Sanitized power and thermal admission governor design using two abstract electrical branches, battery-recharge reserve, fail-closed refusal, and a synthetic fixture.">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="canonical" href="https://boylenet-labs.github.io/case-studies/power-envelope/">
+  <link rel="icon" type="image/png" href="../../assets/favicon-32.png">
+  <link rel="alternate" type="application/atom+xml" title="Boylenet Labs Research Updates" href="../../feed.xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../case-studies/case-studies.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Boylenet Labs">
+  <meta property="og:url" content="https://boylenet-labs.github.io/case-studies/power-envelope/">
+  <meta property="og:title" content="Admitting Work Within Power and Heat Limits — Case Study | Boylenet Labs">
+  <meta property="og:description" content="Sanitized power and thermal admission governor design using two abstract electrical branches, battery-recharge reserve, fail-closed refusal, and a synthetic fixture.">
+  <meta property="og:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Admitting Work Within Power and Heat Limits — Case Study | Boylenet Labs">
+  <meta name="twitter:description" content="Sanitized power and thermal admission governor design using two abstract electrical branches, battery-recharge reserve, fail-closed refusal, and a synthetic fixture.">
+  <meta name="twitter:image" content="https://boylenet-labs.github.io/assets/og/og_home.png">
+</head>
+<body data-base-prefix="../../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="Boylenet Labs home">
+        <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="30" height="30">
+        <span>Boylenet Labs</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="../../portfolio.html">Portfolio</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../case-studies/index.html" aria-current="location">Case Studies</a>
+        <a href="../../architecture.html">Architecture</a>
+        <a href="../../hardware.html">Hardware</a>
+        <a href="../../explorer/index.html">Benchmarks</a>
+        <a href="../../tools/index.html">Tools</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../publications.html">Publications</a>
+        <a href="../../upstream.html">Upstream</a>
+        <a href="../../about.html">About</a>
+        <a href="../../search.html">Search</a>
+        <a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false"><span id="theme-label">Light</span></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <nav class="cs-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html">Case Studies</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">power-envelope</span>
+        </nav>
+        <div class="cs-hero-eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Case Study 01 · Thermal &amp; Power · Synthetic fixture</span></div>
+        <h1>Admitting Work Within Power and Heat Limits</h1>
+        <p class="cs-subtitle">Multi-branch power, thermal and circuit-aware governor architecture</p>
+        <div class="cs-status-bar"><span>Sanitized design · synthetic data · no live systems · last reviewed 2026-12-29</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-secondary" href="../index.html">← All 8 case studies</a>
+          <a class="btn btn-secondary" href="./fixtures/admission-cases.json" download>Download synthetic fixture (JSON)</a>
+          <button class="btn btn-secondary print-summary-btn" type="button">Print case study</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <article class="cs-article">
+<section id="problem">
+  <h2>Problem</h2>
+<p>Two electrical branches can each look healthy while the pair is unsafe. If one branch fails, every machine with two power cords moves its full draw to the other, and a job that fitted a minute earlier can now overload it.</p>
+<p>Heat adds a timing problem. Temperature keeps rising between the moment a limit is noticed and the moment power falls, so reacting at the limit is too late.</p>
+</section>
+
+<section id="decision">
+  <h2>Decision</h2>
+<p>The governor checks each job before it starts. It follows five rules:</p>
+<ol><li><strong>Count each branch separately.</strong> Spare watts on one branch never offset a shortage on the other.</li><li><strong>Plan for losing a branch.</strong> Machines with two cords count at half their draw per branch in normal use, and at full draw on either branch in the failure check. A job must pass both checks.</li><li><strong>Reserve power for battery recharge.</strong> Backup batteries draw extra power after an outage, so that amount is never offered to jobs. Estimated loads are also raised by 20%.</li><li><strong>Treat missing data as a refusal.</strong> Old, absent or future-dated readings refuse new work. They never count as zero watts.</li><li><strong>Latch after a serious event.</strong> Losing a branch, exceeding a branch limit or reaching the heat ceiling closes admission. It stays closed after readings recover, and an unreadable latch record counts as closed.</li></ol>
+<p><strong>Rejected: one shared power budget with automatic reset.</strong> In the fixture, a 150 W job brings planned load to 1,620 W against 2,500 W of combined capacity, so a shared budget accepts it. If Branch B failed, Branch A would carry 1,130 W against its 1,000 W limit. Automatic reset was rejected because a repeating fault could reopen admission each time readings briefly looked normal.</p>
+<h3>Refusal, latch and rearm</h3>
+<p>A refusal for missing data ends when fresh data arrives. A latch needs a guarded rearm, which requires all of the following:</p>
+<ul><li>both branches are online and pass the failure check</li><li>readings are fresh, and the temperature has stayed below 72 °C for 300 seconds</li><li>a named person has approved that specific incident, using a record that works only once</li></ul>
+<h3>Throttle early, stop at the ceiling</h3>
+<p>This model stops work and latches at 84 °C. It starts throttling at 78 °C, a figure that comes from a delay budget:</p>
+<pre><code>84 − 1 (sensor error) − 0.5 °C/s × 10 s (response delay) = 78 °C</code></pre>
+<p>Throttling ends only after 60 seconds continuously below 72 °C, which prevents rapid switching. New work is refused while the governor is throttled or stopped even if the current reading has dropped below 78 °C. The 10 s response delay above is treated as an <em>end-to-end</em> bound covering sensor lag, sampling interval, reading age, and actuator latency; if sensing latency or reading age (up to 10 s in this fixture) falls outside that window, the effective headroom is smaller. The 84 °C value is a choice made for this model, not a hardware rating. It does not replace a device's built-in protection, and it is separate from the 85 °C stop in the public thermal twin.</p>
+</section>
+
+<section id="architecture-diagram">
+  <h2>Architecture Diagram</h2>
+<figure class="cs-diagram-frame" tabindex="0" role="region" aria-label="Scrollable architecture diagram">
+  <img class="cs-diagram-img" src="./architecture.svg" alt="Admission checks, latch and guarded rearm diagram for two abstract power branches and a temperature sensor" loading="eager">
+</figure>
+<p class="cs-diagram-caption"><strong>Text equivalent:</strong> Readings from Branch A, Branch B and the temperature sensor feed four checks, in order: latch clear, readings fresh, both branches fit, and heat in range. A job starts only if all four pass. Any "no" or "cannot tell" refuses it. Separately, a lost branch, an exceeded limit or 84 °C sets the latch, which only a guarded rearm can clear.</p>
+</section>
+
+<section id="try-it">
+  <h2>Try It</h2>
+<p class="cs-fixture-box"><a href="fixtures/admission-cases.json">fixtures/admission-cases.json</a> contains the limits, rules, inputs and expected results.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Scenario</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Normal load</td><td>A 100 W estimated job counts as 120 W and is allowed. Branch A would carry 980 W of 1,000 W if Branch B failed.</td></tr><tr><td>One job too many</td><td>A further 150 W job is refused, although both branches fit in normal use.</td></tr><tr><td>Branch loss</td><td>Branch B carries 1,110 W of 1,500 W. Work fed by Branch B continues, and new work stays refused after Branch A returns.</td></tr><tr><td>Heat ramp</td><td>Throttling starts at 78.5 °C, and the temperature peaks at 82.2 °C.</td></tr><tr><td>Below threshold while throttled</td><td>A 74.0 °C reading during an active throttle still refuses new work until 60 s below 72 °C completes.</td></tr><tr><td>Throttle has no effect</td><td>The model stops work at 84.5 °C and stays latched after cooling.</td></tr><tr><td>Bad data</td><td>Old, missing and future-dated readings, and an unreadable latch, are all refused.</td></tr></tbody></table></div>
+<p>These temperatures are selected checkpoint inputs illustrating the decision rules—not exhaustive 10 s sensor logs—and they do not predict how real hardware heats or cools.</p>
+</section>
+
+<section id="what-can-still-fail">
+  <h2>What Can Still Fail</h2>
+<ul><li><strong>Short bursts:</strong> Power meters can average or delay readings, so a brief spike may pass unseen.</li><li><strong>Wrong cord map:</strong> If a machine is recorded on the wrong branch, the arithmetic is correct for the wrong wiring.</li><li><strong>Uneven sharing:</strong> Real power supplies may not split load equally, so the normal-use figure can be wrong.</li><li><strong>Faster heating:</strong> The 78 °C trigger holds only while heating and response delay stay within the stated budget.</li><li><strong>Software is not a breaker:</strong> This design does not replace electrical protection, device protection or a qualified electrical review.</li></ul>
+<p>The design was shaped by running a private lab, but that evidence is not published. This page therefore claims no field results, energy savings or safety certification.</p>
+</section>
+
+<section id="role-and-ai-assistance">
+  <h2>Role and AI Assistance</h2>
+<p>Matthew Boyle directs the research, reviews the work and is responsible for the results. AI tools assist with implementation, testing and documentation, including drafting this page, its diagram and its fixture.</p>
+</section>
+
+<section id="related-public-work">
+  <h2>Related Public Work</h2>
+<ul><li><a href="https://github.com/Boylenet-Labs/grid" target="_blank" rel="noopener noreferrer">Grid ↗</a>: offline power admission and load-shedding simulator</li><li><a href="https://github.com/Boylenet-Labs/thermal-digital-twin" target="_blank" rel="noopener noreferrer">Thermal digital twin ↗</a>: simulation-only heat model</li></ul>
+</section>
+        </article>
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../index.html">← All case studies</a>
+          <a href="../durable-index/index.html">Next: durable-index →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand-link" href="../../index.html">
+            <img class="brand-logo" src="../../assets/boylenet-labs-logo-transparent.png" alt="Boylenet Labs logo" width="28" height="28">
+            <span>Boylenet Labs</span>
+          </a>
+          <p class="footer-summary">Sanitized systems engineering design case studies using synthetic data and generic labels — zero live telemetry or private host details.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="../../portfolio.html">Portfolio</a></li>
+            <li><a href="../../case-studies/index.html">Case Studies</a></li>
+            <li><a href="../../explorer/index.html">Interactive Benchmarks</a></li>
+            <li><a href="../../architecture.html">4K Architecture Blueprint</a></li>
+            <li><a href="../../sim/index.html">Roofline Simulator</a></li>
+            <li><a href="../../tools/index.html">Research Tools Hub</a></li>
+            <li><a href="../../search.html">Global Search</a></li>
+            <li><a href="../../publications.html">Publications</a></li>
+            <li><a href="../../calculator.html">RAPL Efficiency Calculator</a></li>
+            <li><a href="../../reproduce.html">Submit Reproduction</a></li>
+            <li><a href="../../highlights.html">Research Highlights</a></li>
+            <li><a href="../../changelog.html">Releases &amp; Corrections</a></li>
+            <li><a href="../../feed.xml">Atom Feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Public GitHub &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Boylenet-Labs" target="_blank" rel="noopener noreferrer">Boylenet-Labs Org ↗</a></li>
+            <li><a href="https://github.com/mcboyle" target="_blank" rel="noopener noreferrer">mcboyle Profile ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/matthewboyle21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="mailto:boylenetlabs@pm.me">boylenetlabs@pm.me</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Static build · Zero backend · Zero telemetry · Sanitized synthetic designs</span>
+        <span>AI tools assist with implementation, testing, and documentation under human direction, review, and responsibility.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../pages.js" defer></script>
+  <script src="../../v22_tools.js" defer></script>
+</body>
+</html>
