@@ -53,71 +53,9 @@ CANONICAL_CSP = (
     "base-uri 'self'; form-action 'none'"
 )
 
-# Pre-existing repository hygiene debt tracked explicitly so default CI is
-# green on the baseline commit while any regression or new file fails closed.
-# Passing --strict promotes every baseline warning to a blocking error.
-BASELINE_CSP_TRAILING_SEMICOLON = frozenset({"explorer/index.html"})
-BASELINE_MISSING_VIEWPORT = frozenset({"provenance.html"})
-BASELINE_META_REFRESH = frozenset({"provenance.html"})
-BASELINE_MISSING_SKIP_LINK = frozenset(
-    {
-        "advisor/index.html",
-        "compare/index.html",
-        "dispatch/index.html",
-        "economics/index.html",
-        "provenance.html",
-        "sim/index.html",
-    }
-)
-BASELINE_NO_PRINT_CSS_FILES = frozenset(
-    {
-        "advisor/advisor.css",
-        "architecture.css",
-        "assets/evidence-drawer.css",
-        "compare/compare.css",
-        "dispatch/dispatch.css",
-        "economics/econ.css",
-        "impact/impact.css",
-        "orchestra_v25.css",
-        "sim/sim.css",
-    }
-)
-BASELINE_NO_PRINT_CSS_PAGES = frozenset(
-    {
-        "advisor/index.html",
-        "compare/index.html",
-        "dispatch/index.html",
-        "economics/index.html",
-        "impact/index.html",
-        "provenance.html",
-        "sim/index.html",
-    }
-)
-BASELINE_PNG_SOFTWARE_TEXT = frozenset(
-    {
-        "assets/charts/exl3_hgemm_m_crossover.png",
-        "assets/charts/fa75_vs_sdpa_turing.png",
-        "assets/charts/fa_turing_3way_attribution.png",
-        "assets/charts/humming_sm75_precision_ladder.png",
-        "assets/charts/m1_qsa_tc_vs_triton36.png",
-        "assets/charts/rocev2_kv_transfer_latency.png",
-        "assets/charts/rocev2_kv_vs_recompute_crossover.png",
-        "assets/charts/sage_attention_amdahl_roofline.png",
-        "assets/charts/tok_per_watt_crown.png",
-    }
-)
-BASELINE_JPEG_WITH_PNG_EXT = frozenset(
-    {
-        "advisor/assets/boylenet_labs_avatar.png",
-        "compare/assets/boylenet_labs_avatar.png",
-        "dispatch/assets/boylenet_labs_avatar.png",
-        "economics/assets/boylenet_labs_avatar.png",
-        "impact/assets/boylenet_labs_avatar.png",
-        "sim/assets/boylenet_labs_avatar.png",
-    }
-)
-BASELINE_SVG_EMBEDDED_RASTER = frozenset({"assets/boylenet-labs-architecture.svg"})
-BASELINE_HTML_SVG_EMBEDDED_RASTER = frozenset({"architecture.html"})
+# All former baseline hygiene waivers have been remediated; every check now
+# fails closed with severity="BLOCK". The --strict flag is retained for CLI
+# compatibility and explicit enforcement in CI.
 
 TEXT_EXTENSIONS = frozenset(
     {
@@ -859,7 +797,6 @@ class SiteValidator:
         protected_paths: set[str] | None = None,
         gate_receipt: dict[str, Any] | None = None,
         forbid_link_regex: re.Pattern[str] | None = None,
-        allow_baseline_exceptions: bool = True,
         allow_merges: bool = False,
         run_external_tools: bool = True,
     ) -> None:
@@ -874,14 +811,8 @@ class SiteValidator:
                 self.protected_paths.add(_normalize_rel_path(p))
         self.gate_receipt = gate_receipt or {}
         self.forbid_link_regex = forbid_link_regex or self.local_rules.gated_link_regex
-        self.allow_baseline_exceptions = allow_baseline_exceptions and not strict
         self.allow_merges = allow_merges
         self.run_external_tools = run_external_tools
-
-    def _baseline_severity(self, rel_path: str, allowed_set: frozenset[str]) -> str:
-        if self.allow_baseline_exceptions and rel_path in allowed_set:
-            return "WARN"
-        return "BLOCK"
 
     def _scan_text_rules(
         self, text: str, rel_path: str, findings: list[Finding]
@@ -1141,23 +1072,12 @@ class SiteValidator:
                         )
                     )
                 if SVG_FORBIDDEN_VALUE_RE.search(attr_val):
-                    sev = "BLOCK"
-                    if (
-                        self.allow_baseline_exceptions
-                        and rel_path in BASELINE_SVG_EMBEDDED_RASTER
-                        and re.fullmatch(
-                            r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=\s]+",
-                            attr_val,
-                            re.IGNORECASE,
-                        )
-                    ):
-                        sev = "WARN"
                     findings.append(
                         Finding(
                             rule_id="PUB-STR-02",
                             forbidden_class="FC-12",
                             plane="public_ci",
-                            severity=sev,
+                            severity="BLOCK",
                             path=rel_path,
                             line_or_offset="xml",
                             category="",
@@ -1265,20 +1185,12 @@ class SiteValidator:
                     )
 
             if chunk_type in PNG_FORBIDDEN_CHUNKS:
-                sev = "BLOCK"
-                if (
-                    self.allow_baseline_exceptions
-                    and rel_path in BASELINE_PNG_SOFTWARE_TEXT
-                    and chunk_type == "tEXt"
-                    and chunk_data.split(b"\x00", 1)[0] == b"Software"
-                ):
-                    sev = "WARN"
                 findings.append(
                     Finding(
                         rule_id="PUB-STR-03",
                         forbidden_class="FC-02",
                         plane="public_ci",
-                        severity=sev,
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset=f"0x{pos:x}",
                         category="",
@@ -1675,13 +1587,12 @@ class SiteValidator:
         ext = path.suffix.lower()
         if ext == ".png":
             if data[:2] == b"\xff\xd8":
-                sev = self._baseline_severity(rel_path, BASELINE_JPEG_WITH_PNG_EXT)
                 findings.append(
                     Finding(
                         rule_id="SITE-IMG-MAGIC-MISMATCH",
                         forbidden_class="FC-16",
                         plane="public_ci",
-                        severity=sev,
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset="0x0",
                         category="",
@@ -1840,7 +1751,7 @@ class SiteValidator:
                     rule_id="SITE-CSS-PRINT",
                     forbidden_class="FC-16",
                     plane="public_ci",
-                    severity=self._baseline_severity(rel_path, BASELINE_NO_PRINT_CSS_FILES),
+                    severity="BLOCK",
                     path=rel_path,
                     line_or_offset="L1",
                     category="",
@@ -1905,24 +1816,12 @@ class SiteValidator:
         for rel_path, ins in sorted(inspectors.items()):
             # Inline SVG hygiene findings
             for rule_id, fcls, line, val, msg in ins.inline_svg_findings:
-                sev = "BLOCK"
-                if (
-                    self.allow_baseline_exceptions
-                    and rel_path in BASELINE_HTML_SVG_EMBEDDED_RASTER
-                    and rule_id == "PUB-STR-02"
-                    and re.fullmatch(
-                        r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=\s]+",
-                        val,
-                        re.IGNORECASE,
-                    )
-                ):
-                    sev = "WARN"
                 findings.append(
                     Finding(
                         rule_id=rule_id,
                         forbidden_class=fcls,
                         plane="public_ci",
-                        severity=sev,
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset=f"L{line}",
                         category="",
@@ -1963,28 +1862,17 @@ class SiteValidator:
             else:
                 csp = ins.csp_values[0].strip()
                 if csp != CANONICAL_CSP:
-                    if (
-                        csp.rstrip(";").strip() == CANONICAL_CSP
-                        and csp.endswith(";")
-                        and self.allow_baseline_exceptions
-                        and rel_path in BASELINE_CSP_TRAILING_SEMICOLON
-                    ):
-                        sev = "WARN"
-                        msg = "CSP has trailing semicolon (baseline debt)"
-                    else:
-                        sev = "BLOCK"
-                        msg = "CSP deviates from canonical site policy"
                     findings.append(
                         Finding(
                             rule_id="SITE-CSP-DRIFT",
                             forbidden_class="FC-16",
                             plane="public_ci",
-                            severity=sev,
+                            severity="BLOCK",
                             path=rel_path,
                             line_or_offset="L1",
                             category="",
                             match_sha256_8=_sha256_8(csp),
-                            message=msg,
+                            message="CSP deviates from canonical site policy",
                         )
                     )
 
@@ -1994,7 +1882,7 @@ class SiteValidator:
                         rule_id="SITE-HTML-META-REFRESH",
                         forbidden_class="FC-16",
                         plane="public_ci",
-                        severity=self._baseline_severity(rel_path, BASELINE_META_REFRESH),
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset=f"L{line}",
                         category="",
@@ -2134,7 +2022,7 @@ class SiteValidator:
                         rule_id="SITE-HTML-VIEWPORT",
                         forbidden_class="FC-16",
                         plane="public_ci",
-                        severity=self._baseline_severity(rel_path, BASELINE_MISSING_VIEWPORT),
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset="L1",
                         category="",
@@ -2148,7 +2036,7 @@ class SiteValidator:
                         rule_id="SITE-HTML-SKIP-LINK",
                         forbidden_class="FC-16",
                         plane="public_ci",
-                        severity=self._baseline_severity(rel_path, BASELINE_MISSING_SKIP_LINK),
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset="L1",
                         category="",
@@ -2254,7 +2142,7 @@ class SiteValidator:
                         rule_id="SITE-PAGE-PRINT-CSS",
                         forbidden_class="FC-16",
                         plane="public_ci",
-                        severity=self._baseline_severity(rel_path, BASELINE_NO_PRINT_CSS_PAGES),
+                        severity="BLOCK",
                         path=rel_path,
                         line_or_offset="L1",
                         category="",
@@ -3347,7 +3235,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="Promote pre-existing baseline hygiene warnings to blocking errors.",
+        help="Explicit strict mode (retained for CLI compatibility; zero baseline waivers remain).",
     )
     parser.add_argument(
         "--self-test",
@@ -3499,7 +3387,7 @@ def main(argv: list[str] | None = None) -> int:
             print(_format_finding(f))
         print(
             f"SUMMARY: blocks={len(blocks)} warns={len(warns)} "
-            f"mode={'strict' if args.strict else 'baseline-aware'}"
+            f"mode={'strict' if args.strict else 'default'}"
         )
 
     if protected_hit:

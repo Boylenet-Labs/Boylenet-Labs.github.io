@@ -585,7 +585,7 @@ class StructuralAndSiteQualityTests(unittest.TestCase):
             subprocess.run(["git", "-C", str(repo), "add", "bad.html", "new_no_print.css"], check=True)
             subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "bad email"], check=True)
 
-            # Test baseline-aware mode catches new_no_print.css as BLOCK (not WARN)
+            # Test non-strict invocation also fails closed on new debt (zero baseline waivers)
             v_base = vs.SiteValidator(strict=False)
             findings = v_base.scan_directory(repo)
             diff_findings, _ = v_base.check_git_diff(repo, f"{base_sha}..HEAD")
@@ -670,11 +670,23 @@ class StructuralAndSiteQualityTests(unittest.TestCase):
 
 
 class CurrentRepositorySmokeTests(unittest.TestCase):
-    def test_repository_passes_baseline_aware_validation(self) -> None:
+    def test_repository_passes_strict_validation(self) -> None:
+        v = vs.SiteValidator(strict=True)
+        findings = v.scan_directory(REPO_ROOT)
+        self.assertEqual(
+            findings,
+            [],
+            [(f.severity, f.rule_id, f.path, f.message) for f in findings[:10]],
+        )
+
+    def test_repository_passes_default_mode_without_waivers(self) -> None:
         v = vs.SiteValidator(strict=False)
         findings = v.scan_directory(REPO_ROOT)
-        blocks = [f for f in findings if f.severity == "BLOCK"]
-        self.assertEqual(blocks, [], [(f.rule_id, f.path, f.message) for f in blocks[:10]])
+        self.assertEqual(
+            findings,
+            [],
+            [(f.severity, f.rule_id, f.path, f.message) for f in findings[:10]],
+        )
 
     def test_agent_admission_fixture_seals_18_of_19(self) -> None:
         fixture = REPO_ROOT / "case-studies" / "agent-admission" / "fixtures" / "agent-cases.json"
